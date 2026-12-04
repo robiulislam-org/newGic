@@ -15,7 +15,7 @@ AS $$
 DECLARE
   result json;
 BEGIN
-  IF NOT verify_admin(pass_code) THEN
+  IF NOT get_admin_auth(pass_code) THEN
     RAISE EXCEPTION 'Unauthorized';
   END IF;
 
@@ -29,3 +29,5 @@ BEGIN
   RETURN COALESCE(result, '[]'::json);
 END;
 $$;
+
+GRANT EXECUTE ON FUNCTION public.get_teacher_applications(text, text) TO anon;
