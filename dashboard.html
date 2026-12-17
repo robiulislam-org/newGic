@@ -20,7 +20,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-  <script src="dashboard-enhance.js" defer></script>
+  <script src="dashboard-enhance.js" defer></script>
+  <script src="teacher-logins-admin.js" defer></script>
   <style>
     :root {
       --bg: #060b13;
@@ -730,6 +731,9 @@
   <div class="nav-item" onclick="openTeacherBookingsTab()" id="nav-bookings">
     <span class="nav-icon">📅</span> অভিভাবক লিডস ও বুকিং <span id="booking-badge-sidebar" style="display:none;background:var(--gold);color:#000;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px;font-weight:700;"></span>
   </div>
+  <div class="nav-item" onclick="switchTab('teacherlogins')" id="nav-teacherlogins">
+    <span class="nav-icon">🔑</span> শিক্ষক লগইন ও এডিট <span id="tl-badge" style="display:none;background:#f59e0b;color:#000;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px;font-weight:700;"></span>
+  </div>
   <div class="nav-item" onclick="switchTab('reviews')" id="nav-reviews">
     <span class="nav-icon">⭐</span> রিভিউ ম্যানেজার <span id="review-badge" style="display:none;background:var(--gold);color:#000;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px;"></span>
   </div>
@@ -1521,6 +1525,38 @@
 
   </div>
 
+  <!-- ═══ শিক্ষক লগইন ও প্রোফাইল এডিট অনুমোদন (teacher-logins-admin.js) ═══ -->
+  <div class="tab-page" id="tab-teacherlogins">
+    <div class="page-hdr">
+      <div>
+        <h1>🔑 শিক্ষক লগইন ও এডিট অনুমোদন</h1>
+        <p>শিক্ষকদের লগইন পিন দিন, আর তাদের পাঠানো প্রোফাইল পরিবর্তন অনুমোদন বা বাতিল করুন। অনুমোদন ছাড়া কোনো পরিবর্তন ওয়েবসাইটে যায় না।</p>
+      </div>
+      <div class="hdr-actions">
+        <button class="btn btn-blue" onclick="TL.load()">🔄 রিফ্রেশ</button>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:16px;">⏳ প্রোফাইল এডিট অনুমোদন</h3>
+        <select id="tl-edit-filter" class="filter-sel" onchange="TL.loadEdits()">
+          <option value="pending">অপেক্ষমাণ</option>
+          <option value="approved">অনুমোদিত</option>
+          <option value="rejected">বাতিল</option>
+          <option value="all">সব</option>
+        </select>
+      </div>
+      <div id="tl-edits"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+        <h3 style="margin:0;font-size:16px;">👨‍🏫 শিক্ষকদের লগইন</h3>
+        <span id="tl-login-count" style="font-size:12px;color:var(--text-muted);"></span>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin:0 0 14px;">শিক্ষকের মোবাইল নম্বর ঠিক আছে কিনা দেখে "পিন তৈরি করুন" চাপুন, তারপর WhatsApp বাটন দিয়ে লগইনের তথ্য পাঠিয়ে দিন। লগইন পেজ: <a href="/teacher-login" target="_blank" style="color:var(--blue-light)">globalislamiccare.com/teacher-login</a></p>
+      <div id="tl-logins"></div>
+    </div>
+  </div>
   <div class="tab-page" id="tab-reviews">
     <div class="page-hdr">
       <div>
@@ -2779,7 +2815,8 @@ function switchTab(id) {
 
   if (id === 'analytics') loadVisitorLog();
   if (id === 'teachers')  loadTeachersAdmin();
-  if (id === 'reviews')   loadAdminReviews();
+  if (id === 'reviews')   loadAdminReviews();
+  if (id === 'teacherlogins' && window.TL) TL.load();
 }
 
 // ══════════════════════════════════════════════════════
