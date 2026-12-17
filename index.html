@@ -3184,6 +3184,12 @@ footer::before { content:'';position:absolute;top:0;left:50%;transform:translate
 .ga-req{color:#c8972a;font-weight:800;}
 .ga-opt{font-weight:500;color:#94a3b8;font-size:12px;}
 #teacher-apply-form label{font-size:14px !important;}
+.ga-subj{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px;}
+.ga-chip{background:#fff;border:1.5px solid #e2e8f0;color:#0f2744;border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;}
+.ga-chip.active{background:#0f2744;border-color:#0f2744;color:#fff;}
+.ga-help{font-size:12.5px;color:#94a3b8;margin-top:8px;}
+.ga-other{width:100%;margin-top:10px;padding:11px 14px;border:1.5px solid #e2e8f0;border-radius:10px;font:inherit;font-size:14px;box-sizing:border-box;outline:none;}
+.ga-other:focus{border-color:#1e3d6e;}
 /* ── শিক্ষক আবেদন: ৩ ধাপ ── */
 .ga-steps{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 22px;}
 .ga-steps li{flex:1;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#94a3b8;padding-top:10px;border-top:3px solid #e2e8f0;}
@@ -5924,12 +5930,12 @@ document.addEventListener('DOMContentLoaded', () => {
             <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">নাম <span class="ga-req">*</span></label>
             <input type="text" id="app-name" placeholder="যেমন: হাফেজ মাওলানা আব্দুর রহমান" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
           </div>
-          <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:18px;">
+          <div style="display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:18px;">
             <div>
               <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">পাঠদানের বিষয় <span class="ga-req">*</span></label>
-              <select id="app-track-val" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:13.5px;font-family:inherit;background:#fff;outline:none;box-sizing:border-box;">
+              <select id="app-track-val" style="display:none;width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:13.5px;font-family:inherit;background:#fff;outline:none;box-sizing:border-box;">
                 <option value="quran" selected>কুরআন ও ইসলামিক শিক্ষা</option>
-              </select>
+              </select><div class="ga-subj" id="ga-subj"><button type="button" class="ga-chip" onclick="toggleSubjectChip(this)">কুরআন তেলাওয়াত ও তাজউইদ</button><button type="button" class="ga-chip" onclick="toggleSubjectChip(this)">নূরানী কায়দা</button><button type="button" class="ga-chip" onclick="toggleSubjectChip(this)">নাজেরা</button><button type="button" class="ga-chip" onclick="toggleSubjectChip(this)">হিফজ</button><button type="button" class="ga-chip" onclick="toggleSubjectChip(this)">হাদিস</button><button type="button" class="ga-chip" onclick="toggleSubjectChip(this)">তাফসীর</button><button type="button" class="ga-chip" onclick="toggleSubjectChip(this)">মাসলা-মাসায়েল</button><button type="button" class="ga-chip" onclick="toggleSubjectChip(this)">আরবি ভাষা</button><button type="button" class="ga-chip" onclick="toggleSubjectChip(this)">নামাজ ও দোয়া</button><button type="button" class="ga-chip" onclick="toggleSubjectChip(this)">শিশুদের ইসলামিক শিক্ষা</button></div><input type="text" id="ga-subj-other" class="ga-other" placeholder="অন্য বিষয় থাকলে লিখুন (কমা দিয়ে একাধিক)" onchange="addOtherSubjects(this)"><div class="ga-help">এক বা একাধিক বেছে নিন, অথবা নিজে লিখুন।</div>
             </div>
             <div>
               <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">শিক্ষক / শিক্ষিকা <span class="ga-req">*</span></label>
@@ -5937,6 +5943,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 <option value="male">পুরুষ শিক্ষক</option>
                 <option value="female">মহিলা শিক্ষিকা</option>
               </select>
+            </div>
+          </div>
+          <div style="margin-bottom:20px;background:rgba(15,39,68,0.025);border:1px solid rgba(15,39,68,0.08);border-radius:12px;padding:14px;">
+            <label style="display:block;font-size:13px;font-weight:700;color:var(--blue-dark);margin-bottom:8px;">আপনার পরিচয় <span class="ga-opt">(এক বা একাধিক)</span></label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;" id="identity-chips-wrap">
+              <!-- ইসলামিক শিক্ষক পরিচয় -->
+              <button type="button" class="toggle-pill active" data-val="hafez" onclick="toggleIdentityChip(this)">হাফেজ</button>
+              <button type="button" class="toggle-pill" data-val="alem" onclick="toggleIdentityChip(this)">আলেম / মাওলানা</button>
+              <button type="button" class="toggle-pill" data-val="mufti" onclick="toggleIdentityChip(this)">মুফতি</button>
+              <button type="button" class="toggle-pill" data-val="qari" onclick="toggleIdentityChip(this)">ক্বারী</button>
+              <button type="button" class="toggle-pill" data-val="hafeza" onclick="toggleIdentityChip(this)">হাফেজা (মহিলা)</button>
+              <button type="button" class="toggle-pill" data-val="alema" onclick="toggleIdentityChip(this)">আলেমা (মহিলা)</button>
+              <button type="button" class="toggle-pill" data-val="qaria" onclick="toggleIdentityChip(this)">ক্বারিয়া (মহিলা)</button>
+              <button type="button" class="toggle-pill" data-val="muhaddis" onclick="toggleIdentityChip(this)">মুহাদ্দিস / হাদিস বিশেষজ্ঞ</button>
+              <button type="button" class="toggle-pill" data-val="mufassir" onclick="toggleIdentityChip(this)">মুফাস্সির / তাফসীর বিশেষজ্ঞ</button>
+              <button type="button" class="toggle-pill" data-val="fiqh_expert" onclick="toggleIdentityChip(this)">ফিকহ ও মাসলা-মাসায়েল বিশেষজ্ঞ</button>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
@@ -6013,7 +6035,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div id="apply-step-1b" style="display:none;">
           <div style="margin-bottom:20px;">
             <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">পদবী <span class="ga-req">*</span></label>
-            <input type="text" id="app-designation" placeholder="যেমন: হাফেজুল কুরআন" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:8px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
+            <input type="text" id="app-designation" placeholder="যেমন: হাফেজুল কুরআন" oninput="this.dataset.auto=''" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:8px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
             
             <!-- Designation Suggestion Chips -->
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
@@ -6026,22 +6048,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <button type="button" class="sugg-chip" onclick="setFieldVal('app-designation', 'ক্বারী ও তাজবীদ প্রশিক্ষক')">ক্বারী ও তাজবীদ</button>
             </div>
           </div>
-          <div style="margin-bottom:20px;background:rgba(15,39,68,0.025);border:1px solid rgba(15,39,68,0.08);border-radius:12px;padding:14px;">
-            <label style="display:block;font-size:13px;font-weight:700;color:var(--blue-dark);margin-bottom:8px;">আপনার পরিচয় <span class="ga-opt">(এক বা একাধিক)</span></label>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;" id="identity-chips-wrap">
-              <!-- ইসলামিক শিক্ষক পরিচয় -->
-              <button type="button" class="toggle-pill active" data-val="hafez" onclick="toggleIdentityChip(this)">হাফেজ</button>
-              <button type="button" class="toggle-pill" data-val="alem" onclick="toggleIdentityChip(this)">আলেম / মাওলানা</button>
-              <button type="button" class="toggle-pill" data-val="mufti" onclick="toggleIdentityChip(this)">মুফতি</button>
-              <button type="button" class="toggle-pill" data-val="qari" onclick="toggleIdentityChip(this)">ক্বারী</button>
-              <button type="button" class="toggle-pill" data-val="hafeza" onclick="toggleIdentityChip(this)">হাফেজা (মহিলা)</button>
-              <button type="button" class="toggle-pill" data-val="alema" onclick="toggleIdentityChip(this)">আলেমা (মহিলা)</button>
-              <button type="button" class="toggle-pill" data-val="qaria" onclick="toggleIdentityChip(this)">ক্বারিয়া (মহিলা)</button>
-              <button type="button" class="toggle-pill" data-val="muhaddis" onclick="toggleIdentityChip(this)">মুহাদ্দিস / হাদিস বিশেষজ্ঞ</button>
-              <button type="button" class="toggle-pill" data-val="mufassir" onclick="toggleIdentityChip(this)">মুফাস্সির / তাফসীর বিশেষজ্ঞ</button>
-              <button type="button" class="toggle-pill" data-val="fiqh_expert" onclick="toggleIdentityChip(this)">ফিকহ ও মাসলা-মাসায়েল বিশেষজ্ঞ</button>
-            </div>
-          </div>
+          
           <div style="margin-bottom:20px;">
             <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">শিক্ষাগত যোগ্যতা</label>
             <input type="text" id="app-qualifications" placeholder="যেমন: দাওরায়ে হাদিস, হিফজুল কুরআন, বিএসসি (গণিত), বিএ (ইংরেজি)" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:8px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
@@ -6763,15 +6770,37 @@ function appendCommaVal(fieldId, val) {
   setTimeout(() => { el.style.borderColor = 'var(--border)'; }, 800);
 }
 
-function toggleIdentityChip(btn) {
-  btn.classList.toggle('active');
-  const activeChips = Array.from(document.querySelectorAll('#identity-chips-wrap .toggle-pill.active')).map(b => b.textContent.trim().replace(/^.+?\s/, ''));
-  const desigEl = document.getElementById('app-designation');
-  if (desigEl && !desigEl.value.trim() && activeChips.length > 0) {
-    desigEl.value = activeChips.join(' ও ');
-  }
-}
-
+function addOtherSubjects(inp) {
+  const el = document.getElementById('app-specializations');
+  if (!el) return;
+  const prev = (inp.dataset.added || '').split(',').map(x => x.trim()).filter(Boolean);
+  const now = inp.value.split(',').map(x => x.trim()).filter(Boolean);
+  let list = el.value.split(',').map(x => x.trim()).filter(Boolean).filter(x => !prev.includes(x));
+  now.forEach(x => { if (!list.includes(x)) list.push(x); });
+  el.value = list.join(', ');
+  inp.dataset.added = now.join(',');
+}
+function toggleSubjectChip(btn) {
+  btn.classList.toggle('active');
+  const el = document.getElementById('app-specializations');
+  if (!el) return;
+  const val = btn.textContent.trim();
+  let list = el.value.split(',').map(x => x.trim()).filter(Boolean);
+  if (btn.classList.contains('active')) { if (!list.includes(val)) list.push(val); }
+  else list = list.filter(x => x !== val);
+  el.value = list.join(', ');
+}
+
+function toggleIdentityChip(btn) {
+  btn.classList.toggle('active');
+  const activeChips = Array.from(document.querySelectorAll('#identity-chips-wrap .toggle-pill.active')).map(b => b.textContent.trim().replace(/^[^\u0980-\u09FFA-Za-z]+/, '').replace(/\s*\(.*?\)\s*$/, ''));
+  const desigEl = document.getElementById('app-designation');
+  if (desigEl && (!desigEl.value.trim() || desigEl.dataset.auto === '1')) {
+    desigEl.value = activeChips.join(' ও ');
+    desigEl.dataset.auto = activeChips.length ? '1' : '';
+  }
+}
+
 function toggleLangChip(btn) {
   btn.classList.toggle('active');
   const activeLangs = Array.from(document.querySelectorAll('#lang-chips-wrap .toggle-pill.active')).map(b => b.getAttribute('data-lang'));
