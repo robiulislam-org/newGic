@@ -211,61 +211,7 @@ const DEFAULT_SITE_CONTENT = {
     title: "ইসলামিক বই ও কিতাবসমূহ",
     subtitle: "বিনামূল্যে কুরআন, কায়দা ও ইসলামিক কিতাব অনলাইনে পড়ুন ও ডাউনলোড করুন।",
     books: [
-      {
-        id: 1,
-        title: "১৫ লাইন হাফেজী কুরআন শরীফ (ইমদাদিয়া)",
-        category: "কুরআন শরীফ",
-        cover: "📖",
-        desc: "আন্তর্জাতিক ১৫ লাইনের ইমদাদিয়া হাফেজী কোরআন শরীফ। ১১৪টি সূরা ও ৩০ পারা সমন্বিত।",
-        pdf_url: "Emdadia-Hafezi-Quran.pdf",
-        pages: "৬১১ পৃষ্ঠা",
-        language: "আরবি",
-        is_featured: true
-      },
-      {
-        id: 2,
-        title: "আমপারা (নাদিয়াতুল কায়দা সংবলিত)",
-        category: "কায়দা ও আমপারা",
-        cover: "📗",
-        desc: "সহজ তাজবিদ শেখার নাদিয়াতুল কায়দা ও ৩০তম পারা। শিশু ও নতুন শিক্ষার্থীদের জন্য আদর্শ।",
-        pdf_url: "Ampara_Nadiatul.pdf",
-        pages: "৬৪ পৃষ্ঠা",
-        language: "বাংলা ও আরবি",
-        is_featured: true
-      },
-      {
-        id: 3,
-        title: "নূরানী পদ্ধতিতে কুরআন শিক্ষা",
-        category: "কুরআন শিক্ষা",
-        cover: "📘",
-        desc: "সহজ নূরানী নিয়মে দ্রুত কুরআন শেখার পূর্ণাঙ্গ নির্দেশিকা ও নিয়মাবলী।",
-        pdf_url: "Nurani-Podhotite-Quran-Shikkha.pdf",
-        pages: "৪৮ পৃষ্ঠা",
-        language: "বাংলা ও আরবি",
-        is_featured: true
-      },
-      {
-        id: 4,
-        title: "তালাওয়াত কায়দা (Tilawat Qaida)",
-        category: "তাজউইদ ও কায়দা",
-        cover: "📙",
-        desc: "সহীহ মাখরাজ ও তাজউইদ অনুশীলনের জন্য অনন্য কিতাব।",
-        pdf_url: "Tilawat Qaida.pdf",
-        pages: "৩২ পৃষ্ঠা",
-        language: "বাংলা ও আরবি",
-        is_featured: false
-      },
-      {
-        id: 5,
-        title: "Norani Qaida (English Edition)",
-        category: "English Qaida",
-        cover: "🌍",
-        desc: "Complete Norani Qaida with English instructions for overseas students and children.",
-        pdf_url: "norani-qaida-english.pdf",
-        pages: "৪০ পৃষ্ঠা",
-        language: "English & Arabic",
-        is_featured: false
-      }
+      // প্রকাশকের অনুমতি না থাকায় PDF বইগুলো সরানো হয়েছে (ডিসেম্বর ২০২৬)
     ]
   },
   cta: {
