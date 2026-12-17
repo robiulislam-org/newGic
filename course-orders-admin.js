@@ -1,0 +1,137 @@
+// ══════════════════════════════════════════════════════════════════════
+// GIC অ্যাডমিন — কোর্স অর্ডার, অ্যাক্সেস কোড ও পেমেন্ট সেটিং
+// dashboard.html-এর `db` ও `authPwd` ব্যবহার করে; ফাংশনগুলো gic_courses_setup.sql থেকে।
+// ══════════════════════════════════════════════════════════════════════
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pwd = () => { try { return authPwd; } catch (e) { return null; } };
+  const client = () => { try { return db; } catch (e) { return null; } };
+  const notReady = 'ডাটাবেসে কোর্সের সেটআপ এখনো করা হয়নি। gic_courses_setup.sql ফাইলটি Supabase SQL Editor-এ Run করুন।';
+  const SITE = 'https://globalislamiccare.com/free-courses';
+  let orders = [];
+
+  async function call(fn, args) {
+    const c = client();
+    if (!c || !pwd()) throw new Error('আগে ড্যাশবোর্ডে লগইন করুন।');
+    const { data, error } = await c.rpc(fn, Object.assign({ pass_code: pwd() }, args || {}));
+    if (error) {
+      if (error.code === 'PGRST202' || /Could not find the function/i.test(error.message || '')) throw new Error(notReady);
+      throw new Error(error.message || 'সমস্যা হয়েছে');
+    }
+    return data;
+  }
+  const fmt = (s) => { try { return new Date(s).toLocaleString('bn-BD', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { return s; } };
+  const methodName = { bkash: 'বিকাশ', nagad: 'নগদ', other: 'অন্যান্য' };
+
+  function setBadge(n) { const b = $('co-badge'); if (!b) return; b.textContent = n; b.style.display = n > 0 ? 'inline-block' : 'none'; }
+
+  function waLink(o, code) {
+    let num = String(o.phone || '').replace(/\D/g, ''); if (/^01\d{9}$/.test(num)) num = '88' + num;
+    const msg = `আসসালামু আলাইকুম ${o.buyer_name},\n\nআপনার পেমেন্ট পেয়েছি, জাযাকাল্লাহু খাইরান। "${o.course_title || 'কোর্স'}" কোর্সটি এখন আপনার জন্য খোলা।\n\n🔑 অ্যাক্সেস কোড: ${code}\n🔗 ${SITE}\n\nকোর্সটি খুলে দ্বিতীয় পার্টে গেলে "অ্যাক্সেস কোড আছে?" বাটনে কোডটি দিন। কোডটি শুধু আপনার জন্য, অন্য কাউকে দেবেন না।`;
+    return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+  }
+
+  async function loadOrders() {
+    const box = $('co-orders');
+    const status = $('co-filter')?.value || 'pending';
+    box.innerHTML = '<p style="color:var(--text-muted)">লোড হচ্ছে...</p>';
+    try {
+      orders = (await call('admin_course_orders', { p_status: status })) || [];
+      if (status === 'pending') setBadge(orders.length);
+      if (!orders.length) { box.innerHTML = `<p style="color:var(--text-muted)">${status === 'pending' ? '✅ যাচাইয়ের অপেক্ষায় কোনো অর্ডার নেই।' : 'কিছু পাওয়া যায়নি।'}</p>`; return; }
+      box.innerHTML = orders.map((o) => `
+        <div style="border:1px solid var(--card-border);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:rgba(255,255,255,.02)">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:700;font-size:15px;">${esc(o.course_title || ('কোর্স #' + o.course_id))}</div>
+              <div style="font-size:13px;margin-top:4px;">👤 ${esc(o.buyer_name)} · 📱 ${esc(o.phone)} · ${esc(methodName[o.method] || o.method)}</div>
+              <div style="font-size:13px;margin-top:2px;">💳 TrxID: <b style="letter-spacing:.5px;color:var(--gold-light)">${esc(o.trx_id)}</b> · পরিমাণ: <b>৳${esc(o.amount)}</b></div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${esc(fmt(o.created_at))}${o.status !== 'pending' ? ' · ' + (o.status === 'approved' ? '✅ অনুমোদিত' : '❌ বাতিল') : ''}${o.admin_note ? ' · নোট: ' + esc(o.admin_note) : ''}</div>
+              ${o.status === 'approved' && o.access_code ? `<div style="margin-top:6px;font-size:13px;">🔑 কোড: <b>${esc(o.access_code)}</b> <a class="btn btn-green btn-sm" target="_blank" rel="noopener" href="${esc(waLink(o, o.access_code))}">💬 আবার পাঠান</a></div>` : ''}
+            </div>
+            ${o.status === 'pending' ? `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button class="btn btn-green" onclick="CO.review(${o.id}, true)">✅ পেমেন্ট পেয়েছি</button>
+              <button class="btn btn-red" onclick="CO.review(${o.id}, false)">❌ বাতিল</button>
+            </div>` : ''}
+          </div>
+          <div id="co-result-${o.id}"></div>
+        </div>`).join('');
+    } catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message)}</div></div>`; }
+  }
+
+  async function review(id, approve) {
+    const o = orders.find((x) => x.id === id);
+    let note = '';
+    if (approve) {
+      if (!confirm(`বিকাশ/নগদ অ্যাপে মিলিয়ে দেখেছেন তো?\n\nTrxID: ${o.trx_id}\nপরিমাণ: ৳${o.amount}\n\nঅনুমোদন দিলে অ্যাক্সেস কোড তৈরি হবে।`)) return;
+    } else {
+      note = prompt('বাতিলের কারণ (শিক্ষার্থী দেখতে পাবে):', 'পেমেন্ট পাওয়া যায়নি');
+      if (note === null) return;
+    }
+    try {
+      const r = await call('admin_review_course_order', { p_order_id: id, p_approve: approve, p_note: note });
+      if (!r.success) { alert(r.message); return; }
+      if (approve && r.code) {
+        const box = $('co-result-' + id);
+        if (box) box.innerHTML = `<div style="margin-top:10px;padding:12px 14px;border-radius:12px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35)">
+          ✅ অনুমোদিত। কোড: <b style="font-size:16px;letter-spacing:1px;color:var(--gold-light)">${esc(r.code)}</b>
+          <a class="btn btn-green btn-sm" style="margin-left:8px" target="_blank" rel="noopener" href="${esc(waLink(o, r.code))}">💬 WhatsApp-এ কোড পাঠান</a></div>`;
+        setTimeout(loadOrders, 15000);
+        setBadge(Math.max(0, orders.filter((x) => x.status === 'pending').length - 1));
+        return;
+      }
+      await loadOrders();
+    } catch (e) { alert(e.message); }
+  }
+
+  async function grant() {
+    const course = parseInt($('co-grant-course').value || '0', 10);
+    const phone = $('co-grant-phone').value.trim();
+    const note = $('co-grant-note').value.trim();
+    const out = $('co-grant-msg');
+    try {
+      const r = await call('admin_grant_course_code', { p_course_id: course, p_phone: phone, p_note: note });
+      if (!r.success) { out.textContent = r.message; out.style.color = 'var(--red)'; return; }
+      out.style.color = 'var(--green)';
+      out.innerHTML = `✅ কোড তৈরি হয়েছে: <b style="letter-spacing:1px;">${esc(r.code)}</b> ${course === 0 ? '(সব পেইড কোর্স)' : ''}`;
+    } catch (e) { out.textContent = e.message; out.style.color = 'var(--red)'; }
+  }
+
+  async function loadSettings() {
+    try {
+      const { data, error } = await client().rpc('gic_course_public_info');
+      if (error) throw error;
+      const d = data || {};
+      if (d.offer_ends) { const dt = new Date(d.offer_ends); $('co-offer').value = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+      $('co-bkash').value = d.bkash || ''; $('co-nagad').value = d.nagad || ''; $('co-note').value = d.pay_note || '';
+      const sel = $('co-grant-course');
+      if (sel && d.prices && sel.options.length <= 1) {
+        Object.entries(d.prices).sort((x, y) => (x[1].title || '').localeCompare(y[1].title || '')).forEach(([id, p]) => {
+          const o = document.createElement('option'); o.value = id; o.textContent = p.title || ('কোর্স #' + id); sel.appendChild(o);
+        });
+      }
+    } catch (e) { const m = $('co-set-msg'); if (m) { m.textContent = notReady; m.style.color = 'var(--orange)'; } }
+  }
+
+  async function saveSettings() {
+    const out = $('co-set-msg');
+    const day = $('co-offer').value;
+    try {
+      await call('admin_course_settings_save', {
+        p_offer_ends: day ? day + 'T23:59:59+06:00' : '',
+        p_bkash: $('co-bkash').value, p_nagad: $('co-nagad').value, p_note: $('co-note').value
+      });
+      out.style.color = 'var(--green)'; out.textContent = '✅ সেভ হয়েছে। ওয়েবসাইটে সাথে সাথে দেখা যাবে।';
+    } catch (e) { out.style.color = 'var(--red)'; out.textContent = e.message; }
+  }
+
+  async function refreshBadge() {
+    try { const list = (await call('admin_course_orders', { p_status: 'pending' })) || []; setBadge(list.length); } catch (e) {}
+  }
+
+  window.CO = { load: () => { loadOrders(); loadSettings(); }, loadOrders, review, grant, saveSettings, refreshBadge };
+
+  let tries = 0;
+  const t = setInterval(() => { tries++; if (pwd() && client()) { clearInterval(t); refreshBadge(); } else if (tries > 120) clearInterval(t); }, 2000);
+})();

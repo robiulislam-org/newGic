@@ -1,0 +1,84 @@
+// GIC কোর্স বিল্ডার
+// courses-data.js (মূল কোর্স, ওয়েবসাইটে প্রকাশ হয় না) থেকে তৈরি করে:
+//   1) courses-public.js  — ফ্রি কোর্স পুরো, পেইড কোর্সের শুধু প্রথম পার্ট (প্রিভিউ) + বাকি পার্টের শিরোনাম
+//   2) পেইড কোর্সের বাকি পার্টের SQL — শুধু Supabase-এ Run করার জন্য, গিটহাবে রাখা হয় না
+// ব্যবহার: node tools/build_courses.js <sql-output-folder>
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.join(__dirname, '..');
+const OUT_SQL = process.argv[2];
+if (!OUT_SQL) { console.error('usage: node tools/build_courses.js <sql-output-folder>'); process.exit(1); }
+
+const src = fs.readFileSync(path.join(ROOT, 'courses-data.js'), 'utf8');
+const ctx = {};
+new Function('ctx', src + '\nctx.cats = categoriesData; ctx.courses = miniCoursesData;')(ctx);
+
+// ── নীতিমালা ────────────────────────────────────────────────
+// ফ্রি: নামাজ ও কুরআন শিক্ষার মৌলিক কোর্স
+const FREE = [1, 2, 3, 4, 5, 24, 45, 54];
+// সরিয়ে রাখা (মোছা নয়): ডুপ্লিকেট এবং বিশেষজ্ঞ যাচাই ছাড়া বিক্রি ঝুঁকিপূর্ণ স্বাস্থ্য/আর্থিক পরামর্শ
+const HIDDEN = [22, 30, 33, 39, 41, 42, 53, 60, 61, 63, 70, 72, 73, 79, 81];
+const OFFER_PRICE = 200;
+const OFFER_ENDS = '2027-01-17T23:59:59+06:00';
+const regularPrice = c => (c.chapters.length > 5 ? 1800 : 1500);
+
+const catalog = { offerEnds: OFFER_ENDS, courses: {} };
+const publicCourses = [];
+const paidRows = [];
+
+for (const c of ctx.courses) {
+  if (HIDDEN.includes(c.id)) continue;
+  if (FREE.includes(c.id)) {
+    catalog.courses[c.id] = { access: 'free' };
+    publicCourses.push(c);
+    continue;
+  }
+  catalog.courses[c.id] = { access: 'paid', price: regularPrice(c), offer: OFFER_PRICE };
+  const pub = Object.assign({}, c, {
+    chapters: c.chapters.map((ch, i) => {
+      if (i === 0) return ch; // প্রথম পার্ট ফ্রি প্রিভিউ
+      paidRows.push({ course_id: c.id, idx: i, data: ch });
+      return { title: ch.title, teaser: ch.teaser || '', funFact: '', content: '', quiz: null, locked: true };
+    })
+  });
+  publicCourses.push(pub);
+}
+
+const header = `/* GIC কোর্স (স্বয়ংক্রিয়ভাবে তৈরি — tools/build_courses.js) — সরাসরি এডিট করবেন না */\n`;
+const js = header +
+  `const categoriesData = ${JSON.stringify(ctx.cats, null, 1)};\n` +
+  `const GIC_CATALOG = ${JSON.stringify(catalog)};\n` +
+  `const miniCoursesData = ${JSON.stringify(publicCourses)};\n`;
+fs.writeFileSync(path.join(ROOT, 'courses-public.js'), js);
+
+// SQL — কয়েকটা ছোট ফাইলে ভাগ করা (SQL Editor-এ সহজে পেস্ট করার জন্য)
+fs.mkdirSync(OUT_SQL, { recursive: true });
+const q = s => "'" + String(s).replace(/'/g, "''") + "'";
+const CHUNK = 400 * 1024;
+let part = 1, buf = '', files = [];
+const flush = () => {
+  if (!buf) return;
+  const name = `gic_course_content_part${part}.sql`;
+  fs.writeFileSync(path.join(OUT_SQL, name),
+    `-- GIC পেইড কোর্সের লেখা — অংশ ${part}\n-- আগে gic_courses_setup.sql Run করুন, তারপর অংশগুলো একে একে Run করুন।\nBEGIN;\n` + buf + 'COMMIT;\nSELECT \'অংশ ' + part + ' সম্পন্ন ✅\' AS result;\n');
+  files.push(name); part++; buf = '';
+};
+for (const r of paidRows) {
+  buf += `INSERT INTO public.gic_course_content (course_id, chapter_index, data) VALUES (${r.course_id}, ${r.idx}, ${q(JSON.stringify(r.data))}::jsonb) ON CONFLICT (course_id, chapter_index) DO UPDATE SET data = EXCLUDED.data;\n`;
+  if (Buffer.byteLength(buf) > CHUNK) flush();
+}
+flush();
+
+// কোর্সের দামের তালিকা (লেখা নয়) — gic_courses_setup.sql এর শেষে যোগ হয়
+const priceRows = Object.entries(catalog.courses).filter(([, v]) => v.access === 'paid')
+  .map(([id, v]) => `(${id}, ${q(ctx.courses.find(c => c.id === +id).title)}, ${v.price}, ${v.offer})`).join(',\n  ');
+const setupPath = path.join(ROOT, 'gic_courses_setup.sql');
+let setup = fs.readFileSync(setupPath, 'utf8');
+setup = setup.replace(/-- @@PRICES_START@@[\s\S]*-- @@PRICES_END@@/,
+  `-- @@PRICES_START@@\nINSERT INTO public.gic_course_catalog (course_id, title, regular_price, offer_price) VALUES\n  ${priceRows}\nON CONFLICT (course_id) DO UPDATE SET title = EXCLUDED.title, regular_price = EXCLUDED.regular_price, offer_price = EXCLUDED.offer_price;\n-- @@PRICES_END@@`);
+fs.writeFileSync(setupPath, setup);
+
+const sz = f => (fs.statSync(f).size / 1024).toFixed(0) + ' KB';
+console.log('public courses:', publicCourses.length, '(free', FREE.length, ', paid', publicCourses.length - FREE.length, ', hidden', HIDDEN.length, ')');
+console.log('courses-public.js:', sz(path.join(ROOT, 'courses-public.js')));
+console.log('paid chapters in SQL:', paidRows.length, 'files:', files.map(f => f + ' ' + sz(path.join(OUT_SQL, f))).join(', '));

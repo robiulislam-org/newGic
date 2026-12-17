@@ -22,7 +22,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="dashboard-enhance.js" defer></script>
   <script src="gic-admin-db.js"></script>
-  <script src="teacher-logins-admin.js" defer></script>
+  <script src="teacher-logins-admin.js" defer></script>
+  <script src="course-orders-admin.js" defer></script>
   <style>
     :root {
       --bg: #060b13;
@@ -732,6 +733,9 @@
   <div class="nav-item" onclick="openTeacherBookingsTab()" id="nav-bookings">
     <span class="nav-icon">📅</span> অভিভাবক লিডস ও বুকিং <span id="booking-badge-sidebar" style="display:none;background:var(--gold);color:#000;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px;font-weight:700;"></span>
   </div>
+  <div class="nav-item" onclick="switchTab('courseorders')" id="nav-courseorders">
+    <span class="nav-icon">🛒</span> কোর্স অর্ডার <span id="co-badge" style="display:none;background:#f59e0b;color:#000;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px;font-weight:700;"></span>
+  </div>
   <div class="nav-item" onclick="switchTab('teacherlogins')" id="nav-teacherlogins">
     <span class="nav-icon">🔑</span> শিক্ষক লগইন ও এডিট <span id="tl-badge" style="display:none;background:#f59e0b;color:#000;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px;font-weight:700;"></span>
   </div>
@@ -1526,6 +1530,43 @@
 
   </div>
 
+  <!-- ═══ কোর্স অর্ডার (course-orders-admin.js) ═══ -->
+  <div class="tab-page" id="tab-courseorders">
+    <div class="page-hdr">
+      <div><h1>🛒 কোর্স অর্ডার</h1><p>শিক্ষার্থীর পেমেন্ট বিকাশ/নগদ অ্যাপে মিলিয়ে অনুমোদন দিন — অ্যাক্সেস কোড তৈরি হবে, WhatsApp-এ পাঠিয়ে দিন।</p></div>
+      <div class="hdr-actions"><button class="btn btn-blue" onclick="CO.load()">🔄 রিফ্রেশ</button></div>
+    </div>
+    <div class="card" style="margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:16px;">📦 অর্ডার</h3>
+        <select id="co-filter" class="filter-sel" onchange="CO.loadOrders()"><option value="pending">যাচাইয়ের অপেক্ষায়</option><option value="approved">অনুমোদিত</option><option value="rejected">বাতিল</option><option value="all">সব</option></select>
+      </div>
+      <div id="co-orders"></div>
+    </div>
+    <div class="card" style="margin-bottom:18px;">
+      <h3 style="margin:0 0 6px;font-size:16px;">💳 পেমেন্ট ও অফার সেটিং</h3>
+      <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">যে নম্বরে শিক্ষার্থী টাকা পাঠাবে সেটা দিন (খালি রাখলে শুধু WhatsApp-এ অর্ডারের অপশন দেখাবে)। অফারের শেষ দিনের পর ওয়েবসাইটে নিজে থেকেই আসল দাম দেখাবে।</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+        <label style="font-size:12px;">লঞ্চ অফারের শেষ দিন<input type="date" id="co-offer" style="padding:10px 12px;border-radius:9px;border:1px solid var(--card-border);background:#0b1424;color:var(--text);width:100%;margin-top:4px;"></label>
+        <label style="font-size:12px;">বিকাশ নম্বর<input id="co-bkash" placeholder="01XXXXXXXXX" style="padding:10px 12px;border-radius:9px;border:1px solid var(--card-border);background:#0b1424;color:var(--text);width:100%;margin-top:4px;"></label>
+        <label style="font-size:12px;">নগদ নম্বর<input id="co-nagad" placeholder="01XXXXXXXXX" style="padding:10px 12px;border-radius:9px;border:1px solid var(--card-border);background:#0b1424;color:var(--text);width:100%;margin-top:4px;"></label>
+        <label style="font-size:12px;">পেমেন্ট নির্দেশনা<input id="co-note" style="padding:10px 12px;border-radius:9px;border:1px solid var(--card-border);background:#0b1424;color:var(--text);width:100%;margin-top:4px;"></label>
+      </div>
+      <button class="btn btn-gold" style="margin-top:12px;" onclick="CO.saveSettings()">💾 সেভ করুন</button>
+      <div id="co-set-msg" style="margin-top:8px;font-size:13px;"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:16px;">🎁 সরাসরি অ্যাক্সেস কোড দিন</h3>
+      <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">উপহার, পুরস্কার বা বিশেষ ক্ষেত্রে টাকা ছাড়াই কোর্স খুলে দিতে।</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+        <select id="co-grant-course" style="padding:10px 12px;border-radius:9px;border:1px solid var(--card-border);background:#0b1424;color:var(--text);width:100%;"><option value="0">সব পেইড কোর্স</option></select>
+        <input id="co-grant-phone" placeholder="মোবাইল নম্বর (ঐচ্ছিক)" style="padding:10px 12px;border-radius:9px;border:1px solid var(--card-border);background:#0b1424;color:var(--text);width:100%;">
+        <input id="co-grant-note" placeholder="নোট (যেমন: পুরস্কার)" style="padding:10px 12px;border-radius:9px;border:1px solid var(--card-border);background:#0b1424;color:var(--text);width:100%;">
+      </div>
+      <button class="btn btn-gold" style="margin-top:12px;" onclick="CO.grant()">🔑 কোড তৈরি করুন</button>
+      <div id="co-grant-msg" style="margin-top:8px;font-size:13px;"></div>
+    </div>
+  </div>
   <!-- ═══ শিক্ষক লগইন ও প্রোফাইল এডিট অনুমোদন (teacher-logins-admin.js) ═══ -->
   <div class="tab-page" id="tab-teacherlogins">
     <div class="page-hdr">
@@ -2829,7 +2870,8 @@ function switchTab(id) {
   if (id === 'analytics') loadVisitorLog();
   if (id === 'teachers')  loadTeachersAdmin();
   if (id === 'reviews')   loadAdminReviews();
-  if (id === 'teacherlogins' && window.TL) TL.load();
+  if (id === 'teacherlogins' && window.TL) TL.load();
+  if (id === 'courseorders' && window.CO) CO.load();
 }
 
 // ══════════════════════════════════════════════════════

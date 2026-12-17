@@ -576,21 +576,10 @@ function renderMiniCourses() {
     const isCompleted = progress === 100;
 
     // Upgraded Badges and Metadata
-    let badgeText = '';
-    let badgeColor = '';
-    if (course.id === 1 || course.id === 2 || course.id === 3) {
-      badgeText = '🔥 সর্বাধিক পঠিত';
-      badgeColor = '#ef4444';
-    } else if (course.id === 4 || course.id === 5) {
-      badgeText = '🆕 নতুন কোর্স';
-      badgeColor = '#10b981';
-    } else if (course.chapters.length >= 6) {
-      badgeText = '💎 গভীর জ্ঞান';
-      badgeColor = '#a78bfa';
-    } else {
-      badgeText = '👶 সহজ পাঠ';
-      badgeColor = '#f59e0b';
-    }
+    // ফ্রি/প্রিমিয়াম ব্যাজ (course-access.js)
+    const _gicBadge = (typeof gicCourseBadge === 'function') ? gicCourseBadge(course) : { text: '✓ ফ্রি কোর্স', color: '#059669' };
+    const badgeText = _gicBadge.text;
+    const badgeColor = _gicBadge.color;
 
     const difficulty = course.chapters.length <= 4 ? '🟢 সহজ' : course.chapters.length <= 6 ? '🟡 মাঝারি' : '🔴 অগ্রসর';
     const realCommentCount = (globalComments[course.id] || []).length;
@@ -651,7 +640,7 @@ function renderMiniCourses() {
         ` : ''}
 
         <div style="margin-bottom:16px; display:flex; justify-content:center; gap:6px; flex-wrap:wrap;">
-          <span style="background:rgba(37,211,102,0.08); color:#1DA851; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:700; border:1px solid rgba(37,211,102,0.15);">✓ সম্পূর্ণ ফ্রি</span>
+          ${(typeof gicCoursePriceHtml === 'function') ? gicCoursePriceHtml(course) : ''}
 
         </div>
         <button onclick="openCourseViewer(${course.id})" class="btn btn-primary btn-full" style="margin-bottom:12px; font-size:15px; padding:14px; font-weight:800; letter-spacing:0.3px; border-radius:12px;">
@@ -1289,25 +1278,6 @@ function showChapter(index) {
       </div>
       <div style="display:flex; align-items:center; gap:8px;">
         <span id="cv-reading-timer" style="font-size:12.5px; font-weight:700; color:var(--text-muted); display:flex; align-items:center; gap:4px;">⏱️ পড়ার সময়: ০ সেকেন্ড</span>
-      </div>
-    </div>
-
-    <!-- Audio Player Mockup -->
-    <div style="background:linear-gradient(135deg,#0a1628,#1e72b8); border-radius:14px; padding:16px; margin-bottom:24px; display:flex; align-items:center; justify-content:space-between; color:#fff; border:1px solid rgba(255,255,255,0.15); box-shadow:0 4px 15px rgba(26,95,158,0.2);">
-      <div style="display:flex; align-items:center; gap:12px;">
-        <button id="cv-audio-play-btn" onclick="toggleAudioMockup()" style="width:40px; height:40px; background:${audioPlaying ? 'var(--gold)' : '#fff'}; color:#000; border-radius:50%; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:16px; transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.1)';" onmouseout="this.style.transform='none';">
-          ${audioPlaying ? '⏸️' : '▶️'}
-        </button>
-        <div>
-          <div style="font-size:13.5px; font-weight:700; color:#fff;">🔊 অডিও রিডিং সহ পড়ুন (ওস্তাদ তেলাওয়াত)</div>
-          <div style="font-size:11px; color:rgba(255,255,255,0.7);" id="cv-audio-status">${audioPlaying ? '🟢 ওস্তাদের তেলাওয়াত চলছে... (ডেমো প্লেয়ার)' : 'অডিও বন্ধ রয়েছে'}</div>
-        </div>
-      </div>
-      <div id="cv-audio-wave" style="display:${audioPlaying ? 'flex' : 'none'}; align-items:center; gap:3px; height:20px;">
-        <div style="width:3px; height:80%; background:#fff; border-radius:3px; animation:waveBounce 0.5s ease-in-out infinite alternate;"></div>
-        <div style="width:3px; height:50%; background:#fff; border-radius:3px; animation:waveBounce 0.5s ease-in-out infinite 0.1s alternate;"></div>
-        <div style="width:3px; height:100%; background:#fff; border-radius:3px; animation:waveBounce 0.5s ease-in-out infinite 0.2s alternate;"></div>
-        <div style="width:3px; height:60%; background:#fff; border-radius:3px; animation:waveBounce 0.5s ease-in-out infinite 0.15s alternate;"></div>
       </div>
     </div>
 
