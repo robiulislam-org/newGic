@@ -2162,7 +2162,7 @@ async function init() {
   }
 
   // Load all teachers for directory roster (Active only)
-  let allTeachers = Object.values(DEMO_TEACHERS_MAP);
+  let allTeachers = []; // শুধু ডাটাবেসের যাচাই করা (লাইভ) শিক্ষক
   try {
     const { data } = await db.from('teachers').select('*').eq('is_active', true).order('sort_order', { ascending: true }).order('created_at', { ascending: true });
     if (data && data.length > 0) {
@@ -2232,10 +2232,8 @@ async function init() {
   document.getElementById('teacher-directory-section').style.display = 'none';
   document.getElementById('teacher-detail-section').style.display = 'block';
 
-  // Instant pre-population from local cache so user never sees blank or 404
-  if (DEMO_TEACHERS_MAP[slug]) {
-    teacherData = DEMO_TEACHERS_MAP[slug];
-  }
+  // কোডে লেখা নমুনা তথ্য দিয়ে আর প্রোফাইল দেখানো হয় না — ডাটাবেসে লাইভ থাকলেই কেবল দেখাবে
+  teacherData = null;
 
   // Look up in loaded rawTeachersList or DB table directly
   try {
@@ -2285,16 +2283,7 @@ async function init() {
     console.warn('Direct teacher query failed:', err);
   }
 
-  if (teacherData) {
-    reviewsData = [
-      { reviewer_name: "রাহেলা বেগম (ঢাকা)", rating: 5, message: "মাশাআল্লাহ ওস্তাদ অত্যন্ত যত্নসহকারে ও ধৈর্যের সাথে আমার সন্তানকে তাজউইদ শেখাচ্ছেন।", created_at: new Date().toISOString() },
-      { reviewer_name: "ফারহান আহমেদ (UK)", rating: 5, message: "দেড় মাসেই আমার ছেলের তেলাওয়াতে চমৎকার উন্নতি হয়েছে। জাজাকাল্লাহ খায়রান।", created_at: new Date().toISOString() }
-    ];
-    renderPage();
-    hideLoader();
-  } else {
-    showNotFound();
-  }
+  showNotFound();
 }
 
 function showNotFound() {

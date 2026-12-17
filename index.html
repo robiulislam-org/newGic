@@ -5249,8 +5249,10 @@ async function loadPublicTeachers(force = false) {
   DEMO_PUBLIC_TEACHERS.forEach(t => { localMap[t.slug] = t; });
 
   if (!data || data.length === 0) {
-    const _deletedSlugs = JSON.parse(localStorage.getItem('gic_deleted_teacher_slugs') || '[]');
-    data = DEMO_PUBLIC_TEACHERS.filter(t => t.is_active !== false && !_deletedSlugs.includes(t.slug));
+    // ডাটাবেস থেকে শিক্ষক না এলে কোডে লেখা নমুনা প্রোফাইল দেখানো হয় না —
+    // শুধু যাচাই করা (লাইভ) শিক্ষকরাই সাইটে দেখা যাবে।
+    if (grid) grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:36px 16px;color:var(--text-muted,#5a6b80);">শিক্ষকদের তালিকা এই মুহূর্তে লোড করা যাচ্ছে না। একটু পরে আবার চেষ্টা করুন, অথবা <a href="https://wa.me/8801733017521" target="_blank" rel="noopener" style="color:#16a34a;font-weight:700;">WhatsApp-এ যোগাযোগ করুন</a>।</div>';
+    return;
   } else {
     // Safety filter: exclude inactive teachers even if Supabase filter failed
     data = data.filter(t => t.is_active !== false);
