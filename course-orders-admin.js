@@ -165,7 +165,30 @@
     catch (e) { alert(e.message); }
   }
 
-  window.CO = { load: () => { loadOrders(); loadSettings(); loadGifts(); }, loadOrders, review, grant, saveSettings, refreshBadge, loadGifts, reviewGift };
+  async function uploadContent() {
+    const out = $('co-content-msg'); const inp = $('co-content-file');
+    const say = (h) => { if (out) out.innerHTML = h; };
+    const f = inp && inp.files && inp.files[0];
+    if (!f) { say('⚠️ আগে ফাইলটি বেছে নিন।'); return; }
+    let rows;
+    try {
+      const j = JSON.parse(await f.text());
+      rows = j && j.gic_course_content === 1 && Array.isArray(j.rows) ? j.rows : null;
+    } catch (e) { rows = null; }
+    if (!rows || !rows.length) { say('⚠️ এটি সঠিক কোর্স কনটেন্ট ফাইল নয়।'); return; }
+    const BATCH = 20; let done = 0;
+    try {
+      for (let k = 0; k < rows.length; k += BATCH) {
+        const r = await call('admin_import_course_content', { p_rows: rows.slice(k, k + BATCH) });
+        if (!r || !r.success) throw new Error((r && r.message) || 'সেভ হয়নি');
+        done += r.count;
+        say(`⏳ আপলোড হচ্ছে... ${done} / ${rows.length} পার্ট`);
+      }
+      say(`✅ সম্পন্ন! ${done}টি পার্টের লেখা সেভ হয়েছে।`);
+    } catch (e) { say(`❌ ${esc(e.message)} — (${done}টি সেভ হয়েছে; আবার চাপলে বাকিটা হবে)`); }
+  }
+
+  window.CO = { load: () => { loadOrders(); loadSettings(); loadGifts(); }, loadOrders, review, grant, saveSettings, refreshBadge, loadGifts, reviewGift, uploadContent };
 
   let tries = 0;
   const t = setInterval(() => { tries++; if (pwd() && client()) { clearInterval(t); refreshBadge(); } else if (tries > 120) clearInterval(t); }, 2000);

@@ -385,3 +385,26 @@ NOTIFY pgrst, 'reload schema';
 COMMIT;
 
 SELECT 'কোর্স সেটআপ সম্পন্ন হয়েছে ✅' AS result, (SELECT count(*) FROM public.gic_course_catalog) AS "পেইড কোর্স";
+CREATE OR REPLACE FUNCTION public.admin_import_course_content(pass_code text, p_rows jsonb) RETURNS json
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE r jsonb; n int := 0; v_c int; v_i int;
+BEGIN
+  IF NOT public.get_admin_auth(pass_code) THEN RAISE EXCEPTION 'Unauthorized'; END IF;
+  IF jsonb_typeof(p_rows) <> 'array' OR jsonb_array_length(p_rows) > 100 THEN
+    RETURN json_build_object('success', false, 'message', 'ভুল ফাইল বা একসাথে বেশি ডাটা।');
+  END IF;
+  FOR r IN SELECT * FROM jsonb_array_elements(p_rows) LOOP
+    v_c := (r->>'c')::int; v_i := (r->>'i')::int;
+    IF v_c IS NULL OR v_i IS NULL OR v_i < 1 OR jsonb_typeof(r->'d') <> 'object' OR coalesce(r->'d'->>'title', '') = ''
+       OR NOT EXISTS (SELECT 1 FROM public.gic_course_catalog WHERE course_id = v_c AND course_id <> 0) THEN
+      RETURN json_build_object('success', false, 'message', 'ফাইলের ভেতরে ভুল তথ্য আছে (কোর্স ' || coalesce(v_c::text, '?') || ')।');
+    END IF;
+    INSERT INTO public.gic_course_content (course_id, chapter_index, data) VALUES (v_c, v_i, r->'d')
+    ON CONFLICT (course_id, chapter_index) DO UPDATE SET data = EXCLUDED.data;
+    n := n + 1;
+  END LOOP;
+  RETURN json_build_object('success', true, 'count', n);
+END; $$;
+REVOKE ALL ON FUNCTION public.admin_import_course_content(text, jsonb) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.admin_import_course_content(text, jsonb) TO anon, authenticated;
+NOTIFY pgrst, 'reload schema';
