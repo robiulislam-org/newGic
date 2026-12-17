@@ -3181,6 +3181,9 @@ footer::before { content:'';position:absolute;top:0;left:50%;transform:translate
 .gv-body ul,.gv-body ol{margin:0 0 6px;padding-left:20px;}
 .gv-body li{margin-bottom:3px;}
 .gv-note{margin:8px 0 0;font-size:12.5px;color:#64748b;}
+.ga-req{color:#c8972a;font-weight:800;}
+.ga-opt{font-weight:500;color:#94a3b8;font-size:12px;}
+#teacher-apply-form label{font-size:14px !important;}
 /* ── শিক্ষক আবেদন: ৩ ধাপ ── */
 .ga-steps{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 22px;}
 .ga-steps li{flex:1;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#94a3b8;padding-top:10px;border-top:3px solid #e2e8f0;}
@@ -5896,7 +5899,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <!-- Modal Header (Sticky) -->
     <div style="background:linear-gradient(135deg, #0f2744, #1e3d6e); padding:20px 24px; border-radius:24px 24px 0 0; position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between;">
       <div>
-        <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(200,151,42,0.25);border:1px solid rgba(200,151,42,0.4);color:var(--gold-light);font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:4px;">ইসলামিক শিক্ষক হিসেবে আবেদন করুন</div>
+        <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(200,151,42,0.25);border:1px solid rgba(200,151,42,0.4);color:var(--gold-light);font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:4px;">৩টি ছোট ধাপ · ৫ মিনিট</div>
         <h3 style="color:#fff; font-weight:800; font-size:18px; margin:0;">শিক্ষক হিসেবে আবেদন</h3>
       </div>
       <button onclick="closeTeacherApplyModal()" style="background:rgba(255,255,255,0.15); border:none; color:#fff; width:34px; height:34px; border-radius:50%; cursor:pointer; font-size:20px; display:flex; align-items:center; justify-content:center; transition:0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -5918,29 +5921,27 @@ document.addEventListener('DOMContentLoaded', () => {
         <div id="apply-step-1">
           <div class="ga-intro"><b>কেন GIC-এ যুক্ত হবেন:</b> নতুন শিক্ষকের কোনো ফি নেই · অভিভাবক সরাসরি আপনার সাথে যোগাযোগ করবেন · নিজের ফি নিজে ঠিক করবেন</div>
           <div style="margin-bottom:18px;">
-            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">আপনার পুরো নাম *</label>
-            <input type="text" id="app-name" placeholder="যেমন: হাফেজ মাওলানা আব্দুর রহমান / ইঞ্জিনিয়ার তানজিল / মরিয়ম আক্তার" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
+            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">নাম <span class="ga-req">*</span></label>
+            <input type="text" id="app-name" placeholder="যেমন: হাফেজ মাওলানা আব্দুর রহমান" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
           </div>
           <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:18px;">
             <div>
-              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">পাঠদানের বিষয় বিভাগ (Teaching Track) *</label>
+              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">পাঠদানের বিষয় <span class="ga-req">*</span></label>
               <select id="app-track-val" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:13.5px;font-family:inherit;background:#fff;outline:none;box-sizing:border-box;">
-                <option value="quran" selected>পবিত্র কোরআন ও ইসলামিক শিক্ষা (কুরআন · হাদিস · তাফসীর · মাসলা-মাসায়েল)</option>
+                <option value="quran" selected>কুরআন ও ইসলামিক শিক্ষা</option>
               </select>
             </div>
             <div>
-              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">ক্যাটাগরি / জেন্ডার *</label>
+              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">শিক্ষক / শিক্ষিকা <span class="ga-req">*</span></label>
               <select id="app-gender-val" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;background:#fff;outline:none;box-sizing:border-box;">
-                <option value="male">পুরুষ শিক্ষক (Male)</option>
-                <option value="female">মহিলা শিক্ষিকা (Female)</option>
+                <option value="male">পুরুষ শিক্ষক</option>
+                <option value="female">মহিলা শিক্ষিকা</option>
               </select>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
             <div>
-              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
-                আপনার দেশ (Country) *
-              </label>
+              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">দেশ <span class="ga-req">*</span></label>
               <input type="text" id="app-country" value="বাংলাদেশ" placeholder="যেমন: বাংলাদেশ / সৌদি আরব / UK" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:6px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
               <div style="display:flex;gap:4px;flex-wrap:wrap;">
                 <button type="button" class="sugg-chip-sm" onclick="setFieldVal('app-country', 'বাংলাদেশ')">বাংলাদেশ</button>
@@ -5953,9 +5954,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
 
             <div>
-              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
-                আপনার মাতৃভাষা (Mother Tongue) *
-              </label>
+              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">মাতৃভাষা <span class="ga-req">*</span></label>
               <input type="text" id="app-native-lang" value="বাংলা" placeholder="যেমন: বাংলা / English / আরবি" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:6px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
               <div style="display:flex;gap:4px;flex-wrap:wrap;">
                 <button type="button" class="sugg-chip-sm" onclick="setFieldVal('app-native-lang', 'বাংলা')">বাংলা</button>
@@ -5966,12 +5965,8 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           </div>
           <div style="margin-bottom:22px;background:#fcfaf6;border:1.5px dashed var(--gold, #c8972a);border-radius:14px;padding:18px;">
-            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:4px;">
-              আপনার পাসপোর্ট সাইজের ছবি আপলোড করুন
-            </label>
-            <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px 0;">
-              (সর্বোচ্চ ১০০ KB — বড় ছবি দিলে সিস্টেম অটোমেটিক সাইজ কমিয়ে ১০০ KB এর মধ্যে নিয়ে নেবে)
-            </p>
+            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:4px;">প্রোফাইল ছবি</label>
+            <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px 0;">১০০ KB-এর বড় ছবি নিজে থেকেই ছোট হয়ে যাবে।</p>
 
             <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
               <!-- Avatar Preview -->
@@ -6002,30 +5997,23 @@ document.addEventListener('DOMContentLoaded', () => {
           <div style="margin-bottom:24px;background:linear-gradient(135deg,rgba(22,163,74,0.07),rgba(22,163,74,0.03));border:1.5px solid rgba(22,163,74,0.3);border-radius:14px;padding:18px 18px 16px;">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
               <span style="font-size:20px;"></span>
-              <label style="font-size:14px;font-weight:800;color:#166534;margin:0;">অভিভাবকদের যোগাযোগের WhatsApp নম্বর *</label>
+              <label style="font-size:14px;font-weight:800;color:#166534;margin:0;">WhatsApp নম্বর <span class="ga-req">*</span></label>
             </div>
-            <p style="font-size:12.5px;color:#15803d;margin:0 0 12px 28px;line-height:1.65;background:rgba(22,163,74,0.08);border-radius:8px;padding:8px 12px;border-left:3px solid rgba(22,163,74,0.4);">
-              এই নম্বরটি আপনার <strong>পাবলিক প্রোফাইলে দেখা যাবে</strong> — অভিভাবকরা সরাসরি এই নম্বরে WhatsApp করে আপনার সাথে যোগাযোগ করবেন। তাই একটি সচল WhatsApp নম্বর দিন।
-            </p>
+            <p style="font-size:12.5px;color:#15803d;margin:0 0 12px 28px;line-height:1.65;background:rgba(22,163,74,0.08);border-radius:8px;padding:8px 12px;border-left:3px solid rgba(22,163,74,0.4);">এই নম্বর আপনার প্রোফাইলে দেখাবে; অভিভাবকরা এখানেই যোগাযোগ করবেন।</p>
             <div style="display:flex;align-items:center;gap:10px;">
-              <span style="background:#25d366;color:#fff;padding:10px 13px;border-radius:10px;font-size:18px;flex-shrink:0;">📖</span>
+              <span style="background:#25d366;color:#fff;padding:10px 13px;border-radius:10px;font-size:18px;flex-shrink:0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span>
               <input type="tel" id="app-public-whatsapp" placeholder="যেমন: 01XXXXXXXXX বা +8801XXXXXXXXX" required
                 style="flex:1;padding:12px 14px;border:1.5px solid rgba(22,163,74,0.4);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;background:#fff;"
                 onfocus="this.style.borderColor='#16a34a'" onblur="this.style.borderColor='rgba(22,163,74,0.4)'">
             </div>
-            <p style="font-size:11.5px;color:#6b7280;margin:8px 0 0 0;padding-left:2px;">
-              অভিভাবকরা "সরাসরি যোগাযোগ করুন" বাটনে ক্লিক করলে এই নম্বরে সংযুক্ত হবেন।
-            </p>
+            
           </div>
           <div class="ga-nav"><span></span><button type="button" class="ga-btn ga-btn-primary" onclick="applyGoToStep(2)">পরবর্তী ধাপ: পড়ানো →</button></div>
         </div>
         <div id="apply-step-1b" style="display:none;">
           <div style="margin-bottom:20px;">
-            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
-              আপনার মূল পদবী / উপাধি * 
-              <span style="font-size:11.5px;font-weight:normal;color:var(--text-muted);">(নিচের সাজেশনে ক্লিক করে সহজে বেছে নিন)</span>
-            </label>
-            <input type="text" id="app-designation" placeholder="যেমন: হাফেজুল কুরআন ও মাওলানা / গণিত শিক্ষক (বুয়েট) / ইংরেজি শিক্ষিকা (ঢাবি)" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:8px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
+            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">পদবী <span class="ga-req">*</span></label>
+            <input type="text" id="app-designation" placeholder="যেমন: হাফেজুল কুরআন" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:8px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
             
             <!-- Designation Suggestion Chips -->
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
@@ -6039,9 +6027,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           </div>
           <div style="margin-bottom:20px;background:rgba(15,39,68,0.025);border:1px solid rgba(15,39,68,0.08);border-radius:12px;padding:14px;">
-            <label style="display:block;font-size:13px;font-weight:700;color:var(--blue-dark);margin-bottom:8px;">
-              আপনার সাথে যা যা প্রযোজ্য সিলেক্ট করুন (এক বা একাধিক):
-            </label>
+            <label style="display:block;font-size:13px;font-weight:700;color:var(--blue-dark);margin-bottom:8px;">আপনার পরিচয় <span class="ga-opt">(এক বা একাধিক)</span></label>
             <div style="display:flex;gap:8px;flex-wrap:wrap;" id="identity-chips-wrap">
               <!-- ইসলামিক শিক্ষক পরিচয় -->
               <button type="button" class="toggle-pill active" data-val="hafez" onclick="toggleIdentityChip(this)">হাফেজ</button>
@@ -6057,10 +6043,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           </div>
           <div style="margin-bottom:20px;">
-            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
-              শিক্ষাগত যোগ্যতাসমূহ 
-              <span style="font-size:11.5px;font-weight:normal;color:var(--text-muted);">(ক্লিক করে যোগ করুন বা কমা দিয়ে লিখুন)</span>
-            </label>
+            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">শিক্ষাগত যোগ্যতা</label>
             <input type="text" id="app-qualifications" placeholder="যেমন: দাওরায়ে হাদিস, হিফজুল কুরআন, বিএসসি (গণিত), বিএ (ইংরেজি)" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:8px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
             
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
@@ -6077,10 +6060,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           </div>
           <div style="margin-bottom:20px;">
-            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
-              বিশেষজ্ঞতা / কী কী কোর্স শেখাতে পারবেন? 
-              <span style="font-size:11.5px;font-weight:normal;color:var(--text-muted);">(ক্লিক করে যোগ করুন)</span>
-            </label>
+            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">যা পড়াতে পারবেন</label>
             <input type="text" id="app-specializations" placeholder="যেমন: সহীহ তেলাওয়াত, তাজউইদ, হিফজ, গণিত, ইংরেজি গ্রামার, বিজ্ঞান" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:8px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
             
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
@@ -6100,30 +6080,23 @@ document.addEventListener('DOMContentLoaded', () => {
           <div style="background:rgba(200,151,42,0.04);border:1.5px solid rgba(200,151,42,0.22);border-radius:14px;padding:16px;margin-bottom:18px;">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;">
               <div>
-                <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
-                  পাঠদানের মাধ্যম (Teaching Mode) *
-                </label>
+                <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">ক্লাস কোথায় <span class="ga-req">*</span></label>
                 <select id="app-teaching-mode" onchange="toggleTeacherAppOfflineArea()" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:13.5px;font-family:inherit;background:#fff;outline:none;box-sizing:border-box;">
-                  <option value="both">অনলাইন ও অফলাইন / হোম টিউশন (উভয় মাধ্যম)</option>
-                  <option value="online">শুধুমাত্র অনলাইন (Online Only)</option>
-                  <option value="offline">শুধুমাত্র অফলাইন / হোম টিউশন (বাসায় গিয়ে পাঠদান)</option>
+                  <option value="both">অনলাইন ও বাসায় — দুইভাবেই</option>
+                  <option value="online">শুধু অনলাইনে</option>
+                  <option value="offline">শুধু বাসায় গিয়ে</option>
                 </select>
-                <span style="font-size:11px;color:var(--text-muted);margin-top:4px;display:block;">আপনি যেভাবে শিক্ষার্থীদের ক্লাস করাতে সক্ষম তা নির্বাচন করুন</span>
+                
               </div>
               <div id="app-offline-area-wrap">
-                <label style="display:block;font-size:13.5px;font-weight:700;color:#c2410c;margin-bottom:6px;">
-                  অফলাইন / হোম টিউশন এলাকা (Location)
-                </label>
+                <label style="display:block;font-size:13.5px;font-weight:700;color:#c2410c;margin-bottom:6px;">বাসায় পড়ানোর এলাকা</label>
                 <input type="text" id="app-offline-areas" placeholder="উদা: মিরপুর ১০, ১১, পল্লবী ও উত্তরা, ঢাকা" style="width:100%;padding:12px 14px;border:1.5px solid rgba(234,88,12,0.35);border-radius:10px;font-size:13.5px;font-family:inherit;outline:none;box-sizing:border-box;background:#fff;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='rgba(234,88,12,0.35)'">
-                <span style="font-size:11px;color:var(--text-muted);margin-top:4px;display:block;">যে যে এলাকায় গিয়ে বাসায় সরাসরি পড়াতে পারবেন তা লিখুন (কমা দিয়ে একাধিক)</span>
+                <span style="font-size:11px;color:var(--text-muted);margin-top:4px;display:block;">কমা দিয়ে একাধিক এলাকা লিখুন</span>
               </div>
             </div>
           </div>
           <div style="margin-bottom:20px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:16px;">
-            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:8px;">
-              কোন কোন ভাষায় কথা বলতে ও ক্লাস করাতে পারবেন? (পাঠদানের ভাষা) * 
-              <span style="font-size:11.5px;font-weight:normal;color:var(--text-muted);">(ক্লিক করে এক বা একাধিক সিলেক্ট করুন)</span>
-            </label>
+            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:8px;">ক্লাসের ভাষা <span class="ga-req">*</span></label>
             <div style="display:flex;gap:8px;flex-wrap:wrap;" id="lang-chips-wrap">
               <button type="button" class="toggle-pill active" data-lang="বাংলা" onclick="toggleLangChip(this)">বাংলা</button>
               <button type="button" class="toggle-pill" data-lang="English" onclick="toggleLangChip(this)">English (ইংরেজি)</button>
@@ -6147,7 +6120,7 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
             </div>
             <div>
-              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">মোট ছাত্র পড়িয়েছেন</label>
+              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">মোট শিক্ষার্থী</label>
               <input type="number" id="app-students" placeholder="যেমন: 100" min="0" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:6px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
               <div style="display:flex;gap:4px;flex-wrap:wrap;">
                 <button type="button" class="sugg-chip-sm" onclick="setFieldVal('app-students', '30')">৩০+</button>
@@ -6160,9 +6133,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           <div style="display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:20px;">
             <div>
-              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
-                আপনার ফি (মাসিক / ঘণ্টা)
-              </label>
+              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">মাসিক ফি</label>
               <input type="text" id="app-monthly-fee" value="আলোচনা সাপেক্ষে" placeholder="যেমন: ৳১,৫০০/মাস বা $৫/ঘণ্টা" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:6px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
               <div style="display:flex;gap:4px;flex-wrap:wrap;">
                 <button type="button" class="sugg-chip-sm" onclick="setFieldVal('app-monthly-fee', 'আলোচনা সাপেক্ষে')">আলোচনা সাপেক্ষে</button>
@@ -6184,10 +6155,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           </div>
           <div style="margin-bottom:24px;">
-            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
-              সংক্ষিপ্ত পরিচিতি ও শিক্ষাদান পদ্ধতি 
-              <span style="font-size:11.5px;font-weight:normal;color:var(--text-muted);">(নিচের টেমপ্লেটে ক্লিক করে অটোমেটিক লিখুন)</span>
-            </label>
+            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">নিজের পরিচয় <span class="ga-opt">(২-৩ লাইন)</span></label>
             
             <!-- Bio Templates -->
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center;">
@@ -6220,7 +6188,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <!-- Phone & WhatsApp Numbers (Both Strictly Required) -->
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
             <div>
-              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">ব্যক্তিগত ফোন নম্বর *</label>
+              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">ব্যক্তিগত ফোন নম্বর <span class="ga-req">*</span></label>
               <input type="tel" id="app-phone" placeholder="01XXXXXXXXX" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
             </div>
             <div class="ga-hide-wa">
@@ -6232,11 +6200,11 @@ document.addEventListener('DOMContentLoaded', () => {
           <!-- Email & NID/Passport Number -->
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
             <div>
-              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">ইমেইল ঠিকানা</label>
+              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">ইমেইল <span class="ga-opt">(ঐচ্ছিক)</span></label>
               <input type="email" id="app-email" placeholder="আপনার ইমেইল (ঐচ্ছিক)" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
             </div>
             <div>
-              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">জাতীয় পরিচয়পত্র / পাসপোর্ট নম্বর *</label>
+              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">NID বা পাসপোর্ট নম্বর <span class="ga-req">*</span></label>
               <input type="text" id="app-nid" placeholder="১০ বা ১৭ ডিজিটের NID বা পাসপোর্ট নং" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
             </div>
           </div>
@@ -6244,11 +6212,11 @@ document.addEventListener('DOMContentLoaded', () => {
           <!-- Present & Permanent Address -->
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
             <div>
-              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">বর্তমান ঠিকানা *</label>
+              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">বর্তমান ঠিকানা <span class="ga-req">*</span></label>
               <textarea id="app-present-address" rows="2" placeholder="বাড়ি/বাসা নং, রোড/মহল্লা, থানা/উপজেলা, জেলা" required style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:13.5px;font-family:inherit;outline:none;resize:vertical;transition:border-color 0.2s;box-sizing:border-box;line-height:1.5;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'"></textarea>
             </div>
             <div>
-              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">স্থায়ী / পূর্বের ঠিকানা *</label>
+              <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">স্থায়ী ঠিকানা <span class="ga-req">*</span></label>
               <textarea id="app-permanent-address" rows="2" placeholder="গ্রাম/মহল্লা, পোস্ট অফিস, থানা/উপজেলা, জেলা" required style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:13.5px;font-family:inherit;outline:none;resize:vertical;transition:border-color 0.2s;box-sizing:border-box;line-height:1.5;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'"></textarea>
             </div>
           </div>
@@ -6257,9 +6225,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:18px;margin-bottom:24px;">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
               <div>
-                <label style="display:block;font-size:14px;font-weight:800;color:var(--blue-dark);margin-bottom:2px;">
-                  পরিচয়পত্র যাচাইকরণ ডকুমেন্ট আপলোড (১০০ KB এর মধ্যে) *
-                </label>
+                <label style="display:block;font-size:14px;font-weight:800;color:var(--blue-dark);margin-bottom:2px;">NID বা পাসপোর্টের ছবি <span class="ga-req">*</span></label>
                 <span style="font-size:12px;color:var(--text-muted);">NID কার্ডের দুই পাশ অথবা পাসপোর্টের ছবি দিন (স্বয়ংক্রিয়ভাবে সাইজ অপ্টিমাইজ হবে)</span>
               </div>
               <div style="display:flex;gap:6px;">
@@ -6331,7 +6297,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
           <!-- Notes for Admin -->
           <div style="margin-bottom:20px;">
-            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">অ্যাডমিনের জন্য বিশেষ কোনো বার্তা বা মন্তব্য (ঐচ্ছিক)</label>
+            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">অ্যাডমিনকে কিছু বলার থাকলে <span class="ga-opt">(ঐচ্ছিক)</span></label>
             <textarea id="app-notes" rows="2" placeholder="আপনার কোনো বিশেষ সুবিধা, অনলাইনে পড়ানোর সময় বা অন্য কোনো বিষয় জানাতে চাইলে লিখুন..." style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;resize:vertical;transition:border-color 0.2s;box-sizing:border-box;line-height:1.7;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'"></textarea>
           </div>
 
