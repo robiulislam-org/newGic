@@ -44,6 +44,22 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://globalislamiccare.com/library"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://globalislamiccare.com/library"/>
   </url>
+  <url>
+    <loc>https://globalislamiccare.com/game-zone</loc>
+    <lastmod>2026-09-14T00:00:00+06:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://globalislamiccare.com/game-zone"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://globalislamiccare.com/game-zone"/>
+  </url>
+  <url>
+    <loc>https://globalislamiccare.com/ai-zone</loc>
+    <lastmod>2026-09-14T00:00:00+06:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://globalislamiccare.com/ai-zone"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://globalislamiccare.com/ai-zone"/>
+  </url>
 
   <!-- â”€â”€ Reviews & Testimonials â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
   <url>
