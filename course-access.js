@@ -30,7 +30,12 @@
   function codeFor(courseId) { const c = loadCodes(); return c[courseId] || c[0] || null; }
 
   // ── দাম ─────────────────────────────────────────────────────────────
-  function meta(course) { return catalog.courses[course.id] || { access: 'free' }; }
+  const bundle = catalog.bundle || { id: 0, title: 'সব প্রিমিয়াম কোর্স (বান্ডেল)', price: 5000, offer: 500 };
+  function meta(course) {
+    if (course && course.id === 0) return { access: 'paid', price: bundle.price, offer: bundle.offer };
+    return catalog.courses[course.id] || { access: 'free' };
+  }
+  const premiumCount = () => Object.values(catalog.courses).filter(m => m.access === 'paid').length;
   function isPaid(course) { return meta(course).access === 'paid'; }
   function offerActive() { return info.offer_ends && Date.now() <= new Date(info.offer_ends).getTime(); }
   function priceNow(course) { const m = meta(course); return offerActive() ? m.offer : m.price; }
@@ -100,6 +105,10 @@
           <button onclick="gicOpenCode(${course.id})" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;">🔑 অ্যাক্সেস কোড আছে?</button>
           <button onclick="gicOpenStatus()" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;">📦 অর্ডারের অবস্থা দেখুন</button>
         </div>
+        <div style="margin-top:16px;padding:12px 14px;border-radius:14px;background:#fffbeb;border:1px dashed #f59e0b;font-size:14px;color:#78350f;">
+          💡 আরও কোর্স পড়তে চান? <b>সব ${bn(premiumCount())}টি প্রিমিয়াম কোর্স একসাথে ৳${bn(priceNow({ id: 0 }))}</b>${offerActive() ? ` <span style="text-decoration:line-through;color:#a16207;">৳${bn(bundle.price)}</span>` : ''}
+          <button onclick="gicOpenOrder(0)" style="margin-left:6px;background:#1e1b4b;color:#fff;border:0;border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer;">বান্ডেল নিন</button>
+        </div>
       </div>
     </div>`;
   }
@@ -124,7 +133,7 @@
   const btn = 'width:100%;margin-top:16px;background:linear-gradient(135deg,#c8972a,#e5b95c);color:#0a1628;border:0;border-radius:12px;padding:13px;font-weight:800;font-size:16px;cursor:pointer;';
 
   window.gicOpenOrder = function (courseId) {
-    const course = miniCoursesData.find(c => c.id === courseId);
+    const course = courseId === 0 ? { id: 0, title: bundle.title } : miniCoursesData.find(c => c.id === courseId);
     const price = priceNow(course);
     const nums = [info.bkash && `<div>📱 বিকাশ (Send Money): <b style="font-size:17px;letter-spacing:.5px;">${esc(info.bkash)}</b></div>`,
                   info.nagad && `<div>📱 নগদ (Send Money): <b style="font-size:17px;letter-spacing:.5px;">${esc(info.nagad)}</b></div>`].filter(Boolean).join('');
@@ -205,7 +214,7 @@
       if (r.status === 'pending') { out.style.color = '#b45309'; out.textContent = '⏳ আপনার পেমেন্ট মিলিয়ে দেখা হচ্ছে। সাধারণত কয়েক ঘণ্টার মধ্যে অনুমোদন হয়।'; return; }
       if (r.status === 'rejected') { out.style.color = '#b91c1c'; out.textContent = '❌ অর্ডারটি অনুমোদন হয়নি।' + (r.note ? ' কারণ: ' + r.note : '') + ' প্রয়োজনে WhatsApp-এ যোগাযোগ করুন।'; return; }
       out.style.color = '#047857';
-      out.innerHTML = `✅ অনুমোদিত! আপনার কোড: <b style="letter-spacing:1px;">${esc(r.code)}</b><br><button style="${btn}" onclick="gicApplyCode(${r.course_id}, '${esc(r.code)}').then(ok => ok && typeof openCourseViewer === 'function' && openCourseViewer(${r.course_id}))">কোর্স খুলুন</button>`;
+      out.innerHTML = `✅ অনুমোদিত! আপনার কোড: <b style="letter-spacing:1px;">${esc(r.code)}</b><br><button style="${btn}" onclick="gicApplyCode(${r.course_id}, '${esc(r.code)}').then(ok => ok && ${r.course_id} !== 0 && typeof openCourseViewer === 'function' && openCourseViewer(${r.course_id}))">কোর্স খুলুন</button>`;
     } catch (e) { out.style.color = '#b91c1c'; out.textContent = '⚠️ সংযোগে সমস্যা হয়েছে।'; }
   };
 
@@ -217,10 +226,36 @@
         info = Object.assign(info, r);
         if (r.prices) Object.entries(r.prices).forEach(([id, p]) => {
           if (catalog.courses[id] && catalog.courses[id].access === 'paid') { catalog.courses[id].price = p.regular; catalog.courses[id].offer = p.offer; }
+          if (+id === 0) { bundle.price = p.regular; bundle.offer = p.offer; }
         });
+        if (window.gicPaintBundle) window.gicPaintBundle();
         if (typeof renderMiniCourses === 'function') { try { renderMiniCourses(); } catch (e) {} }
       }
     }).catch(() => {});
+
+    // কোর্স পেজে বান্ডেল অফার
+    try {
+      const grid = document.getElementById('free-courses-grid');
+      if (grid && !document.getElementById('gic-bundle-banner')) {
+        const b = document.createElement('div');
+        b.id = 'gic-bundle-banner';
+        b.style.cssText = 'margin:0 0 22px;border-radius:20px;padding:18px 20px;background:linear-gradient(135deg,#1e1b4b,#4c1d95 60%,#7c3aed);color:#fff;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;box-shadow:0 12px 32px rgba(76,29,149,.25);';
+        const paint = () => {
+          b.innerHTML = `<div style="min-width:220px;flex:1;">
+              <div style="font-size:12px;letter-spacing:1px;opacity:.8;font-weight:700;">💎 সেরা মূল্য</div>
+              <div style="font-size:19px;font-weight:800;margin:2px 0;">সব ${bn(premiumCount())}টি প্রিমিয়াম কোর্স একসাথে</div>
+              <div style="opacity:.85;font-size:13.5px;">একবার কিনলে আজীবন · প্রতিটিতে কুইজ ও সার্টিফিকেট${offerActive() ? ` · লঞ্চ অফার ${esc(offerEndText())} পর্যন্ত` : ''}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="text-align:right;"><div style="font-size:26px;font-weight:900;color:#fde68a;">৳${bn(priceNow({ id: 0 }))}</div>${offerActive() ? `<div style="font-size:13px;text-decoration:line-through;opacity:.7;">৳${bn(bundle.price)}</div>` : ''}</div>
+              <button onclick="${codeFor(0) ? '' : 'gicOpenOrder(0)'}" style="background:linear-gradient(135deg,#c8972a,#f3d27a);color:#1e1b4b;border:0;border-radius:12px;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer;">${codeFor(0) ? '✓ আপনার বান্ডেল চালু' : 'বান্ডেল নিন →'}</button>
+            </div>`;
+        };
+        paint();
+        grid.parentNode.insertBefore(b, grid);
+        window.gicPaintBundle = paint;
+      }
+    } catch (e) {}
 
     if (typeof showChapter !== 'function') return;
     const original = showChapter;

@@ -4,7 +4,8 @@
 // Google দিয়ে লগইন করা শিক্ষার্থীর জন্য; ব্রাউজারে বসে বাড়ানো যায় না।
 // ══════════════════════════════════════════════════════════════════════
 (function () {
-  const GOAL = 500;
+  const TIERS = { course: 1000, book: 2000, cash: 5000 };
+  const GOAL = TIERS.course;
   const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let state = { logged_in: false, balance: 0, ready: false, missing: false };
@@ -64,7 +65,7 @@
       <li>প্রতিটি পার্ট মন দিয়ে পড়ে কুইজে প্রথমবারেই সঠিক উত্তর দিলে ১০ পয়েন্ট। প্রতিটি পার্টের উত্তর একবারই গণ্য হয়।</li>
       <li>পার্টটি অন্তত ৪০ সেকেন্ড না পড়ে উত্তর দিলে সেই পার্টে আর পয়েন্ট পাওয়া যায় না।</li>
       <li>পুরো কোর্স শেষ করলে বোনাস ৫০ পয়েন্ট।</li>
-      <li>${bn(GOAL)} পয়েন্ট হলে পুরস্কারের আবেদন করা যায়। আমরা আপনার পড়াশোনা যাচাই করে পুরস্কার ঠিক করি ও WhatsApp-এ জানাই — পুরস্কারের ধরন ও পরিমাণ যাচাইয়ের ওপর নির্ভর করে।</li>
+      <li>পুরস্কারের ধাপ: ${bn(TIERS.course)} পয়েন্টে প্রিমিয়াম কোর্স, ${bn(TIERS.book)} পয়েন্টে ইসলামিক বই, ${bn(TIERS.cash)} পয়েন্টে নগদ বা বড় উপহার। আবেদনের পর আমরা আপনার পড়াশোনা যাচাই করে সিদ্ধান্ত WhatsApp-এ জানাই।</li>
       <li>একজন মানুষের একটাই অ্যাকাউন্ট। ভুয়া অ্যাকাউন্ট বা অসৎ উপায় ধরা পড়লে পয়েন্ট ও আবেদন বাতিল হবে।</li>
       <li>ইলম পয়েন্টের নিজস্ব কোনো টাকার মূল্য নেই, বিক্রি বা হস্তান্তর করা যায় না।</li>
     </ul></details>`;
@@ -74,13 +75,13 @@
       modal(`<div style="background:linear-gradient(135deg,#0a1628,#1e3d6e);color:#fff;padding:26px 24px 22px;">
           <div style="font-size:34px;">🌟</div>
           <div style="font-size:21px;font-weight:800;margin-top:6px;">ইলম পয়েন্ট জিতুন</div>
-          <div style="opacity:.85;margin-top:4px;line-height:1.7;">পড়ুন, কুইজে সঠিক উত্তর দিন, পয়েন্ট জমান — ${bn(GOAL)} পয়েন্টে পুরস্কারের আবেদন করুন।</div>
+          <div style="opacity:.85;margin-top:4px;line-height:1.7;">পড়ুন, কুইজে সঠিক উত্তর দিন, পয়েন্ট জমান — ${bn(GOAL)} পয়েন্ট থেকেই পুরস্কারের আবেদন।</div>
         </div>
         <div style="padding:20px 24px 22px;">
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:13px;">
-            <div style="background:#f8fafc;border-radius:12px;padding:10px 6px;">📖<br>ইসলামিক বই</div>
-            <div style="background:#f8fafc;border-radius:12px;padding:10px 6px;">💎<br>প্রিমিয়াম কোর্স</div>
-            <div style="background:#f8fafc;border-radius:12px;padding:10px 6px;">💰<br>নগদ উপহার</div>
+            <div style="background:#f8fafc;border-radius:12px;padding:10px 6px;">💎<br>প্রিমিয়াম কোর্স<br><b>${bn(TIERS.course)}</b></div>
+            <div style="background:#f8fafc;border-radius:12px;padding:10px 6px;">📖<br>ইসলামিক বই<br><b>${bn(TIERS.book)}</b></div>
+            <div style="background:#f8fafc;border-radius:12px;padding:10px 6px;">💰<br>নগদ উপহার<br><b>${bn(TIERS.cash)}</b></div>
           </div>
           <button onclick="document.getElementById('gic-reward-modal').style.display='none'; if (typeof openStudentAuth === 'function') openStudentAuth();" style="width:100%;margin-top:16px;background:linear-gradient(135deg,#c8972a,#e5b95c);color:#0a1628;border:0;border-radius:12px;padding:13px;font-weight:800;font-size:16px;cursor:pointer;">Google দিয়ে লগইন করে শুরু করুন</button>
           ${rules}
@@ -110,12 +111,12 @@
           <input id="gf-name" placeholder="পূর্ণ নাম" style="width:100%;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:11px;font:inherit;margin-top:6px;">
           <input id="gf-phone" placeholder="মোবাইল (WhatsApp)" inputmode="tel" style="width:100%;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:11px;font:inherit;margin-top:8px;">
           <select id="gf-choice" style="width:100%;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:11px;font:inherit;margin-top:8px;">
-            <option value="book">📖 ইসলামিক বই</option><option value="course">💎 প্রিমিয়াম কোর্স ফ্রি</option><option value="cash">💰 নগদ উপহার (বিকাশ/নগদ)</option>
+            ${[['course', '💎 প্রিমিয়াম কোর্স ফ্রি'], ['book', '📖 ইসলামিক বই'], ['cash', '💰 নগদ বা বড় উপহার']].filter(([k]) => bal >= TIERS[k]).map(([k, t]) => `<option value="${k}">${t} — ${bn(TIERS[k])} পয়েন্ট</option>`).join('')}
           </select>
           <input id="gf-note" placeholder="কিছু বলতে চাইলে (ঐচ্ছিক)" style="width:100%;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:11px;font:inherit;margin-top:8px;">
           <button id="gf-btn" onclick="gicRequestGift()" style="width:100%;margin-top:12px;background:linear-gradient(135deg,#c8972a,#e5b95c);color:#0a1628;border:0;border-radius:12px;padding:13px;font-weight:800;font-size:16px;cursor:pointer;">আবেদন জমা দিন</button>
           <div id="gf-msg" style="margin-top:10px;font-size:14px;"></div>`
-        : `<div style="font-size:14px;color:#475569;line-height:1.8;">📖 প্রতিটি পার্ট পড়ে কুইজে সঠিক উত্তর দিন: <b>+১০</b><br>🎓 পুরো কোর্স শেষ করুন: <b>+৫০ বোনাস</b><br>🎁 ${bn(GOAL)} পয়েন্টে বেছে নিন: বই, প্রিমিয়াম কোর্স বা নগদ উপহার</div>`}
+        : `<div style="font-size:14px;color:#475569;line-height:1.8;">📖 প্রতিটি পার্ট পড়ে কুইজে সঠিক উত্তর দিন: <b>+১০</b><br>🎓 পুরো কোর্স শেষ করুন: <b>+৫০ বোনাস</b><br>🎁 ${bn(TIERS.course)} পয়েন্টে প্রিমিয়াম কোর্স · ${bn(TIERS.book)}-এ বই · ${bn(TIERS.cash)}-এ নগদ বা বড় উপহার</div>`}
         ${reqList ? `<div style="font-weight:800;margin:16px 0 4px;color:#0f172a;">আমার আবেদন</div>${reqList}` : ''}
         ${board}
         ${rules}

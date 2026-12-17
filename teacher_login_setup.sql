@@ -354,7 +354,6 @@ BEGIN
              (SELECT count(*) FROM public.gic_teacher_edits e WHERE e.teacher_id = t.id AND e.status = 'pending') AS pending_edits
       FROM public.teachers t
       LEFT JOIN public.gic_teacher_logins l ON l.teacher_id = t.id
-      WHERE coalesce(t.is_demo, false) = false
     ) x), '[]'::json);
 END; $$;
 

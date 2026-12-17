@@ -9,7 +9,10 @@ const ROOT = path.join(__dirname, '..');
 const OUT_SQL = process.argv[2];
 if (!OUT_SQL) { console.error('usage: node tools/build_courses.js <sql-output-folder>'); process.exit(1); }
 
-const src = fs.readFileSync(path.join(ROOT, 'courses-data.js'), 'utf8');
+let src = fs.readFileSync(path.join(ROOT, 'courses-data.js'), 'utf8');
+// private/ ফোল্ডারের কোর্স (গিটহাবে থাকে না — পেইড কোর্সের লেখা গোপন রাখতে)
+const PRIV = path.join(ROOT, 'private');
+if (fs.existsSync(PRIV)) for (const f of fs.readdirSync(PRIV).filter(f => f.endsWith('.js')).sort()) src += '\n' + fs.readFileSync(path.join(PRIV, f), 'utf8');
 const ctx = {};
 new Function('ctx', src + '\nctx.cats = categoriesData; ctx.courses = miniCoursesData;')(ctx);
 
@@ -18,11 +21,13 @@ new Function('ctx', src + '\nctx.cats = categoriesData; ctx.courses = miniCourse
 const FREE = [1, 2, 3, 4, 5, 24, 45, 54];
 // সরিয়ে রাখা (মোছা নয়): ডুপ্লিকেট এবং বিশেষজ্ঞ যাচাই ছাড়া বিক্রি ঝুঁকিপূর্ণ স্বাস্থ্য/আর্থিক পরামর্শ
 const HIDDEN = [22, 30, 33, 39, 41, 42, 53, 60, 61, 63, 70, 72, 73, 79, 81];
-const OFFER_PRICE = 200;
+const OFFER_PRICE = 200;          // ৫ পার্টের কোর্স
+const OFFER_PRICE_BIG = 300;      // ৫ পার্টের বেশি
+const BUNDLE = { id: 0, title: 'সব প্রিমিয়াম কোর্স (বান্ডেল)', price: 5000, offer: 500 };
 const OFFER_ENDS = '2027-01-17T23:59:59+06:00';
 const regularPrice = c => (c.chapters.length > 5 ? 1800 : 1500);
 
-const catalog = { offerEnds: OFFER_ENDS, courses: {} };
+const catalog = { offerEnds: OFFER_ENDS, courses: {}, bundle: BUNDLE };
 const publicCourses = [];
 const paidRows = [];
 
@@ -33,7 +38,7 @@ for (const c of ctx.courses) {
     publicCourses.push(c);
     continue;
   }
-  catalog.courses[c.id] = { access: 'paid', price: regularPrice(c), offer: OFFER_PRICE };
+  catalog.courses[c.id] = { access: 'paid', price: regularPrice(c), offer: c.chapters.length > 5 ? OFFER_PRICE_BIG : OFFER_PRICE };
   const pub = Object.assign({}, c, {
     chapters: c.chapters.map((ch, i) => {
       if (i === 0) return ch; // প্রথম পার্ট ফ্রি প্রিভিউ
@@ -81,7 +86,8 @@ console.log('quiz keys:', keyRows.length);
 
 // কোর্সের দামের তালিকা (লেখা নয়) — gic_courses_setup.sql এর শেষে যোগ হয়
 const priceRows = Object.entries(catalog.courses).filter(([, v]) => v.access === 'paid')
-  .map(([id, v]) => `(${id}, ${q(ctx.courses.find(c => c.id === +id).title)}, ${v.price}, ${v.offer})`).join(',\n  ');
+  .map(([id, v]) => `(${id}, ${q(ctx.courses.find(c => c.id === +id).title)}, ${v.price}, ${v.offer})`)
+  .concat([`(${BUNDLE.id}, ${q(BUNDLE.title)}, ${BUNDLE.price}, ${BUNDLE.offer})`]).join(',\n  ');
 const setupPath = path.join(ROOT, 'gic_courses_setup.sql');
 let setup = fs.readFileSync(setupPath, 'utf8');
 setup = setup.replace(/-- @@PRICES_START@@[\s\S]*-- @@PRICES_END@@/,

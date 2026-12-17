@@ -10,7 +10,8 @@
 --   • প্রতিটি পার্টের কুইজে প্রথমবারেই সঠিক উত্তর দিলে ১০ পয়েন্ট; প্রতিটি পার্টে উত্তর একবারই গণ্য হয়।
 --   • পার্টটি অন্তত ৪০ সেকেন্ড পড়ার আগে উত্তর দিলে সেই পার্টে পয়েন্ট নেই (শুধু ক্লিক করে পয়েন্ট তোলা যাবে না)।
 --   • পুরো কোর্স শেষ করলে বোনাস ৫০ পয়েন্ট।
---   • ৫০০ পয়েন্ট হলে পুরস্কারের আবেদন; অ্যাডমিন যাচাই করে সিদ্ধান্ত নেবেন।
+--   • পুরস্কারের ধাপ: ১০০০ পয়েন্টে প্রিমিয়াম কোর্স, ২০০০ পয়েন্টে ইসলামিক বই, ৫০০০ পয়েন্টে নগদ/বড় উপহার;
+--     অ্যাডমিন যাচাই করে সিদ্ধান্ত নেবেন।
 --   • পুরনো কোনো টেবিল বা তথ্য বদলায় না।
 -- =====================================================================
 
@@ -145,7 +146,7 @@ BEGIN
     'earned', coalesce((SELECT sum(points) FROM public.gic_point_events WHERE email = v_email), 0),
     'chapters', (SELECT count(*) FROM public.gic_point_events WHERE email = v_email AND chapter_index >= 0 AND correct),
     'courses_done', (SELECT count(*) FROM public.gic_point_events WHERE email = v_email AND chapter_index = -1),
-    'goal', 500,
+    'goal', 1000, 'tiers', json_build_object('course', 1000, 'book', 2000, 'cash', 5000),
     'requests', coalesce((SELECT json_agg(json_build_object('id', id, 'gift', gift_choice, 'status', status, 'note', admin_note, 'created_at', created_at) ORDER BY created_at DESC)
                           FROM public.gic_gift_requests WHERE email = v_email), '[]'::json)
   );
@@ -154,14 +155,18 @@ END; $$;
 -- পুরস্কারের আবেদন
 CREATE OR REPLACE FUNCTION public.gic_request_gift(p_name text, p_phone text, p_choice text, p_note text) RETURNS json
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
-DECLARE v_email text := public.gic_auth_email(); v_phone text;
+DECLARE v_email text := public.gic_auth_email(); v_phone text; v_cost integer;
 BEGIN
   IF v_email IS NULL THEN RETURN json_build_object('success', false, 'message', 'আগে Google দিয়ে লগইন করুন।'); END IF;
   IF EXISTS (SELECT 1 FROM public.gic_gift_requests WHERE email = v_email AND status = 'pending') THEN
     RETURN json_build_object('success', false, 'message', 'আপনার একটি আবেদন যাচাইয়ের অপেক্ষায় আছে।');
   END IF;
-  IF public.gic_points_balance(v_email) < 500 THEN
-    RETURN json_build_object('success', false, 'message', 'পুরস্কারের আবেদনের জন্য ৫০০ ইলম পয়েন্ট লাগবে।');
+  v_cost := CASE p_choice WHEN 'course' THEN 1000 WHEN 'book' THEN 2000 WHEN 'cash' THEN 5000 END;
+  IF v_cost IS NULL THEN
+    RETURN json_build_object('success', false, 'message', 'পছন্দের পুরস্কার বেছে নিন।');
+  END IF;
+  IF public.gic_points_balance(v_email) < v_cost THEN
+    RETURN json_build_object('success', false, 'message', 'এই পুরস্কারের জন্য ' || v_cost || ' ইলম পয়েন্ট লাগবে।');
   END IF;
   IF p_name IS NULL OR length(btrim(p_name)) < 2 OR length(p_name) > 80 THEN
     RETURN json_build_object('success', false, 'message', 'আপনার পূর্ণ নাম লিখুন।');
@@ -179,7 +184,7 @@ BEGIN
     RETURN json_build_object('success', false, 'message', 'এই মোবাইল নম্বর দিয়ে অন্য অ্যাকাউন্ট থেকে আবেদন করা হয়েছে।');
   END IF;
   INSERT INTO public.gic_gift_requests (email, full_name, phone, gift_choice, note, points_cost)
-  VALUES (v_email, btrim(p_name), v_phone, p_choice, left(coalesce(p_note, ''), 300), 500);
+  VALUES (v_email, btrim(p_name), v_phone, p_choice, left(coalesce(p_note, ''), 300), v_cost);
   RETURN json_build_object('success', true,
     'message', 'আবেদন জমা হয়েছে। আমরা আপনার পড়াশোনা যাচাই করে পুরস্কারের সিদ্ধান্ত WhatsApp-এ জানাব, ইনশাআল্লাহ।');
 END; $$;
