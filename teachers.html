@@ -927,6 +927,55 @@
     }
   
     @media (max-width: 560px) { .top-nav .nav-back, .top-nav-courses { display:none !important; } .top-nav-right { gap:8px !important; } .top-nav-right a { padding:6px 12px !important; white-space:nowrap; } }
+
+    /* ── GIC শিক্ষক ডিরেক্টরি (প্রিমিয়াম) ── */
+    .gd-head { text-align:center; max-width:640px; margin:0 auto 22px; }
+    .gd-title { font-size:clamp(24px,3.6vw,36px); font-weight:800; color:var(--navy); line-height:1.25; margin:0 0 10px; letter-spacing:-0.2px; }
+    .gd-sub { font-size:15px; color:var(--text-muted); line-height:1.7; margin:0; }
+    .gd-filters { max-width:1100px; margin:0 auto 26px; }
+    .gd-search { display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--border); border-radius:14px; padding:0 16px; color:#94a3b8; box-shadow:0 1px 2px rgba(15,39,68,0.04); }
+    .gd-search:focus-within { border-color:var(--navy-mid); box-shadow:0 0 0 3px rgba(30,61,110,0.1); }
+    .gd-search input { flex:1; border:0; outline:0; background:transparent; padding:14px 0; font:inherit; font-size:15px; color:var(--navy); min-width:0; }
+    .gd-chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+    .gd-chips .mkt-chip { background:#fff; border:1px solid var(--border); color:var(--navy); border-radius:999px; padding:8px 16px; font:inherit; font-size:13.5px; font-weight:600; cursor:pointer; transition:all .18s; }
+    .gd-chips .mkt-chip:hover { border-color:var(--navy-mid); }
+    .gd-chips .mkt-chip.active { background:var(--navy); border-color:var(--navy); color:#fff; }
+    .gd-more { background:transparent; border:0; color:var(--navy-mid); font:inherit; font-size:13.5px; font-weight:700; padding:8px 6px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+    .gd-subjects { padding-top:12px; border-top:1px dashed var(--border); }
+    .gd-subjects[hidden] { display:none; }
+    .gd-count { margin-top:14px; font-size:13px; color:var(--text-muted); font-weight:600; }
+
+    #teacher-grid.teacher-grid-wrapper { grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:22px; max-width:1100px; margin:0 auto; }
+    .gc-card { background:#fff; border:1px solid #ece6da; border-radius:18px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 1px 2px rgba(15,39,68,0.04),0 8px 24px rgba(15,39,68,0.05); transition:transform .22s ease, box-shadow .22s ease; }
+    .gc-card:hover { transform:translateY(-3px); box-shadow:0 2px 4px rgba(15,39,68,0.05),0 16px 36px rgba(15,39,68,0.10); }
+    .gc-photo { display:block; text-decoration:none; aspect-ratio:4/3; background:#e9e4d8; overflow:hidden; position:relative; }
+    .gc-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+    .gc-mono { width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 30% 20%,#1e3d6e,#0f2744 70%); }
+    .gc-mono span { width:84px; height:84px; border-radius:50%; border:2px solid rgba(229,185,92,0.6); color:#f5de8a; font-size:38px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+    .gc-body { padding:18px 18px 18px; display:flex; flex-direction:column; flex:1; }
+    .gc-name-row { display:flex; align-items:center; gap:6px; }
+    .gc-name { font-size:18px; font-weight:800; color:var(--navy); margin:0; line-height:1.35; }
+    .gc-name a { color:inherit; text-decoration:none; }
+    .gc-seal { color:#1a9e5f; flex:0 0 auto; }
+    .gc-role { font-size:13.5px; color:var(--text-muted); margin:3px 0 14px; line-height:1.5; }
+    .gc-facts { display:grid; grid-template-columns:repeat(3,1fr); margin:0 0 12px; border:1px solid #efe9de; border-radius:12px; background:#fbf9f4; }
+    .gc-facts > div { padding:9px 8px; text-align:center; min-width:0; }
+    .gc-facts > div + div { border-left:1px solid #efe9de; }
+    .gc-facts dt { font-size:11px; color:var(--text-muted); font-weight:600; margin:0 0 2px; }
+    .gc-facts dd { margin:0; font-size:13px; color:var(--navy); font-weight:700; line-height:1.35; overflow-wrap:anywhere; }
+    .gc-area { display:flex; align-items:center; gap:6px; font-size:13px; color:#475569; margin:0 0 8px; }
+    .gc-area svg { color:var(--gold); flex:0 0 auto; }
+    .gc-specs { font-size:13px; color:#475569; margin:0 0 14px; line-height:1.6; }
+    .gc-actions { display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:auto; }
+    .gd-btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; border-radius:12px; padding:11px 16px; font:inherit; font-size:14px; font-weight:700; text-decoration:none; border:0; cursor:pointer; transition:filter .15s, transform .15s; white-space:nowrap; }
+    .gd-btn:hover { filter:brightness(1.06); }
+    .gd-btn-navy { background:var(--navy); color:#fff; }
+    .gd-btn-wa { background:#e8f7ef; color:#0f7a43; }
+    .gd-btn-gold { background:linear-gradient(135deg,var(--gold),var(--gold-light)); color:var(--navy); }
+    .gd-recruit { max-width:1100px; margin:36px auto 0; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; background:var(--navy); color:#fff; border-radius:18px; padding:22px 24px; }
+    .gd-recruit h3 { margin:0 0 4px; font-size:18px; color:#fff; }
+    .gd-recruit p { margin:0; font-size:14px; color:rgba(255,255,255,0.78); }
+    @media (max-width:600px) { .gd-head { margin-bottom:16px; } .gd-sub { font-size:14px; } .gc-name { font-size:17px; } .gc-photo { aspect-ratio:16/11; } }
 </style>
 </head>
 <body>
@@ -1088,58 +1137,36 @@
 
   <!-- TEACHER DIRECTORY SECTION (List View) -->
   <div id="teacher-directory-section" class="directory-container" style="display:none;">
-    <div class="directory-header">
-      <div class="section-label" style="display:inline-flex;background:rgba(30,96,145,0.1);border:1px solid rgba(30,96,145,0.25);color:var(--navy);padding:5px 16px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:12px;">👨‍🏫 বিশ্বজুড়ে বিশ্বস্ত মুসলিম শিক্ষক ডিরেক্টরি</div>
-      <h1 class="directory-title">কুরআন, হাদিস, তাফসীর ও মাসলা-মাসায়েলে সেরা শিক্ষক নির্বাচন করুন</h1>
-      <p class="directory-subtitle">সহীহ কোরআন, হিফজ, বিশুদ্ধ হাদিস, গভীর তাফসীর ও নিত্যদিনের মাসলা-মাসায়েল শিক্ষার জন্য দেশের সেরা আমলদার আলেম, মুফতি ও হাফেজ শিক্ষকদের সরাসরি নির্বাচন করুন।</p>
-      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.28);color:#065f46;padding:6px 16px;border-radius:30px;font-size:12.5px;font-weight:700;margin-top:10px;">
-        <span style="width:8px;height:8px;background:#10b981;border-radius:50%;box-shadow:0 0 6px rgba(16,185,129,0.6);"></span>
-        <span>🛡️ <strong>১০০% ভেরিফায়েড ইসলামিক শিক্ষক</strong> — কুরআন, হাদিস, তাফসীর ও মাসলা-মাসায়েলে অভিজ্ঞ আলেম ও মুফতি মণ্ডলী</span>
-      </div>
+    <div class="directory-header gd-head">
+      <h1 class="gd-title">আপনার পছন্দের শিক্ষক বেছে নিন</h1>
+      <p class="gd-sub">প্রত্যেক শিক্ষকের পরিচয়পত্র ও সনদ আমরা দেখে তারপর যুক্ত করেছি। আগে ট্রায়াল ক্লাস, তারপর সিদ্ধান্ত।</p>
     </div>
 
-    <!-- Marketplace Filter & Search Suite -->
-    <div class="mkt-filter-container">
-      <div class="mkt-search-row">
-        <div class="mkt-search-input-wrap">
-          <span class="mkt-search-icon">🔍</span>
-          <input type="text" id="mkt-search-input" class="mkt-search-input" placeholder="শিক্ষকের নাম, বিষয় (কোরআন, তাফসীর, হাদিস, মাসলা-মাসায়েল, তাজউইদ, নূরানী) বা এলাকা..." oninput="handleMarketplaceSearch()">
-        </div>
+    <div class="gd-filters">
+      <div class="gd-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input type="text" id="mkt-search-input" placeholder="নাম, বিষয় বা এলাকা দিয়ে খুঁজুন" oninput="handleMarketplaceSearch()" autocomplete="off">
       </div>
-
-      <!-- Track Switcher Chips -->
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-        <span style="font-size:13px;font-weight:700;color:var(--navy);margin-right:4px;">শিক্ষার বিভাগ:</span>
-        <button type="button" class="mkt-chip active" id="chip-track-all" onclick="setTrackFilter('all')">👥 সকল শিক্ষক</button>
-        <button type="button" class="mkt-chip" id="chip-track-quran" onclick="setTrackFilter('quran')">🌟 কোরআন ও ইসলামিক শিক্ষা</button>
-        
-        <button type="button" class="mkt-chip" id="chip-mode-home" onclick="toggleMktHomeTuitionMode()">🏠 হোম টিউশন</button>
+      <div class="gd-chips">
+        <button type="button" class="mkt-chip active" id="chip-track-all" onclick="setTrackFilter('all'); setGenderFilter('all'); if(activeMktMode==='offline') toggleMktHomeTuitionMode();">সব শিক্ষক</button>
+        <button type="button" class="mkt-chip" id="chip-track-quran" onclick="setTrackFilter(activeTrackFilter==='quran'?'all':'quran')">কুরআন ও ইসলামিক</button>
+        <button type="button" class="mkt-chip" id="chip-mode-home" onclick="toggleMktHomeTuitionMode()">বাসায় পড়ান</button>
+        <button type="button" class="mkt-chip" id="chip-gender-female" onclick="setGenderFilter(activeGenderFilter==='female'?'all':'female')">মহিলা শিক্ষিকা</button>
+        <button type="button" class="gd-more" id="gd-more-btn" onclick="var m=document.getElementById('mkt-subject-chips-row');var o=m.hidden;m.hidden=!o;this.setAttribute('aria-expanded',o);" aria-expanded="false">বিষয় অনুযায়ী</button>
       </div>
-
-      <!-- Gender Filter Chips -->
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-        <span style="font-size:13px;font-weight:700;color:var(--navy);margin-right:4px;">শিক্ষক ক্যাটাগরি:</span>
-        <button type="button" class="mkt-chip active" id="chip-gender-all" onclick="setGenderFilter('all')">👥 যে কোনো শিক্ষক</button>
-        <button type="button" class="mkt-chip mkt-chip-gender-male" id="chip-gender-male" onclick="setGenderFilter('male')">👨‍🏫 পুরুষ শিক্ষক</button>
-        <button type="button" class="mkt-chip mkt-chip-gender-female" id="chip-gender-female" onclick="setGenderFilter('female')">🧕 মহিলা শিক্ষিকা (মা-বোন ও শিশু)</button>
-      </div>
-
-      <!-- Subject Filter Chips -->
-      <div class="mkt-filter-chips-row" id="mkt-subject-chips-row">
-        <span style="font-size:13px;font-weight:700;color:var(--navy);margin-right:4px;">বিষয়:</span>
+      <div class="gd-chips gd-subjects" id="mkt-subject-chips-row" hidden>
         <button type="button" class="mkt-chip active" id="chip-sub-all" onclick="setSubjectFilter('all')">সব বিষয়</button>
         <button type="button" class="mkt-chip" id="chip-sub-noorani" onclick="setSubjectFilter('নূরানী')">নূরানী কায়দা</button>
-        <button type="button" class="mkt-chip" id="chip-sub-tajweed" onclick="setSubjectFilter('তাজউইদ')">তাজউইদ ও সুর</button>
-        <button type="button" class="mkt-chip" id="chip-sub-hifz" onclick="setSubjectFilter('হিফজ')">হিফজুল কোরআন</button>
-        <button type="button" class="mkt-chip" id="chip-sub-arabic" onclick="setSubjectFilter('আরবি')">আরবি ভাষা</button>
-        <button type="button" class="mkt-chip" id="chip-sub-tafseer" onclick="setSubjectFilter('তাফসীর')">কোরআন তাফসীর</button>
-        <button type="button" class="mkt-chip" id="chip-sub-hadith" onclick="setSubjectFilter('হাদিস')">হাদিস শরীফ</button>
-        <button type="button" class="mkt-chip" id="chip-sub-masla" onclick="setSubjectFilter('মাসলা')">মাসলা-মাসায়েল ও ফিকহ</button>
-        <button type="button" class="mkt-chip" id="chip-sub-dua" onclick="setSubjectFilter('দোয়া')">নামাজ ও প্রয়োজনীয় দোয়া</button>
-        <button type="button" class="mkt-chip" id="chip-sub-kids" onclick="setSubjectFilter('শিশু')">শিশু ও কিশোর</button>
-        <button type="button" class="mkt-chip" id="chip-sub-female" onclick="setSubjectFilter('মহিলা')">মা-বোনদের ক্লাস</button>
-        <button type="button" class="mkt-chip" id="chip-sub-adult" onclick="setSubjectFilter('বয়স্ক')">বয়স্কদের শিক্ষা</button>
+        <button type="button" class="mkt-chip" id="chip-sub-tajweed" onclick="setSubjectFilter('তাজউইদ')">তাজউইদ</button>
+        <button type="button" class="mkt-chip" id="chip-sub-hifz" onclick="setSubjectFilter('হিফজ')">হিফজ</button>
+        <button type="button" class="mkt-chip" id="chip-sub-arabic" onclick="setSubjectFilter('আরবি')">আরবি</button>
+        <button type="button" class="mkt-chip" id="chip-sub-tafseer" onclick="setSubjectFilter('তাফসীর')">তাফসীর</button>
+        <button type="button" class="mkt-chip" id="chip-sub-hadith" onclick="setSubjectFilter('হাদিস')">হাদিস</button>
+        <button type="button" class="mkt-chip" id="chip-sub-masla" onclick="setSubjectFilter('মাসলা')">মাসলা-মাসায়েল</button>
+        <button type="button" class="mkt-chip" id="chip-sub-kids" onclick="setSubjectFilter('শিশু')">শিশুদের জন্য</button>
+        <button type="button" class="mkt-chip" id="chip-sub-adult" onclick="setSubjectFilter('বয়স্ক')">বড়দের জন্য</button>
       </div>
+      <div class="gd-count" id="gd-count"></div>
     </div>
 
     <div class="teacher-grid-wrapper" id="teacher-grid">
@@ -1147,11 +1174,9 @@
     </div>
 
     <!-- TEACHER RECRUITMENT BANNER -->
-    <div style="background:linear-gradient(135deg, #0f2744, #1e3d6e);border-radius:20px;padding:32px 24px;margin-top:40px;text-align:center;color:#fff;box-shadow:0 8px 30px rgba(15,39,68,0.15);">
-      <span style="font-size:36px;display:inline-block;margin-bottom:8px;">🕌</span>
-      <h3 style="margin-bottom:8px;font-size:20px;font-weight:800;color:#fff;">আপনি কি একজন দক্ষ হাফেজ, আলেম, মুফতি বা কোরআন-হাদিস শিক্ষক?</h3>
-      <p style="color:rgba(255,255,255,0.85);font-size:14px;max-width:620px;margin:0 auto 20px;line-height:1.6;">Global Islamic Care প্ল্যাটফর্মে যুক্ত হয়ে দেশি ও প্রবাসী শিক্ষার্থীদের ১-অন-১ অনলাইন লাইভ ক্লাস কিংবা সরাসরি শিক্ষার্থীর বাসায় গিয়ে হোম টিউশন করান। সম্পূর্ণ বিনামূল্যে প্রোফাইল তৈরি করুন।</p>
-      <a href="/?apply=teacher" class="btn btn-gold" style="padding:13px 32px;font-size:14.5px;font-weight:800;border-radius:12px;text-decoration:none;box-shadow:0 4px 16px rgba(200,151,42,0.4);">✍️ শিক্ষক হিসেবে আবেদন ফর্ম পূরণ করুন →</a>
+    <div class="gd-recruit">
+      <div><h3>আপনি কি শিক্ষক?</h3><p>কুরআন বা সাধারণ বিষয়ের মুসলিম শিক্ষক হলে বিনামূল্যে যুক্ত হোন।</p></div>
+      <a href="/?apply=teacher" class="gd-btn gd-btn-gold">আবেদন করুন</a>
     </div>
   </div>
 
@@ -1855,7 +1880,10 @@ function setSubjectFilter(subjectKey) {
     'বিজ্ঞান': 'chip-sub-science',
     'শিশু': 'chip-sub-kids',
     'মহিলা': 'chip-sub-female',
-    'বয়স্ক': 'chip-sub-adult'
+    'বয়স্ক': 'chip-sub-adult',
+    'তাফসীর': 'chip-sub-tafseer',
+    'হাদিস': 'chip-sub-hadith',
+    'মাসলা': 'chip-sub-masla'
   };
   Object.keys(chipMap).forEach(k => {
     const el = document.getElementById(chipMap[k]);
@@ -1975,153 +2003,54 @@ function renderTeacherDirectory(list) {
     return;
   }
 
+  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const bn = (n) => String(n).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+  const seal = '<svg class="gc-seal" width="18" height="18" viewBox="0 0 24 24" aria-label="যাচাইকৃত"><path fill="currentColor" d="M12 1.8l2.4 1.8 3-.2 1 2.8 2.5 1.7-.9 2.9.9 2.9-2.5 1.7-1 2.8-3-.2L12 22.2l-2.4-1.8-3 .2-1-2.8-2.5-1.7.9-2.9-.9-2.9 2.5-1.7 1-2.8 3 .2z"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const countEl = document.getElementById('gd-count');
+  if (countEl) countEl.textContent = bn(list.length) + ' জন শিক্ষক';
+
   container.innerHTML = list.map(t => {
-    const isFemale = t.gender === 'female' || t.category === 'female' || 
-                     (t.designation && (t.designation.includes('মহিলা') || t.designation.includes('হাফেজা') || t.designation.includes('আলেমা') || t.designation.includes('ক্বারিয়া'))) || 
-                     (t.name && (t.name.includes('হাফেজা') || t.name.includes('আলেমা') || t.name.includes('ক্বারিয়া') || t.name.includes('উম্মে') || t.name.includes('বেগম')));
+    const key = esc(t.slug || t.id);
+    const href = `/teachers?id=${encodeURIComponent(t.slug || t.id)}`;
+    const name = esc(t.name);
+    const words = String(t.name || '').replace(/[,:.]/g, ' ').trim().split(/\s+/);
+    const initial = esc((words[words.length - 1] || 'G').charAt(0));
+    const pos = esc(t.photo_position || '50% 20%');
+    const zoom = parseFloat(t.photo_zoom) || 1;
+    const zoomCss = zoom > 1.01 ? `transform:scale(${zoom});transform-origin:${pos};` : '';
+    const mono = `<div class="gc-mono"><span>${initial}</span></div>`;
+    const photo = (t.photo_url && String(t.photo_url).trim())
+      ? `<img src="${esc(t.photo_url)}" alt="${name}" loading="lazy" style="object-position:${pos};${zoomCss}" onerror="this.outerHTML='<div class=&quot;gc-mono&quot;><span>${initial}</span></div>'">`
+      : mono;
 
-    const customFallback = isFemale
-      ? `<div class="tc-avatar-custom tc-avatar-female" title="মহিলা শিক্ষিকা"><div class="tc-avatar-icon">🧕</div><div class="tc-avatar-role-pill">মহিলা শিক্ষিকা</div></div>`
-      : `<div class="tc-avatar-custom tc-avatar-male" title="পুরুষ শিক্ষক"><div class="tc-avatar-icon">👨‍🏫</div><div class="tc-avatar-role-pill">পুরুষ শিক্ষক</div></div>`;
-
-    const photoPos = t.photo_position || '50% 20%';
-    const photoZoom = parseFloat(t.photo_zoom) || 1.0;
-    const photoTransform = photoZoom > 1.01 ? `transform:scale(${photoZoom});transform-origin:${photoPos};` : '';
-    const photo = (t.photo_url && t.photo_url.trim() !== '')
-      ? `<img src="${t.photo_url}" alt="${t.name}" class="tc-photo" style="object-position:${photoPos};${photoTransform}" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" /><div style="display:none;width:100%;height:100%;">${customFallback}</div>`
-      : customFallback;
-    const isDemo = t.is_demo === true || t.slug === 'engr-tanzil-hasan' || t.slug === 'maryam-akhter' || t.slug === 'sajidur-rahman';
-    const demoBadge = isDemo
-      ? `<div style="position:absolute;top:12px;right:12px;background:rgba(239,68,68,0.12);color:#dc2626;border:1.5px solid rgba(239,68,68,0.35);padding:3px 9px;border-radius:12px;font-size:10.5px;font-weight:800;letter-spacing:0.3px;display:flex;align-items:center;gap:4px;box-shadow:0 2px 6px rgba(239,68,68,0.1);z-index:3;" title="এটি একটি নমুনা / ডেমো প্রোফাইল">🧪 ডেমো প্রোফাইল</div>`
-      : `<div style="position:absolute;top:12px;right:12px;background:rgba(16,185,129,0.12);color:#047857;border:1.5px solid rgba(16,185,129,0.4);padding:3px 10px;border-radius:12px;font-size:10.5px;font-weight:800;letter-spacing:0.3px;display:flex;align-items:center;gap:4px;box-shadow:0 2px 6px rgba(16,185,129,0.12);z-index:3;" title="জিআইসি কর্তৃক ১০০% সনদ ও পরিচয় যাচাইকৃত শিক্ষক">✅ যাচাইকৃত শিক্ষক · GIC</div>`;
-
-    const isQuran = isTeacherQuran(t);
-    const trackBadge = isQuran
-      ? `<span class="tc-track-badge-quran" title="কোরআন ও ইসলামিক শিক্ষা বিভাগ">🌟 কোরআন বিভাগ</span>`
-      : `<span class="tc-track-badge-gen" title="জেনারেল শিক্ষা বিভাগ">🎓 জেনারেল শিক্ষা</span>`;
-    const muslimBadge = `<span class="tc-muslim-badge" title="১০০% যাচাইকৃত আমলদার মুসলিম শিক্ষক">🕌 নিষ্ঠাবান মুসলিম</span>`;
-
-    // Teaching Mode & Offline Tuition Area
     const mode = t.teaching_mode || 'online';
-    let modeBadge = '';
-    if (mode === 'both') {
-      modeBadge = `<span class="tc-mode-badge tc-mode-both" title="অনলাইন ও হোম টিউশন উভয় মাধ্যমে পড়ান">🌐 অনলাইন ও হোম টিউশন</span>`;
-    } else if (mode === 'offline') {
-      modeBadge = `<span class="tc-mode-badge tc-mode-offline" title="বাসায় গিয়ে সরাসরি হোম টিউশন করান">🏠 শুধুমাত্র হোম টিউশন</span>`;
-    } else {
-      modeBadge = `<span class="tc-mode-badge tc-mode-online" title="অনলাইনে লাইভ ক্লাস নেন">💻 শুধুমাত্র অনলাইন</span>`;
-    }
+    const modeText = mode === 'both' ? 'অনলাইন ও বাসায়' : (mode === 'offline' ? 'বাসায় গিয়ে' : 'অনলাইনে');
+    const area = (t.offline_areas || '').trim();
+    const exp = parseInt(t.experience_years, 10);
+    const expText = exp > 0 ? `${bn(exp)} বছর` : 'নতুন';
+    const fee = esc(t.monthly_fee || 'আলোচনা সাপেক্ষে');
+    const specs = parseTeacherArray(t.specializations).filter(x => typeof x === 'string' && x && !x.startsWith('হোম টিউশন')).slice(0, 3);
 
-    const offlineArea = (t.offline_areas || '').trim();
-    const offlineAreaHtml = (offlineArea && (mode === 'offline' || mode === 'both'))
-      ? `<div class="tc-offline-area-box">
-           <span style="font-size:13px;line-height:1;">📍</span>
-           <div><strong>হোম টিউশন এলাকা:</strong> ${offlineArea}</div>
-         </div>`
-      : '';
-
-    const isSenior = t.teacher_type !== 'fresher';
-    const tierBadge = isSenior
-      ? `<span style="display:inline-flex;align-items:center;gap:3px;background:linear-gradient(135deg,rgba(200,151,42,0.15),rgba(229,185,92,0.22));color:#854d0e;border:1px solid rgba(200,151,42,0.35);padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">⭐ সিনিয়র শিক্ষক</span>`
-      : `<span style="display:inline-flex;align-items:center;gap:3px;background:rgba(20,184,166,0.12);color:#0f766e;border:1px solid rgba(20,184,166,0.25);padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">🌱 ফ্রেশার শিক্ষক</span>`;
-    const ratingVal = t.rating || 5.0;
-    const ratingStr = `⭐ ${ratingVal} / 5.0`;
-    const countryName = t.country || 'বাংলাদেশ';
-    const nativeLang = t.native_language || 'বাংলা';
-    const teachLangs = (t.languages && t.languages.length > 0) ? t.languages : ['বাংলা'];
-    
-    // Structured data: 1. যোগ্যতা, 2. অভিজ্ঞতা, 3. পারদর্শী
-    const quals = parseTeacherArray(t.qualifications);
-    const specs = parseTeacherArray(t.specializations);
-    const expYears = parseInt(t.experience_years, 10);
-    const expText = (expYears && expYears > 0) ? `${expYears} বছর+ অভিজ্ঞতা` : 'অভিজ্ঞ শিক্ষক';
-    const studentsTaught = parseInt(t.students_taught, 10);
-    const studentText = (studentsTaught && studentsTaught > 0) ? `${studentsTaught}+ ছাত্র` : '';
-
-    const qualBadgesHtml = quals.length > 0
-      ? quals.map(q => `<span class="tc-s-badge-qual">📜 ${q}</span>`).join('')
-      : `<span class="tc-s-badge-qual">📜 ${t.designation || 'সনদপ্রাপ্ত শিক্ষক'}</span>`;
-
-    const cleanSpecs = specs.filter(s => typeof s === 'string' && !s.startsWith('হোম টিউশন'));
-    const displaySpecs = cleanSpecs.length > 0 ? cleanSpecs : specs;
-
-    const specBadgesHtml = displaySpecs.length > 0
-      ? displaySpecs.map(s => `<span class="tc-s-badge-spec">📖 ${s}</span>`).join('')
-      : `<span class="tc-s-badge-spec">📖 ${isQuran ? 'সহীহ কোরআন ও তাজউইদ' : 'স্কুল-কলেজের বিষয়'}</span>`;
-
-    const feeDisplay = t.monthly_fee || 'আলোচনা সাপেক্ষে';
-    
     return `
-      <div class="teacher-card-item" style="position:relative;">
-        ${demoBadge}
-        <div class="tc-photo-wrap">${photo}</div>
-        <div class="tc-name">${t.name}</div>
-        <div class="tc-designation">${t.designation || 'কোরআন শিক্ষক'}</div>
-        
-        <div style="display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap;margin:4px 0 6px 0;">
-          ${trackBadge}
-          ${muslimBadge}
-          ${tierBadge}
-          ${modeBadge}
-          <span class="tc-verified-badge">✅ ভেরিফাইড</span>
-          <span class="tc-rating">${ratingStr}</span>
-          <span style="display:inline-flex;align-items:center;gap:3px;background:rgba(15,39,68,0.06);color:var(--navy);padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;border:1px solid rgba(15,39,68,0.12);">📍 ${countryName}</span>
+      <article class="gc-card">
+        <a class="gc-photo" href="${href}" aria-label="${name} — প্রোফাইল">${photo}</a>
+        <div class="gc-body">
+          <div class="gc-name-row"><h3 class="gc-name"><a href="${href}">${name}</a></h3>${seal}</div>
+          <p class="gc-role">${esc(t.designation || 'কুরআন শিক্ষক')}</p>
+          <dl class="gc-facts">
+            <div><dt>অভিজ্ঞতা</dt><dd>${expText}</dd></div>
+            <div><dt>ক্লাস</dt><dd>${modeText}</dd></div>
+            <div><dt>ফি</dt><dd>${fee}</dd></div>
+          </dl>
+          ${area && mode !== 'online' ? `<p class="gc-area"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${esc(area)}</p>` : ''}
+          ${specs.length ? `<p class="gc-specs">${specs.map(esc).join(' · ')}</p>` : ''}
+          <div class="gc-actions">
+            <a href="${href}" class="gd-btn gd-btn-navy">প্রোফাইল দেখুন</a>
+            <button type="button" class="gd-btn gd-btn-wa" onclick="openLeadModalForTeacherById('${key}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>যোগাযোগ</button>
+          </div>
+          ${isAdmin ? `<div class="tc-admin-tools"><button class="tc-admin-btn tc-admin-edit" onclick="editTeacherCard('${key}')">এডিট</button><button class="tc-admin-btn tc-admin-delete" onclick="deleteTeacherCard('${key}')">মুছুন</button></div>` : ''}
         </div>
-
-        <div class="tc-fee-badge">💰 ফি: ${feeDisplay}</div>
-
-        <!-- 1. যোগ্যতা, 2. অভিজ্ঞতা, 3. পারদর্শী (Structured Info Box) -->
-        <div class="tc-profile-structured-box">
-          <div class="tc-structured-row">
-            <span class="tc-s-lbl">🎓 যোগ্যতা:</span>
-            <div class="tc-s-val">
-              ${qualBadgesHtml}
-            </div>
-          </div>
-          <div class="tc-structured-row">
-            <span class="tc-s-lbl">⏱️ অভিজ্ঞতা:</span>
-            <div class="tc-s-val">
-              <span class="tc-s-badge-exp">${expText}</span>
-              ${studentText ? `<span style="font-size:10.5px;color:var(--text-muted,#64748b);font-weight:700;margin-left:2px;">(${studentText})</span>` : ''}
-            </div>
-          </div>
-          <div class="tc-structured-row">
-            <span class="tc-s-lbl">🎯 পারদর্শী:</span>
-            <div class="tc-s-val">
-              ${specBadgesHtml}
-            </div>
-          </div>
-        </div>
-
-        <!-- Offline Tuition Area Box (if applicable) -->
-        ${offlineAreaHtml}
-
-        <!-- Language & Location Box -->
-        <div style="background:rgba(15,39,68,0.03);border:1px solid rgba(15,39,68,0.07);border-radius:8px;padding:5px 8px;margin:0 0 10px 0;width:100%;box-sizing:border-box;text-align:left;font-size:11px;line-height:1.4;">
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;">
-            <div><span style="color:var(--text-muted);font-weight:600;">🗣️ মাতৃভাষা:</span> <strong style="color:var(--navy);font-weight:700;">${nativeLang}</strong></div>
-            <div style="display:flex;align-items:center;gap:3px;"><span style="color:var(--text-muted);font-weight:600;">🌐 ক্লাস:</span> ${teachLangs.map(l => `<span style="background:#fff;border:1px solid #cbd5e1;color:var(--navy);font-size:10px;padding:1px 5px;border-radius:4px;font-weight:700;">${l}</span>`).join('')}</div>
-          </div>
-        </div>
-
-        <!-- Two Action Buttons -->
-        <div class="tc-actions-wrapper" style="width:100%;display:flex;flex-direction:column;gap:8px;margin-top:auto;">
-          <a href="/teachers?id=${t.slug || t.id}" class="tc-action-btn" style="margin-top:0;display:flex;align-items:center;justify-content:center;gap:6px;">
-            👨‍🏫 বিস্তারিত প্রোফাইল দেখুন ↗
-          </a>
-          <button type="button" onclick="openLeadModalForTeacherById('${t.slug || t.id}')" class="btn btn-wa" style="width:100%;padding:9px 14px;font-size:13px;font-weight:700;border-radius:12px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:none;">
-            💬 সরাসরি যোগাযোগ করুন
-          </button>
-        </div>
-
-        ${isAdmin ? `
-          <div class="tc-admin-tools">
-            <button class="tc-admin-btn tc-admin-edit" onclick="editTeacherCard('${t.slug || t.id}')">✏️ এডিট</button>
-            <button class="tc-admin-btn tc-admin-delete" onclick="deleteTeacherCard('${t.slug || t.id}')">🗑️ মুছুন</button>
-          </div>
-        ` : ''}
-      </div>
-    `;
+      </article>`;
   }).join('');
 }
 
