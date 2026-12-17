@@ -976,6 +976,60 @@
     .gd-recruit h3 { margin:0 0 4px; font-size:18px; color:#fff; }
     .gd-recruit p { margin:0; font-size:14px; color:rgba(255,255,255,0.78); }
     @media (max-width:600px) { .gd-head { margin-bottom:16px; } .gd-sub { font-size:14px; } .gc-name { font-size:17px; } .gc-photo { aspect-ratio:16/11; } }
+
+    /* ── নতুন প্রোফাইল ── */
+    body.gp-on #teacher-detail-section > .hero-section, body.gp-on #teacher-detail-section > .page-body { display:none !important; }
+    .gp-hero { background:linear-gradient(160deg,#0a1628 0%,#0f2744 55%,#16365c 100%); color:#fff; padding:18px 20px 40px; }
+    .gp-wrap { max-width:980px; margin:0 auto; }
+    .gp-back { display:inline-block; color:rgba(255,255,255,0.7); text-decoration:none; font-size:14px; margin-bottom:18px; }
+    .gp-back:hover { color:#fff; }
+    .gp-top { display:grid; grid-template-columns:300px 1fr; gap:36px; align-items:center; }
+    .gp-photo { aspect-ratio:4/5; border-radius:20px; overflow:hidden; background:#16365c; box-shadow:0 20px 50px rgba(0,0,0,0.35); border:1px solid rgba(229,185,92,0.35); }
+    .gp-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+    .gp-verified { display:inline-flex; align-items:center; gap:7px; color:#6ee7a8; font-size:13.5px; font-weight:700; background:rgba(26,158,95,0.14); border:1px solid rgba(110,231,168,0.3); padding:5px 12px 5px 9px; border-radius:999px; }
+    .gp-name { font-size:clamp(26px,3.6vw,38px); font-weight:800; line-height:1.25; margin:14px 0 6px; color:#fff; }
+    .gp-role { font-size:16px; color:rgba(255,255,255,0.75); margin:0 0 20px; }
+    .gp-facts { display:grid; grid-template-columns:repeat(3,1fr); margin:0 0 14px; border:1px solid rgba(255,255,255,0.14); border-radius:14px; background:rgba(255,255,255,0.05); max-width:520px; }
+    .gp-facts > div { padding:12px 10px; text-align:center; }
+    .gp-facts > div + div { border-left:1px solid rgba(255,255,255,0.14); }
+    .gp-facts dt { font-size:12px; color:rgba(255,255,255,0.6); margin:0 0 3px; }
+    .gp-facts dd { margin:0; font-size:15px; font-weight:700; color:#f5de8a; overflow-wrap:anywhere; }
+    .gp-area { font-size:14px; color:rgba(255,255,255,0.8); margin:0 0 18px; }
+    .gp-area b { color:#fff; }
+    .gp-btn-wa { display:inline-flex; align-items:center; justify-content:center; gap:9px; background:#25b765; color:#fff; border:0; border-radius:14px; padding:15px 28px; font:inherit; font-size:16px; font-weight:800; cursor:pointer; box-shadow:0 8px 22px rgba(37,183,101,0.35); transition:filter .15s, transform .15s; }
+    .gp-btn-wa:hover { filter:brightness(1.07); transform:translateY(-1px); }
+    .gp-cta { margin-top:4px; }
+    .gp-note { font-size:13px; color:rgba(255,255,255,0.65); margin:12px 0 0; }
+    .gp-body { max-width:760px; margin:0 auto; padding:30px 20px 60px; }
+    .gp-sec { background:#fff; border:1px solid #ece6da; border-radius:18px; padding:22px 22px; margin-bottom:16px; }
+    .gp-sec h2 { font-size:17px; font-weight:800; color:var(--navy); margin:0 0 12px; }
+    .gp-sec p { margin:0; font-size:15px; color:#334155; line-height:1.8; }
+    .gp-chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .gp-chip { background:#f6f3ec; border:1px solid #ebe4d6; color:var(--navy); border-radius:999px; padding:6px 13px; font-size:14px; font-weight:600; }
+    .gp-steps { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+    .gp-steps li { display:flex; align-items:center; gap:12px; font-size:15px; color:#334155; }
+    .gp-steps b { flex:0 0 30px; height:30px; border-radius:50%; background:var(--navy); color:#f5de8a; display:flex; align-items:center; justify-content:center; font-size:14px; }
+    .gp-muted { color:var(--text-muted) !important; font-size:14px !important; }
+    .gp-muted a { color:var(--navy-mid); font-weight:700; }
+    .gp-review { border-top:1px solid #f0ebe0; padding:12px 0; }
+    .gp-review:first-of-type { border-top:0; padding-top:0; }
+    .gp-review-top { display:flex; justify-content:space-between; gap:10px; margin-bottom:4px; color:var(--navy); }
+    .gp-stars { color:#c8972a; letter-spacing:1px; }
+    .gp-sticky { display:none; }
+    @media (max-width:760px) {
+      .gp-hero { padding:14px 16px 28px; }
+      .gp-back { margin-bottom:14px; }
+      .gp-top { grid-template-columns:1fr; gap:20px; }
+      .gp-photo { max-width:340px; width:100%; margin:0 auto; aspect-ratio:1/1; }
+      .gp-id { text-align:center; }
+      .gp-facts { margin-left:auto; margin-right:auto; }
+      .gp-cta { width:100%; }
+      .gp-body { padding:20px 14px 100px; }
+      .gp-sec { padding:18px; }
+      .gp-sticky:not([hidden]) { display:block; position:fixed; left:0; right:0; bottom:0; z-index:900; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,255,255,0.96); backdrop-filter:blur(8px); border-top:1px solid #e7e2d6; }
+      .gp-sticky .gp-btn-wa { width:100%; padding:13px; }
+      body.gp-on .wa-float, body.gp-on .whatsapp-float, body.gp-on #backToTop { bottom:84px !important; }
+    }
 </style>
 </head>
 <body>
@@ -1182,6 +1236,8 @@
 
   <!-- TEACHER DETAIL SECTION (Single Teacher View) -->
   <div id="teacher-detail-section" style="display:none;">
+    <div id="gp-profile"></div>
+    <div id="gp-sticky" class="gp-sticky" hidden><button type="button" class="gp-btn-wa" onclick="openWhatsApp()">WhatsApp-এ কথা বলুন</button></div>
     <!-- HERO -->
     <section class="hero-section">
       <div class="hero-inner">
@@ -1463,13 +1519,13 @@
   <footer class="page-footer" style="background:#0a1628;color:#94a3b8;padding:32px 20px;text-align:center;border-top:1px solid rgba(255,255,255,0.08);margin-top:40px;">
     <p style="color:#e2e8f0;font-size:14px;font-weight:600;margin-bottom:12px;">© ২০২৬ <a href="/" style="color:var(--gold-light);text-decoration:none;">Global Islamic Care</a> · বিশ্বস্ত মুসলিম শিক্ষক ও শিক্ষিকা নেটওয়ার্ক</p>
     <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px;margin-bottom:12px;">
-      <a href="/teachers" style="color:#cbd5e1;text-decoration:none;font-weight:600;">🔍 শিক্ষক খুঁজুন</a>
+      <a href="/teachers" style="color:#cbd5e1;text-decoration:none;font-weight:600;">শিক্ষক খুঁজুন</a>
       <span style="color:#475569;">·</span>
-      <a href="/?apply=teacher" style="color:#cbd5e1;text-decoration:none;">🎓 শিক্ষক হিসেবে আবেদন</a>
+      <a href="/?apply=teacher" style="color:#cbd5e1;text-decoration:none;">শিক্ষক হিসেবে আবেদন</a>
       <span style="color:#475569;">·</span>
       <a href="/free-courses" style="color:#cbd5e1;text-decoration:none;">ফ্রি মিনি-কোর্স</a>
       <span style="color:#475569;">·</span>
-      <a href="/library" style="color:#cbd5e1;text-decoration:none;">📚 ডিজিটাল লাইব্রেরি</a>
+      <a href="/library" style="color:#cbd5e1;text-decoration:none;">ডিজিটাল লাইব্রেরি</a>
       <span style="color:#475569;">·</span>
       <a href="/game-zone" style="color:#cbd5e1;text-decoration:none;">গেম জোন</a>
       <span style="color:#475569;">·</span>
@@ -1477,13 +1533,13 @@
       <span style="color:#475569;">·</span>
       <a href="/about" style="color:#cbd5e1;text-decoration:none;">আমাদের সম্পর্কে</a>
       <span style="color:#475569;">·</span>
-      <a href="/policy#privacy" style="color:var(--gold-light);text-decoration:none;font-weight:700;">🛡️ গোপনীয়তা নীতি (Privacy Policy)</a>
+      <a href="/policy#privacy" style="color:var(--gold-light);text-decoration:none;font-weight:700;">গোপনীয়তা নীতি (Privacy Policy)</a>
       <span style="color:#475569;">·</span>
-      <a href="/policy" style="color:#cbd5e1;text-decoration:none;">📋 প্ল্যাটফর্ম নীতিমালা ও শর্তাবলী</a>
+      <a href="/policy" style="color:#cbd5e1;text-decoration:none;">প্ল্যাটফর্ম নীতিমালা ও শর্তাবলী</a>
       <span style="color:#475569;">·</span>
-      <a href="/policy#payment" style="color:#cbd5e1;text-decoration:none;">💳 পেমেন্ট নীতিমালা</a>
+      <a href="/policy#payment" style="color:#cbd5e1;text-decoration:none;">পেমেন্ট নীতিমালা</a>
       <span style="color:#475569;">·</span>
-      <a href="/policy#safety" style="color:#cbd5e1;text-decoration:none;">⚠️ দায়িত্বের সীমাবদ্ধতা</a>
+      <a href="/policy#safety" style="color:#cbd5e1;text-decoration:none;">দায়িত্বের সীমাবদ্ধতা</a>
       <span style="color:#475569;">·</span>
       <a href="/contact" style="color:#cbd5e1;text-decoration:none;">যোগাযোগ ও সহায়তা</a>
     </div>
@@ -2497,6 +2553,81 @@ function renderPage() {
 
   // Reviews
   renderReviews();
+  try { renderProfileV2(t); } catch (e) { console.error(e); document.body.classList.remove('gp-on'); }
+}
+
+// ── নতুন প্রোফাইল (প্রিমিয়াম, প্রতিটি তথ্য একবার) ──
+function renderProfileV2(t) {
+  const root = document.getElementById('gp-profile');
+  if (!root) return;
+  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const bn = (n) => String(n).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+  const quals = parseTeacherArray(t.qualifications).filter(Boolean);
+  const specs = parseTeacherArray(t.specializations).filter(x => typeof x === 'string' && x && !x.startsWith('হোম টিউশন'));
+  const langs = (t.languages && t.languages.length) ? t.languages : ['বাংলা'];
+  const mode = t.teaching_mode || 'online';
+  const modeText = mode === 'both' ? 'অনলাইন ও বাসায়' : (mode === 'offline' ? 'বাসায় গিয়ে' : 'অনলাইনে');
+  const area = (t.offline_areas || '').trim();
+  const exp = parseInt(t.experience_years, 10);
+  const words = String(t.name || '').replace(/[,:.]/g, ' ').trim().split(/\s+/);
+  const initial = esc((words[words.length - 1] || 'G').charAt(0));
+  const pos = esc(t.photo_position || '50% 20%');
+  const photo = (t.photo_url && String(t.photo_url).trim())
+    ? `<img src="${esc(t.photo_url)}" alt="${esc(t.name)}" style="object-position:${pos}" onerror="this.outerHTML='<div class=&quot;gc-mono&quot;><span>${initial}</span></div>'">`
+    : `<div class="gc-mono"><span>${initial}</span></div>`;
+  const seal = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8l2.4 1.8 3-.2 1 2.8 2.5 1.7-.9 2.9.9 2.9-2.5 1.7-1 2.8-3-.2L12 22.2l-2.4-1.8-3 .2-1-2.8-2.5-1.7.9-2.9-.9-2.9 2.5-1.7 1-2.8 3 .2z"/><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const waIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+  const chips = (arr) => arr.map(x => `<span class="gp-chip">${esc(x)}</span>`).join('');
+  const reviews = (typeof reviewsData !== 'undefined' && reviewsData) ? reviewsData : [];
+  const reviewsHtml = reviews.length
+    ? reviews.map(r => `<div class="gp-review"><div class="gp-review-top"><b>${esc(r.reviewer_name || 'একজন অভিভাবক')}</b><span class="gp-stars">${'★'.repeat(Math.max(1, Math.min(5, r.rating || 5)))}</span></div><p>${esc(r.message)}</p></div>`).join('')
+    : `<p class="gp-muted">এখনো কোনো রিভিউ নেই। এই শিক্ষকের কাছে পড়ে থাকলে <a href="javascript:void(0)" onclick="openReviewModal()">আপনার মতামত দিন</a>।</p>`;
+
+  root.innerHTML = `
+    <section class="gp-hero">
+      <div class="gp-wrap">
+        <a class="gp-back" href="/teachers">← সব শিক্ষক</a>
+        <div class="gp-top">
+          <div class="gp-photo">${photo}</div>
+          <div class="gp-id">
+            <div class="gp-verified">${seal}<span>পরিচয় ও সনদ যাচাইকৃত</span></div>
+            <h1 class="gp-name">${esc(t.name)}</h1>
+            <p class="gp-role">${esc(t.designation || 'কুরআন শিক্ষক')}</p>
+            <dl class="gp-facts">
+              <div><dt>অভিজ্ঞতা</dt><dd>${exp > 0 ? bn(exp) + ' বছর' : 'নতুন'}</dd></div>
+              <div><dt>ক্লাস</dt><dd>${modeText}</dd></div>
+              <div><dt>ফি</dt><dd>${esc(t.monthly_fee || 'আলোচনা সাপেক্ষে')}</dd></div>
+            </dl>
+            ${area && mode !== 'online' ? `<p class="gp-area">বাসায় পড়ান: <b>${esc(area)}</b></p>` : ''}
+            <button type="button" class="gp-btn-wa gp-cta" onclick="openWhatsApp()">${waIcon}WhatsApp-এ কথা বলুন</button>
+            <p class="gp-note">কথা বলে ট্রায়াল ক্লাসের সময় ঠিক করে নিন। ফি সরাসরি শিক্ষককে দেবেন।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="gp-body">
+      <section class="gp-sec" id="gp-video" hidden><h2>শিক্ষকের ভিডিও</h2><div id="gp-video-box"></div></section>
+      ${t.bio ? `<section class="gp-sec"><h2>পরিচয়</h2><p class="gp-bio">${esc(t.bio)}</p></section>` : ''}
+      ${quals.length ? `<section class="gp-sec"><h2>যোগ্যতা ও সনদ</h2><div class="gp-chips">${chips(quals)}</div></section>` : ''}
+      ${specs.length ? `<section class="gp-sec"><h2>যা পড়ান</h2><div class="gp-chips">${chips(specs)}</div></section>` : ''}
+      <section class="gp-sec"><h2>ক্লাসের ভাষা</h2><p>${langs.map(esc).join(', ')}</p></section>
+      <section class="gp-sec"><h2>কীভাবে শুরু করবেন</h2>
+        <ol class="gp-steps"><li><b>১</b>WhatsApp-এ শিক্ষকের সাথে কথা বলুন।</li><li><b>২</b>ট্রায়াল ক্লাসের দিন ও সময় ঠিক করুন।</li><li><b>৩</b>পছন্দ হলে নিয়মিত ক্লাস শুরু করুন।</li></ol>
+      </section>
+      <section class="gp-sec"><h2>অভিভাবকদের মতামত</h2>${reviewsHtml}</section>
+    </div>`;
+
+  document.body.classList.add('gp-on');
+  const sticky = document.getElementById('gp-sticky');
+  const cta = root.querySelector('.gp-cta');
+  if (sticky && cta && 'IntersectionObserver' in window) {
+    new IntersectionObserver((en) => { sticky.hidden = en[0].isIntersecting || en[0].boundingClientRect.top > 0; }).observe(cta);
+  } else if (sticky) { sticky.hidden = false; }
+
+  if (t.demo_video_url && String(t.demo_video_url).trim()) {
+    const box = document.getElementById('gp-video-box');
+    try { if (renderSmartPlayer(box, String(t.demo_video_url).trim(), t.name)) document.getElementById('gp-video').hidden = false; } catch (e) {}
+  }
 }
 
 // ── SCHEDULE (Helper if needed) ──
