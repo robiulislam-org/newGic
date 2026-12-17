@@ -682,6 +682,20 @@ let globalLikes = {};
 let globalComments = {};
 
 async function fetchGlobalLikesAndComments() {
+  // নতুন নিরাপদ পদ্ধতি: ডাটাবেস ফাংশন দিয়ে পড়া (নিরাপত্তা আপডেটের পর)
+  try {
+    const r = await fetch(`${gicSupabaseUrl}/rest/v1/rpc/gic_get_course_social`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': gicSupabaseKey, 'Authorization': `Bearer ${gicSupabaseKey}` },
+      body: '{}'
+    });
+    if (r.ok) {
+      const payload = (await r.json()) || {};
+      globalLikes = payload.likes || {};
+      globalComments = payload.comments || {};
+      return;
+    }
+  } catch (e) { /* পুরনো পদ্ধতিতে চেষ্টা করা হবে */ }
   try {
     const response = await fetch(`${gicSupabaseUrl}/rest/v1/students?phone=eq.${globalDbSessionId}`, {
       headers: {
@@ -784,7 +798,19 @@ async function toggleLike(courseId, btn) {
   btn.innerHTML = `${isLiked ? '❤️' : '🤍'} <span class="like-count">${getLikeCount(courseId)}</span>`;
   btn.classList.toggle('liked', isLiked);
 
-  // Sync back to Supabase securely
+  // Sync back to Supabase securely — শুধু এই কোর্সের লাইক ১ বাড়ানো/কমানো হয়
+  try {
+    const r = await fetch(`${gicSupabaseUrl}/rest/v1/rpc/gic_like_course`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': gicSupabaseKey, 'Authorization': `Bearer ${gicSupabaseKey}` },
+      body: JSON.stringify({ p_course_id: String(courseId), p_delta: isLiked ? 1 : -1 })
+    });
+    if (r.ok) {
+      const v = await r.json();
+      if (v && v.likes) globalLikes = v.likes;
+      return;
+    }
+  } catch (e) { /* পুরনো পদ্ধতিতে চেষ্টা করা হবে */ }
   await updateGlobalDataInSupabase();
 }
 

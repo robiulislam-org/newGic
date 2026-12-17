@@ -21,6 +21,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="dashboard-enhance.js" defer></script>
+  <script src="gic-admin-db.js"></script>
   <script src="teacher-logins-admin.js" defer></script>
   <style>
     :root {
@@ -1556,6 +1557,17 @@
       <p style="font-size:12px;color:var(--text-muted);margin:0 0 14px;">শিক্ষকের মোবাইল নম্বর ঠিক আছে কিনা দেখে "পিন তৈরি করুন" চাপুন, তারপর WhatsApp বাটন দিয়ে লগইনের তথ্য পাঠিয়ে দিন। লগইন পেজ: <a href="/teacher-login" target="_blank" style="color:var(--blue-light)">globalislamiccare.com/teacher-login</a></p>
       <div id="tl-logins"></div>
     </div>
+    <div class="card" style="margin-top:18px;">
+      <h3 style="margin:0 0 6px;font-size:16px;">🔒 অ্যাডমিন পাসওয়ার্ড পরিবর্তন</h3>
+      <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">অন্তত ১০ অক্ষরের, অক্ষর আর সংখ্যা মিলিয়ে একটা শক্ত পাসওয়ার্ড দিন। কাউকে জানাবেন না।</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+        <input type="password" id="ap-old" placeholder="বর্তমান পাসওয়ার্ড" autocomplete="current-password" style="padding:10px 12px;border-radius:9px;border:1px solid var(--card-border);background:#0b1424;color:var(--text);">
+        <input type="password" id="ap-new" placeholder="নতুন পাসওয়ার্ড" autocomplete="new-password" style="padding:10px 12px;border-radius:9px;border:1px solid var(--card-border);background:#0b1424;color:var(--text);">
+        <input type="password" id="ap-new2" placeholder="আবার নতুন পাসওয়ার্ড" autocomplete="new-password" style="padding:10px 12px;border-radius:9px;border:1px solid var(--card-border);background:#0b1424;color:var(--text);">
+      </div>
+      <button class="btn btn-gold" style="margin-top:12px;" onclick="TL.changeAdminPwd()">🔒 পাসওয়ার্ড বদলান</button>
+      <div id="ap-msg" style="margin-top:10px;font-size:13px;"></div>
+    </div>
   </div>
   <div class="tab-page" id="tab-reviews">
     <div class="page-hdr">
@@ -1784,7 +1796,8 @@ let liveChannel = null;
 // ══════════════════════════════════════════════════════
 // INIT
 // ══════════════════════════════════════════════════════
-db = supabase.createClient(SUPA_URL, SUPA_KEY);
+db = supabase.createClient(SUPA_URL, SUPA_KEY);
+if (window.gicWrapAdminDb) db = window.gicWrapAdminDb(db);
 
 // ── Session persistence: check both localStorage (remember me) and sessionStorage ──
 const savedPwd = localStorage.getItem("gic_admin_pwd_persist") || sessionStorage.getItem("gic_admin_pwd");

@@ -212,7 +212,31 @@
     } catch (e) { /* সেটআপ না থাকলে চুপচাপ থাকবে */ }
   }
 
-  window.TL = { load, loadEdits, loadLogins, setPin, removeLogin, copyMsg, review, refreshBadge };
+  async function changeAdminPwd() {
+    const out = $('ap-msg');
+    const oldP = $('ap-old').value, newP = $('ap-new').value, newP2 = $('ap-new2').value;
+    const show = (t, ok) => { out.textContent = t; out.style.color = ok ? 'var(--green)' : 'var(--red)'; };
+    if (newP !== newP2) return show('নতুন পাসওয়ার্ড দুইবার একই লিখুন।');
+    const c = client();
+    if (!c) return show('আগে ড্যাশবোর্ডে লগইন করুন।');
+    try {
+      const { data, error } = await c.rpc('change_admin_password', { old_pass_code: oldP, new_pass_code: newP });
+      if (error) {
+        if (error.code === 'PGRST202' || /Could not find the function/i.test(error.message || '')) return show('আগে gic_security_lockdown.sql ফাইলটি Supabase-এ Run করুন।');
+        return show(error.message);
+      }
+      if (!data || !data.success) return show((data && data.message) || 'পরিবর্তন হয়নি।');
+      try { authPwd = newP; } catch (e) {}
+      try {
+        sessionStorage.setItem('gic_admin_pwd', newP);
+        if (localStorage.getItem('gic_admin_pwd_persist')) localStorage.setItem('gic_admin_pwd_persist', newP);
+      } catch (e) {}
+      $('ap-old').value = $('ap-new').value = $('ap-new2').value = '';
+      show('✅ ' + data.message + ' এখন থেকে নতুন পাসওয়ার্ড দিয়ে ড্যাশবোর্ডে ঢুকবেন।', true);
+    } catch (e) { show(e.message); }
+  }
+
+  window.TL = { load, loadEdits, loadLogins, setPin, removeLogin, copyMsg, review, refreshBadge, changeAdminPwd };
 
   // অ্যাডমিন লগইনের পর অপেক্ষমাণ এডিটের সংখ্যা সাইডবারে দেখাই
   let tries = 0;

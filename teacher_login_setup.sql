@@ -79,11 +79,15 @@ END; $$;
 
 CREATE OR REPLACE FUNCTION public.gic_admin_ok(p_pass text)
 RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
-DECLARE stored text;
+DECLARE ok boolean;
 BEGIN
-  SELECT s.pass_code INTO stored FROM public.admin_settings s WHERE s.id = 1;
-  IF stored IS NULL THEN stored := 'admin123'; END IF;
-  RETURN p_pass IS NOT NULL AND p_pass = stored;
+  IF p_pass IS NULL OR p_pass = '' THEN RETURN false; END IF;
+  -- ড্যাশবোর্ড যেভাবে পাসওয়ার্ড যাচাই করে, ঠিক সেভাবেই
+  IF to_regprocedure('public.get_admin_auth(text)') IS NOT NULL THEN
+    EXECUTE 'SELECT public.get_admin_auth($1)' INTO ok USING p_pass;
+    RETURN coalesce(ok, false);
+  END IF;
+  RETURN p_pass = (SELECT s.pass_code FROM public.admin_settings s WHERE s.id = 1);
 END; $$;
 
 CREATE OR REPLACE FUNCTION public.gic_session_teacher(p_token text)

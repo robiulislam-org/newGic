@@ -2129,7 +2129,10 @@ function editTeacherCard(idOrSlug) {
 async function deleteTeacherCard(idOrSlug) {
   if (!confirm('আপনি কি নিশ্চিত যে এই শিক্ষক প্রোফাইলটি মুছে ফেলতে চান?')) return;
   try {
-    const { error } = await db.from('teachers').delete().eq('slug', idOrSlug);
+    let adminPwd = null; try { adminPwd = sessionStorage.getItem('gic_admin_pwd') || localStorage.getItem('gic_admin_pwd_persist'); } catch (e) {}
+    const { error } = adminPwd
+      ? await db.rpc('gic_admin_db', { pass_code: adminPwd, p_table: 'teachers', p_op: 'delete', p_filters: [{ col: 'slug', op: 'eq', val: idOrSlug }] })
+      : await db.from('teachers').delete().eq('slug', idOrSlug);
     if (error) {
       alert('মুছে ফেলতে সমস্যা হয়েছে: ' + error.message);
     } else {
