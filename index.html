@@ -3147,6 +3147,19 @@ footer::before { content:'';position:absolute;top:0;left:50%;transform:translate
 /* ── PRINT ── */
 @media print { nav,.wa-float,#backToTop,.ticker,.modal-backdrop{display:none!important;} .page{display:block!important;opacity:1!important;} }
 
+
+/* ── হোম: ৩টি কারণ ও ৩টি ধাপ ── */
+.gic-why3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1000px;margin:0 auto;}
+.gic-why3-item{padding:22px 20px;border:1px solid #e7e2d6;border-radius:16px;background:#fff;}
+.gic-why3-mark{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(200,151,42,0.14);color:#a87a18;margin-bottom:12px;}
+.gic-why3-item h3{font-size:17px;font-weight:800;color:#0f2744;margin:0 0 6px;}
+.gic-why3-item p{font-size:14px;color:#475569;line-height:1.65;margin:0;}
+.gic-steps3{list-style:none;padding:0;margin:0 auto;max-width:1000px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.gic-steps3 li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:16px;padding:18px;border:1px solid #e7e2d6;}
+.gic-steps3 b{flex:0 0 36px;height:36px;border-radius:50%;background:#0f2744;color:#f5de8a;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.gic-steps3 h3{font-size:16px;font-weight:800;color:#0f2744;margin:0 0 4px;}
+.gic-steps3 p{font-size:14px;color:#475569;margin:0;line-height:1.6;}
+@media(max-width:760px){.gic-why3,.gic-steps3{grid-template-columns:1fr;gap:12px;}.gic-why3-item{padding:18px;}}
 </style>
 </head>
 <body>
@@ -3170,268 +3183,146 @@ footer::before { content:'';position:absolute;top:0;left:50%;transform:translate
 </nav>
 
 <!-- ─────────── HOME PAGE ─────────── -->
-<div class="page active" id="page-home">
-
-  <!-- ── HERO BANNER ── -->
-  <!-- ── HERO BANNER ── -->
-  <section class="hero" style="min-height:100vh;padding:100px 24px 72px;background:linear-gradient(160deg,#040e1f 0%,#0a1628 45%,#0d2444 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
-
-    <!-- Islamic Geometric Background SVG -->
-    <svg style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0.13;pointer-events:none;" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g stroke="#c8972a" stroke-width="0.8" fill="none">
-        <polygon points="400,50 750,225 750,575 400,750 50,575 50,225" opacity="0.6"/>
-        <polygon points="400,120 680,270 680,530 400,680 120,530 120,270" opacity="0.4"/>
-        <circle cx="400" cy="400" r="260" opacity="0.3"/>
-        <circle cx="400" cy="400" r="180" opacity="0.2"/>
-        <line x1="400" y1="50" x2="400" y2="750" opacity="0.2"/>
-        <line x1="50" y1="225" x2="750" y2="575" opacity="0.2"/>
-        <line x1="750" y1="225" x2="50" y2="575" opacity="0.2"/>
-      </g>
-    </svg>
-
-    <!-- Radial glow decorations -->
-    <div style="position:absolute;top:-100px;right:-80px;width:600px;height:600px;background:radial-gradient(circle,rgba(200,151,42,0.1) 0%,transparent 65%);border-radius:50%;pointer-events:none;"></div>
-    <div style="position:absolute;bottom:-80px;left:-60px;width:500px;height:500px;background:radial-gradient(circle,rgba(26,95,158,0.12) 0%,transparent 65%);border-radius:50%;pointer-events:none;"></div>
-
-    <div class="container" style="max-width:900px;text-align:center;position:relative;z-index:2;">
-
-      <!-- Bismillah -->
-      <div class="hero-bismillah-bar reveal">
-        <div class="hero-bismillah-line"></div>
-        <div style="font-family:var(--font-arabic);font-size:clamp(20px,3vw,30px);color:var(--gold-light,#e5b95c);direction:rtl;letter-spacing:0.03em;text-shadow:0 0 30px rgba(200,151,42,0.4);">
-          بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
-        </div>
-        <div class="hero-bismillah-line right"></div>
-      </div>
-
-      <!-- Top Trust Label -->
-      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(200,151,42,0.14);border:1px solid rgba(200,151,42,0.38);border-radius:50px;padding:7px 20px;margin-bottom:20px;animation:fadeInDown 0.7s ease both 0.2s;" class="reveal">
-        <span style="font-size:16px;">🕌</span>
-        <span style="color:var(--gold-light,#e5b95c);font-size:12.5px;font-weight:700;letter-spacing:0.02em;">১০০% ভেরিফায়েড ইসলামিক শিক্ষক নেটওয়ার্ক — কুরআন · হাদিস · তাফসীর · মাসলা-মাসায়েল</span>
-      </div>
-
-      <!-- Main Headline -->
-      <h1 style="font-size:clamp(24px,4.5vw,46px);font-weight:900;color:#fff;line-height:1.2;margin-bottom:16px;letter-spacing:-0.3px;" class="reveal">
-        কুরআন ও ইসলামিক শিক্ষায় <span style="background:linear-gradient(135deg,#e5b95c,#f5de8a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">অভিজ্ঞ ইসলামিক শিক্ষক</span> নির্বাচন করুন
-      </h1>
-
-      <p style="max-width:700px;margin:0 auto 24px;font-size:clamp(14px,2vw,16px);color:rgba(255,255,255,0.88);line-height:1.75;" class="reveal">
-        সহীহ কোরআন তেলাওয়াত, হিফজ, হাদিস, তাফসীর ও দৈনন্দিন জীবনের জরুরি মাসলা-মাসায়েল শিক্ষাদানে <strong style="color:var(--gold-light,#e5b95c);">শতভাগ যাচাইকৃত ও অভিজ্ঞ আলেম, মুফতি ও হাফেজ শিক্ষকবৃন্দ।</strong>
-      </p>
-
-      <!-- Hero CTA Buttons -->
-      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:28px;" class="reveal">
-        <a href="/teachers" class="btn btn-gold btn-lg btn-primary-glow" style="font-size:15px;padding:15px 32px;">
-          🔍 শিক্ষক খুঁজুন
-        </a>
-        <a href="https://wa.me/8801733017521" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-lg" style="font-size:15px;padding:15px 32px;">
-          💬 ফ্রি পরামর্শ নিন
-        </a>
-      </div>
-
-      <!-- Trust Badges Row -->
-      <div class="trust-badge-row reveal">
-        <span class="trust-badge trust-badge-green"><span style="color:#4ade80;font-size:13px;">✓</span> NID ও সনদপত্র যাচাইকৃত</span>
-        <span class="trust-badge trust-badge-green"><span style="color:#4ade80;font-size:13px;">✓</span> তাজউইদ ও শিক্ষাগত যোগ্যতা যাচাই</span>
-        <span class="trust-badge trust-badge-green"><span style="color:#4ade80;font-size:13px;">✓</span> দ্বীনি শিষ্টাচার ও নৈতিক চরিত্র</span>
-        <span class="trust-badge trust-badge-gold"><span style="font-size:14px;">🎁</span> ফ্রি ট্রায়াল ক্লাস</span>
-        <span class="trust-badge"><span style="color:#a78bfa;font-size:13px;">🌍</span> বিশ্বব্যাপী সেবা</span>
-      </div>
-
-      <!-- Islamic ornament bottom -->
-      <div class="islamic-divider" style="margin-top:28px;">
-        <div class="islamic-divider-line"></div>
-        <span class="islamic-divider-star">✦ الحمد لله ✦</span>
-        <div class="islamic-divider-line"></div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── TEACHER PROFILES ── -->
-  
-  <!-- ── ISLAMIC TICKER ── -->
-  <div class="ticker" role="marquee" aria-label="Islamic Services">
-    <div class="ticker-track" id="tickerTrack">
-      <span class="ticker-item"><span class="ticker-dot"></span> সহীহ কোরআন তেলাওয়াত শিক্ষা</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> হিফজুল কোরআন — ৩০ পারা মুখস্থ</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> তাজউইদ ও মাখরাজ শিক্ষা</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> নূরানী কায়দা থেকে কোরআন পাঠ</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> কোরআন তাফসীর ও অর্থ বোঝা</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> হাদিস শিক্ষা — সহীহ বুখারী ও মুসলিম</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> মাসলা-মাসায়েল ও ইসলামিক ফিকহ</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> আরবি ভাষা — নহব ও সরফ</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> মহিলা আলেমা ও হাফেজা শিক্ষিকা উপলব্ধ</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> বিশ্বের যেকোনো দেশ থেকে অনলাইনে শিখুন</span>
-      <!-- Duplicate for seamless loop -->
-      <span class="ticker-item"><span class="ticker-dot"></span> সহীহ কোরআন তেলাওয়াত শিক্ষা</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> হিফজুল কোরআন — ৩০ পারা মুখস্থ</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> তাজউইদ ও মাখরাজ শিক্ষা</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> নূরানী কায়দা থেকে কোরআন পাঠ</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> কোরআন তাফসীর ও অর্থ বোঝা</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> হাদিস শিক্ষা — সহীহ বুখারী ও মুসলিম</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> মাসলা-মাসায়েল ও ইসলামিক ফিকহ</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> আরবি ভাষা — নহব ও সরফ</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> মহিলা আলেমা ও হাফেজা শিক্ষিকা উপলব্ধ</span>
-      <span class="ticker-item"><span class="ticker-dot"></span> বিশ্বের যেকোনো দেশ থেকে অনলাইনে শিখুন</span>
-    </div>
-  </div>
-
-  
-
-  <!-- ── TESTIMONIALS: বানানো রিভিউ সরানো হয়েছে (ডিসেম্বর ২০২৬)। আসল রিভিউ /reviews পেজে দেখা যায়। ── -->
-
-  <!-- ── WHY GIC SECTION ── -->
-  <section class="section" style="background:#fff;padding:72px 24px;">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-label"><span>🛡️</span> কেন GIC বেছে নেবেন?</div>
-        <h2 class="section-title">আমাদের <span>বিশ্বাসযোগ্যতার</span> কারণ</h2>
-        <p class="section-sub">শুধু একটি প্ল্যাটফর্ম নয় — একটি বিশ্বস্ত ইসলামিক শিক্ষা পরিবার</p>
-      </div>
-      <div class="why-grid">
-        <div class="why-card reveal"><div class="why-icon">✅</div><div class="why-title">১০০% যাচাইকৃত শিক্ষক</div><p class="why-desc">প্রতিটি শিক্ষক NID অথবা পাসপোর্ট, ইসলামিক সনদপত্র ও শিক্ষাগত যোগ্যতা যাচাই করে অনুমোদন করা হয়।</p></div>
-        <div class="why-card reveal"><div class="why-icon">🕌</div><div class="why-title">দ্বীনি শিষ্টাচার নিশ্চিত</div><p class="why-desc">সকল শিক্ষক অনুশীলনকারী মুসলিম এবং ইসলামিক আদব-কায়দা মেনে পাঠদান করেন। মহিলা শিক্ষিকারা পর্দাসহ শেখান।</p></div>
-        <div class="why-card reveal"><div class="why-icon">💰</div><div class="why-title">শিক্ষার্থীর জন্য কোনো চার্জ নেই</div><p class="why-desc">শিক্ষার্থী বা অভিভাবকের কাছ থেকে GIC কোনো কমিশন বা মধ্যস্থতা ফি নেয় না। শিক্ষার্থী সরাসরি শিক্ষকের সাথে পেমেন্ট করেন — সম্পূর্ণ স্বচ্ছ।</p></div>
-        <div class="why-card reveal"><div class="why-icon">🌍</div><div class="why-title">বিশ্বব্যাপী সেবা</div><p class="why-desc">UK, USA, Canada, Saudi Arabia, Malaysia, UAE, Australia সহ বিশ্বের যেকোনো দেশ থেকে শিক্ষা নেওয়া যায়।</p></div>
-        <div class="why-card why-card-green reveal"><div class="why-icon">🎁</div><div class="why-title">ফ্রি ট্রায়াল ক্লাস</div><p class="why-desc">শিক্ষক পছন্দ না হলে নতুন শিক্ষক বেছে নিন। অধিকাংশ শিক্ষক বিনামূল্যে প্রথম ট্রায়াল ক্লাস দেন।</p></div>
-        <div class="why-card reveal"><div class="why-icon">👨‍👩‍👧</div><div class="why-title">শিশু থেকে বয়স্ক সবার জন্য</div><p class="why-desc">শিশুদের নূরানী কায়দা থেকে বয়স্কদের মাসলা-মাসায়েল — সকল বয়সের জন্য আলাদা বিশেষজ্ঞ শিক্ষক।</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── HOW IT WORKS ── -->
-  <section class="section" id="how-it-works" style="background:linear-gradient(180deg,#f8f9ff 0%,#f0ede6 100%);padding:72px 24px;">
-    <div class="container">
-      <div class="islamic-section-head reveal" style="margin-bottom:52px;">
-        <div class="arabic-subtitle">بِسْمِ اللَّهِ</div>
-        <div class="section-label"><span>🗺️</span> কীভাবে শুরু করবেন?</div>
-        <h2 class="section-title">মাত্র <span class="gold">৪টি ধাপে</span> ইসলামিক শিক্ষা শুরু করুন</h2>
-        <p class="section-sub">সহজ ও নিরাপদ প্রক্রিয়ায় আপনার পরিবারের জন্য সেরা শিক্ষক খুঁজে নিন</p>
-        <div class="islamic-divider"><div class="islamic-divider-line"></div><span class="islamic-divider-star">✦</span><div class="islamic-divider-line"></div></div>
-      </div>
-      <div class="process-grid">
-        <div class="process-step reveal"><div class="process-num">০১</div><div class="process-icon">🔍</div><h3 class="process-title">শিক্ষক খুঁজুন</h3><p class="process-desc">বিষয়, অভিজ্ঞতা, ফি ও সময়সূচি ফিল্টার করে আপনার পছন্দের হাফেজ, আলেম বা বিষয়ভিত্তিক শিক্ষক খুঁজুন।</p></div>
-        <div class="process-connector reveal">→</div>
-        <div class="process-step reveal"><div class="process-num">০২</div><div class="process-icon">📋</div><h3 class="process-title">প্রোফাইল দেখুন</h3><p class="process-desc">শিক্ষকের সনদপত্র, ছাত্র রিভিউ, বিষয় ও ফি দেখুন। পরিচিত হোন — তারপর সিদ্ধান্ত নিন।</p></div>
-        <div class="process-connector reveal">→</div>
-        <div class="process-step reveal"><div class="process-num">০৩</div><div class="process-icon">🎁</div><h3 class="process-title">ফ্রি ট্রায়াল নিন</h3><p class="process-desc">অধিকাংশ শিক্ষক প্রথম ক্লাস বিনামূল্যে দেন। পরিবারসহ ট্রায়াল করুন — পছন্দ না হলে অন্য শিক্ষক বেছে নিন।</p></div>
-        <div class="process-connector reveal">→</div>
-        <div class="process-step reveal"><div class="process-num">০৪</div><div class="process-icon">📚</div><h3 class="process-title">শিক্ষা শুরু করুন</h3><p class="process-desc">নিয়মিত অনলাইন ক্লাস শুরু করুন। অগ্রগতি অনুযায়ী সিলেবাস সাজান। আলহামদুলিল্লাহ — ইলম অর্জন করুন!</p></div>
-      </div>
-      <div style="text-align:center;margin-top:44px;" class="reveal">
-        <div style="display:inline-block;background:rgba(200,151,42,0.1);border:1px solid rgba(200,151,42,0.3);border-radius:16px;padding:14px 28px;">
-          <span style="font-family:var(--font-arabic);font-size:17px;color:var(--gold);direction:rtl;display:block;margin-bottom:4px;">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</span>
-          <span style="font-size:12.5px;color:var(--text-muted,#64748b);">«প্রত্যেক মুসলমানের উপর জ্ঞান অর্জন করা ফরয।» — ইবনে মাজাহ</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── FAQ SECTION ── -->
-  <section class="section" id="faq-home" style="background:#fff;padding:72px 24px;">
-    <div class="container" style="max-width:860px;">
-      <div class="islamic-section-head reveal" style="margin-bottom:48px;">
-        <div class="arabic-subtitle">سُؤَالٌ وَجَوَابٌ</div>
-        <div class="section-label"><span>❓</span> সাধারণ প্রশ্নোত্তর</div>
-        <h2 class="section-title">আপনার <span class="gold">মনের প্রশ্নের</span> উত্তর</h2>
-        <p class="section-sub">GIC সম্পর্কে সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নগুলোর সৎ উত্তর</p>
-        <div class="islamic-divider"><div class="islamic-divider-line"></div><span class="islamic-divider-star">✦</span><div class="islamic-divider-line"></div></div>
-      </div>
-      <div class="faq-list reveal">
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false"><span>ক্লাস কি সম্পূর্ণ অনলাইনে হয়?</span><span class="faq-arrow">▼</span></button>
-          <div class="faq-a"><p>হ্যাঁ, সকল ক্লাস সম্পূর্ণ অনলাইনে হয়। Zoom, Google Meet বা WhatsApp Video — শিক্ষক ও শিক্ষার্থী যেকোনো প্ল্যাটফর্ম বেছে নিতে পারেন। ঘরে বসেই সহীহ ইলম অর্জন করুন।</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false"><span>ফ্রি ট্রায়াল ক্লাস কীভাবে পাব?</span><span class="faq-arrow">▼</span></button>
-          <div class="faq-a"><p>শিক্ষকের প্রোফাইলে "ফ্রি ট্রায়াল" ট্যাগ দেখুন। আগ্রহী শিক্ষার্থীরা সরাসরি শিক্ষকের সাথে WhatsApp বা ফোনে যোগাযোগ করে ট্রায়াল ক্লাস নির্ধারণ করতে পারবেন। কোনো আগাম পেমেন্ট প্রয়োজন নেই।</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false"><span>শিক্ষকরা কি সত্যিই যাচাইকৃত?</span><span class="faq-arrow">▼</span></button>
-          <div class="faq-a"><p>হ্যাঁ, GIC-এ নিবন্ধিত প্রতিটি শিক্ষক NID অথবা পাসপোর্ট, ইসলামিক শিক্ষাগত সনদ (দাওরায়ে হাদিস, হিফজ সনদ, আলিম সনদ ইত্যাদি) ও তাজউইদ পরীক্ষার মাধ্যমে যাচাই করা হয়। আমাদের টিম প্রতিটি আবেদন ম্যানুয়ালি রিভিউ করে।</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false"><span>প্রবাসে থেকে কি সেবা নেওয়া যাবে?</span><span class="faq-arrow">▼</span></button>
-          <div class="faq-a"><p>অবশ্যই। UK, USA, Canada, Australia, Saudi Arabia, UAE, Malaysia সহ বিশ্বের যেকোনো দেশ থেকে আমাদের সেবা নেওয়া যাবে। শিক্ষকরা বিভিন্ন টাইমজোনে ক্লাস নেন।</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false"><span>GIC কি কোনো কমিশন বা ফি নেয়?</span><span class="faq-arrow">▼</span></button>
-          <div class="faq-a"><p><strong>শিক্ষার্থী ও অভিভাবকের জন্য:</strong> GIC কোনো কমিশন বা মধ্যস্থতা ফি নেয় না। শিক্ষার্থী সম্পূর্ণ ফি সরাসরি শিক্ষককে দেন — কোনো লুকানো চার্জ নেই।</p><p style="margin-top:8px;"><strong>শিক্ষকের জন্য:</strong> নতুন (জুনিয়র) শিক্ষকদের জন্য কোনো মাসিক ফি নেই। Global Islamic Care-এর মাধ্যমে ৩ জন শিক্ষার্থী পাওয়ার পর শিক্ষক "সিনিয়র শিক্ষক" হিসেবে গণ্য হবেন এবং তখন থেকে মাসিক মাত্র ১০০ টাকা প্ল্যাটফর্ম রক্ষণাবেক্ষণ ফি দেবেন।</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false"><span>মহিলা শিক্ষিকা কি পাওয়া যাবে?</span><span class="faq-arrow">▼</span></button>
-          <div class="faq-a"><p>হ্যাঁ। আমাদের প্ল্যাটফর্মে আলেমা, হাফেজা ও মহিলা বিষয়ভিত্তিক শিক্ষিকা আছেন যারা পর্দাসহ ইসলামিক পরিবেশে পাঠদান করেন। ফিল্টারে "মহিলা শিক্ষিকা" নির্বাচন করুন।</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-<section class="section" style="padding: 24px 20px 60px; background: var(--cream);" id="home-teachers-section">
-    <div class="container">
-
-      <!-- TEACHER SECTION HEADER -->
-      <div class="teacher-section-header reveal">
-        <div class="section-label">👨‍🏫 আমাদের শিক্ষকমণ্ডলী</div>
-        <h2>যাচাইকৃত <span style="color:var(--blue);">ইসলামিক শিক্ষক</span> খুঁজুন</h2>
-        <p>NID ও সনদপত্র যাচাইকৃত — হাফেজ, মাওলানা, মুফতি, আলেমা ও সাধারণ বিষয়ের অভিজ্ঞ শিক্ষক</p>
-      </div>
-
-
-      <!-- COMPACT SEARCH + FILTER BAR -->
-      <div style="display:flex;gap:10px;align-items:center;margin-bottom:18px;" class="reveal">
-        <div style="flex:1;position:relative;display:flex;align-items:center;">
-          <span style="position:absolute;left:13px;font-size:15px;color:#94a3b8;pointer-events:none;">🔍</span>
-          <input type="text" id="pub-teacher-search"
-            placeholder="নাম, বিষয় বা এলাকা লিখুন..."
-            oninput="handlePublicTeacherSearch()"
-            style="width:100%;padding:11px 36px 11px 40px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:13px;font-family:inherit;outline:none;background:#fff;color:#0f2744;box-sizing:border-box;transition:border-color 0.2s;"
-            onfocus="this.style.borderColor='#1a5f9e';this.style.boxShadow='0 0 0 3px rgba(26,95,158,0.1)'"
-            onblur="this.style.borderColor='#cbd5e1';this.style.boxShadow='none'">
-          <button type="button" id="pub-search-clear" style="display:none;position:absolute;right:11px;background:#e2e8f0;border:none;color:#64748b;width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:11px;align-items:center;justify-content:center;" onclick="clearPublicTeacherSearch()">✕</button>
-        </div>
-        <button type="button" onclick="openParentFilterModal()" id="pub-filter-toggle-btn"
-          style="display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#0f2744,#1e3d6e);color:#fff;border:none;border-radius:12px;padding:11px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;box-shadow:0 3px 10px rgba(15,39,68,0.18);transition:all 0.2s;flex-shrink:0;"
-          onmouseover="this.style.background='linear-gradient(135deg,#16365c,#264d88)'"
-          onmouseout="this.style.background='linear-gradient(135deg,#0f2744,#1e3d6e)'">
-          <span style="font-size:15px;">⚙️</span>
-          <span>ফিল্টার</span>
-          <span id="pub-filter-badge" class="pub-filter-count-badge" style="display:none;">0</span>
-        </button>
-        <button type="button" onclick="resetAllPublicFilters()" id="pub-filter-reset-btn" style="display:none;background:#f1f5f9;border:1px solid #cbd5e1;color:#475569;border-radius:12px;padding:11px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0;">
-          🔄
-        </button>
-      </div>
-
-      <!-- Active filter tags (shown when filters are active) -->
-      <div class="pub-active-summary-bar" id="pub-active-summary-bar" style="display:none;margin-bottom:14px;">
-        <div id="pub-active-filter-tags" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"></div>
-      </div>
-
-      <!-- TEACHERS GRID & LOADER -->
-      <div id="public-teachers-section">
-        <div id="public-teachers-loading" style="text-align:center;padding:32px;color:var(--text-muted);">
-          <div style="font-size:30px;margin-bottom:8px;">⏳</div>
-          <div style="font-size:14px;">শিক্ষকমণ্ডলীর তথ্য লোড হচ্ছে...</div>
-        </div>
-        <div id="public-teachers-grid" class="pub-teachers-grid-wrapper"></div>
-      </div>
-
-      <!-- RECRUITMENT CTA / FOOTER BANNER FOR TEACHERS -->
-      <div style="margin-top:36px;background:linear-gradient(135deg, #0f2744 0%, #1e3d6e 100%);border-radius:20px;padding:26px 24px;text-align:center;color:#fff;border:1px solid rgba(200,151,42,0.3);box-shadow:0 10px 30px rgba(15,39,68,0.12);" class="reveal">
-        <div style="font-size:32px;margin-bottom:8px;">🕌</div>
-        <h3 style="font-size:19px;font-weight:800;color:#fff;margin-bottom:8px;">আপনি কি কোরআন বা সাধারণ বিষয়ে অভিজ্ঞ একজন মুসলিম শিক্ষক?</h3>
-        <p style="color:rgba(255,255,255,0.85);font-size:13.5px;max-width:620px;margin:0 auto 16px;line-height:1.6;">
-          হাফেজ, আলেম ও মহিলা শিক্ষিকাদের পাশাপাশি বাংলা, ইংরেজি, গণিত ও বিজ্ঞানের নিষ্ঠাবান মুসলিম শিক্ষকদের জন্য আমাদের প্ল্যাটফর্মে সম্মানজনক টিউশনির সুযোগ রয়েছে।
-        </p>
-        <button type="button" onclick="openTeacherApplyModal()" class="btn btn-gold" style="padding:11px 26px;font-size:14px;font-weight:800;border-radius:12px;cursor:pointer;border:none;box-shadow:0 4px 16px rgba(200,151,42,0.4);">
-          ✍️ শিক্ষক হিসেবে বিনামূল্যে আবেদন করুন →
-        </button>
-      </div>
-
-    </div>
-  </section>
-
+<div class="page active" id="page-home">
+
+  <!-- ── HERO ── -->
+  <section class="hero" style="min-height:auto;padding:112px 24px 56px;background:linear-gradient(160deg,#040e1f 0%,#0a1628 45%,#0d2444 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+    <svg style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0.13;pointer-events:none;" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g stroke="#c8972a" stroke-width="0.8" fill="none">
+        <polygon points="400,50 750,225 750,575 400,750 50,575 50,225" opacity="0.6"/>
+        <polygon points="400,120 680,270 680,530 400,680 120,530 120,270" opacity="0.4"/>
+        <circle cx="400" cy="400" r="260" opacity="0.3"/>
+        <circle cx="400" cy="400" r="180" opacity="0.2"/>
+      </g>
+    </svg>
+    <div class="container" style="max-width:760px;text-align:center;position:relative;z-index:2;">
+      <div style="font-family:var(--font-arabic);font-size:clamp(20px,3vw,28px);color:var(--gold-light,#e5b95c);direction:rtl;margin-bottom:18px;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <h1 style="font-size:clamp(26px,4.6vw,46px);font-weight:900;color:#fff;line-height:1.25;margin-bottom:14px;">
+        আপনার পরিবারের জন্য <span style="background:linear-gradient(135deg,#e5b95c,#f5de8a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">যাচাইকৃত ইসলামিক শিক্ষক</span>
+      </h1>
+      <p style="max-width:560px;margin:0 auto 26px;font-size:clamp(14px,2vw,17px);color:rgba(255,255,255,0.85);line-height:1.7;">
+        কুরআন, হিফজ, হাদিস ও মাসলা-মাসায়েল — অনলাইনে বা বাসায় এসে। শিক্ষার্থীর জন্য GIC-এর কোনো চার্জ নেই।
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+        <a href="#home-teachers-section" onclick="document.getElementById('home-teachers-section').scrollIntoView({behavior:'smooth'});return false;" class="btn btn-gold btn-lg" style="font-size:15px;padding:14px 30px;">শিক্ষক দেখুন</a>
+        <a href="https://wa.me/8801733017521" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-lg" style="font-size:15px;padding:14px 30px;">WhatsApp-এ পরামর্শ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TEACHERS (প্রথমেই আসল শিক্ষক) ── -->
+  <section class="section" style="padding:48px 20px 56px;background:var(--cream);" id="home-teachers-section">
+    <div class="container">
+      <div class="teacher-section-header">
+        <h2>আমাদের <span style="color:var(--blue);">শিক্ষকমণ্ডলী</span></h2>
+        <p>প্রত্যেকের পরিচয়পত্র ও সনদ যাচাই করে যুক্ত করা হয়েছে</p>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:18px;">
+        <div style="flex:1;position:relative;display:flex;align-items:center;">
+          <svg style="position:absolute;left:13px;pointer-events:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input type="text" id="pub-teacher-search"
+            placeholder="নাম, বিষয় বা এলাকা লিখুন..."
+            oninput="handlePublicTeacherSearch()"
+            style="width:100%;padding:11px 36px 11px 40px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:13px;font-family:inherit;outline:none;background:#fff;color:#0f2744;box-sizing:border-box;transition:border-color 0.2s;"
+            onfocus="this.style.borderColor='#1a5f9e';this.style.boxShadow='0 0 0 3px rgba(26,95,158,0.1)'"
+            onblur="this.style.borderColor='#cbd5e1';this.style.boxShadow='none'">
+          <button type="button" id="pub-search-clear" style="display:none;position:absolute;right:11px;background:#e2e8f0;border:none;color:#64748b;width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:11px;align-items:center;justify-content:center;" onclick="clearPublicTeacherSearch()">✕</button>
+        </div>
+        <button type="button" onclick="openParentFilterModal()" id="pub-filter-toggle-btn"
+          style="display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#0f2744,#1e3d6e);color:#fff;border:none;border-radius:12px;padding:11px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0;">
+          <span>ফিল্টার</span>
+          <span id="pub-filter-badge" class="pub-filter-count-badge" style="display:none;">0</span>
+        </button>
+        <button type="button" onclick="resetAllPublicFilters()" id="pub-filter-reset-btn" style="display:none;background:#f1f5f9;border:1px solid #cbd5e1;color:#475569;border-radius:12px;padding:11px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0;">মুছুন</button>
+      </div>
+
+      <div class="pub-active-summary-bar" id="pub-active-summary-bar" style="display:none;margin-bottom:14px;">
+        <div id="pub-active-filter-tags" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"></div>
+      </div>
+
+      <div id="public-teachers-section">
+        <div id="public-teachers-loading" style="text-align:center;padding:32px;color:var(--text-muted);font-size:14px;">শিক্ষকদের তথ্য লোড হচ্ছে...</div>
+        <div id="public-teachers-grid" class="pub-teachers-grid-wrapper"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── কেন GIC (৩টি কথা) ── -->
+  <section class="section" style="background:#fff;padding:56px 20px;">
+    <div class="container">
+      <div class="gic-why3">
+        <div class="gic-why3-item">
+          <div class="gic-why3-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+          <h3>যাচাইকৃত শিক্ষক</h3>
+          <p>NID/পাসপোর্ট ও সনদ দেখে প্রতিটি আবেদন আমরা নিজেরা যাচাই করি।</p>
+        </div>
+        <div class="gic-why3-item">
+          <div class="gic-why3-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+          <h3>শিক্ষার্থীর কোনো চার্জ নেই</h3>
+          <p>ফি সরাসরি শিক্ষককে দেবেন। মাঝখানে কোনো কমিশন বা লুকানো খরচ নেই।</p>
+        </div>
+        <div class="gic-why3-item">
+          <div class="gic-why3-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+          <h3>আগে ট্রায়াল, পরে সিদ্ধান্ত</h3>
+          <p>অনেক শিক্ষক প্রথম ক্লাস ফ্রি দেন। পছন্দ না হলে অন্য শিক্ষক বেছে নিন।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── কীভাবে শুরু করবেন (৩ ধাপ) ── -->
+  <section class="section" id="how-it-works" style="background:#f6f3ec;padding:56px 20px;">
+    <div class="container">
+      <h2 class="section-title" style="text-align:center;margin-bottom:28px;">কীভাবে <span class="gold">শুরু করবেন</span></h2>
+      <ol class="gic-steps3">
+        <li><b>১</b><div><h3>শিক্ষক বেছে নিন</h3><p>বিষয়, এলাকা বা নাম দিয়ে খুঁজুন।</p></div></li>
+        <li><b>২</b><div><h3>কথা বলুন</h3><p>WhatsApp-এ কথা বলে ট্রায়াল ক্লাস ঠিক করুন।</p></div></li>
+        <li><b>৩</b><div><h3>শেখা শুরু করুন</h3><p>নিয়মিত ক্লাস — অনলাইনে বা বাসায়।</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── প্রশ্নোত্তর ── -->
+  <section class="section" id="faq-home" style="background:#fff;padding:56px 20px;">
+    <div class="container" style="max-width:760px;">
+      <h2 class="section-title" style="text-align:center;margin-bottom:24px;">সাধারণ <span class="gold">প্রশ্নোত্তর</span></h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false"><span>ক্লাস কোথায় হয় — অনলাইনে না বাসায়?</span><span class="faq-arrow">▼</span></button>
+          <div class="faq-a"><p>দুটোই। অনলাইনে Zoom, Google Meet বা WhatsApp Video-তে, আর কিছু এলাকায় শিক্ষক বাসায় গিয়ে পড়ান। প্রত্যেক শিক্ষকের প্রোফাইলে লেখা আছে তিনি কোনভাবে পড়ান।</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false"><span>শিক্ষকদের কীভাবে যাচাই করা হয়?</span><span class="faq-arrow">▼</span></button>
+          <div class="faq-a"><p>প্রতিটি আবেদনে NID বা পাসপোর্ট এবং শিক্ষাগত/দ্বীনি সনদ নেওয়া হয়। আমরা নিজেরা দেখে তারপর অনুমোদন দিই। তবুও ক্লাস শুরুর আগে ট্রায়াল ক্লাসে নিজে যাচাই করে নেওয়ার পরামর্শ দিই।</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false"><span>GIC কি কোনো ফি নেয়?</span><span class="faq-arrow">▼</span></button>
+          <div class="faq-a"><p><strong>শিক্ষার্থী ও অভিভাবকের কাছ থেকে নয়।</strong> ফি সরাসরি শিক্ষককে দেবেন।</p><p style="margin-top:8px;"><strong>শিক্ষকের জন্য:</strong> নতুন (জুনিয়র) শিক্ষকের কোনো ফি নেই। GIC-এর মাধ্যমে ৩ জন শিক্ষার্থী পাওয়ার পর "সিনিয়র শিক্ষক" হিসেবে মাসে ১০০ টাকা প্ল্যাটফর্ম ফি।</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false"><span>মহিলা শিক্ষিকা পাওয়া যাবে?</span><span class="faq-arrow">▼</span></button>
+          <div class="faq-a"><p>হ্যাঁ। ফিল্টারে "মহিলা শিক্ষিকা" বেছে নিন।</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false"><span>প্রবাস থেকে পড়া যাবে?</span><span class="faq-arrow">▼</span></button>
+          <div class="faq-a"><p>হ্যাঁ, অনলাইনে যেকোনো দেশ থেকে। সময় শিক্ষকের সাথে কথা বলে ঠিক করে নিন।</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── শিক্ষকদের জন্য ── -->
+  <section class="section" style="background:var(--cream);padding:8px 20px 56px;">
+    <div class="container" style="max-width:760px;">
+      <div style="background:linear-gradient(135deg,#0f2744 0%,#1e3d6e 100%);border-radius:20px;padding:26px 22px;text-align:center;color:#fff;border:1px solid rgba(200,151,42,0.3);">
+        <h3 style="font-size:19px;font-weight:800;color:#fff;margin-bottom:6px;">আপনি কি শিক্ষক?</h3>
+        <p style="color:rgba(255,255,255,0.82);font-size:14px;margin:0 auto 16px;">কুরআন বা সাধারণ বিষয়ের মুসলিম শিক্ষক হলে বিনামূল্যে যুক্ত হোন।</p>
+        <button type="button" onclick="openTeacherApplyModal()" class="btn btn-gold" style="padding:11px 26px;font-size:14px;font-weight:800;border-radius:12px;cursor:pointer;border:none;">শিক্ষক হিসেবে আবেদন করুন</button>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <!-- ─────────── FREE COURSES PAGE ─────────── -->
@@ -4388,24 +4279,14 @@ footer::before { content:'';position:absolute;top:0;left:50%;transform:translate
 <!-- ─────────── FOOTER ─────────── -->
 
 <!-- ── FINAL CTA SECTION ── -->
-<section class="final-cta-section reveal">
-  <div class="final-cta-arabic">وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا</div>
-  <div class="final-cta-trans">«যে আল্লাহকে ভয় করে, তিনি তার জন্য পথ বের করে দেন।» — সূরা তালাক: ২</div>
-  <h2 class="final-cta-title">আজই শুরু করুন — <span>ইলম অর্জনের পথে</span></h2>
-  <p class="final-cta-sub">যাচাই করা অভিজ্ঞ শিক্ষকের কাছে আপনার পরিবারের কোরআন ও ইসলামিক শিক্ষা শুরু করুন — প্রথম ক্লাস ফ্রি ট্রায়াল।</p>
-  <div class="final-cta-btns">
-    <a href="/teachers" class="btn btn-gold btn-lg">🔍 শিক্ষক খুঁজুন</a>
-    <a href="javascript:void(0)" onclick="showPage('free-courses')" class="btn btn-outline btn-lg">📚 কোর্সগুলো দেখুন</a>
-    <a href="https://wa.me/8801733017521" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-lg">💬 WhatsApp পরামর্শ</a>
-  </div>
-  <div style="margin-top:40px;position:relative;z-index:1;">
-    <div style="display:inline-flex;gap:28px;flex-wrap:wrap;justify-content:center;">
-      <span style="color:rgba(255,255,255,0.55);font-size:13px;">✓ বিনামূল্যে নিবন্ধন</span>
-      <span style="color:rgba(255,255,255,0.55);font-size:13px;">✓ শিক্ষার্থীর জন্য কোনো কমিশন নেই</span>
-      <span style="color:rgba(255,255,255,0.55);font-size:13px;">✓ ফ্রি ট্রায়াল ক্লাস</span>
-      <span style="color:rgba(255,255,255,0.55);font-size:13px;">✓ বিশ্বব্যাপী সেবা</span>
-    </div>
-  </div>
+<section class="final-cta-section reveal">
+  <div class="final-cta-arabic">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</div>
+  <div class="final-cta-trans">«প্রত্যেক মুসলমানের উপর জ্ঞান অর্জন করা ফরয।» — ইবনে মাজাহ</div>
+  <h2 class="final-cta-title">আজই <span>শুরু করুন</span></h2>
+  <div class="final-cta-btns">
+    <a href="/teachers" class="btn btn-gold btn-lg">শিক্ষক খুঁজুন</a>
+    <a href="https://wa.me/8801733017521" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-lg">WhatsApp-এ পরামর্শ</a>
+  </div>
 </section>
 
 <footer>
@@ -4415,14 +4296,9 @@ footer::before { content:'';position:absolute;top:0;left:50%;transform:translate
         <img src="logo.jpg" alt="Global Islamic Care" class="logo-img">
         <div class="logo-text">
           <span class="lt-main">Global Islamic Care</span>
-          <span class="lt-sub">মুসলিম শিক্ষক ও শিক্ষিকা নেটওয়ার্ক</span>
-        
-      <div style="margin-top:14px;padding:12px 16px;background:rgba(200,151,42,0.08);border-left:3px solid var(--gold,#c8972a);border-radius:8px;">
-        <span style="font-family:var(--font-arabic,'Amiri',serif);font-size:16px;color:var(--gold,#c8972a);direction:rtl;display:block;margin-bottom:4px;">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</span>
-        <span style="font-size:11.5px;color:rgba(255,255,255,0.4);">প্রত্যেক মুসলমানের উপর জ্ঞান অর্জন করা ফরয। — ইবনে মাজাহ</span>
-      </div></div>
+          <span class="lt-sub">মুসলিম শিক্ষক ও শিক্ষিকা নেটওয়ার্ক</span></div>
       </a>
-      <p>দেশ-বিদেশের শিক্ষার্থীদের জন্য বিশ্বস্ত মুসলিম শিক্ষক ও শিক্ষিকা প্ল্যাটফর্ম (পবিত্র কোরআন ও স্কুল-কলেজের সকল একাডেমিক বিষয় — অনলাইন ও হোম টিউশন)।</p>
+      <p>কুরআন ও সাধারণ বিষয়ের যাচাইকৃত মুসলিম শিক্ষক — অনলাইনে ও বাসায়।</p>
       <div class="social-row">
         <a class="social-btn" href="https://web.facebook.com/globalislamiccare1" target="_blank" rel="noopener noreferrer" title="Facebook">f</a>
         <a class="social-btn" href="https://www.youtube.com/@Globalislamiccare" target="_blank" rel="noopener noreferrer" title="YouTube">▶</a>
@@ -4430,34 +4306,27 @@ footer::before { content:'';position:absolute;top:0;left:50%;transform:translate
         <a class="social-btn wa" href="https://wa.me/8801733017521" target="_blank" rel="noopener noreferrer" title="WhatsApp">✆</a>
       </div>
     </div>
-    <div class="footer-col">
-      <h5>শিক্ষক ক্যাটাগরি</h5>
-      <ul>
-        <li><a href="/teachers">পবিত্র কোরআন ও ইসলামিক শিক্ষক</a></li>
-        <li><a href="/teachers">স্কুল ও কলেজ বিষয় (গণিত, ইংরেজি, বিজ্ঞান)</a></li>
-        <li><a href="/teachers">হোম টিউশন (বাসায় গিয়ে সরাসরি পাঠদান)</a></li>
-        <li><a href="/teachers">পর্দানশীন মহিলা শিক্ষিকা</a></li>
-        <li><a href="/teachers">সকল শিক্ষক ডিরেক্টরি →</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h5>প্রয়োজনীয় লিংক ও পলিসি</h5>
-      <ul>
-        <li><a href="/teachers" style="font-weight:700;color:var(--gold-light);">🔍 শিক্ষক খুঁজুন (অনলাইন ও হোম টিউশন)</a></li>
-        <li><a href="javascript:void(0)" onclick="openTeacherApplyModal()">🎓 শিক্ষক হিসেবে আবেদন</a></li>
-        <li><a href="/free-courses" onclick="showPage('free-courses');return false;">কোর্সসমূহ (৮টি ফ্রি)</a></li>
-        <li><a href="/library">ডিজিটাল লাইব্রেরি</a></li>
-        <li><a href="teacher-tools.html" style="font-weight:700;color:#f0c040;">🛠️ শিক্ষক টুলস</a></li>
-        <li><a href="/game-zone" style="font-weight:700;color:#f0c040;">🎮 গেম জোন — ফ্রি শিক্ষণীয় গেম</a></li><li><a href="/ai-zone">🤖 এআই জোন</a></li>
-        <li><a href="/about">আমাদের সম্পর্কে (About Us)</a></li>
-        <li><a href="/reviews" onclick="showPage('reviews');return false;">⭐ শিক্ষার্থী ও অভিভাবক রিভিউ</a></li>
-        <li><a href="/policy#privacy">🛡️ গোপনীয়তা নীতি (Privacy Policy)</a></li>
-        <li><a href="/policy">📋 প্ল্যাটফর্ম নীতিমালা ও শর্তাবলী (Terms)</a></li>
-        <li><a href="/policy#payment">💳 পেমেন্ট ও স্বচ্ছতা নীতিমালা</a></li>
-        <li><a href="/policy#safety">⚠️ দায়িত্বের সীমাবদ্ধতা (Disclaimer)</a></li>
-        <li><a href="/contact">যোগাযোগ ও সহায়তা (Contact)</a></li>
-      </ul>
-    </div>
+    <div class="footer-col">
+      <h5>সেবা</h5>
+      <ul>
+        <li><a href="/teachers">শিক্ষক খুঁজুন</a></li>
+        <li><a href="javascript:void(0)" onclick="openTeacherApplyModal()">শিক্ষক হোন</a></li>
+        <li><a href="/free-courses" onclick="showPage('free-courses');return false;">কোর্স</a></li>
+        <li><a href="/library">লাইব্রেরি</a></li>
+        <li><a href="/game-zone">গেম জোন</a></li>
+        <li><a href="/ai-zone">এআই জোন</a></li>
+        <li><a href="teacher-tools.html">শিক্ষক টুলস</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Global Islamic Care</h5>
+      <ul>
+        <li><a href="/about">আমাদের সম্পর্কে</a></li>
+        <li><a href="/reviews" onclick="showPage('reviews');return false;">রিভিউ</a></li>
+        <li><a href="/contact">যোগাযোগ</a></li>
+        <li><a href="/teacher-login">শিক্ষক লগইন</a></li>
+      </ul>
+    </div>
   </div>
   <div class="footer-bottom">
     <div class="footer-policy-links">
