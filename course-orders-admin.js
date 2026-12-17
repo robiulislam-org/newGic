@@ -130,7 +130,42 @@
     try { const list = (await call('admin_course_orders', { p_status: 'pending' })) || []; setBadge(list.length); } catch (e) {}
   }
 
-  window.CO = { load: () => { loadOrders(); loadSettings(); }, loadOrders, review, grant, saveSettings, refreshBadge };
+  // ── পুরস্কারের আবেদন ───────────────────────────────────────────────
+  const giftName = { book: '📖 ইসলামিক বই', course: '💎 প্রিমিয়াম কোর্স', cash: '💰 নগদ উপহার' };
+  let gifts = [];
+  async function loadGifts() {
+    const box = $('gf-list'); if (!box) return;
+    const status = $('gf-filter')?.value || 'pending';
+    box.innerHTML = '<p style="color:var(--text-muted)">লোড হচ্ছে...</p>';
+    try {
+      gifts = (await call('admin_gift_requests', { p_status: status })) || [];
+      if (!gifts.length) { box.innerHTML = `<p style="color:var(--text-muted)">${status === 'pending' ? '✅ কোনো আবেদন অপেক্ষায় নেই।' : 'কিছু পাওয়া যায়নি।'}</p>`; return; }
+      box.innerHTML = gifts.map((g) => {
+        const total = (g.correct_answers || 0) + (g.wrong_answers || 0);
+        const acc = total ? Math.round((g.correct_answers || 0) / total * 100) : 0;
+        return `<div style="border:1px solid var(--card-border);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:rgba(255,255,255,.02)">
+          <div style="font-weight:700;font-size:15px;">${esc(g.full_name)} · ${esc(giftName[g.gift_choice] || g.gift_choice)}</div>
+          <div style="font-size:13px;margin-top:4px;">📱 ${esc(g.phone)} · ✉️ ${esc(g.email)}</div>
+          <div style="font-size:13px;margin-top:4px;">📊 মোট অর্জিত: <b>${esc(g.earned)}</b> · সঠিক উত্তর ${esc(g.correct_answers)}/${esc(total)} (${acc}%) · শেষ করা কোর্স ${esc(g.courses_done)} · প্রথম পড়া: ${esc(fmt(g.first_activity))}</div>
+          ${g.note ? `<div style="font-size:13px;margin-top:4px;">💬 ${esc(g.note)}</div>` : ''}
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">আবেদন: ${esc(fmt(g.created_at))}${g.status !== 'pending' ? ' · ' + (g.status === 'approved' ? '✅ অনুমোদিত' : '❌ বাতিল') : ''}${g.admin_note ? ' · ' + esc(g.admin_note) : ''}</div>
+          ${g.status === 'pending' ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <button class="btn btn-green" onclick="CO.reviewGift(${g.id}, true)">✅ অনুমোদন</button>
+            <button class="btn btn-red" onclick="CO.reviewGift(${g.id}, false)">❌ বাতিল</button>
+            <a class="btn btn-blue" target="_blank" rel="noopener" href="https://wa.me/${String(g.phone).replace(/\D/g, '').replace(/^0/, '880')}">💬 WhatsApp</a>
+          </div>` : ''}
+        </div>`;
+      }).join('');
+    } catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message === notReady ? 'ডাটাবেসে পুরস্কারের সেটআপ এখনো করা হয়নি। gic_rewards_setup.sql ও gic_quiz_keys.sql Run করুন।' : e.message)}</div></div>`; }
+  }
+  async function reviewGift(id, approve) {
+    const note = prompt(approve ? 'শিক্ষার্থীর জন্য নোট (যেমন: কোন পুরস্কার দেওয়া হবে):' : 'বাতিলের কারণ:', approve ? '' : 'যাচাইয়ে সন্তুষ্ট হওয়া যায়নি');
+    if (note === null) return;
+    try { const r = await call('admin_review_gift', { p_id: id, p_approve: approve, p_note: note }); if (!r.success) alert(r.message); await loadGifts(); }
+    catch (e) { alert(e.message); }
+  }
+
+  window.CO = { load: () => { loadOrders(); loadSettings(); loadGifts(); }, loadOrders, review, grant, saveSettings, refreshBadge, loadGifts, reviewGift };
 
   let tries = 0;
   const t = setInterval(() => { tries++; if (pwd() && client()) { clearInterval(t); refreshBadge(); } else if (tries > 120) clearInterval(t); }, 2000);

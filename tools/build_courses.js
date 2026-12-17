@@ -69,6 +69,16 @@ for (const r of paidRows) {
 }
 flush();
 
+// কুইজের সঠিক উত্তর (ইলম পয়েন্টের জন্য) — সার্ভারে থাকে, গিটহাবে নয়
+const keyRows = [];
+for (const c of ctx.courses) {
+  if (HIDDEN.includes(c.id)) continue;
+  c.chapters.forEach((ch, i) => { if (ch.quiz && Number.isInteger(ch.quiz.correct)) keyRows.push(`(${c.id}, ${i}, ${ch.quiz.correct})`); });
+}
+fs.writeFileSync(path.join(OUT_SQL, 'gic_quiz_keys.sql'),
+  `-- GIC কুইজের উত্তর (ইলম পয়েন্টের জন্য) — gic_rewards_setup.sql এর পরে Run করুন\nBEGIN;\nINSERT INTO public.gic_quiz_keys (course_id, chapter_index, correct) VALUES\n  ${keyRows.join(',\n  ')}\nON CONFLICT (course_id, chapter_index) DO UPDATE SET correct = EXCLUDED.correct;\nCOMMIT;\nSELECT 'কুইজের উত্তর সেভ হয়েছে ✅' AS result, ${keyRows.length} AS quizzes;\n`);
+console.log('quiz keys:', keyRows.length);
+
 // কোর্সের দামের তালিকা (লেখা নয়) — gic_courses_setup.sql এর শেষে যোগ হয়
 const priceRows = Object.entries(catalog.courses).filter(([, v]) => v.access === 'paid')
   .map(([id, v]) => `(${id}, ${q(ctx.courses.find(c => c.id === +id).title)}, ${v.price}, ${v.offer})`).join(',\n  ');
