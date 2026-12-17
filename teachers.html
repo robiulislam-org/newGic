@@ -925,7 +925,9 @@
       .hero-avatar { width: 96px; height: 96px; font-size: 40px; }
       .hero-name { font-size: 20px; }
     }
-  </style>
+  
+    @media (max-width: 560px) { .top-nav .nav-back, .top-nav-courses { display:none !important; } .top-nav-right { gap:8px !important; } .top-nav-right a { padding:6px 12px !important; white-space:nowrap; } }
+</style>
 </head>
 <body>
 
@@ -1077,9 +1079,9 @@
       </a>
       <a class="nav-back" href="/teachers" id="all-teachers-link">← সকল শিক্ষকবৃন্দ</a>
     </div>
-    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+    <div class="top-nav-right" style="display:flex;align-items:center;gap:12px;flex-wrap:nowrap;">
       <a href="/?apply=teacher" class="btn btn-sm" style="background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy,#0f2744);border:none;font-size:12px;padding:6px 14px;border-radius:10px;text-decoration:none;font-weight:800;box-shadow:0 2px 8px rgba(200,151,42,0.35);">শিক্ষক হোন</a>
-      <a href="/free-courses" style="text-decoration:none;color:var(--navy);font-weight:700;font-size:13px;">কোর্স</a>
+      <a href="/free-courses" class="top-nav-courses" style="text-decoration:none;color:var(--navy);font-weight:700;font-size:13px;">কোর্স</a>
       <a href="/teacher-login" style="text-decoration:none;color:var(--navy);font-weight:700;font-size:13px;border:1.5px solid currentColor;border-radius:999px;padding:6px 16px;">লগইন</a>
     </div>
   </nav>
