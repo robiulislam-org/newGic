@@ -3160,6 +3160,30 @@ footer::before { content:'';position:absolute;top:0;left:50%;transform:translate
 .gic-steps3 h3{font-size:16px;font-weight:800;color:#0f2744;margin:0 0 4px;}
 .gic-steps3 p{font-size:14px;color:#475569;margin:0;line-height:1.6;}
 @media(max-width:760px){.gic-why3,.gic-steps3{grid-template-columns:1fr;gap:12px;}.gic-why3-item{padding:18px;}}
+
+/* ── শিক্ষক আবেদন: ৩ ধাপ ── */
+.ga-steps{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 22px;}
+.ga-steps li{flex:1;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#94a3b8;padding-top:10px;border-top:3px solid #e2e8f0;}
+.ga-steps li span{width:24px;height:24px;border-radius:50%;background:#e2e8f0;color:#64748b;display:inline-flex;align-items:center;justify-content:center;font-size:12px;}
+.ga-steps li.on,.ga-steps li.done{color:#0f2744;border-top-color:#0f2744;}
+.ga-steps li.on span,.ga-steps li.done span{background:#0f2744;color:#f5de8a;}
+.ga-intro{background:#f6f3ec;border:1px solid #ebe4d6;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#334155;line-height:1.7;margin-bottom:20px;}
+.ga-intro b{color:#0f2744;}
+.ga-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;}
+.ga-btn{border:0;border-radius:12px;padding:13px 22px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;}
+.ga-btn-primary{background:#0f2744;color:#fff;}
+.ga-btn-ghost{background:transparent;color:#64748b;border:1.5px solid #e2e8f0;}
+.ga-hide-wa{display:none !important;}
+#teacher-apply-form [style*="grid-template-columns:1fr 1fr"],#teacher-apply-form [style*="grid-template-columns:1.4fr 1fr"],#teacher-apply-form [style*="grid-template-columns:1fr 1.2fr"]{gap:14px;}
+@media(max-width:600px){
+  #teacher-apply-modal{padding:0 !important;align-items:stretch;}
+  #teacher-apply-modal-box{max-height:100vh !important;height:100%;border-radius:0 !important;}
+  #teacher-apply-modal-box > div:first-child{border-radius:0 !important;padding:14px 16px !important;}
+  #teacher-apply-modal-box > div:nth-child(2){padding:18px 16px 28px !important;}
+  #teacher-apply-form [style*="grid-template-columns:1fr 1fr"],#teacher-apply-form [style*="grid-template-columns:1.4fr 1fr"],#teacher-apply-form [style*="grid-template-columns:1fr 1.2fr"]{grid-template-columns:1fr !important;}
+  .ga-btn{flex:1;}
+  .ga-nav span:empty{display:none;}
+}
 </style>
 </head>
 <body>
@@ -5852,160 +5876,65 @@ document.addEventListener('DOMContentLoaded', () => {
     <!-- Modal Header (Sticky) -->
     <div style="background:linear-gradient(135deg, #0f2744, #1e3d6e); padding:20px 24px; border-radius:24px 24px 0 0; position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between;">
       <div>
-        <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(200,151,42,0.25);border:1px solid rgba(200,151,42,0.4);color:var(--gold-light);font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:4px;">✨ ইসলামিক শিক্ষক হিসেবে আবেদন করুন</div>
-        <h3 style="color:#fff; font-weight:800; font-size:18px; margin:0;">GIC-তে ইসলামিক শিক্ষক হিসেবে আবেদন ফর্ম (কুরআন · হাদিস · তাফসীর · মাসলা-মাসায়েল)</h3>
+        <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(200,151,42,0.25);border:1px solid rgba(200,151,42,0.4);color:var(--gold-light);font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:4px;">ইসলামিক শিক্ষক হিসেবে আবেদন করুন</div>
+        <h3 style="color:#fff; font-weight:800; font-size:18px; margin:0;">শিক্ষক হিসেবে আবেদন</h3>
       </div>
-      <button onclick="closeTeacherApplyModal()" style="background:rgba(255,255,255,0.15); border:none; color:#fff; width:34px; height:34px; border-radius:50%; cursor:pointer; font-size:20px; display:flex; align-items:center; justify-content:center; transition:0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">✕</button>
+      <button onclick="closeTeacherApplyModal()" style="background:rgba(255,255,255,0.15); border:none; color:#fff; width:34px; height:34px; border-radius:50%; cursor:pointer; font-size:20px; display:flex; align-items:center; justify-content:center; transition:0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
 
     <!-- Modal Body -->
     <div style="padding:28px 24px;">
       
-      <!-- Step Indicator -->
-      <div style="display:flex;align-items:center;gap:0;margin-bottom:24px;justify-content:center;">
-        <div id="apply-step-ind-1" style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--blue-dark);">
-          <span style="width:28px;height:28px;border-radius:50%;background:var(--blue-dark);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;">১</span> ১. পাবলিক শিক্ষক প্রোফাইল
-        </div>
-        <div style="width:40px;height:2px;background:var(--border);margin:0 10px;" id="apply-step-line"></div>
-        <div id="apply-step-ind-2" style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--text-muted);">
-          <span style="width:28px;height:28px;border-radius:50%;background:var(--border);color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;" id="apply-step2-circle">২</span> ২. ব্যক্তিগত ও যোগাযোগের তথ্য
-        </div>
-      </div>
-
+      <!-- Step Indicator -->
+      <ol class="ga-steps" id="ga-steps">
+        <li class="on" data-s="1"><span>১</span>পরিচয়</li>
+        <li data-s="2"><span>২</span>পড়ানো</li>
+        <li data-s="3"><span>৩</span>যাচাই</li>
+      </ol>
+
       <form id="teacher-apply-form" onsubmit="submitTeacherApplication(event)">
 
         <!-- STEP 1: PUBLIC PROFILE INFO -->
-        <div id="apply-step-1">
-
-          <!-- Teaching Track & Gender Row -->
+        <div id="apply-step-1">
+          <div class="ga-intro"><b>কেন GIC-এ যুক্ত হবেন:</b> নতুন শিক্ষকের কোনো ফি নেই · অভিভাবক সরাসরি আপনার সাথে যোগাযোগ করবেন · নিজের ফি নিজে ঠিক করবেন</div>
+          <div style="margin-bottom:18px;">
+            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">আপনার পুরো নাম *</label>
+            <input type="text" id="app-name" placeholder="যেমন: হাফেজ মাওলানা আব্দুর রহমান / ইঞ্জিনিয়ার তানজিল / মরিয়ম আক্তার" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
+          </div>
           <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:18px;">
             <div>
               <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">পাঠদানের বিষয় বিভাগ (Teaching Track) *</label>
               <select id="app-track-val" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:13.5px;font-family:inherit;background:#fff;outline:none;box-sizing:border-box;">
-                <option value="quran" selected>🌟 পবিত্র কোরআন ও ইসলামিক শিক্ষা (কুরআন · হাদিস · তাফসীর · মাসলা-মাসায়েল)</option>
+                <option value="quran" selected>পবিত্র কোরআন ও ইসলামিক শিক্ষা (কুরআন · হাদিস · তাফসীর · মাসলা-মাসায়েল)</option>
               </select>
             </div>
             <div>
               <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">ক্যাটাগরি / জেন্ডার *</label>
               <select id="app-gender-val" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;background:#fff;outline:none;box-sizing:border-box;">
-                <option value="male">👨‍🏫 পুরুষ শিক্ষক (Male)</option>
-                <option value="female">🧕 মহিলা শিক্ষিকা (Female)</option>
+                <option value="male">পুরুষ শিক্ষক (Male)</option>
+                <option value="female">মহিলা শিক্ষিকা (Female)</option>
               </select>
             </div>
-          </div>
-
-          <!-- Teaching Mode & Offline Area Box -->
-          <div style="background:rgba(200,151,42,0.04);border:1.5px solid rgba(200,151,42,0.22);border-radius:14px;padding:16px;margin-bottom:18px;">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;">
-              <div>
-                <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
-                  পাঠদানের মাধ্যম (Teaching Mode) *
-                </label>
-                <select id="app-teaching-mode" onchange="toggleTeacherAppOfflineArea()" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:13.5px;font-family:inherit;background:#fff;outline:none;box-sizing:border-box;">
-                  <option value="both">🌐 অনলাইন ও অফলাইন / হোম টিউশন (উভয় মাধ্যম)</option>
-                  <option value="online">💻 শুধুমাত্র অনলাইন (Online Only)</option>
-                  <option value="offline">🏠 শুধুমাত্র অফলাইন / হোম টিউশন (বাসায় গিয়ে পাঠদান)</option>
-                </select>
-                <span style="font-size:11px;color:var(--text-muted);margin-top:4px;display:block;">আপনি যেভাবে শিক্ষার্থীদের ক্লাস করাতে সক্ষম তা নির্বাচন করুন</span>
-              </div>
-              <div id="app-offline-area-wrap">
-                <label style="display:block;font-size:13.5px;font-weight:700;color:#c2410c;margin-bottom:6px;">
-                  📍 অফলাইন / হোম টিউশন এলাকা (Location)
-                </label>
-                <input type="text" id="app-offline-areas" placeholder="উদা: মিরপুর ১০, ১১, পল্লবী ও উত্তরা, ঢাকা" style="width:100%;padding:12px 14px;border:1.5px solid rgba(234,88,12,0.35);border-radius:10px;font-size:13.5px;font-family:inherit;outline:none;box-sizing:border-box;background:#fff;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='rgba(234,88,12,0.35)'">
-                <span style="font-size:11px;color:var(--text-muted);margin-top:4px;display:block;">যে যে এলাকায় গিয়ে বাসায় সরাসরি পড়াতে পারবেন তা লিখুন (কমা দিয়ে একাধিক)</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Full Name -->
-          <div style="margin-bottom:18px;">
-            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">আপনার পুরো নাম *</label>
-            <input type="text" id="app-name" placeholder="যেমন: হাফেজ মাওলানা আব্দুর রহমান / ইঞ্জিনিয়ার তানজিল / মরিয়ম আক্তার" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
-          </div>
-
-          <!-- Title / Designation with Suggestions -->
-          <div style="margin-bottom:20px;">
-            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
-              আপনার মূল পদবী / উপাধি * 
-              <span style="font-size:11.5px;font-weight:normal;color:var(--text-muted);">(নিচের সাজেশনে ক্লিক করে সহজে বেছে নিন)</span>
-            </label>
-            <input type="text" id="app-designation" placeholder="যেমন: হাফেজুল কুরআন ও মাওলানা / গণিত শিক্ষক (বুয়েট) / ইংরেজি শিক্ষিকা (ঢাবি)" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:8px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
-            
-            <!-- Designation Suggestion Chips -->
-            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-              <span style="font-size:11px;font-weight:700;color:var(--gold-dark, #c8972a);">⚡ সাজেশন:</span>
-              <button type="button" class="sugg-chip" onclick="setFieldVal('app-designation', 'হাফেজুল কুরআন ও সিনিয়র তাজবীদ শিক্ষক')">📜 হাফেজুল কুরআন</button>
-              <button type="button" class="sugg-chip" onclick="setFieldVal('app-designation', 'মুফতি ও ফিকহ / মাসলা-মাসায়েল বিশেষজ্ঞ')">🕌 মুফতি ও মাসলা-মাসায়েল</button>
-              <button type="button" class="sugg-chip" onclick="setFieldVal('app-designation', 'মুহাদ্দিস ও হাদিস বিশারদ')">📚 মুহাদ্দিস ও হাদিস বিশেষজ্ঞ</button>
-              <button type="button" class="sugg-chip" onclick="setFieldVal('app-designation', 'মুফাস্সির ও উলুমুল কুরআন শিক্ষক')">📖 মুফাস্সির ও তাফসীর</button>
-              <button type="button" class="sugg-chip" onclick="setFieldVal('app-designation', 'হাফেজা ও সিনিয়র আলেমা')">🧕 হাফেজা ও আলেমা</button>
-              <button type="button" class="sugg-chip" onclick="setFieldVal('app-designation', 'ক্বারী ও তাজবীদ প্রশিক্ষক')">🎤 ক্বারী ও তাজবীদ</button>
-            </div>
-          </div>
-
-          <!-- Identity Tags / Categories (Multi-select) -->
-          <div style="margin-bottom:20px;background:rgba(15,39,68,0.025);border:1px solid rgba(15,39,68,0.08);border-radius:12px;padding:14px;">
-            <label style="display:block;font-size:13px;font-weight:700;color:var(--blue-dark);margin-bottom:8px;">
-              আপনার সাথে যা যা প্রযোজ্য সিলেক্ট করুন (এক বা একাধিক):
-            </label>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;" id="identity-chips-wrap">
-              <!-- ইসলামিক শিক্ষক পরিচয় -->
-              <button type="button" class="toggle-pill active" data-val="hafez" onclick="toggleIdentityChip(this)">📜 হাফেজ</button>
-              <button type="button" class="toggle-pill" data-val="alem" onclick="toggleIdentityChip(this)">🎓 আলেম / মাওলানা</button>
-              <button type="button" class="toggle-pill" data-val="mufti" onclick="toggleIdentityChip(this)">🕌 মুফতি</button>
-              <button type="button" class="toggle-pill" data-val="qari" onclick="toggleIdentityChip(this)">📖 ক্বারী</button>
-              <button type="button" class="toggle-pill" data-val="hafeza" onclick="toggleIdentityChip(this)">🧕 হাফেজা (মহিলা)</button>
-              <button type="button" class="toggle-pill" data-val="alema" onclick="toggleIdentityChip(this)">👩‍🏫 আলেমা (মহিলা)</button>
-              <button type="button" class="toggle-pill" data-val="qaria" onclick="toggleIdentityChip(this)">🧕 ক্বারিয়া (মহিলা)</button>
-              <button type="button" class="toggle-pill" data-val="muhaddis" onclick="toggleIdentityChip(this)">📚 মুহাদ্দিস / হাদিস বিশেষজ্ঞ</button>
-              <button type="button" class="toggle-pill" data-val="mufassir" onclick="toggleIdentityChip(this)">📖 মুফাস্সির / তাফসীর বিশেষজ্ঞ</button>
-              <button type="button" class="toggle-pill" data-val="fiqh_expert" onclick="toggleIdentityChip(this)">⚖️ ফিকহ ও মাসলা-মাসায়েল বিশেষজ্ঞ</button>
-            </div>
-          </div>
-
-          <!-- Qualifications with Multi-select Chips -->
-          <div style="margin-bottom:20px;">
-            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
-              শিক্ষাগত যোগ্যতাসমূহ 
-              <span style="font-size:11.5px;font-weight:normal;color:var(--text-muted);">(ক্লিক করে যোগ করুন বা কমা দিয়ে লিখুন)</span>
-            </label>
-            <input type="text" id="app-qualifications" placeholder="যেমন: দাওরায়ে হাদিস, হিফজুল কুরআন, বিএসসি (গণিত), বিএ (ইংরেজি)" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:8px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
-            
-            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-              <span style="font-size:11px;font-weight:700;color:var(--gold-dark, #c8972a);">⚡ সাজেশন:</span>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-qualifications', 'দাওরায়ে হাদিস (তাকমীল)')">➕ দাওরায়ে হাদিস</button>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-qualifications', 'হিফজুল কুরআন (৩০ পারা)')">➕ হিফজুল কুরআন</button>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-qualifications', 'তাজবীদ ও ক্বিরাআত সনদ')">➕ তাজবীদ সনদ</button>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-qualifications', 'ইফতা (মুফতি)')">➕ ইফতা (মুফতি)</button>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-qualifications', 'উলুমুল কুরআন ও তাফসীর বিভাগ')">➕ উলুমুল কুরআন</button>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-qualifications', 'উসুলুল ফিকহ ও ফতোয়া (ইফতা)')">➕ উসুলুল ফিকহ</button>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-qualifications', 'হাদিস শাস্ত্র ও সনদ')">➕ হাদিস শাস্ত্র</button>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-qualifications', 'আরবি সাহিত্য ও নাহু-সরফ')">➕ আরবি ব্যাকরণ</button>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-qualifications', 'নূরানী মুয়াল্লিম ট্রেনিং')">➕ নূরানী ট্রেনিং</button>
-            </div>
-          </div>
-
-          <!-- Country & Mother Tongue Row -->
+          </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
             <div>
               <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
-                📍 আপনার দেশ (Country) *
+                আপনার দেশ (Country) *
               </label>
               <input type="text" id="app-country" value="বাংলাদেশ" placeholder="যেমন: বাংলাদেশ / সৌদি আরব / UK" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:6px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
               <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                <button type="button" class="sugg-chip-sm" onclick="setFieldVal('app-country', 'বাংলাদেশ')">🇧🇩 বাংলাদেশ</button>
-                <button type="button" class="sugg-chip-sm" onclick="setFieldVal('app-country', 'সৌদি আরব')">🇸🇦 সৌদি আরব</button>
-                <button type="button" class="sugg-chip-sm" onclick="setFieldVal('app-country', 'যুক্তরাজ্য (UK)')">🇬🇧 UK</button>
-                <button type="button" class="sugg-chip-sm" onclick="setFieldVal('app-country', 'সংযুক্ত আরব আমিরাত (UAE)')">🇦🇪 UAE</button>
-                <button type="button" class="sugg-chip-sm" onclick="setFieldVal('app-country', 'মালয়েশিয়া')">🇲🇾 মালয়েশিয়া</button>
-                <button type="button" class="sugg-chip-sm" onclick="setFieldVal('app-country', 'ভারত')">🇮🇳 ভারত</button>
+                <button type="button" class="sugg-chip-sm" onclick="setFieldVal('app-country', 'বাংলাদেশ')">বাংলাদেশ</button>
+                <button type="button" class="sugg-chip-sm" onclick="setFieldVal('app-country', 'সৌদি আরব')">সৌদি আরব</button>
+                <button type="button" class="sugg-chip-sm" onclick="setFieldVal('app-country', 'যুক্তরাজ্য (UK)')">UK</button>
+                <button type="button" class="sugg-chip-sm" onclick="setFieldVal('app-country', 'সংযুক্ত আরব আমিরাত (UAE)')">UAE</button>
+                <button type="button" class="sugg-chip-sm" onclick="setFieldVal('app-country', 'মালয়েশিয়া')">মালয়েশিয়া</button>
+                <button type="button" class="sugg-chip-sm" onclick="setFieldVal('app-country', 'ভারত')">ভারত</button>
               </div>
             </div>
 
             <div>
               <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
-                🗣️ আপনার মাতৃভাষা (Mother Tongue) *
+                আপনার মাতৃভাষা (Mother Tongue) *
               </label>
               <input type="text" id="app-native-lang" value="বাংলা" placeholder="যেমন: বাংলা / English / আরবি" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:6px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
               <div style="display:flex;gap:4px;flex-wrap:wrap;">
@@ -6015,25 +5944,118 @@ document.addEventListener('DOMContentLoaded', () => {
                 <button type="button" class="sugg-chip-sm" onclick="setFieldVal('app-native-lang', 'اردو')">اردو</button>
               </div>
             </div>
-          </div>
-
-          <!-- Languages Spoken / Class Medium -->
-          <div style="margin-bottom:20px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:16px;">
-            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:8px;">
-              🌐 কোন কোন ভাষায় কথা বলতে ও ক্লাস করাতে পারবেন? (পাঠদানের ভাষা) * 
-              <span style="font-size:11.5px;font-weight:normal;color:var(--text-muted);">(ক্লিক করে এক বা একাধিক সিলেক্ট করুন)</span>
+          </div>
+          <div style="margin-bottom:22px;background:#fcfaf6;border:1.5px dashed var(--gold, #c8972a);border-radius:14px;padding:18px;">
+            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:4px;">
+              আপনার পাসপোর্ট সাইজের ছবি আপলোড করুন
             </label>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;" id="lang-chips-wrap">
-              <button type="button" class="toggle-pill active" data-lang="বাংলা" onclick="toggleLangChip(this)">🇧🇩 বাংলা</button>
-              <button type="button" class="toggle-pill" data-lang="English" onclick="toggleLangChip(this)">🇬🇧 English (ইংরেজি)</button>
-              <button type="button" class="toggle-pill" data-lang="العربية" onclick="toggleLangChip(this)">🇸🇦 العربية (আরবি)</button>
-              <button type="button" class="toggle-pill" data-lang="اردو" onclick="toggleLangChip(this)">🇵🇰 اردو (উর্দু)</button>
-              <button type="button" class="toggle-pill" data-lang="हिन्दी" onclick="toggleLangChip(this)">🇮🇳 हिन्दी (হিন্দি)</button>
-            </div>
-            <input type="hidden" id="app-languages" value="বাংলা">
-          </div>
+            <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px 0;">
+              (সর্বোচ্চ ১০০ KB — বড় ছবি দিলে সিস্টেম অটোমেটিক সাইজ কমিয়ে ১০০ KB এর মধ্যে নিয়ে নেবে)
+            </p>
 
-          <!-- Specializations with Multi-select Chips -->
+            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+              <!-- Avatar Preview -->
+              <div id="app-photo-preview-wrap" style="width:72px;height:72px;border-radius:50%;background:#e2e8f0;border:2px solid var(--gold, #c8972a);display:flex;align-items:center;justify-content:center;font-size:32px;overflow:hidden;flex-shrink:0;">
+                <span id="app-photo-preview-placeholder"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#c8972a" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+                <img loading="lazy" id="app-photo-preview-img" style="width:100%;height:100%;object-fit:cover;display:none;">
+              </div>
+
+              <!-- Upload Input -->
+              <div style="flex:1;min-width:200px;">
+                <input type="file" id="app-photo-file" accept="image/*" onchange="handlePhotoUpload(this)" style="display:none;">
+                <button type="button" onclick="document.getElementById('app-photo-file').click()" style="background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:9px 16px;font-size:13px;font-weight:700;color:var(--blue-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,0.04);transition:all 0.2s;" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='var(--border)'">
+                  ডিভাইস থেকে ছবি সিলেক্ট করুন
+                </button>
+                <span id="app-photo-size-badge" style="display:none;font-size:11.5px;font-weight:700;color:var(--green, #10b981);margin-left:8px;padding:3px 8px;background:rgba(16,185,129,0.1);border-radius:6px;"></span>
+                
+                <div style="margin-top:8px;">
+                  <a href="javascript:void(0)" onclick="toggleUrlPhotoInput()" style="font-size:11.5px;color:var(--blue);text-decoration:underline;">বা সরাসরি ছবির লিংক দিন (URL)</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- URL Input (Hidden by default) -->
+            <div id="app-photo-url-wrap" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid rgba(0,0,0,0.06);">
+              <input type="text" id="app-photo-url" placeholder="https://i.imgur.com/example.jpg" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;outline:none;box-sizing:border-box;" oninput="previewPhotoUrl(this.value)">
+            </div>
+          </div>
+          <div style="margin-bottom:24px;background:linear-gradient(135deg,rgba(22,163,74,0.07),rgba(22,163,74,0.03));border:1.5px solid rgba(22,163,74,0.3);border-radius:14px;padding:18px 18px 16px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <span style="font-size:20px;"></span>
+              <label style="font-size:14px;font-weight:800;color:#166534;margin:0;">অভিভাবকদের যোগাযোগের WhatsApp নম্বর *</label>
+            </div>
+            <p style="font-size:12.5px;color:#15803d;margin:0 0 12px 28px;line-height:1.65;background:rgba(22,163,74,0.08);border-radius:8px;padding:8px 12px;border-left:3px solid rgba(22,163,74,0.4);">
+              এই নম্বরটি আপনার <strong>পাবলিক প্রোফাইলে দেখা যাবে</strong> — অভিভাবকরা সরাসরি এই নম্বরে WhatsApp করে আপনার সাথে যোগাযোগ করবেন। তাই একটি সচল WhatsApp নম্বর দিন।
+            </p>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="background:#25d366;color:#fff;padding:10px 13px;border-radius:10px;font-size:18px;flex-shrink:0;">📖</span>
+              <input type="tel" id="app-public-whatsapp" placeholder="যেমন: 01XXXXXXXXX বা +8801XXXXXXXXX" required
+                style="flex:1;padding:12px 14px;border:1.5px solid rgba(22,163,74,0.4);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;background:#fff;"
+                onfocus="this.style.borderColor='#16a34a'" onblur="this.style.borderColor='rgba(22,163,74,0.4)'">
+            </div>
+            <p style="font-size:11.5px;color:#6b7280;margin:8px 0 0 0;padding-left:2px;">
+              অভিভাবকরা "সরাসরি যোগাযোগ করুন" বাটনে ক্লিক করলে এই নম্বরে সংযুক্ত হবেন।
+            </p>
+          </div>
+          <div class="ga-nav"><span></span><button type="button" class="ga-btn ga-btn-primary" onclick="applyGoToStep(2)">পরবর্তী ধাপ: পড়ানো →</button></div>
+        </div>
+        <div id="apply-step-1b" style="display:none;">
+          <div style="margin-bottom:20px;">
+            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
+              আপনার মূল পদবী / উপাধি * 
+              <span style="font-size:11.5px;font-weight:normal;color:var(--text-muted);">(নিচের সাজেশনে ক্লিক করে সহজে বেছে নিন)</span>
+            </label>
+            <input type="text" id="app-designation" placeholder="যেমন: হাফেজুল কুরআন ও মাওলানা / গণিত শিক্ষক (বুয়েট) / ইংরেজি শিক্ষিকা (ঢাবি)" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:8px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
+            
+            <!-- Designation Suggestion Chips -->
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span style="font-size:11px;font-weight:700;color:var(--gold-dark, #c8972a);">সাজেশন:</span>
+              <button type="button" class="sugg-chip" onclick="setFieldVal('app-designation', 'হাফেজুল কুরআন ও সিনিয়র তাজবীদ শিক্ষক')">হাফেজুল কুরআন</button>
+              <button type="button" class="sugg-chip" onclick="setFieldVal('app-designation', 'মুফতি ও ফিকহ / মাসলা-মাসায়েল বিশেষজ্ঞ')">মুফতি ও মাসলা-মাসায়েল</button>
+              <button type="button" class="sugg-chip" onclick="setFieldVal('app-designation', 'মুহাদ্দিস ও হাদিস বিশারদ')">মুহাদ্দিস ও হাদিস বিশেষজ্ঞ</button>
+              <button type="button" class="sugg-chip" onclick="setFieldVal('app-designation', 'মুফাস্সির ও উলুমুল কুরআন শিক্ষক')">মুফাস্সির ও তাফসীর</button>
+              <button type="button" class="sugg-chip" onclick="setFieldVal('app-designation', 'হাফেজা ও সিনিয়র আলেমা')">হাফেজা ও আলেমা</button>
+              <button type="button" class="sugg-chip" onclick="setFieldVal('app-designation', 'ক্বারী ও তাজবীদ প্রশিক্ষক')">ক্বারী ও তাজবীদ</button>
+            </div>
+          </div>
+          <div style="margin-bottom:20px;background:rgba(15,39,68,0.025);border:1px solid rgba(15,39,68,0.08);border-radius:12px;padding:14px;">
+            <label style="display:block;font-size:13px;font-weight:700;color:var(--blue-dark);margin-bottom:8px;">
+              আপনার সাথে যা যা প্রযোজ্য সিলেক্ট করুন (এক বা একাধিক):
+            </label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;" id="identity-chips-wrap">
+              <!-- ইসলামিক শিক্ষক পরিচয় -->
+              <button type="button" class="toggle-pill active" data-val="hafez" onclick="toggleIdentityChip(this)">হাফেজ</button>
+              <button type="button" class="toggle-pill" data-val="alem" onclick="toggleIdentityChip(this)">আলেম / মাওলানা</button>
+              <button type="button" class="toggle-pill" data-val="mufti" onclick="toggleIdentityChip(this)">মুফতি</button>
+              <button type="button" class="toggle-pill" data-val="qari" onclick="toggleIdentityChip(this)">ক্বারী</button>
+              <button type="button" class="toggle-pill" data-val="hafeza" onclick="toggleIdentityChip(this)">হাফেজা (মহিলা)</button>
+              <button type="button" class="toggle-pill" data-val="alema" onclick="toggleIdentityChip(this)">আলেমা (মহিলা)</button>
+              <button type="button" class="toggle-pill" data-val="qaria" onclick="toggleIdentityChip(this)">ক্বারিয়া (মহিলা)</button>
+              <button type="button" class="toggle-pill" data-val="muhaddis" onclick="toggleIdentityChip(this)">মুহাদ্দিস / হাদিস বিশেষজ্ঞ</button>
+              <button type="button" class="toggle-pill" data-val="mufassir" onclick="toggleIdentityChip(this)">মুফাস্সির / তাফসীর বিশেষজ্ঞ</button>
+              <button type="button" class="toggle-pill" data-val="fiqh_expert" onclick="toggleIdentityChip(this)">ফিকহ ও মাসলা-মাসায়েল বিশেষজ্ঞ</button>
+            </div>
+          </div>
+          <div style="margin-bottom:20px;">
+            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
+              শিক্ষাগত যোগ্যতাসমূহ 
+              <span style="font-size:11.5px;font-weight:normal;color:var(--text-muted);">(ক্লিক করে যোগ করুন বা কমা দিয়ে লিখুন)</span>
+            </label>
+            <input type="text" id="app-qualifications" placeholder="যেমন: দাওরায়ে হাদিস, হিফজুল কুরআন, বিএসসি (গণিত), বিএ (ইংরেজি)" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:8px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
+            
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span style="font-size:11px;font-weight:700;color:var(--gold-dark, #c8972a);">সাজেশন:</span>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-qualifications', 'দাওরায়ে হাদিস (তাকমীল)')">দাওরায়ে হাদিস</button>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-qualifications', 'হিফজুল কুরআন (৩০ পারা)')">হিফজুল কুরআন</button>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-qualifications', 'তাজবীদ ও ক্বিরাআত সনদ')">তাজবীদ সনদ</button>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-qualifications', 'ইফতা (মুফতি)')">ইফতা (মুফতি)</button>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-qualifications', 'উলুমুল কুরআন ও তাফসীর বিভাগ')">উলুমুল কুরআন</button>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-qualifications', 'উসুলুল ফিকহ ও ফতোয়া (ইফতা)')">উসুলুল ফিকহ</button>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-qualifications', 'হাদিস শাস্ত্র ও সনদ')">হাদিস শাস্ত্র</button>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-qualifications', 'আরবি সাহিত্য ও নাহু-সরফ')">আরবি ব্যাকরণ</button>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-qualifications', 'নূরানী মুয়াল্লিম ট্রেনিং')">নূরানী ট্রেনিং</button>
+            </div>
+          </div>
           <div style="margin-bottom:20px;">
             <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
               বিশেষজ্ঞতা / কী কী কোর্স শেখাতে পারবেন? 
@@ -6042,21 +6064,55 @@ document.addEventListener('DOMContentLoaded', () => {
             <input type="text" id="app-specializations" placeholder="যেমন: সহীহ তেলাওয়াত, তাজউইদ, হিফজ, গণিত, ইংরেজি গ্রামার, বিজ্ঞান" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:8px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
             
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-              <span style="font-size:11px;font-weight:700;color:var(--gold-dark, #c8972a);">⚡ সাজেশন:</span>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'সহীহ কুরআন তেলাওয়াত')">➕ সহীহ তেলাওয়াত</button>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'তাজউইদ নিয়মাবলী')">➕ তাজউইদ</button>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'হিফজুল কুরআন')">➕ হিফজুল কুরআন</button>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'নূরানী কায়দা ও আমপারা')">➕ নূরানী কায়দা</button>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'কোরআন অর্থ ও তাফসীর')">➕ কোরআন তাফসীর</button>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'হাদিস শরীফ পাঠ ও ব্যাখ্যা')">➕ হাদিস শরীফ</button>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'দৈনন্দিন মাসলা-মাসায়েল ও ফিকহ')">➕ মাসলা-মাসায়েল</button>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'সহীহ নামাজ ও দোয়া শিক্ষা')">➕ নামাজ ও দোয়া</button>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'ইসলামিক আকিদা ও বিশ্বাস')">➕ ইসলামিক আকিদা</button>
-              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'মা-বোনদের জন্য বিশেষ ক্লাস')">➕ মা-বোনদের ক্লাস</button>
+              <span style="font-size:11px;font-weight:700;color:var(--gold-dark, #c8972a);">সাজেশন:</span>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'সহীহ কুরআন তেলাওয়াত')">সহীহ তেলাওয়াত</button>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'তাজউইদ নিয়মাবলী')">তাজউইদ</button>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'হিফজুল কুরআন')">হিফজুল কুরআন</button>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'নূরানী কায়দা ও আমপারা')">নূরানী কায়দা</button>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'কোরআন অর্থ ও তাফসীর')">কোরআন তাফসীর</button>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'হাদিস শরীফ পাঠ ও ব্যাখ্যা')">হাদিস শরীফ</button>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'দৈনন্দিন মাসলা-মাসায়েল ও ফিকহ')">মাসলা-মাসায়েল</button>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'সহীহ নামাজ ও দোয়া শিক্ষা')">নামাজ ও দোয়া</button>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'ইসলামিক আকিদা ও বিশ্বাস')">ইসলামিক আকিদা</button>
+              <button type="button" class="sugg-chip" onclick="appendCommaVal('app-specializations', 'মা-বোনদের জন্য বিশেষ ক্লাস')">মা-বোনদের ক্লাস</button>
             </div>
-          </div>
-
-          <!-- Experience and Students Row with Suggestions -->
+          </div>
+          <div style="background:rgba(200,151,42,0.04);border:1.5px solid rgba(200,151,42,0.22);border-radius:14px;padding:16px;margin-bottom:18px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;">
+              <div>
+                <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
+                  পাঠদানের মাধ্যম (Teaching Mode) *
+                </label>
+                <select id="app-teaching-mode" onchange="toggleTeacherAppOfflineArea()" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:13.5px;font-family:inherit;background:#fff;outline:none;box-sizing:border-box;">
+                  <option value="both">অনলাইন ও অফলাইন / হোম টিউশন (উভয় মাধ্যম)</option>
+                  <option value="online">শুধুমাত্র অনলাইন (Online Only)</option>
+                  <option value="offline">শুধুমাত্র অফলাইন / হোম টিউশন (বাসায় গিয়ে পাঠদান)</option>
+                </select>
+                <span style="font-size:11px;color:var(--text-muted);margin-top:4px;display:block;">আপনি যেভাবে শিক্ষার্থীদের ক্লাস করাতে সক্ষম তা নির্বাচন করুন</span>
+              </div>
+              <div id="app-offline-area-wrap">
+                <label style="display:block;font-size:13.5px;font-weight:700;color:#c2410c;margin-bottom:6px;">
+                  অফলাইন / হোম টিউশন এলাকা (Location)
+                </label>
+                <input type="text" id="app-offline-areas" placeholder="উদা: মিরপুর ১০, ১১, পল্লবী ও উত্তরা, ঢাকা" style="width:100%;padding:12px 14px;border:1.5px solid rgba(234,88,12,0.35);border-radius:10px;font-size:13.5px;font-family:inherit;outline:none;box-sizing:border-box;background:#fff;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='rgba(234,88,12,0.35)'">
+                <span style="font-size:11px;color:var(--text-muted);margin-top:4px;display:block;">যে যে এলাকায় গিয়ে বাসায় সরাসরি পড়াতে পারবেন তা লিখুন (কমা দিয়ে একাধিক)</span>
+              </div>
+            </div>
+          </div>
+          <div style="margin-bottom:20px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:16px;">
+            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:8px;">
+              কোন কোন ভাষায় কথা বলতে ও ক্লাস করাতে পারবেন? (পাঠদানের ভাষা) * 
+              <span style="font-size:11.5px;font-weight:normal;color:var(--text-muted);">(ক্লিক করে এক বা একাধিক সিলেক্ট করুন)</span>
+            </label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;" id="lang-chips-wrap">
+              <button type="button" class="toggle-pill active" data-lang="বাংলা" onclick="toggleLangChip(this)">বাংলা</button>
+              <button type="button" class="toggle-pill" data-lang="English" onclick="toggleLangChip(this)">English (ইংরেজি)</button>
+              <button type="button" class="toggle-pill" data-lang="العربية" onclick="toggleLangChip(this)">العربية (আরবি)</button>
+              <button type="button" class="toggle-pill" data-lang="اردو" onclick="toggleLangChip(this)">اردو (উর্দু)</button>
+              <button type="button" class="toggle-pill" data-lang="हिन्दी" onclick="toggleLangChip(this)">हिन्दी (হিন্দি)</button>
+            </div>
+            <input type="hidden" id="app-languages" value="বাংলা">
+          </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
             <div>
               <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">অভিজ্ঞতা (বছর)</label>
@@ -6081,13 +6137,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 <button type="button" class="sugg-chip-sm" onclick="setFieldVal('app-students', '500')">৫০০+</button>
               </div>
             </div>
-          </div>
-
-          <!-- Expected Fee & Demo Recitation Row -->
+          </div>
           <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:16px;margin-bottom:20px;">
             <div>
               <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
-                💰 আপনার ফি (মাসিক / ঘণ্টা)
+                আপনার ফি (মাসিক / ঘণ্টা)
               </label>
               <input type="text" id="app-monthly-fee" value="আলোচনা সাপেক্ষে" placeholder="যেমন: ৳১,৫০০/মাস বা $৫/ঘণ্টা" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;margin-bottom:6px;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
               <div style="display:flex;gap:4px;flex-wrap:wrap;">
@@ -6100,55 +6154,17 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div>
               <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:4px;">
-                🎥 ডেমো তেলাওয়াত / ভিডিও লিংক (ঐচ্ছিক কিন্তু অত্যন্ত কার্যকরী)
+                ডেমো তেলাওয়াত / ভিডিও লিংক (ঐচ্ছিক কিন্তু অত্যন্ত কার্যকরী)
               </label>
               <p style="font-size:11.5px;color:var(--text-muted);margin:0 0 6px 0;line-height:1.5;">
-                💡 ওয়েবসাইট দ্রুত রাখার জন্য ভিডিও সরাসরি আপলোড না করে আপনার <strong>YouTube</strong> বা <strong>Google Drive</strong> (ভিউ পারমিশন)-এর লিংক দিন।
+                ওয়েবসাইট দ্রুত রাখার জন্য ভিডিও সরাসরি আপলোড না করে আপনার <strong>YouTube</strong> বা <strong>Google Drive</strong> (ভিউ পারমিশন)-এর লিংক দিন।
               </p>
               <input type="url" id="app-demo-url" placeholder="https://www.youtube.com/watch?v=... বা Google Drive লিংক" oninput="validateDemoVideoLink(this.value)" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
               
               <!-- Live Video Link Feedback / Preview Badge -->
               <div id="app-demo-feedback" style="display:none;margin-top:6px;font-size:12px;padding:6px 12px;border-radius:8px;"></div>
             </div>
-          </div>
-
-          <!-- Profile Photo Upload (Under 100 KB with Auto-compressor) -->
-          <div style="margin-bottom:22px;background:#fcfaf6;border:1.5px dashed var(--gold, #c8972a);border-radius:14px;padding:18px;">
-            <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:4px;">
-              📸 আপনার পাসপোর্ট সাইজের ছবি আপলোড করুন
-            </label>
-            <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px 0;">
-              (সর্বোচ্চ ১০০ KB — বড় ছবি দিলে সিস্টেম অটোমেটিক সাইজ কমিয়ে ১০০ KB এর মধ্যে নিয়ে নেবে)
-            </p>
-
-            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
-              <!-- Avatar Preview -->
-              <div id="app-photo-preview-wrap" style="width:72px;height:72px;border-radius:50%;background:#e2e8f0;border:2px solid var(--gold, #c8972a);display:flex;align-items:center;justify-content:center;font-size:32px;overflow:hidden;flex-shrink:0;">
-                <span id="app-photo-preview-placeholder">👨‍🏫</span>
-                <img loading="lazy" id="app-photo-preview-img" style="width:100%;height:100%;object-fit:cover;display:none;">
-              </div>
-
-              <!-- Upload Input -->
-              <div style="flex:1;min-width:200px;">
-                <input type="file" id="app-photo-file" accept="image/*" onchange="handlePhotoUpload(this)" style="display:none;">
-                <button type="button" onclick="document.getElementById('app-photo-file').click()" style="background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:9px 16px;font-size:13px;font-weight:700;color:var(--blue-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,0.04);transition:all 0.2s;" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='var(--border)'">
-                  📁 ডিভাইস থেকে ছবি সিলেক্ট করুন
-                </button>
-                <span id="app-photo-size-badge" style="display:none;font-size:11.5px;font-weight:700;color:var(--green, #10b981);margin-left:8px;padding:3px 8px;background:rgba(16,185,129,0.1);border-radius:6px;"></span>
-                
-                <div style="margin-top:8px;">
-                  <a href="javascript:void(0)" onclick="toggleUrlPhotoInput()" style="font-size:11.5px;color:var(--blue);text-decoration:underline;">বা সরাসরি ছবির লিংক দিন (URL)</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- URL Input (Hidden by default) -->
-            <div id="app-photo-url-wrap" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid rgba(0,0,0,0.06);">
-              <input type="text" id="app-photo-url" placeholder="https://i.imgur.com/example.jpg" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;outline:none;box-sizing:border-box;" oninput="previewPhotoUrl(this.value)">
-            </div>
-          </div>
-
-          <!-- Bio with Instant Templates -->
+          </div>
           <div style="margin-bottom:24px;">
             <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">
               সংক্ষিপ্ত পরিচিতি ও শিক্ষাদান পদ্ধতি 
@@ -6157,51 +6173,27 @@ document.addEventListener('DOMContentLoaded', () => {
             
             <!-- Bio Templates -->
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center;">
-              <span style="font-size:11px;font-weight:700;color:var(--gold-dark, #c8972a);">📝 টেমপ্লেট:</span>
-              <button type="button" class="sugg-chip" onclick="applyBioTemplate('hafez')">📜 হাফেজ শিক্ষক</button>
-              <button type="button" class="sugg-chip" onclick="applyBioTemplate('alem')">🎓 আলেম ও মুফতি</button>
-              <button type="button" class="sugg-chip" onclick="applyBioTemplate('female')">🧕 হাফেজা ও আলেমা (মহিলা)</button>
-              <button type="button" class="sugg-chip" onclick="applyBioTemplate('qari')">📖 ক্বারী ও তাজবীদ শিক্ষক</button>
-              <button type="button" class="sugg-chip" onclick="applyBioTemplate('general_math')">📐 গণিত ও বিজ্ঞান শিক্ষক</button>
-              <button type="button" class="sugg-chip" onclick="applyBioTemplate('general_english')">🇬🇧 ইংরেজি শিক্ষক</button>
-              <button type="button" class="sugg-chip" onclick="applyBioTemplate('general_all')">🎒 ১ম-৮ম সকল বিষয় শিক্ষক</button>
+              <span style="font-size:11px;font-weight:700;color:var(--gold-dark, #c8972a);">টেমপ্লেট:</span>
+              <button type="button" class="sugg-chip" onclick="applyBioTemplate('hafez')">হাফেজ শিক্ষক</button>
+              <button type="button" class="sugg-chip" onclick="applyBioTemplate('alem')">আলেম ও মুফতি</button>
+              <button type="button" class="sugg-chip" onclick="applyBioTemplate('female')">হাফেজা ও আলেমা (মহিলা)</button>
+              <button type="button" class="sugg-chip" onclick="applyBioTemplate('qari')">ক্বারী ও তাজবীদ শিক্ষক</button>
+              <button type="button" class="sugg-chip" onclick="applyBioTemplate('general_math')">গণিত ও বিজ্ঞান শিক্ষক</button>
+              <button type="button" class="sugg-chip" onclick="applyBioTemplate('general_english')">ইংরেজি শিক্ষক</button>
+              <button type="button" class="sugg-chip" onclick="applyBioTemplate('general_all')">১ম-৮ম সকল বিষয় শিক্ষক</button>
             </div>
 
             <textarea id="app-bio" rows="3" placeholder="আপনার শিক্ষাগত পটভূমি, অভিজ্ঞতা এবং শিক্ষার্থীদের কোরআন শেখানোর পদ্ধতি সম্পর্কে সংক্ষেপে লিখুন..." style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;resize:vertical;transition:border-color 0.2s;box-sizing:border-box;line-height:1.7;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'"></textarea>
-          </div>
+          </div>
+          <div class="ga-nav"><button type="button" class="ga-btn ga-btn-ghost" onclick="applyGoToStep(1)">← আগের ধাপ</button><button type="button" class="ga-btn ga-btn-primary" onclick="applyGoToStep(3)">পরবর্তী ধাপ: যাচাই →</button></div>
+        </div>
 
-          <!-- ══ PUBLIC CONTACT NUMBER (অভিভাবকরা এই নম্বরে যোগাযোগ করবেন) ══ -->
-          <div style="margin-bottom:24px;background:linear-gradient(135deg,rgba(22,163,74,0.07),rgba(22,163,74,0.03));border:1.5px solid rgba(22,163,74,0.3);border-radius:14px;padding:18px 18px 16px;">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
-              <span style="font-size:20px;">📲</span>
-              <label style="font-size:14px;font-weight:800;color:#166534;margin:0;">অভিভাবকদের যোগাযোগের WhatsApp নম্বর *</label>
-            </div>
-            <p style="font-size:12.5px;color:#15803d;margin:0 0 12px 28px;line-height:1.65;background:rgba(22,163,74,0.08);border-radius:8px;padding:8px 12px;border-left:3px solid rgba(22,163,74,0.4);">
-              ✅ এই নম্বরটি আপনার <strong>পাবলিক প্রোফাইলে দেখা যাবে</strong> — অভিভাবকরা সরাসরি এই নম্বরে WhatsApp করে আপনার সাথে যোগাযোগ করবেন। তাই একটি সচল WhatsApp নম্বর দিন।
-            </p>
-            <div style="display:flex;align-items:center;gap:10px;">
-              <span style="background:#25d366;color:#fff;padding:10px 13px;border-radius:10px;font-size:18px;flex-shrink:0;">💬</span>
-              <input type="tel" id="app-public-whatsapp" placeholder="যেমন: 01XXXXXXXXX বা +8801XXXXXXXXX" required
-                style="flex:1;padding:12px 14px;border:1.5px solid rgba(22,163,74,0.4);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;background:#fff;"
-                onfocus="this.style.borderColor='#16a34a'" onblur="this.style.borderColor='rgba(22,163,74,0.4)'">
-            </div>
-            <p style="font-size:11.5px;color:#6b7280;margin:8px 0 0 0;padding-left:2px;">
-              💡 অভিভাবকরা "সরাসরি যোগাযোগ করুন" বাটনে ক্লিক করলে এই নম্বরে সংযুক্ত হবেন।
-            </p>
-          </div>
-
-          <div style="text-align:right;">
-            <button type="button" onclick="applyGoToStep2()" style="background:var(--blue-dark, #0f2744);color:#fff;padding:13px 32px;border:none;border-radius:10px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(15,39,68,0.25);">
-              পরবর্তী ধাপ → ব্যক্তিগত ও যোগাযোগের তথ্য ➔
-            </button>
-          </div>
-        </div>
 
         <!-- STEP 2: PRIVATE CONTACT, DOCUMENTS & AGREEMENT -->
         <div id="apply-step-2" style="display:none;">
 
           <div style="background:#fff8f0;border:1.5px solid #f59e0b33;border-radius:12px;padding:14px 16px;margin-bottom:20px;display:flex;gap:10px;align-items:flex-start;">
-            <span style="font-size:20px;flex-shrink:0;">🔒</span>
+            <span style="font-size:20px;flex-shrink:0;"></span>
             <div style="font-size:13px;color:#92400e;line-height:1.6;">
               <strong>গোপনীয়তার নিশ্চয়তা:</strong> আপনার ফোন নম্বর, NID/পাসপোর্টের ছবি ও ঠিকানা সম্পূর্ণ গোপন ও সুরক্ষিত থাকবে। এগুলো শুধুমাত্র আমাদের প্রতিষ্ঠানের অ্যাডমিনের যাচাইকরণের জন্য ব্যবহৃত হবে। পাবলিক প্রোফাইলে কখনো প্রকাশ করা হবে না।
             </div>
@@ -6213,7 +6205,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">ব্যক্তিগত ফোন নম্বর *</label>
               <input type="tel" id="app-phone" placeholder="01XXXXXXXXX" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
             </div>
-            <div>
+            <div class="ga-hide-wa">
               <label style="display:block;font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:6px;">WhatsApp নম্বর *</label>
               <input type="tel" id="app-whatsapp" placeholder="01XXXXXXXXX" required style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;box-sizing:border-box;" onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--border)'">
             </div>
@@ -6248,13 +6240,13 @@ document.addEventListener('DOMContentLoaded', () => {
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
               <div>
                 <label style="display:block;font-size:14px;font-weight:800;color:var(--blue-dark);margin-bottom:2px;">
-                  📄 পরিচয়পত্র যাচাইকরণ ডকুমেন্ট আপলোড (১০০ KB এর মধ্যে) *
+                  পরিচয়পত্র যাচাইকরণ ডকুমেন্ট আপলোড (১০০ KB এর মধ্যে) *
                 </label>
                 <span style="font-size:12px;color:var(--text-muted);">NID কার্ডের দুই পাশ অথবা পাসপোর্টের ছবি দিন (স্বয়ংক্রিয়ভাবে সাইজ অপ্টিমাইজ হবে)</span>
               </div>
               <div style="display:flex;gap:6px;">
-                <button type="button" class="sugg-chip active" id="btn-doctype-nid" onclick="setDocType('nid')">🆔 NID কার্ড</button>
-                <button type="button" class="sugg-chip" id="btn-doctype-passport" onclick="setDocType('passport')">🛂 পাসপোর্ট</button>
+                <button type="button" class="sugg-chip active" id="btn-doctype-nid" onclick="setDocType('nid')">NID কার্ড</button>
+                <button type="button" class="sugg-chip" id="btn-doctype-passport" onclick="setDocType('passport')">পাসপোর্ট</button>
               </div>
             </div>
 
@@ -6264,12 +6256,12 @@ document.addEventListener('DOMContentLoaded', () => {
               <div style="background:#fff;border:1.5px dashed #cbd5e1;border-radius:12px;padding:14px;text-align:center;">
                 <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;">NID কার্ডের সামনের পাশ *</div>
                 <div id="nid-front-preview-wrap" style="height:90px;background:#f1f5f9;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;overflow:hidden;">
-                  <span id="nid-front-placeholder" style="font-size:24px;color:#94a3b8;">🪪 সামনে</span>
+                  <span id="nid-front-placeholder" style="font-size:24px;color:#94a3b8;">সামনে</span>
                   <img loading="lazy" id="nid-front-img" style="width:100%;height:100%;object-fit:cover;display:none;">
                 </div>
                 <input type="file" id="nid-front-file" accept="image/*" onchange="handleDocUpload(this, 'nid-front')" style="display:none;">
                 <button type="button" onclick="document.getElementById('nid-front-file').click()" class="sugg-chip-sm" style="width:100%;justify-content:center;padding:6px 10px;">
-                  📁 সামনের ছবি তুলুন / দিন
+                  সামনের ছবি তুলুন / দিন
                 </button>
                 <input type="hidden" id="app-nid-front-url">
                 <span id="nid-front-badge" style="display:none;font-size:11px;font-weight:700;color:#10b981;margin-top:4px;"></span>
@@ -6279,12 +6271,12 @@ document.addEventListener('DOMContentLoaded', () => {
               <div style="background:#fff;border:1.5px dashed #cbd5e1;border-radius:12px;padding:14px;text-align:center;">
                 <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;">NID কার্ডের পিছনের পাশ *</div>
                 <div id="nid-back-preview-wrap" style="height:90px;background:#f1f5f9;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;overflow:hidden;">
-                  <span id="nid-back-placeholder" style="font-size:24px;color:#94a3b8;">🪪 পিছনে</span>
+                  <span id="nid-back-placeholder" style="font-size:24px;color:#94a3b8;">পিছনে</span>
                   <img loading="lazy" id="nid-back-img" style="width:100%;height:100%;object-fit:cover;display:none;">
                 </div>
                 <input type="file" id="nid-back-file" accept="image/*" onchange="handleDocUpload(this, 'nid-back')" style="display:none;">
                 <button type="button" onclick="document.getElementById('nid-back-file').click()" class="sugg-chip-sm" style="width:100%;justify-content:center;padding:6px 10px;">
-                  📁 পিছনের ছবি তুলুন / দিন
+                  পিছনের ছবি তুলুন / দিন
                 </button>
                 <input type="hidden" id="app-nid-back-url">
                 <span id="nid-back-badge" style="display:none;font-size:11px;font-weight:700;color:#10b981;margin-top:4px;"></span>
@@ -6296,12 +6288,12 @@ document.addEventListener('DOMContentLoaded', () => {
               <div style="background:#fff;border:1.5px dashed #cbd5e1;border-radius:12px;padding:16px;text-align:center;max-width:320px;margin:0 auto;">
                 <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;">পাসপোর্টের মূল পাতার ছবি *</div>
                 <div id="passport-preview-wrap" style="height:100px;background:#f1f5f9;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;overflow:hidden;">
-                  <span id="passport-placeholder" style="font-size:28px;color:#94a3b8;">🛂 পাসপোর্ট</span>
+                  <span id="passport-placeholder" style="font-size:28px;color:#94a3b8;">পাসপোর্ট</span>
                   <img loading="lazy" id="passport-img" style="width:100%;height:100%;object-fit:cover;display:none;">
                 </div>
                 <input type="file" id="passport-file" accept="image/*" onchange="handleDocUpload(this, 'passport')" style="display:none;">
                 <button type="button" onclick="document.getElementById('passport-file').click()" class="sugg-chip-sm" style="width:100%;justify-content:center;padding:6px 10px;">
-                  📁 পাসপোর্টের ছবি তুলুন / দিন
+                  পাসপোর্টের ছবি তুলুন / দিন
                 </button>
                 <input type="hidden" id="app-passport-url">
                 <span id="passport-badge" style="display:none;font-size:11px;font-weight:700;color:#10b981;margin-top:4px;"></span>
@@ -6312,7 +6304,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <!-- TERMS & CODE OF CONDUCT (MANDATORY AGREEMENT) -->
           <div style="background:#faf5ff;border:1.5px solid #d8b4fe;border-radius:14px;padding:18px;margin-bottom:20px;">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-              <span style="font-size:20px;">📜</span>
+              <span style="font-size:20px;"></span>
               <h4 style="margin:0;font-size:15px;font-weight:800;color:#581c87;">শিক্ষকতার আবশ্যিক শর্তাবলী ও পেশাদার নীতিমালা</h4>
             </div>
             
@@ -6334,7 +6326,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             <!-- Muslim Teacher Ethos Notice -->
             <div style="background:#ecfdf5;border:1.5px solid #a7f3d0;border-radius:10px;padding:12px 14px;margin-bottom:12px;display:flex;align-items:flex-start;gap:10px;">
-              <span style="font-size:20px;">🛡️</span>
+              <span style="font-size:20px;"></span>
               <div style="font-size:12.5px;color:#065f46;line-height:1.6;">
                 <strong style="display:block;margin-bottom:2px;color:#047857;">আমাদের অঙ্গীকার — শতভাগ মুসলিম শিক্ষক নেটওয়ার্ক:</strong>
                 Global Islamic Care একটি ১০০% ইসলামিক শিক্ষক নেটওয়ার্ক। এখানে পবিত্র কোরআন, সহীহ হাদিস, গভীর তাফসীর ও দৈনন্দিন মাসলা-মাসায়েলের যোগ্যতাসম্পন্ন আলেম, হাফেজ, মুফতি ও মুহাদ্দিস শিক্ষকবৃন্দ পাঠদান করেন।
@@ -6359,11 +6351,11 @@ document.addEventListener('DOMContentLoaded', () => {
           <div id="apply-form-err" style="display:none;background:#fff1f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;font-size:13px;color:#be123c;margin-bottom:16px;"></div>
 
           <div style="display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;">
-            <button type="button" onclick="applyGoToStep1()" style="background:transparent;color:var(--text-muted);padding:12px 20px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;">
+            <button type="button" onclick="applyGoToStep(2)" style="background:transparent;color:var(--text-muted);padding:12px 20px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;">
               ← পেছনের ধাপে যান
             </button>
             <button type="submit" id="apply-submit-btn" style="background:linear-gradient(135deg, #0f2744, #1e3d6e);color:#fff;padding:14px 36px;border:none;border-radius:10px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(15,39,68,0.3);">
-              📤 শর্ত স্বীকার করে আবেদন জমা দিন
+              শর্ত স্বীকার করে আবেদন জমা দিন
             </button>
           </div>
         </div>
@@ -6372,20 +6364,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
       <!-- Success Message -->
       <div id="apply-success" style="display:none;text-align:center;padding:36px 20px;">
-        <div style="font-size:56px;margin-bottom:16px;">✅</div>
+        <div style="font-size:56px;margin-bottom:16px;"></div>
         <h3 style="font-size:22px;font-weight:800;color:var(--blue-dark);margin-bottom:10px;">আলহামদুলিল্লাহ! আপনার আবেদন সফলভাবে জমা হয়েছে</h3>
         <p style="color:var(--text-muted);font-size:14.5px;max-width:480px;margin:0 auto 24px;line-height:1.7;">
           আপনার শিক্ষক আবেদনটি সিস্টেমে জমা হয়েছে। ড্যাশবোর্ডে অ্যাডমিন আপনার আবেদন যাচাই করে অনুমোদন সম্পন্ন করবেন। দ্রুত অনুমোদনের জন্য নিচের বাটনে ক্লিক করে সরাসরি অ্যাডমিনকে WhatsApp-এ জানিয়ে রাখুন।
         </p>
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
           <a id="apply-success-admin-wa-btn" href="https://wa.me/8801733017521" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(37,211,102,0.25);">
-            💬 অ্যাডমিনকে WhatsApp-এ জানান ও অনুমোদন নিশ্চিত করুন
+            অ্যাডমিনকে WhatsApp-এ জানান ও অনুমোদন নিশ্চিত করুন
           </a>
           <button type="button" onclick="resetTeacherApplyForm()" style="background:#f1f5f9;color:var(--blue-dark);border:1px solid #cbd5e1;padding:12px 20px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;">
-            🔄 নতুন আবেদন
+            নতুন আবেদন
           </button>
           <button type="button" onclick="closeTeacherApplyModal()" style="background:var(--blue-dark);color:#fff;border:none;padding:12px 20px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;">
-            বন্ধ করুন ✕
+            বন্ধ করুন 
           </button>
         </div>
       </div>
@@ -7092,57 +7084,31 @@ function toggleTeacherAppOfflineArea() {
   }
 }
 
-function applyGoToStep2() {
-  const name = (document.getElementById('app-name')?.value || '').trim();
-  const designation = (document.getElementById('app-designation')?.value || '').trim();
-
-  if (!name) {
-    alert('অনুগ্রহ করে আপনার পুরো নাম লিখুন।');
-    document.getElementById('app-name')?.focus();
-    return;
-  }
-  if (!designation) {
-    alert('অনুগ্রহ করে আপনার পদবী / মূল পরিচিতি নির্বাচন বা টাইপ করুন।');
-    document.getElementById('app-designation')?.focus();
-    return;
-  }
-
-  const publicWa = (document.getElementById('app-public-whatsapp')?.value || '').trim();
-  if (!publicWa) {
-    alert('অনুগ্রহ করে অভিভাবকদের যোগাযোগের WhatsApp নম্বরটি দিন।');
-    document.getElementById('app-public-whatsapp')?.focus();
-    return;
-  }
-
-  // Pre-fill Step 2 WhatsApp and phone from Step 1 public WhatsApp if available
-  const step2Wa = document.getElementById('app-whatsapp');
-  const step2Phone = document.getElementById('app-phone');
-  if (step2Wa && !step2Wa.value && publicWa) step2Wa.value = publicWa;
-  if (step2Phone && !step2Phone.value && publicWa) step2Phone.value = publicWa;
-
-  document.getElementById('apply-step-1').style.display = 'none';
-  document.getElementById('apply-step-2').style.display = 'block';
-  
-  const ind2 = document.getElementById('apply-step-ind-2');
-  const circle2 = document.getElementById('apply-step2-circle');
-  if (ind2) ind2.style.color = 'var(--blue-dark)';
-  if (circle2) { circle2.style.background = 'var(--blue-dark)'; circle2.style.color = '#fff'; }
-  
-  document.getElementById('teacher-apply-modal-box')?.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function applyGoToStep1() {
-  document.getElementById('apply-step-1').style.display = 'block';
-  document.getElementById('apply-step-2').style.display = 'none';
-  
-  const ind2 = document.getElementById('apply-step-ind-2');
-  const circle2 = document.getElementById('apply-step2-circle');
-  if (ind2) ind2.style.color = 'var(--text-muted)';
-  if (circle2) { circle2.style.background = 'var(--border)'; circle2.style.color = 'var(--text-muted)'; }
-  
-  document.getElementById('teacher-apply-modal-box')?.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
+function applyGoToStep(n) {
+  const val = (id) => (document.getElementById(id)?.value || '').trim();
+  const cur = document.getElementById('apply-step-1').style.display !== 'none' ? 1 : (document.getElementById('apply-step-1b').style.display !== 'none' ? 2 : 3);
+  if (n > cur && cur === 1) {
+    if (!val('app-name')) { alert('অনুগ্রহ করে আপনার পুরো নাম লিখুন।'); document.getElementById('app-name')?.focus(); return; }
+    if (!val('app-public-whatsapp')) { alert('অনুগ্রহ করে আপনার WhatsApp নম্বর দিন।'); document.getElementById('app-public-whatsapp')?.focus(); return; }
+  }
+  if (n > cur && cur <= 2 && n === 3) {
+    if (!val('app-designation')) { applyGoToStep(2); alert('অনুগ্রহ করে আপনার পদবী লিখুন বা বেছে নিন।'); document.getElementById('app-designation')?.focus(); return; }
+  }
+  // WhatsApp একবারই চাওয়া হয় — শেষ ধাপের WhatsApp ও ফোন এখান থেকে পূরণ হয়
+  const wa = val('app-public-whatsapp');
+  const w2 = document.getElementById('app-whatsapp'); if (w2 && wa) w2.value = wa;
+  const p2 = document.getElementById('app-phone'); if (p2 && !p2.value && wa) p2.value = wa;
+  document.getElementById('apply-step-1').style.display = n === 1 ? 'block' : 'none';
+  document.getElementById('apply-step-1b').style.display = n === 2 ? 'block' : 'none';
+  document.getElementById('apply-step-2').style.display = n === 3 ? 'block' : 'none';
+  document.querySelectorAll('#ga-steps li').forEach((li) => {
+    const k = +li.dataset.s; li.classList.toggle('on', k === n); li.classList.toggle('done', k < n);
+  });
+  document.getElementById('teacher-apply-modal-box')?.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function applyGoToStep1() { applyGoToStep(1); }
+function applyGoToStep2() { applyGoToStep(2); }
+
 async function submitTeacherApplication(event) {
   event.preventDefault();
   const errEl = document.getElementById('apply-form-err');
