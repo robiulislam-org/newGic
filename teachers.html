@@ -946,6 +946,15 @@
     .gd-count { margin-top:14px; font-size:13px; color:var(--text-muted); font-weight:600; }
 
     #teacher-grid.teacher-grid-wrapper { grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:22px; max-width:1100px; margin:0 auto; }
+    /* Skeleton cards while teachers load */
+    .gc-skel { pointer-events:none; }
+    .gc-skel .sk { background:linear-gradient(90deg,#efeae0 25%,#f7f4ee 37%,#efeae0 63%); background-size:400% 100%; animation:gcShimmer 1.3s ease infinite; border-radius:8px; }
+    .gc-skel .sk-photo { aspect-ratio:4/3; border-radius:0; }
+    .gc-skel .sk-line { height:14px; margin:0 0 10px; }
+    .gc-skel .sk-facts { height:52px; border-radius:12px; margin:6px 0 14px; }
+    .gc-skel .sk-btn { height:42px; border-radius:12px; }
+    @keyframes gcShimmer { 0%{background-position:100% 50%} 100%{background-position:0 50%} }
+    @media (prefers-reduced-motion:reduce){ .gc-skel .sk{animation:none} }
     .gc-card { background:#fff; border:1px solid #ece6da; border-radius:18px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 1px 2px rgba(15,39,68,0.04),0 8px 24px rgba(15,39,68,0.05); transition:transform .22s ease, box-shadow .22s ease; }
     .gc-card:hover { transform:translateY(-3px); box-shadow:0 2px 4px rgba(15,39,68,0.05),0 16px 36px rgba(15,39,68,0.10); }
     .gc-photo { display:block; text-decoration:none; aspect-ratio:4/3; background:#e9e4d8; overflow:hidden; position:relative; }
@@ -2149,6 +2158,19 @@ async function init() {
     }
   }
 
+  // শিক্ষক তালিকা: পুরো পেজ আটকে না রেখে কার্ডের জায়গায় ধূসর ছায়া দেখাও
+  if (!slug) {
+    document.getElementById('teacher-directory-section').style.display = 'block';
+    document.getElementById('teacher-detail-section').style.display = 'none';
+    const g = document.getElementById('teacher-grid');
+    if (g) {
+      const one = '<div class="gc-card gc-skel" aria-hidden="true"><div class="sk sk-photo"></div><div class="gc-body"><div class="sk sk-line" style="width:70%;height:18px"></div><div class="sk sk-line" style="width:45%"></div><div class="sk sk-facts"></div><div class="sk sk-btn"></div></div></div>';
+      g.innerHTML = one.repeat(6);
+      g.setAttribute('aria-busy','true');
+    }
+    hideLoader();
+  }
+
   // Load all teachers for directory roster (Active only)
   let allTeachers = []; // শুধু ডাটাবেসের যাচাই করা (লাইভ) শিক্ষক
   try {
@@ -2198,6 +2220,7 @@ async function init() {
     console.warn('Could not fetch DB teachers:', e);
   }
 
+  { const g = document.getElementById('teacher-grid'); if (g) g.removeAttribute('aria-busy'); }
   rawTeachersList = allTeachers;
   filterAndRenderTeachers();
 
