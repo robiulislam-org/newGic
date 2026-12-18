@@ -6323,23 +6323,12 @@ document.addEventListener('DOMContentLoaded', () => {
       </form>
 
       <!-- Success Message -->
-      <div id="apply-success" style="display:none;text-align:center;padding:36px 20px;">
-        <div style="font-size:56px;margin-bottom:16px;"></div>
-        <h3 style="font-size:22px;font-weight:800;color:var(--blue-dark);margin-bottom:10px;">আলহামদুলিল্লাহ! আপনার আবেদন সফলভাবে জমা হয়েছে</h3>
-        <p style="color:var(--text-muted);font-size:14.5px;max-width:480px;margin:0 auto 24px;line-height:1.7;">
-          আপনার শিক্ষক আবেদনটি সিস্টেমে জমা হয়েছে। ড্যাশবোর্ডে অ্যাডমিন আপনার আবেদন যাচাই করে অনুমোদন সম্পন্ন করবেন। দ্রুত অনুমোদনের জন্য নিচের বাটনে ক্লিক করে সরাসরি অ্যাডমিনকে WhatsApp-এ জানিয়ে রাখুন।
-        </p>
-        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-          <a id="apply-success-admin-wa-btn" href="https://wa.me/8801733017521" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(37,211,102,0.25);">
-            অ্যাডমিনকে WhatsApp-এ জানান ও অনুমোদন নিশ্চিত করুন
-          </a>
-          <button type="button" onclick="resetTeacherApplyForm()" style="background:#f1f5f9;color:var(--blue-dark);border:1px solid #cbd5e1;padding:12px 20px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;">
-            নতুন আবেদন
-          </button>
-          <button type="button" onclick="closeTeacherApplyModal()" style="background:var(--blue-dark);color:#fff;border:none;padding:12px 20px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;">
-            বন্ধ করুন 
-          </button>
-        </div>
+      <div id="apply-success" style="display:none;text-align:center;padding:40px 22px;">
+        <div style="width:64px;height:64px;border-radius:50%;background:#e8f7ef;color:#1a9e5f;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+        <h3 style="font-size:21px;font-weight:800;color:#0f2744;margin:0 0 10px;">আবেদন জমা হয়েছে</h3>
+        <p style="color:#475569;font-size:15px;max-width:440px;margin:0 auto 8px;line-height:1.75;">জাযাকাল্লাহু খাইরান। আমরা আপনার তথ্য ও কাগজপত্র যাচাই করব। যাচাই শেষ হলে আপনার প্রোফাইল ওয়েবসাইটে লাইভ করা হবে, ইনশাআল্লাহ।</p>
+        <p style="color:#94a3b8;font-size:13px;max-width:440px;margin:0 auto 26px;line-height:1.6;">আলাদা করে কাউকে জানানোর দরকার নেই।</p>
+        <button type="button" onclick="closeTeacherApplyModal()" style="background:#0f2744;color:#fff;border:none;padding:13px 34px;border-radius:12px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;">ঠিক আছে</button>
       </div>
 
     </div>
@@ -7452,17 +7441,6 @@ async function submitTeacherApplication(event) {
       document.getElementById('apply-success').style.display = 'block';
       document.getElementById('teacher-apply-modal-box')?.scrollTo({ top: 0, behavior: 'smooth' });
 
-      // Generate Admin WhatsApp Alert Notification
-      const adminWaMsg = `📢 *নতুন শিক্ষক নিবন্ধন আবেদন — Global Islamic Care*\n\n👤 *শিক্ষকের নাম:* ${name}\n📱 *ফোন:* ${phone}\n💬 *WhatsApp:* ${whatsapp}\n📜 *পদবী / ক্যাটাগরি:* ${designation || category}\n💰 *মাসিক ফি:* ${monthlyFee}\n📍 *ঠিকানা:* ${presentAddress || combinedAddress}\n\n📌 এই শিক্ষক সফলভাবে আবেদন ফরম পূরণ করেছেন। ড্যাশবোর্ড চেক করে অনুগ্রহ করে অনুমোদন বা যাচাই করুন।\n🔗 ড্যাশবোর্ড: https://globalislamiccare.com/dashboard`;
-      const adminWaUrl = `https://wa.me/8801733017521?text=${encodeURIComponent(adminWaMsg)}`;
-      
-      const adminBtn = document.getElementById('apply-success-admin-wa-btn');
-      if (adminBtn) adminBtn.href = adminWaUrl;
-
-      // Automatically open WhatsApp to notify admin
-      setTimeout(() => {
-        try { window.open(adminWaUrl, '_blank'); } catch(e) {}
-      }, 600);
     } else {
       errEl.textContent = '❌ ' + (errMsg || 'আবেদন জমা দিতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
       errEl.style.display = 'block';
