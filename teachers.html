@@ -2002,8 +2002,10 @@ function filterAndRenderTeachers() {
       const quals = (t.qualifications || []).join(' ').toLowerCase();
       const desig = (t.designation || '').toLowerCase();
       const bio = (t.bio || '').toLowerCase();
-      const target = activeSubjectFilter.toLowerCase();
-      return specs.includes(target) || quals.includes(target) || desig.includes(target) || bio.includes(target);
+      const SYN = { 'তাজউইদ':['তাজউইদ','তাজবীদ','তাজবিদ','তাজভীদ'], 'শিশু':['শিশু','ছোটদের','বাচ্চা'], 'নূরানী':['নূরানী','নুরানী','শূন্য থেকে','কায়দা'] };
+      const targets = (SYN[activeSubjectFilter] || [activeSubjectFilter]).map(x => x.toLowerCase());
+      const hay = specs + ' ' + quals + ' ' + desig + ' ' + bio;
+      return targets.some(x => hay.includes(x));
     });
   }
 
