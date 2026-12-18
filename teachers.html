@@ -2583,6 +2583,7 @@ function renderPage() {
 
 // ── নতুন প্রোফাইল (প্রিমিয়াম, প্রতিটি তথ্য একবার) ──
 function renderProfileV2(t) {
+  if (!window.__gicViewLogged) { window.__gicViewLogged = true; gicLogTeacherEvent('teacher_view', t); }
   const root = document.getElementById('gp-profile');
   if (!root) return;
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2717,7 +2718,27 @@ function openBookingModal(day = null, slot = null) {
   document.body.style.overflow = 'hidden';
 }
 
+// ── সরাসরি WhatsApp যোগাযোগ (ফর্ম ছাড়া) + ক্লিক গোনা ──
+function gicLogTeacherEvent(type, t) {
+  try {
+    if (!db || !t || !t.id) return;
+    let vid = null; try { vid = localStorage.getItem('gic_visitor_id'); } catch(e) {}
+    db.from('analytics_events').insert([{ event_type: type, page: 'teacher-' + t.id, visitor_id: vid }]).then(()=>{}, ()=>{});
+  } catch(e) {}
+}
+function gicContactTeacher(t) {
+  t = t || {};
+  let num = String(t.whatsapp || '').replace(/\D/g, '');
+  if (/^01\d{9}$/.test(num)) num = '88' + num;          // 01XXXXXXXXX → 8801XXXXXXXXX
+  else if (/^1\d{9}$/.test(num)) num = '880' + num;
+  if (num.length < 10) num = '8801733017521';
+  const msg = 'আসসালামু আলাইকুম। Global Islamic Care-এ আপনার প্রোফাইল দেখে যোগাযোগ করছি।';
+  gicLogTeacherEvent('teacher_contact', t);
+  window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+}
+
 function openWhatsApp() {
+  return gicContactTeacher(teacherData);
   targetTeacherForModal = teacherData;
   selectedSlot = null;
   currentContactType = 'whatsapp';
@@ -2753,7 +2774,7 @@ function openLeadModalForTeacherById(idOrSlug) {
   let t = (rawTeachersList || []).find(item => item.slug === idOrSlug || String(item.id) === String(idOrSlug));
   if (!t && DEMO_TEACHERS_MAP && DEMO_TEACHERS_MAP[idOrSlug]) t = DEMO_TEACHERS_MAP[idOrSlug];
   if (!t) t = { name: 'কোরআন শিক্ষক', slug: idOrSlug, whatsapp: '8801733017521', designation: 'কোরআন শিক্ষক' };
-  openLeadModalForTeacher(t, 'whatsapp');
+  gicContactTeacher(t);
 }
 
 function closeBookingModal() {
