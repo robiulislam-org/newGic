@@ -180,10 +180,75 @@
     } catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message)}</div></div>`; }
   }
 
+
+  // ── সব শিক্ষককে একসাথে মেসেজ — "শিক্ষক ব্যবস্থাপনা" ট্যাবে ──
+  let bmList = [], bmQueue = [], bmSent = {};
+  const bmWa = (n) => { let d = String(n || '').replace(/\D/g, ''); if (/^01\d{9}$/.test(d)) d = '88' + d; return d.length >= 10 ? d : ''; };
+  async function mountBulk() {
+    const tab = $('tab-teachers'); if (!tab || $('tr-bulk')) return;
+    const hdr = tab.querySelector('.page-hdr');
+    const w = document.createElement('div');
+    w.innerHTML = card('tr-bulk', 'শিক্ষকদের মেসেজ পাঠান', 'টিক দিয়ে বাছাই করুন। মেসেজে {নাম} লিখলে প্রত্যেকের নাম নিজে বসবে। WhatsApp-এ একে একে খুলবে, আপনি শুধু "পাঠান" চাপবেন (নম্বর নিরাপদ থাকে)। Gmail-এ সবাই একটাই মেইলে যাবে, কেউ কারো ঠিকানা দেখবেন না।');
+    if (hdr) hdr.parentNode.insertBefore(w, hdr.nextSibling); else tab.prepend(w);
+    try { bmList = (await call('admin_teacher_contacts')) || []; } catch (e) { $('tr-bulk').textContent = e.message; return; }
+    const inp = 'padding:10px 12px;border-radius:9px;border:1px solid var(--card-border);background:#0b1424;color:var(--text);width:100%;font:inherit;';
+    $('tr-bulk').innerHTML = `
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:13px">
+        <button class="btn btn-sm btn-blue" onclick="TR.bmAll(true)">সবাই</button><button class="btn btn-sm" style="background:rgba(255,255,255,.06)" onclick="TR.bmAll(false)">কেউ না</button>
+        <span id="tr-bm-count" style="align-self:center;color:var(--text-muted)"></span>
+      </div>
+      <div id="tr-bm-list" style="max-height:260px;overflow:auto;border:1px solid var(--card-border);border-radius:12px;padding:6px 10px;margin-bottom:12px"></div>
+      <textarea id="tr-bm-msg" rows="5" style="${inp}line-height:1.7" placeholder="আসসালামু আলাইকুম {নাম},&#10;&#10;…"></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn btn-green" onclick="TR.bmStart()">WhatsApp-এ একে একে পাঠান</button>
+        <button class="btn btn-gold" onclick="TR.bmGmail()">Gmail-এ সবাইকে</button>
+      </div>
+      <div id="tr-bm-run" style="margin-top:12px"></div>`;
+    bmRender();
+  }
+  function bmRender() {
+    const box = $('tr-bm-list'); if (!box) return;
+    box.innerHTML = bmList.map((t) => `<label style="display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--card-border);font-size:13.5px;cursor:pointer">
+        <input type="checkbox" class="tr-bm-c" value="${t.id}" ${t.__off ? '' : 'checked'} onchange="TR.bmToggle(${t.id}, this.checked)">
+        <span style="flex:1">${esc(t.name)}<span style="color:var(--text-muted);font-size:12px"> · ${bmWa(t.whatsapp) ? 'WhatsApp আছে' : 'WhatsApp নেই'}${t.email ? ' · Gmail আছে' : ''}</span></span>
+        ${bmSent[t.id] ? '<span style="color:#10b981;font-size:12px">পাঠানো হয়েছে</span>' : ''}
+        <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,.06)" onclick="event.preventDefault();TR.bmCustom(${t.id})">${t.__custom ? 'আলাদা মেসেজ ✓' : 'আলাদা মেসেজ'}</button>
+      </label>`).join('');
+    const n = bmList.filter((t) => !t.__off).length;
+    $('tr-bm-count').textContent = `${bn(n)} জন বাছাই করা`;
+  }
+  const bmText = (t) => (t.__custom || ($('tr-bm-msg').value || '')).replace(/\{নাম\}/g, t.name);
+
   function badge(id, n) { const b = $(id + '-badge'); if (!b) return; b.textContent = n; b.style.display = n > 0 ? 'inline-block' : 'none'; }
 
   window.TR = {
-    load() { mount(); loadReq(); loadFees(); loadInterest(); loadCourseReviews(); setTimeout(mountCerts, 800); },
+    load() { mount(); loadReq(); loadFees(); loadInterest(); loadCourseReviews(); setTimeout(mountCerts, 800); setTimeout(mountBulk, 900); },
+
+    bmAll(on) { bmList.forEach((t) => { t.__off = !on; }); bmRender(); },
+    bmToggle(id, on) { const t = bmList.find((x) => x.id === id); if (t) t.__off = !on; bmRender(); },
+    bmCustom(id) { const t = bmList.find((x) => x.id === id); if (!t) return; const v = prompt(`${t.name}-এর জন্য আলাদা মেসেজ (খালি রাখলে সবার মেসেজটাই যাবে):`, t.__custom || ($('tr-bm-msg').value || '').replace(/\{নাম\}/g, t.name)); if (v === null) return; t.__custom = v.trim(); bmRender(); },
+    bmStart() {
+      if (!($('tr-bm-msg').value || '').trim() && !bmList.some((t) => !t.__off && t.__custom)) { alert('আগে মেসেজ লিখুন।'); return; }
+      bmQueue = bmList.filter((t) => !t.__off && bmWa(t.whatsapp));
+      if (!bmQueue.length) { alert('বাছাই করা কারো WhatsApp নম্বর নেই।'); return; }
+      window.TR.bmNext();
+    },
+    bmNext() {
+      const run = $('tr-bm-run');
+      const t = bmQueue.shift();
+      if (!t) { run.innerHTML = '<div style="color:#10b981;font-weight:700">সবার কাছে WhatsApp খোলা হয়েছে। প্রতিটিতে "পাঠান" চেপেছেন কিনা মিলিয়ে নিন।</div>'; bmRender(); return; }
+      const u = 'https://wa.me/' + bmWa(t.whatsapp) + '?text=' + encodeURIComponent(bmText(t));
+      window.open(u, '_blank'); bmSent[t.id] = true; bmRender();
+      run.innerHTML = `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px"><span>${esc(t.name)}-এর WhatsApp খোলা হয়েছে। পাঠিয়ে ফিরে আসুন।</span>${bmQueue.length ? `<button class="btn btn-green btn-sm" onclick="TR.bmNext()">পরের জন: ${esc(bmQueue[0].name)} (বাকি ${bn(bmQueue.length)})</button>` : '<button class="btn btn-sm btn-blue" onclick="TR.bmNext()">শেষ</button>'}</div>`;
+    },
+    bmGmail() {
+      const sel = bmList.filter((t) => !t.__off && t.email);
+      if (!sel.length) { alert('বাছাই করা কারো Gmail নেই।'); return; }
+      const body = ($('tr-bm-msg').value || '').replace(/\{নাম\}/g, 'শিক্ষক');
+      if (!body.trim()) { alert('আগে মেসেজ লিখুন।'); return; }
+      const u = 'https://mail.google.com/mail/?view=cm&fs=1&bcc=' + encodeURIComponent(sel.map((t) => t.email).join(',')) + '&su=' + encodeURIComponent('Global Islamic Care — শিক্ষকদের জন্য বার্তা') + '&body=' + encodeURIComponent(body);
+      if (!window.open(u, '_blank')) prompt('এই লিংকটি খুলে মেইল পাঠান:', u);
+    },
     loadCerts,
     async setCert(id, v) { try { await call('admin_set_certificate', { p_id: id, p_visible: v }); } catch (e) { alert(e.message); } loadCerts(); },
     async crev(id, ok) { if (!ok && !confirm('রিভিউটি মুছে ফেলবেন?')) return; try { await call('admin_approve_course_review', { p_id: id, p_approve: ok }); } catch (e) { alert(e.message); } loadCourseReviews(); },
