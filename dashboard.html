@@ -6190,6 +6190,9 @@ function openAppDetailModal(appId) {
           <div style="display:flex;gap:12px;flex-wrap:wrap;">${app.certificate_urls.map((c, i) => { const img = (c && c.image) || c; return `<label style="text-align:center;cursor:pointer;"><a href="${_tcEsc(img)}" target="_blank"><img src="${_tcEsc(img)}" style="width:110px;height:140px;object-fit:cover;border-radius:6px;border:1.5px solid rgba(255,255,255,0.2);display:block;" alt="সনদ ${i + 1}"></a><span style="display:flex;align-items:center;gap:6px;justify-content:center;font-size:11.5px;margin-top:4px;color:#e2e8f0;"><input type="checkbox" class="tc-cert-show" value="${i}"> প্রোফাইলে দেখান</span></label>`; }).join('')}</div>` : ''}
         </div>` : ''}
 
+        ${app.facebook_url ? `<div style="grid-column:1/-1;margin-top:6px;font-size:12.5px;"><span style="color:var(--text-muted);">Facebook (শুধু যাচাইয়ের জন্য, কোথাও দেখানো হয় না): </span><a href="${_tcEsc(/^https?:\/\//.test(app.facebook_url) ? app.facebook_url : 'https://' + app.facebook_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--gold-light);word-break:break-all;">${_tcEsc(app.facebook_url)}</a></div>` : ''}
+        ${app.free_trial_agreed ? `<div style="grid-column:1/-1;margin-top:4px;"><span style="display:inline-flex;background:rgba(16,185,129,0.15);color:var(--green);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;">প্রথম ক্লাস ফ্রি নিতে সম্মত</span></div>` : ''}
+
         <!-- Terms Agreement Status -->
         <div style="grid-column:1/-1;margin-top:6px;">
           <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,0.15);color:var(--green);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:8px;">

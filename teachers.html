@@ -2499,7 +2499,7 @@ function renderProfileV2(t) {
             ${area && mode !== 'online' ? `<p class="gp-area">বাসায় পড়ান: <b>${esc(area)}</b></p>` : ''}
             <button type="button" class="gp-btn-wa gp-cta" onclick="openWhatsApp()">${waIcon}WhatsApp-এ কথা বলুন</button>
             <button type="button" onclick="gicShareTeacher()" style="margin-top:10px;width:100%;background:#fff;border:1.5px solid #e4ddd0;color:#0f2744;border-radius:14px;padding:11px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>প্রোফাইল শেয়ার করুন</button>
-            <p class="gp-note">কথা বলে ট্রায়াল ক্লাসের সময় ঠিক করে নিন। ফি সরাসরি শিক্ষককে দেবেন।</p>
+            <p class="gp-note">প্রথম ক্লাস ফ্রি। পছন্দ হলে তবেই নিয়মিত শুরু করুন, ফি সরাসরি শিক্ষককে দেবেন।</p>
           </div>
         </div>
       </div>
@@ -2512,7 +2512,7 @@ function renderProfileV2(t) {
       ${specs.length ? `<section class="gp-sec"><h2>যা পড়ান</h2><div class="gp-chips">${chips(specs)}</div></section>` : ''}
       <section class="gp-sec"><h2>ক্লাসের ভাষা</h2><p>${langs.map(esc).join(', ')}</p></section>
       <section class="gp-sec"><h2>কীভাবে শুরু করবেন</h2>
-        <ol class="gp-steps"><li><b>১</b>WhatsApp-এ শিক্ষকের সাথে কথা বলুন।</li><li><b>২</b>ট্রায়াল ক্লাসের দিন ও সময় ঠিক করুন।</li><li><b>৩</b>পছন্দ হলে নিয়মিত ক্লাস শুরু করুন।</li></ol>
+        <ol class="gp-steps"><li><b>১</b>WhatsApp-এ শিক্ষকের সাথে কথা বলুন।</li><li><b>২</b>প্রথম ক্লাস ফ্রি, দিন ও সময় ঠিক করুন।</li><li><b>৩</b>পছন্দ হলে নিয়মিত ক্লাস শুরু করুন।</li></ol>
       </section>
       <section class="gp-sec"><h2>অভিভাবকদের মতামত</h2>${reviewsHtml}</section>
     </div>`;

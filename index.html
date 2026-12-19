@@ -321,7 +321,7 @@
           "name": "ফ্রি ট্রায়াল ক্লাস পাওয়া যায়?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "হ্যাঁ, অধিকাংশ শিক্ষক ফ্রি ট্রায়াল ক্লাস অফার করেন। শিক্ষকের সাথে WhatsApp-এ যোগাযোগ করে ট্রায়াল সম্পর্কে জানুন।"
+            "text": "হ্যাঁ, আমাদের প্রত্যেক শিক্ষক প্রথম ক্লাস ফ্রি নেন। পছন্দ হলে তবেই নিয়মিত ক্লাস শুরু করবেন।"
           }
         },
         {
@@ -3318,7 +3318,7 @@ footer::before { content:'';position:absolute;top:0;left:50%;transform:translate
         <div class="gic-why3-item">
           <div class="gic-why3-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
           <h3>আগে ট্রায়াল, পরে সিদ্ধান্ত</h3>
-          <p>অনেক শিক্ষক প্রথম ক্লাস ফ্রি দেন। পছন্দ না হলে অন্য শিক্ষক বেছে নিন।</p>
+          <p>প্রত্যেক শিক্ষকের প্রথম ক্লাস ফ্রি। পছন্দ হলে তবেই নিয়মিত শুরু করুন।</p>
         </div>
       </div>
     </div>
@@ -6205,6 +6205,11 @@ document.addEventListener('DOMContentLoaded', () => {
             <span style="display:block;font-size:12.5px;color:var(--text-muted);margin-bottom:8px;line-height:1.6;">নিজের ভাষায় লিখুন: কোন মাদ্রাসা বা প্রতিষ্ঠানে, কী পড়েছেন, কত সালে শেষ করেছেন। সনদ না থাকলেও এখানে লিখে জানান।</span>
             <textarea id="app-education" rows="4" maxlength="1500" placeholder="যেমন: ২০১৫ সালে জামিয়া ইসলামিয়া, ফরিদপুর থেকে হিফজ শেষ করেছি। ২০২১ সালে একই মাদ্রাসা থেকে দাওরায়ে হাদিস (তাকমীল) পাস করেছি।" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;line-height:1.7;box-sizing:border-box;resize:vertical;"></textarea>
             <div style="margin-top:16px;">
+              <label for="app-facebook" style="display:block;font-size:14px;font-weight:800;color:var(--blue-dark);">Facebook প্রোফাইলের লিংক <span class="ga-opt">(ঐচ্ছিক)</span></label>
+              <span style="display:block;font-size:12.5px;color:var(--text-muted);margin:2px 0 8px;line-height:1.6;">শুধু যাচাইয়ের জন্য। এটি কোথাও প্রকাশ করা হবে না, প্রোফাইলেও দেখানো হবে না।</span>
+              <input type="url" id="app-facebook" inputmode="url" placeholder="https://facebook.com/…" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;box-sizing:border-box;">
+            </div>
+            <div style="margin-top:16px;">
               <div style="font-size:14px;font-weight:800;color:var(--blue-dark);">সনদপত্রের ছবি <span class="ga-opt">(ঐচ্ছিক, সর্বোচ্চ ৩টি)</span></div>
               <span style="display:block;font-size:12.5px;color:var(--text-muted);margin:2px 0 10px;line-height:1.6;">পরিষ্কার আলোয়, পুরো সনদ দেখা যায় এমন ছবি দিন। যাচাইয়ের পর এটি আপনার প্রোফাইলে দেখানো হতে পারে।</span>
               <div id="ga-cert-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;"></div>
@@ -6214,8 +6219,13 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
 
           <!-- TERMS & CODE OF CONDUCT (MANDATORY AGREEMENT) -->
-          <div class="ga-terms-wrap"><div class="ga-terms"><h4>শিক্ষকের আচরণবিধি ও শর্তাবলী</h4><p class="ga-terms-sub">আবেদন জমা দেওয়ার আগে মনোযোগ দিয়ে পড়ুন। পূর্ণাঙ্গ আচরণবিধি <a href="/policy#teacher-code" target="_blank" rel="noopener">নীতিমালা পেজে</a> সবসময় দেখা যাবে।</p><div class="ga-terms-group"><h5>ক্লাসের মান</h5><ol start="1"><li>অনলাইন ক্লাসের জন্য নিজস্ব ল্যাপটপ বা কম্পিউটার এবং নিরবচ্ছিন্ন, দ্রুতগতির ইন্টারনেট থাকতে হবে।</li><li>শান্ত পরিবেশ ও পরিচ্ছন্ন ব্যাকগ্রাউন্ডে ক্লাস নিতে হবে; পোশাক মার্জিত ও সুন্নতি হবে (শিক্ষিকাদের ক্ষেত্রে শরয়ী পর্দা আবশ্যক)।</li><li>নির্ধারিত সময়ে ক্লাস শুরু করে পূর্ণ সময় পড়াতে হবে এবং প্রতিদিন অভিভাবককে শিক্ষার্থীর অগ্রগতির সংক্ষিপ্ত রিপোর্ট দিতে হবে।</li><li>ক্লাস নিতে না পারলে আগেই অভিভাবককে জানাতে হবে এবং আলোচনা করে মেকআপ ক্লাস দিতে হবে; ক্লাস পুরোপুরি মিস হলে সেই ক্লাসের ফি সমন্বয় বা ফেরত দিতে হবে।</li></ol></div><div class="ga-terms-group"><h5>আচরণ ও শিশু সুরক্ষা</h5><ol start="5"><li>শিক্ষার্থীর সাথে সম্মানজনক ও কোমল আচরণ করতে হবে; কোনো ধরনের শারীরিক শাস্তি, গালমন্দ বা অপমান করা যাবে না।</li><li>অভিভাবকের অনুমতি ছাড়া শিক্ষার্থী বা পরিবারের কোনো তথ্য, ছবি বা ভিডিও কোথাও শেয়ার বা প্রকাশ করা যাবে না।</li><li>শিশু শিক্ষার্থীর সাথে যোগাযোগ শুধু অভিভাবকের জানা মাধ্যমে হবে; অভিভাবককে না জানিয়ে আলাদা বা গোপন যোগাযোগ করা যাবে না।</li></ol></div><div class="ga-terms-group"><h5>ফি ও দায়িত্ব</h5><ol start="8"><li>টিউশন ফি অভিভাবকের সাথে পারস্পরিক সম্মতিতে, স্বচ্ছভাবে ঠিক হবে; টিউশন ফি থেকে GIC কোনো কমিশন নেয় না।</li><li><b>মেইনটেইন ফি:</b> যোগ দেওয়ার পর প্রথম ৩ মাস সম্পূর্ণ ফ্রি। এরপর মাসিক মেইনটেইন ফি ১০০ টাকা।</li><li>কোনো শিক্ষার্থীকে পড়ানো বন্ধ করতে চাইলে চলতি মাস শেষ হওয়ার অন্তত ৫ দিন আগে GIC-কে জানাতে হবে; মাসের মাঝে হঠাৎ ছেড়ে দেওয়া যাবে না।</li><li>প্রোফাইলে দেওয়া যোগ্যতা, অভিজ্ঞতা ও তথ্য সত্য হতে হবে। আচরণবিধি ভাঙলে বা অভিযোগ প্রমাণিত হলে GIC প্রোফাইল স্থগিত বা বাতিল করতে পারে।</li></ol></div></div>
+          <div class="ga-terms-wrap"><div class="ga-terms"><h4>শিক্ষকের আচরণবিধি ও শর্তাবলী</h4><p class="ga-terms-sub">আবেদন জমা দেওয়ার আগে মনোযোগ দিয়ে পড়ুন। পূর্ণাঙ্গ আচরণবিধি <a href="/policy#teacher-code" target="_blank" rel="noopener">নীতিমালা পেজে</a> সবসময় দেখা যাবে।</p><div class="ga-terms-group"><h5>ক্লাসের মান</h5><ol start="1"><li>অনলাইন ক্লাসের জন্য নিজস্ব ল্যাপটপ বা কম্পিউটার এবং নিরবচ্ছিন্ন, দ্রুতগতির ইন্টারনেট থাকতে হবে।</li><li>শান্ত পরিবেশ ও পরিচ্ছন্ন ব্যাকগ্রাউন্ডে ক্লাস নিতে হবে; পোশাক মার্জিত ও সুন্নতি হবে (শিক্ষিকাদের ক্ষেত্রে শরয়ী পর্দা আবশ্যক)।</li><li>নির্ধারিত সময়ে ক্লাস শুরু করে পূর্ণ সময় পড়াতে হবে এবং প্রতিদিন অভিভাবককে শিক্ষার্থীর অগ্রগতির সংক্ষিপ্ত রিপোর্ট দিতে হবে।</li><li>ক্লাস নিতে না পারলে আগেই অভিভাবককে জানাতে হবে এবং আলোচনা করে মেকআপ ক্লাস দিতে হবে; ক্লাস পুরোপুরি মিস হলে সেই ক্লাসের ফি সমন্বয় বা ফেরত দিতে হবে।</li></ol></div><div class="ga-terms-group"><h5>আচরণ ও শিশু সুরক্ষা</h5><ol start="5"><li>শিক্ষার্থীর সাথে সম্মানজনক ও কোমল আচরণ করতে হবে; কোনো ধরনের শারীরিক শাস্তি, গালমন্দ বা অপমান করা যাবে না।</li><li>অভিভাবকের অনুমতি ছাড়া শিক্ষার্থী বা পরিবারের কোনো তথ্য, ছবি বা ভিডিও কোথাও শেয়ার বা প্রকাশ করা যাবে না।</li><li>শিশু শিক্ষার্থীর সাথে যোগাযোগ শুধু অভিভাবকের জানা মাধ্যমে হবে; অভিভাবককে না জানিয়ে আলাদা বা গোপন যোগাযোগ করা যাবে না।</li></ol></div><div class="ga-terms-group"><h5>ফি ও দায়িত্ব</h5><ol start="8"><li><b>প্রথম ক্লাস ফ্রি:</b> প্রত্যেক নতুন শিক্ষার্থীর প্রথম ক্লাস (ট্রায়াল) সম্পূর্ণ ফ্রি নিতে হবে। অভিভাবক পছন্দ করে নিশ্চিত করলে তারপর নিয়মিত ক্লাস ও ফি ঠিক হবে।</li><li>টিউশন ফি অভিভাবকের সাথে পারস্পরিক সম্মতিতে, স্বচ্ছভাবে ঠিক হবে; টিউশন ফি থেকে GIC কোনো কমিশন নেয় না।</li><li><b>মেইনটেইন ফি:</b> যোগ দেওয়ার পর প্রথম ৩ মাস সম্পূর্ণ ফ্রি। এরপর মাসিক মেইনটেইন ফি ১০০ টাকা।</li><li>কোনো শিক্ষার্থীকে পড়ানো বন্ধ করতে চাইলে চলতি মাস শেষ হওয়ার অন্তত ৫ দিন আগে GIC-কে জানাতে হবে; মাসের মাঝে হঠাৎ ছেড়ে দেওয়া যাবে না।</li><li>প্রোফাইলে দেওয়া যোগ্যতা, অভিজ্ঞতা ও তথ্য সত্য হতে হবে। আচরণবিধি ভাঙলে বা অভিযোগ প্রমাণিত হলে GIC প্রোফাইল স্থগিত বা বাতিল করতে পারে।</li></ol></div></div>
 
+            <!-- Free first class consent -->
+            <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;background:#ecfdf5;padding:12px 14px;border-radius:10px;border:1.5px solid #10b981;margin-bottom:10px;">
+              <input type="checkbox" id="app-free-trial" style="width:18px;height:18px;margin-top:2px;accent-color:#047857;flex-shrink:0;cursor:pointer;">
+              <span style="font-size:13.5px;font-weight:700;color:#065f46;line-height:1.55;">আমি প্রত্যেক নতুন শিক্ষার্থীর প্রথম ক্লাস ফ্রি নিতে সম্মত। অভিভাবক পছন্দ করলে তারপর নিয়মিত ক্লাস শুরু হবে। *</span>
+            </label>
             <!-- Mandatory Consent Checkbox -->
             <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;background:#fff;padding:12px 14px;border-radius:10px;border:1.5px solid #0f2744;">
               <input type="checkbox" id="app-terms-agreed" required style="width:18px;height:18px;margin-top:2px;accent-color:#0f2744;flex-shrink:0;cursor:pointer;">
@@ -7120,6 +7130,13 @@ async function submitTeacherApplication(event) {
     return;
   }
 
+  if (!document.getElementById('app-free-trial')?.checked) {
+    errEl.textContent = '❌ প্রথম ক্লাস ফ্রি নেওয়ার শর্তে সম্মতি দিতে টিক দিন।';
+    errEl.style.display = 'block';
+    document.getElementById('app-free-trial')?.focus();
+    return;
+  }
+
   if (!termsAgreed) {
     errEl.textContent = '❌ আবেদন জমা দিতে প্রতিষ্ঠানের নীতিমালা ও শর্তাবলী স্বীকার করে টিক মার্ক দিতে হবে।';
     errEl.style.display = 'block';
@@ -7200,6 +7217,9 @@ async function submitTeacherApplication(event) {
   }
 
   if (educationDetails) enrichedNotes += `\n[পড়াশোনা: ${educationDetails}]`;
+  const facebookUrl = (document.getElementById('app-facebook')?.value || '').trim().slice(0, 300);
+  if (facebookUrl) enrichedNotes += `\n[Facebook (শুধু যাচাই): ${facebookUrl}]`;
+  enrichedNotes += `\n[প্রথম ক্লাস ফ্রি: সম্মত]`;
   // Append clear identity trace to notes
   enrichedNotes += `\n[আবেদনকারী শিক্ষক: ${name}]`;
   if (applicantIp) enrichedNotes += ` [IP: ${applicantIp}]`;
@@ -7253,6 +7273,8 @@ async function submitTeacherApplication(event) {
           passport_url: passportUrl,
           terms_agreed: true,
           education_details: educationDetails,
+          facebook_url: facebookUrl,
+          free_trial_agreed: true,
           certificate_urls: (window.gaCertificates || []).map(img => ({ image: img })),
           private_notes: enrichedNotes,
           status: 'pending'
