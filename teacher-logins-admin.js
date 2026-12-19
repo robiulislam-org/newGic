@@ -262,7 +262,7 @@ Global Islamic Care`;
     } catch (e) { show(e.message); }
   }
 
-  window.TL = { load, loadEdits, loadLogins, setPin, removeLogin, copyMsg, review, refreshBadge, changeAdminPwd };
+  window.TL = { welcomeText: waText, load, loadEdits, loadLogins, setPin, removeLogin, copyMsg, review, refreshBadge, changeAdminPwd };
 
   // অ্যাডমিন লগইনের পর অপেক্ষমাণ এডিটের সংখ্যা সাইডবারে দেখাই
   let tries = 0;
