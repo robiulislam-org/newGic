@@ -86,11 +86,11 @@ function updateAuthUI() {
       <div class="student-auth-info">
         <div class="student-avatar" style="background:#e2e8f0;color:#64748b;">?</div>
         <div class="student-details">
-          <h4>প্রগ্রেস সেভ করতে লগইন করুন</h4>
-          <p style="color:#f97316;">⚠️ লগইন না করলে রিফ্রেশে আপনার অগ্রগতি মুছে যাবে! আপনার স্টুডেন্ট আইডি মনে রাখুন।</p>
+          <h4>লগইন করুন, পড়া কোথাও হারাবে না</h4>
+          <p style="color:var(--text-muted);">Google দিয়ে এক চাপে। যেকোনো ফোনে পড়া চালিয়ে যেতে পারবেন।</p>
         </div>
       </div>
-      <button class="btn btn-blue" onclick="openStudentAuth()">লগইন / আইডি তৈরি করুন</button>
+      <button class="btn btn-blue" onclick="openStudentAuth()">Google দিয়ে লগইন</button>
     `;
   }
 }
@@ -395,9 +395,10 @@ function renderCategoryFilter() {
     const btn = document.createElement('button');
     btn.className = `category-tab-btn ${key === activeCategory ? 'active' : ''}`;
     btn.setAttribute('data-category', key);
-    btn.textContent = value;
+    btn.textContent = String(value).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').trim();
     btn.onclick = () => {
       activeCategory = key;
+      window.__gcLimit = 12;
       const buttons = tabContainer.querySelectorAll('.category-tab-btn');
       buttons.forEach(b => b.classList.toggle('active', b.getAttribute('data-category') === key));
       renderMiniCourses();
@@ -408,6 +409,7 @@ function renderCategoryFilter() {
 }
 
 function filterCoursesBySearch() {
+  window.__gcLimit = 12;
   renderMiniCourses();
 }
 
@@ -567,96 +569,71 @@ function renderMiniCourses() {
     return;
   }
 
-  filteredCourses.forEach((course, index) => {
-    const delay = (index % 3) * 0.1;
+  // ── নতুন কম্প্যাক্ট কার্ড (ফোনে হালকা, এক নজরে) ──
+  if (!document.getElementById('gc2-css')) {
+    const st = document.createElement('style'); st.id = 'gc2-css';
+    st.textContent = `
+      #free-courses-grid.gc2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+      .gc2-card{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #ece6d8;border-radius:16px;padding:12px;cursor:pointer;text-align:left;font:inherit;width:100%;transition:border-color .15s,box-shadow .15s}
+      .gc2-card:hover{border-color:#c8972a;box-shadow:0 8px 24px rgba(15,39,68,.08)}
+      .gc2-ic{width:64px;height:64px;border-radius:14px;flex:0 0 64px;display:flex;align-items:center;justify-content:center;color:#e5b95c}
+      .gc2-b{flex:1;min-width:0}
+      .gc2-t{font-weight:700;color:#0f2744;font-size:15.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .gc2-m{font-size:12.5px;color:#6b7689;margin-top:3px}
+      .gc2-p{height:4px;background:#f1ece2;border-radius:99px;margin-top:7px;overflow:hidden}.gc2-p i{display:block;height:100%;background:#16a34a}
+      .gc2-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto}
+      .gc2-pr{font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap}
+      .gc2-pr.free{background:#ecfdf5;color:#047857}.gc2-pr.own{background:#eef2ff;color:#3730a3}.gc2-pr.paid{background:#fff7e6;color:#92400e}
+      .gc2-old{font-size:11px;color:#94a3b8;text-decoration:line-through}
+      .gc2-more{grid-column:1/-1;margin:6px auto 0;background:#fff;border:1.5px solid #0f2744;color:#0f2744;border-radius:12px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer}
+      .gc2-cont{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#0f2744,#1e3d6e);color:#fff;border-radius:16px;padding:14px 16px;cursor:pointer;border:0;font:inherit;text-align:left;width:100%}
+      .gc2-cont b{display:block;font-size:15px}.gc2-cont small{color:rgba(255,255,255,.75);font-size:12.5px}
+      .gc2-cont span.go{background:#e5b95c;color:#0a1628;font-weight:800;border-radius:10px;padding:8px 12px;white-space:nowrap;font-size:13.5px}`;
+    document.head.appendChild(st);
+  }
+  container.classList.add('gc2');
+  const bnN = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  const icon = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5z"/><path d="M8 7h8M8 11h6"/></svg>';
+  // যেখানে থেমেছিলেন
+  if (activeCategory === 'all' && !searchVal) {
+    const lastId = parseInt(localStorage.getItem('gic_last_read') || '', 10);
+    const last = miniCoursesData.find(c => c.id === lastId);
+    if (last) {
+      const done = completedChapters.filter(k => k.startsWith(`${last.id}-`)).length;
+      if (done < last.chapters.length) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'gc2-cont';
+        b.innerHTML = `<div><small>যেখানে থেমেছিলেন</small><b>${last.title}</b><small>${bnN(done)} / ${bnN(last.chapters.length)} পার্ট শেষ</small></div><span class="go">চালিয়ে যান</span>`;
+        b.onclick = () => openCourseViewer(last.id);
+        container.appendChild(b);
+      }
+    }
+  }
+  const limit = window.__gcLimit || 12;
+  filteredCourses.slice(0, limit).forEach((course) => {
     const completedCount = completedChapters.filter(k => k.startsWith(`${course.id}-`)).length;
     const progress = Math.round((completedCount / course.chapters.length) * 100);
-    const isLiked = courseLikes[course.id] || false;
-    const commentCount = (globalComments[course.id] || []).length;
-    const isCompleted = progress === 100;
-
-    // Upgraded Badges and Metadata
-    // ফ্রি/প্রিমিয়াম ব্যাজ (course-access.js)
-    const _gicBadge = (typeof gicCourseBadge === 'function') ? gicCourseBadge(course) : { text: '✓ ফ্রি কোর্স', color: '#059669' };
-    const badgeText = _gicBadge.text;
-    const badgeColor = _gicBadge.color;
-
-    const difficulty = course.chapters.length <= 4 ? '🟢 সহজ' : course.chapters.length <= 6 ? '🟡 মাঝারি' : '🔴 অগ্রসর';
-    const realCommentCount = (globalComments[course.id] || []).length;
-
-    const card = document.createElement('div');
-    card.className = 'course-card reveal visible';
-    card.style.transitionDelay = delay + 's';
-    card.style.cssText = `
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    `;
-    card.onmouseover = () => {
-      card.style.transform = 'translateY(-6px)';
-      card.style.boxShadow = '0 12px 30px rgba(212, 168, 67, 0.15)';
-      card.style.borderColor = 'rgba(212, 168, 67, 0.4)';
-    };
-    card.onmouseout = () => {
-      card.style.transform = 'none';
-      card.style.boxShadow = '0 4px 15px rgba(0,0,0,0.05)';
-      card.style.borderColor = 'var(--border)';
-    };
-
+    const pr = (typeof gicCoursePriceShort === 'function') ? gicCoursePriceShort(course) : { label: 'ফ্রি', cls: 'free' };
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'gc2-card';
+    card.setAttribute('aria-label', course.title);
+    card.onclick = () => openCourseViewer(course.id);
     card.innerHTML = `
-      <div class="course-head" style="background:linear-gradient(135deg,#0a1628 0%,${course.color || 'var(--blue-dark)'} 100%); padding: 24px 20px; position:relative; overflow:hidden; min-height: 180px; display:flex; flex-direction:column; justify-content:flex-end;">
-        <div style="position:absolute; top:0; right:0; width:120px; height:120px; background:rgba(255,255,255,0.04); border-radius:50%; transform:translate(40px,-40px);"></div>
-        <div style="position:absolute; bottom:0; left:0; width:80px; height:80px; background:rgba(255,255,255,0.03); border-radius:50%; transform:translate(-20px,20px);"></div>
-        
-        <!-- Badge -->
-        <span style="position:absolute; top:16px; left:16px; background:${badgeColor}; color:#fff; font-size:10px; font-weight:800; padding:4px 10px; border-radius:30px; letter-spacing:0.5px; box-shadow:0 4px 10px rgba(0,0,0,0.2);">${badgeText}</span>
-        
-        ${isCompleted ? '<div style="position:absolute; top:16px; right:16px; background:rgba(34,197,94,0.2); border:1px solid #22c55e; border-radius:20px; padding:4px 10px; font-size:10.5px; color:#22c55e; font-weight:800; box-shadow:0 4px 10px rgba(0,0,0,0.15);">✅ সম্পন্ন</div>' : ''}
-        
-        <span class="course-emoji" style="font-size:48px; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.35)); margin-bottom:10px;">${course.icon}</span>
-        <div class="course-title-text" style="font-size:17.5px; line-height:1.45; font-weight:700; color:#fff;">${course.title}</div>
-        <div class="course-tagline" style="color:rgba(255,215,100,0.95); font-size:12.5px; margin-top:5px; font-weight:600;">${course.tagline}</div>
-        
-        <div style="margin-top:14px; background:rgba(255,255,255,0.18); border-radius:20px; height:6px; overflow:hidden;">
-          <div style="background:linear-gradient(90deg,var(--gold),#f59e0b); height:100%; width:${progress}%; border-radius:20px; transition:width 0.5s ease;"></div>
-        </div>
-        <div style="color:rgba(255,255,255,0.7); font-size:11px; margin-top:6px; font-weight:600;">${completedCount}/${course.chapters.length} পার্ট সম্পন্ন • ${progress}%</div>
+      <div class="gc2-ic" style="background:linear-gradient(135deg,#0a1628,${course.color || '#1e3d6e'})">${icon}</div>
+      <div class="gc2-b">
+        <div class="gc2-t">${course.title}</div>
+        <div class="gc2-m">${bnN(course.chapters.length)} পার্ট · ${course.duration || ''}${progress === 100 ? ' · শেষ হয়েছে' : progress > 0 ? ' · ' + bnN(progress) + '% পড়েছেন' : ''}</div>
+        ${progress > 0 ? `<div class="gc2-p"><i style="width:${progress}%"></i></div>` : ''}
       </div>
-      <div class="course-body" style="padding: 20px; background:#fff;">
-        <div style="display:flex; justify-content:space-between; margin-bottom:14px; font-size:11.5px; color:var(--text-muted); font-weight:700; flex-wrap:wrap; gap:8px;">
-          <span style="display:flex; align-items:center; gap:4px; background:var(--cream); padding:5px 10px; border-radius:20px;">⏱️ ${course.duration}</span>
-          <span style="display:flex; align-items:center; gap:4px; background:var(--cream); padding:5px 10px; border-radius:20px;">📑 ${course.chapters.length} পার্ট</span>
-          <span style="display:flex; align-items:center; gap:4px; background:var(--cream); padding:5px 10px; border-radius:20px;">📊 ${difficulty}</span>
-        </div>
-        
-        <!-- Real Comment Count -->
-        ${realCommentCount > 0 ? `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; font-size:12.5px; font-weight:600; color:var(--text-muted); border-bottom:1px dashed var(--border); padding-bottom:12px;">
-          <span style="display:flex; align-items:center; gap:6px;">
-            <span style="color:var(--blue-dark); font-weight:700;">${realCommentCount}টি রিভিউ</span>
-          </span>
-        </div>
-        ` : ''}
-
-        <div style="margin-bottom:16px; display:flex; justify-content:center; gap:6px; flex-wrap:wrap;">
-          ${(typeof gicCoursePriceHtml === 'function') ? gicCoursePriceHtml(course) : ''}
-
-        </div>
-        <button onclick="openCourseViewer(${course.id})" class="btn btn-primary btn-full" style="margin-bottom:12px; font-size:15px; padding:14px; font-weight:800; letter-spacing:0.3px; border-radius:12px;">
-          ${progress > 0 && progress < 100 ? '▶ চলুন এগিয়ে যাই →' : progress === 100 ? '🔄 পুনরায় পড়ুন' : '🚀 কোর্স শুরু করুন →'}
-        </button>
-        <!-- Social Bar -->
-        <div class="course-social-bar" style="display:flex; align-items:center; gap:8px; padding-top:10px; border-top:1px solid var(--border);">
-          ${realCommentCount > 0 ? `<button class="social-btn" onclick="openCommentModal(${course.id})" style="font-size:11.5px; padding:6px 12px;">${realCommentCount}টি রিভিউ</button>` : ''}
-          <button class="social-btn share-btn" onclick="openShareModal(${course.id})" title="শেয়ার করুন" style="font-size:11.5px; padding:6px 12px; margin-left:auto;">
-            📤 শেয়ার
-          </button>
-        </div>
-      </div>
-    `;
+      <div class="gc2-r"><span class="gc2-pr ${pr.cls}">${pr.label}</span>${pr.old ? `<span class="gc2-old">${pr.old}</span>` : ''}</div>`;
     container.appendChild(card);
   });
+  if (filteredCourses.length > limit) {
+    const more = document.createElement('button'); more.type = 'button'; more.className = 'gc2-more';
+    more.textContent = `আরও কোর্স দেখুন (${bnN(filteredCourses.length - limit)}টি)`;
+    more.onclick = () => { window.__gcLimit = limit + 12; renderMiniCourses(); };
+    container.appendChild(more);
+  }
 
   renderXPBar();
 }
@@ -1036,6 +1013,7 @@ function copyReferral(e, link) {
 function renderXPBar() {
   const existing = document.getElementById('gic-xp-header');
   if (existing) existing.remove();
+  if (!studentSession || !studentSession.email || !totalXP) return;
 
   const bar = document.createElement('div');
   bar.id = 'gic-xp-header';

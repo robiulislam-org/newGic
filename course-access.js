@@ -102,6 +102,13 @@
     if (hasAccess(course)) return { text: '✓ কেনা হয়েছে', color: '#059669' };
     return { text: '💎 প্রিমিয়াম', color: '#7c3aed' };
   };
+  // কার্ডের ছোট দাম/ব্যাজ
+  window.gicCoursePriceShort = function (course) {
+    if (!isPaid(course)) return { label: 'ফ্রি', cls: 'free' };
+    if (hasAccess(course)) return { label: 'আপনার কোর্স', cls: 'own' };
+    const m = meta(course); const offer = offerActive();
+    return { label: '৳' + bn(priceNow(course)), old: offer ? '৳' + bn(m.price) : '', cls: 'paid' };
+  };
   window.gicCoursePriceHtml = function (course) {
     if (!isPaid(course)) {
       return `<span style="background:rgba(37,211,102,0.08);color:#1DA851;padding:4px 12px;border-radius:20px;font-size:11.5px;font-weight:700;border:1px solid rgba(37,211,102,0.18);">✓ সম্পূর্ণ ফ্রি · সার্টিফিকেটসহ</span>`;
