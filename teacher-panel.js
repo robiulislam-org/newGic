@@ -131,6 +131,18 @@
         <p class="sub" style="margin:10px 0 0;font-size:13.5px">শুরু থেকে মোট: ${bn(d.views_all)} জন দেখেছেন, ${bn(d.contacts_all)} বার যোগাযোগ। ভালো ছবি আর সম্পূর্ণ প্রোফাইলে বেশি অভিভাবক যোগাযোগ করেন।</p>
       </div>
 
+      ${!deleted && d.is_active ? `<div class="card" style="background:linear-gradient(150deg,#0f2744,#1e3d6e);color:#fff;border:0">
+        <h2 style="margin-top:0;color:#fff">আপনার প্রোফাইল শেয়ার করুন</h2>
+        <p style="margin:0 0 12px;color:rgba(255,255,255,.82);font-size:14.5px;line-height:1.7">পরিচিত অভিভাবকদের গ্রুপে বা নিজের Facebook-এ শেয়ার করুন। যত বেশি মানুষ দেখবেন, তত বেশি শিক্ষার্থী পাওয়ার সম্ভাবনা।</p>
+        <div style="font-size:14px;color:#e5b95c;font-weight:700;margin-bottom:12px">আপনার লিংক থেকে এসেছেন: ${bn(d.share_visits || 0)} জন</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" type="button" style="margin-top:0;flex:1;min-width:140px;font-size:15px;padding:12px" onclick="TP.share('wa')">WhatsApp-এ শেয়ার</button>
+          <button class="btn ghost" type="button" style="margin-top:0;flex:1;min-width:140px" onclick="TP.share('fb')">Facebook-এ শেয়ার</button>
+          <button class="btn ghost" type="button" style="margin-top:0;flex:1;min-width:140px" onclick="TP.share('copy')">লিংক কপি করুন</button>
+        </div>
+        <div class="msg" id="tp-share-msg"></div>
+      </div>` : ''}
+
       <div class="card">
         <h2 style="margin-top:0">${esc(monthName(d.this_month))}: GIC থেকে কয়জন নতুন শিক্ষার্থী পেয়েছেন?</h2>
         ${monthly ? `<p class="sub" style="margin-bottom:6px">আপনি লিখেছেন: <b>${bn(monthly.new_students)} জন</b> ${monthly.confirmed ? '<span class="tp-pill tp-ok">নিশ্চিত</span>' : '<span class="tp-pill tp-wait">অ্যাডমিন দেখবেন</span>'}</p>` : '<p class="sub" style="margin-bottom:6px">মাসে একবার জানালেই হবে। এই হিসাব শুধু আপনার আর অ্যাডমিনের জন্য।</p>'}
@@ -189,6 +201,14 @@
   }
 
   window.TP = {
+    share(kind) {
+      const r = ctx.r, p = ctx.p;
+      const url = 'https://globalislamiccare.com/t/' + encodeURIComponent(r.slug || r.teacher_id) + '?s=1';
+      const text = (p.name || '') + ' — Global Islamic Care-এর যাচাইকৃত শিক্ষক। অনলাইনে বা বাসায় এসে পড়াই। প্রোফাইল দেখুন:';
+      if (kind === 'wa') window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener');
+      else if (kind === 'fb') window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank', 'noopener');
+      else { (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => msg('tp-share-msg', 'লিংক কপি হয়েছে।', true), () => msg('tp-share-msg', url, true)); }
+    },
     async month() {
       const v = parseInt(bnToEn($('tp-ns').value), 10);
       try { const r = await rpc('teacher_report_month', { p_token: token, p_new_students: isNaN(v) ? -1 : v }); if (!r.success) return msg('tp-ns-msg', r.message || 'আবার চেষ্টা করুন।'); await reload(); msg('tp-ns-msg', 'জাযাকাল্লাহু খাইরান, জানানো হয়েছে।', true); }

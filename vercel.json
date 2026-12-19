@@ -4,6 +4,14 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/t/:id",
+      "destination": "/api/share?type=t&id=:id"
+    },
+    {
+      "source": "/c/:id",
+      "destination": "/api/share?type=c&id=:id"
+    },
+    {
       "source": "/(.*)\\.sql",
       "destination": "/404"
     },

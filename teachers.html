@@ -2498,6 +2498,7 @@ function renderProfileV2(t) {
             </dl>
             ${area && mode !== 'online' ? `<p class="gp-area">বাসায় পড়ান: <b>${esc(area)}</b></p>` : ''}
             <button type="button" class="gp-btn-wa gp-cta" onclick="openWhatsApp()">${waIcon}WhatsApp-এ কথা বলুন</button>
+            <button type="button" onclick="gicShareTeacher()" style="margin-top:10px;width:100%;background:#fff;border:1.5px solid #e4ddd0;color:#0f2744;border-radius:14px;padding:11px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>প্রোফাইল শেয়ার করুন</button>
             <p class="gp-note">কথা বলে ট্রায়াল ক্লাসের সময় ঠিক করে নিন। ফি সরাসরি শিক্ষককে দেবেন।</p>
           </div>
         </div>
@@ -2609,6 +2610,14 @@ function gicContactTeacher(t) {
   window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
 }
 
+// শিক্ষকের প্রোফাইল শেয়ার (Facebook/WhatsApp-এ সুন্দর প্রিভিউ কার্ড আসে)
+async function gicShareTeacher() {
+  const t = teacherData || {};
+  const url = 'https://globalislamiccare.com/t/' + encodeURIComponent(t.slug || t.id || '');
+  const text = (t.name || 'ইসলামিক শিক্ষক') + ' — Global Islamic Care-এর যাচাইকৃত শিক্ষক';
+  if (navigator.share) { try { await navigator.share({ title: text, text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener');
+}
 function openWhatsApp() {
   return gicContactTeacher(teacherData);
   targetTeacherForModal = teacherData;

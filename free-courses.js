@@ -926,9 +926,9 @@ function getCleanCourseShareUrl(courseId) {
     pathname = pathname.slice(0, -10);
   }
 
-  let shareUrl = origin + pathname + '?course=' + courseId;
+  let shareUrl = (location.hostname.endsWith('globalislamiccare.com') ? 'https://globalislamiccare.com/c/' + courseId : origin + pathname + '?course=' + courseId);
   if (studentSession && studentSession.student_id) {
-    shareUrl += '&ref=' + studentSession.student_id;
+    shareUrl += (shareUrl.includes('?') ? '&' : '?') + 'ref=' + studentSession.student_id;
   }
   return shareUrl;
 }
