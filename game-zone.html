@@ -76,7 +76,7 @@
   <h2>খেলুন এখনই</h2>
   <div class="grid" id="liveGames"></div>
 
-  <h2 style="margin-top:38px">শীঘ্রই আসছে</h2>
+  <h2 id="soonH" style="margin-top:38px">শীঘ্রই আসছে</h2>
   <div class="grid" id="soonGames"></div>
 
   <p class="note">কোন ধরনের গেম চান, আমাদের জানান — <a href="https://wa.me/8801733017521" target="_blank" rel="noopener">WhatsApp</a></p>
@@ -104,7 +104,7 @@ const GAMES = [
   { live: true, icon: 'ا ب ت', bg: 'linear-gradient(135deg,#1b1640,#3b2f86)', badge: 'নতুন',
     title: 'আরবি হরফ চিনি', url: '/learn-game?g=harf',
     desc: 'বড় করে দেখানো হরফের নাম বেছে নাও। ছোটদের নূরানী কায়দার সঙ্গী।', tags: ['বাচ্চাদের জন্য', 'আরবি'] },
-  { live: false, icon: 'مكة', bg: 'linear-gradient(135deg,#2a1a08,#6b4a1a)',
+  { live: true, icon: 'مكة', bg: 'linear-gradient(135deg,#2a1a08,#6b4a1a)', badge: 'নতুন', url: '/hijrah-game',
     title: 'ইতিহাসের পথে: মক্কা থেকে মদিনা', desc: 'ম্যাপে হিজরতের পথ ধরে এগিয়ে যাও, প্রতিটি থামায় সত্য ঘটনা জানো।', tags: ['সিরাত', 'ম্যাপ'] }
 ];
 
@@ -121,7 +121,7 @@ function card(g){
   </article>`;
 }
 document.getElementById('liveGames').innerHTML = GAMES.filter(g => g.live).map(card).join('');
-document.getElementById('soonGames').innerHTML = GAMES.filter(g => !g.live).map(card).join('');
+document.getElementById('soonGames').innerHTML = GAMES.filter(g => !g.live).map(card).join(''); if (!GAMES.some(g => !g.live)) document.getElementById('soonH').style.display = 'none';
 </script>
 <script src="/gic-nav-auth.js" defer></script>
 </body>

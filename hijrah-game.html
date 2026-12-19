@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ইতিহাসের পথে: মক্কা থেকে মদিনা | Global Islamic Care</title>
+<meta name="description" content="ম্যাপে হিজরতের পথ ধরে এগিয়ে যাও। প্রতিটি থামায় সহিহ হাদিস ও কুরআন থেকে সত্য ঘটনা জানো, প্রশ্নের উত্তর দাও।">
+<link rel="icon" type="image/jpeg" href="/logo.jpg">
+<meta property="og:image" content="https://globalislamiccare.com/og-image.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0f2744;--gold:#c8972a;--gold2:#e5b95c;--bg:#f7f4ee;--muted:#5f6b7d;--border:#e7e0d2;--ok:#16a34a;--bad:#dc2626}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:#1f2937;-webkit-font-smoothing:antialiased}
+  .top{background:var(--navy);padding:12px 16px}.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700}.brand img{width:34px;height:34px;border-radius:50%;border:2px solid var(--gold)}
+  .top a.back{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+  main{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+  h1{font-size:clamp(21px,5vw,28px);color:var(--navy)}.sub{color:var(--muted);font-size:15px;margin:4px 0 12px;line-height:1.6}
+  .stage{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 12px 32px rgba(15,39,68,.15);background:#efe3c8}
+  canvas{display:block;width:100%;height:auto}
+  .hud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;pointer-events:none}
+  .hud span{background:rgba(15,39,68,.85);color:#fff;border-radius:99px;padding:5px 12px;font-size:13.5px;font-weight:600}
+  .ctl{display:flex;gap:10px;margin-top:12px}
+  .go{flex:1;border:0;border-radius:16px;padding:16px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a1628;font:inherit;font-weight:800;font-size:17px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+  .go:active,.go.on{filter:brightness(.93)}
+  .snd{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:16px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}
+  .tip{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+  .ov{position:fixed;inset:0;background:rgba(10,22,40,.55);display:none;align-items:flex-end;justify-content:center;z-index:20;padding:0}
+  .ov.show{display:flex}
+  .sheet{background:#fff;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px 22px;animation:up .25s ease}
+  @media(min-width:640px){.ov{align-items:center}.sheet{border-radius:22px}}
+  @keyframes up{from{transform:translateY(40px);opacity:0}}
+  .sheet .no{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.3px}
+  .sheet h2{font-size:21px;color:var(--navy);margin:2px 0 10px}
+  .sheet p.story{font-size:16px;line-height:1.75}
+  .sheet .src{font-size:12.5px;color:var(--muted);margin-top:8px;padding:8px 10px;background:#faf8f3;border-radius:10px}
+  .sheet .q{font-weight:700;color:var(--navy);margin:16px 0 8px;font-size:16.5px}
+  .opt{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:8px;border:1.5px solid var(--border);border-radius:12px;background:#fff;font:inherit;font-size:15.5px;cursor:pointer;color:#1f2937}
+  .opt.ok{border-color:var(--ok);background:#ecfdf5;color:#065f46}.opt.no2{border-color:var(--bad);background:#fef2f2;color:#991b1b}
+  .next{width:100%;border:0;border-radius:14px;padding:14px;background:var(--navy);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer;margin-top:6px;display:none}
+  .end{text-align:center}.end .stars{font-size:40px;color:var(--gold);letter-spacing:6px}
+  .row2{display:flex;gap:10px;margin-top:14px}.row2 button,.row2 a{flex:1;padding:13px;border-radius:14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;text-align:center}
+  .b1{border:0;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a1628}.b2{border:1.5px solid var(--navy);background:#fff;color:var(--navy)}
+  .note{font-size:13px;color:var(--muted);line-height:1.6;margin-top:14px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 14px}
+  footer{text-align:center;color:var(--muted);font-size:13.5px;padding:8px 16px 28px}footer a{margin:0 8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="/"><img src="/logo.jpg" alt="">Global Islamic Care</a><a class="back" href="/game-zone">গেম জোন</a></div></header>
+<main>
+  <h1>ইতিহাসের পথে: মক্কা থেকে মদিনা</h1>
+  <p class="sub">নবী ﷺ ও আবু বকর (রা.)-এর হিজরতের পথ ধরে গাড়ি চালাও। প্রতিটি থামায় সত্য ঘটনা পড়ো আর প্রশ্নের উত্তর দাও।</p>
+  <div class="stage"><canvas id="cv" width="600" height="760" aria-label="হিজরতের পথের মানচিত্র"></canvas>
+    <div class="hud"><span id="hStop">থামা ০/৮</span><span id="hStar">তারা ০</span></div></div>
+  <div class="ctl"><button class="go" id="go" type="button">চেপে ধরে চালাও</button><button class="snd" id="snd" type="button" aria-pressed="true">শব্দ: চালু</button></div>
+  <p class="tip">বোতাম চেপে ধরে রাখলে গাড়ি এগোবে। কম্পিউটারে স্পেস বা ডান তীর চেপে ধরো।</p>
+  <div class="note">আসল হিজরত হয়েছিল উটে চড়ে, প্রায় ১৪০০ বছর আগে। এখানে আজকের দিনের মতো গাড়িতে সেই পথ ঘুরে দেখা হচ্ছে। মানচিত্রের পথ আনুমানিক; সহিহ বুখারিতে আছে, পথপ্রদর্শক তাঁদের উপকূলের পথ ধরে নিয়ে গিয়েছিলেন। প্রতিটি ঘটনার সূত্র সাথে দেওয়া আছে।</div>
+</main>
+<div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<footer><a href="/game-zone">সব খেলা</a><a href="/free-courses">কোর্স</a><a href="/teachers">শিক্ষক খুঁজুন</a><div style="margin-top:8px">© Global Islamic Care</div></footer>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const cv = $('cv'), cx = cv.getContext('2d'), W = cv.width, H = cv.height;
+
+  // মানচিত্রের সীমা (দ্রাঘিমাংশ/অক্ষাংশ)
+  const LON0 = 38.3, LON1 = 40.3, LAT0 = 21.15, LAT1 = 24.75;
+  const P = (lat, lng) => [(lng - LON0) / (LON1 - LON0) * W, (LAT1 - lat) / (LAT1 - LAT0) * H];
+  // আনুমানিক উপকূল (লোহিত সাগর)
+  const COAST = [[21.15, 39.05], [21.5, 39.12], [21.9, 38.98], [22.3, 39.05], [22.75, 38.97], [23.1, 38.8], [23.45, 38.62], [23.8, 38.48], [24.1, 38.3]];
+  // রুট (আনুমানিক)
+  const ROUTE = [[21.4225, 39.8262], [21.395, 39.84], [21.377, 39.849], [21.45, 39.55], [21.7, 39.28], [22.1, 39.2], [22.55, 39.15], [22.95, 39.02], [23.35, 38.95], [23.7, 39.05], [24.0, 39.3], [24.25, 39.5], [24.4392, 39.6172], [24.4672, 39.6111]];
+  const pts = ROUTE.map(r => P(r[0], r[1]));
+  const seg = []; let total = 0; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); total += d; }
+  const at = dist => { let d = dist; for (let i = 0; i < seg.length; i++) { if (d <= seg[i]) { const t = d / seg[i]; return { x: pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t, y: pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t, a: Math.atan2(pts[i + 1][1] - pts[i][1], pts[i + 1][0] - pts[i][0]) }; } d -= seg[i]; } const n = pts.length - 1; return { x: pts[n][0], y: pts[n][1], a: 0 }; };
+  const distAtIndex = idx => seg.slice(0, idx).reduce((a, b) => a + b, 0);
+
+  // থামা — সব ঘটনা কুরআন ও সহিহ বুখারি থেকে
+  const STOPS = [
+    { i: 0, name: 'মক্কা: আবু বকর (রা.)-এর ঘর', story: 'আল্লাহর অনুমতি পেয়ে নবী ﷺ আবু বকর (রা.)-এর বাড়িতে এলেন এবং জানালেন, হিজরতের অনুমতি এসেছে। আবু বকর (রা.) সঙ্গী হওয়ার আবেদন করলেন, নবী ﷺ রাজি হলেন। সফরের খাবার বাঁধতে আসমা (রা.) নিজের কোমরবন্ধ ছিঁড়ে দুই ভাগ করলেন, তাই তাঁর উপাধি হলো "যাতুন নিতাকাইন"।', src: 'সহিহ বুখারি ৩৯০৫', q: 'খাবার বাঁধতে কে নিজের কোমরবন্ধ দুই ভাগ করেছিলেন?', a: 'আসমা বিনতে আবু বকর (রা.)', w: ['আয়েশা (রা.)', 'ফাতিমা (রা.)'] },
+    { i: 2, name: 'সাওর গুহা', story: 'মক্কা থেকে বের হয়ে তাঁরা সাওর পাহাড়ের গুহায় আশ্রয় নিলেন এবং সেখানে তিন রাত থাকলেন। শত্রুরা গুহার মুখ পর্যন্ত চলে এলে আবু বকর (রা.) চিন্তিত হলেন। নবী ﷺ বললেন: "চিন্তা করো না, নিশ্চয়ই আল্লাহ আমাদের সাথে আছেন।"', src: 'সূরা আত-তাওবা ৯:৪০; সহিহ বুখারি ৩৬৫৩, ৩৯০৫', q: 'গুহায় নবী ﷺ আবু বকর (রা.)-কে কী বলেছিলেন?', a: 'চিন্তা করো না, আল্লাহ আমাদের সাথে আছেন', w: ['চলো এখনই পালিয়ে যাই', 'চুপ করে লুকিয়ে থাকো'] },
+    { i: 2, name: 'গুহার রাতগুলো', story: 'আবু বকর (রা.)-এর ছেলে আব্দুল্লাহ দিনে মক্কায় থেকে খবর শুনতেন, রাতে গুহায় এসে জানাতেন। আর আমির ইবনে ফুহাইরা (রা.) ছাগল চরিয়ে রাতে দুধ দিতেন, তাঁর ছাগলের পায়ের ছাপে পথের চিহ্ন মুছে যেত।', src: 'সহিহ বুখারি ৩৯০৫', q: 'রাতে গুহায় এসে মক্কার খবর কে দিতেন?', a: 'আব্দুল্লাহ ইবনে আবু বকর', w: ['আমির ইবনে ফুহাইরা', 'আলী (রা.)'] },
+    { i: 4, name: 'উপকূলের পথ', story: 'তিন রাত পর আগে থেকে ভাড়া করা পথপ্রদর্শক আব্দুল্লাহ ইবনে উরাইকিত উট নিয়ে এলেন। তিনি তখনো মুসলিম ছিলেন না, তবু বিশ্বস্ত ছিলেন। তিনি সাধারণ রাস্তা এড়িয়ে তাঁদের লোহিত সাগরের উপকূলের পথ ধরে নিয়ে গেলেন।', src: 'সহিহ বুখারি ৩৯০৫', q: 'পথপ্রদর্শক তাঁদের কোন পথে নিয়ে গিয়েছিলেন?', a: 'সাগরের উপকূলের পথ', w: ['সোজা মরুভূমির মাঝখান দিয়ে', 'তায়েফের পথ দিয়ে'] },
+    { i: 7, name: 'সুরাকার ঘটনা', story: 'কুরাইশরা তাঁদের ধরে আনার জন্য বড় পুরস্কার ঘোষণা করেছিল। সুরাকা ইবনে মালিক ঘোড়া ছুটিয়ে কাছে চলে এলেন। কিন্তু তাঁর ঘোড়ার পা বালিতে দেবে গেল, বারবার এমন হলো। শেষে তিনি নিরাপত্তা চাইলেন এবং ফিরে গিয়ে অন্যদেরও এদিকে আসতে নিরুৎসাহিত করলেন।', src: 'সহিহ বুখারি ৩৯০৬, ৩৬১৫', q: 'সুরাকা কাছে আসার পর কী হয়েছিল?', a: 'তাঁর ঘোড়ার পা বালিতে দেবে গিয়েছিল', w: ['তিনি পথ হারিয়ে ফেলেছিলেন', 'ঝড়ে তিনি ফিরে গিয়েছিলেন'] },
+    { i: 10, name: 'মদিনার মানুষের অপেক্ষা', story: 'নবী ﷺ রওনা হয়েছেন শুনে মদিনার মুসলমানরা প্রতিদিন সকালে শহরের বাইরে এসে অপেক্ষা করতেন, রোদ চড়ে গেলে ফিরে যেতেন। একদিন এক ইহুদি লোক উঁচু জায়গা থেকে তাঁদের আসতে দেখে চিৎকার করে খবর দিল।', src: 'সহিহ বুখারি ৩৯০৬', q: 'মদিনার মুসলমানরা অপেক্ষা করতে কখন বের হতেন?', a: 'প্রতিদিন সকালে', w: ['প্রতি শুক্রবার', 'শুধু রাতে'] },
+    { i: 12, name: 'কুবা', story: 'মদিনায় পৌঁছানোর আগে নবী ﷺ কুবায় বনু আমর ইবনে আওফ গোত্রের কাছে দশ রাতের বেশি থাকলেন। সেখানে তিনি একটি মসজিদের ভিত্তি স্থাপন করলেন, যা তাকওয়ার ওপর প্রতিষ্ঠিত মসজিদ।', src: 'সহিহ বুখারি ৩৯০৬', q: 'কুবায় নবী ﷺ কী প্রতিষ্ঠা করেছিলেন?', a: 'একটি মসজিদ', w: ['একটি বাজার', 'একটি দুর্গ'] },
+    { i: 13, name: 'মদিনা মুনাওয়ারা', story: 'এরপর নবী ﷺ উটে চড়ে মদিনায় প্রবেশ করলেন। উট যেখানে বসে পড়ল, সেই জমিটি ছিল দুই ইয়াতিম বালকের। নবী ﷺ জমিটি দান হিসেবে না নিয়ে দাম দিয়ে কিনলেন, আর সেখানে মসজিদে নববী তৈরি হলো। সাহাবিরা বলেছেন, মদিনার মানুষকে এত আনন্দিত আর কখনো দেখা যায়নি।', src: 'সহিহ বুখারি ৩৯০৬, ৩৯২৫', q: 'মসজিদে নববীর জমি কীভাবে নেওয়া হয়েছিল?', a: 'দুই ইয়াতিমের কাছ থেকে দাম দিয়ে কিনে', w: ['উপহার হিসেবে বিনামূল্যে', 'যুদ্ধে জয় করে'] }
+  ];
+  STOPS.forEach(s => s.d = distAtIndex(s.i));
+
+  let pos = 0, next = 0, stars = 0, holding = false, paused = false, sound = true, last = 0, actx = null, t0 = performance.now();
+  function beep(f, d) { if (!sound) return; try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; o.type = 'triangle'; g.gain.value = .05; o.connect(g); g.connect(actx.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + d); o.stop(actx.currentTime + d); } catch (e) {} }
+
+  // স্থির মানচিত্র একবার আঁকা
+  const base = document.createElement('canvas'); base.width = W; base.height = H; (function () {
+    const b = base.getContext('2d');
+    const land = b.createLinearGradient(0, 0, W, H); land.addColorStop(0, '#f3e6c6'); land.addColorStop(1, '#e8d3a6'); b.fillStyle = land; b.fillRect(0, 0, W, H);
+    for (let i = 0; i < 160; i++) { b.fillStyle = `rgba(160,120,60,${Math.random() * .08})`; b.beginPath(); b.ellipse(Math.random() * W, Math.random() * H, 10 + Math.random() * 40, 3 + Math.random() * 8, Math.random(), 0, 7); b.fill(); }
+    b.beginPath(); b.moveTo(0, H); COAST.slice().reverse().forEach(c => { const p = P(c[0], c[1]); b.lineTo(p[0], p[1]); }); b.lineTo(0, 0); b.closePath();
+    const sea = b.createLinearGradient(0, 0, W * .4, 0); sea.addColorStop(0, '#5d9cc4'); sea.addColorStop(1, '#8fc3dc'); b.fillStyle = sea; b.fill();
+    b.strokeStyle = 'rgba(255,255,255,.6)'; b.lineWidth = 2; b.stroke();
+    b.fillStyle = 'rgba(255,255,255,.85)'; b.font = 'italic 600 18px "Hind Siliguri",sans-serif'; b.save(); const sp = P(22.6, 38.55); b.translate(sp[0], sp[1]); b.rotate(-1.2); b.fillText('লোহিত সাগর', 0, 0); b.restore();
+    b.setLineDash([2, 10]); b.lineCap = 'round'; b.strokeStyle = 'rgba(15,39,68,.35)'; b.lineWidth = 5; b.beginPath(); pts.forEach((p, i) => i ? b.lineTo(p[0], p[1]) : b.moveTo(p[0], p[1])); b.stroke(); b.setLineDash([]);
+    b.fillStyle = 'rgba(15,39,68,.55)'; b.font = '600 13px "Hind Siliguri",sans-serif'; const n = P(24.6, 40.15); b.fillText('উ ↑', n[0] - 10, n[1]);
+  })();
+
+  function city(x, y, label, big, right) { cx.fillStyle = '#0f2744'; cx.beginPath(); cx.arc(x, y, big ? 9 : 6, 0, 7); cx.fill(); cx.fillStyle = '#e5b95c'; cx.beginPath(); cx.arc(x, y, big ? 4 : 2.5, 0, 7); cx.fill();
+    cx.font = `700 ${big ? 26 : 19}px "Hind Siliguri",sans-serif`; cx.textAlign = right ? 'right' : 'left'; cx.lineWidth = 4; cx.strokeStyle = 'rgba(255,255,255,.85)'; const tx = x + (right ? -14 : 14); cx.strokeText(label, tx, y + 5); cx.fillStyle = '#0f2744'; cx.fillText(label, tx, y + 5); cx.textAlign = 'left'; }
+  function dot(x, y) { cx.fillStyle = '#0f2744'; cx.beginPath(); cx.arc(x, y, 5, 0, 7); cx.fill(); }
+  function lbl(x, y, t, al) { cx.font = '700 19px "Hind Siliguri",sans-serif'; cx.textAlign = al; cx.lineWidth = 4; cx.strokeStyle = 'rgba(255,255,255,.85)'; cx.strokeText(t, x, y); cx.fillStyle = '#0f2744'; cx.fillText(t, x, y); cx.textAlign = 'left'; }
+  function car(x, y, a, t) {
+    cx.save(); cx.translate(x, y); cx.rotate(a); const bob = holding && !paused ? Math.sin(t / 60) * .8 : 0; cx.translate(0, bob);
+    cx.fillStyle = 'rgba(0,0,0,.2)'; cx.beginPath(); cx.ellipse(2, 3, 20, 11, 0, 0, 7); cx.fill();
+    cx.fillStyle = '#0f2744'; cx.beginPath(); cx.roundRect(-18, -10, 36, 20, 6); cx.fill();
+    cx.fillStyle = '#c8972a'; cx.beginPath(); cx.roundRect(-6, -8, 14, 16, 3); cx.fill();
+    cx.fillStyle = '#bfe0f2'; cx.fillRect(9, -7, 5, 14);
+    cx.fillStyle = '#fff7d6'; cx.fillRect(16, -8, 2, 4); cx.fillRect(16, 4, 2, 4);
+    cx.restore();
+  }
+  function draw(t) {
+    cx.drawImage(base, 0, 0);
+    // যাওয়া পথ
+    cx.strokeStyle = '#c8972a'; cx.lineWidth = 6; cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.beginPath(); let d = 0; cx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 0; i < seg.length; i++) { if (d + seg[i] <= pos) { cx.lineTo(pts[i + 1][0], pts[i + 1][1]); d += seg[i]; } else { const q = at(pos); cx.lineTo(q.x, q.y); break; } } cx.stroke();
+    // থামার চিহ্ন
+    STOPS.forEach((s, k) => { if (k === 0 || k === 2 || k === 7 || k === 6) return; const p = pts[s.i]; const done = k < next; cx.fillStyle = done ? '#16a34a' : '#fff'; cx.strokeStyle = '#0f2744'; cx.lineWidth = 2; cx.beginPath(); cx.arc(p[0], p[1], 7, 0, 7); cx.fill(); cx.stroke(); });
+    const m = P(21.4225, 39.8262), th = pts[2], q = pts[12], md = pts[13];
+    city(m[0], m[1], 'মক্কা', true, true); city(th[0], th[1], 'সাওর গুহা', false); lbl(q[0] - 14, q[1] + 22, 'কুবা', 'right'); city(md[0], md[1], 'মদিনা', true); dot(q[0], q[1]);
+    if (next < STOPS.length) { const s = pts[STOPS[next].i]; const r = 12 + Math.sin(t / 200) * 4; cx.strokeStyle = 'rgba(200,151,42,.8)'; cx.lineWidth = 3; cx.beginPath(); cx.arc(s[0], s[1], r, 0, 7); cx.stroke(); }
+    const c = at(pos); car(c.x, c.y, c.a, t);
+  }
+  function loop(t) {
+    const dt = Math.min(50, t - (last || t)); last = t;
+    if (holding && !paused && next < STOPS.length) {
+      pos += dt * 0.16;
+      if (pos >= STOPS[next].d) { pos = STOPS[next].d; holding = false; $('go').classList.remove('on'); showStop(next); }
+      if (Math.random() < .08) beep(110 + Math.random() * 20, .05);
+    }
+    draw(t); requestAnimationFrame(loop);
+  }
+  function hud() { $('hStop').textContent = 'থামা ' + bn(next) + '/' + bn(STOPS.length); $('hStar').textContent = 'তারা ' + bn(stars); }
+
+  function showStop(k) {
+    paused = true; const s = STOPS[k]; const opts = shuffle([{ t: s.a, ok: true }].concat(s.w.map(t => ({ t, ok: false }))));
+    $('sheet').innerHTML = `<div class="no">থামা ${bn(k + 1)} / ${bn(STOPS.length)}</div><h2>${esc(s.name)}</h2><p class="story">${esc(s.story)}</p><div class="src">সূত্র: ${esc(s.src)}</div>
+      <div class="q">${esc(s.q)}</div>${opts.map((o, i) => `<button class="opt" type="button" data-i="${i}">${esc(o.t)}</button>`).join('')}<button class="next" id="nx" type="button">${k + 1 < STOPS.length ? 'পথ চলা শুরু করো' : 'ফলাফল দেখো'}</button>`;
+    $('ov').classList.add('show'); $('sheet').scrollTop = 0;
+    let answered = false;
+    $('sheet').querySelectorAll('.opt').forEach(b => b.onclick = () => { if (answered) return; answered = true; const o = opts[+b.dataset.i];
+      $('sheet').querySelectorAll('.opt').forEach(x => { if (opts[+x.dataset.i].ok) x.classList.add('ok'); });
+      if (o.ok) { stars++; beep(784, .2); setTimeout(() => beep(1046, .25), 120); } else { b.classList.add('no2'); beep(200, .3); }
+      hud(); $('nx').style.display = 'block'; $('nx').scrollIntoView({ block: 'nearest' }); });
+    $('nx').onclick = () => { $('ov').classList.remove('show'); next++; hud(); paused = false; if (next >= STOPS.length) finish(); };
+  }
+  function finish() {
+    const best = Math.max(stars, +(localStorage.getItem('gic_hijrah_best') || 0)); try { localStorage.setItem('gic_hijrah_best', best); } catch (e) {}
+    const msg = stars === STOPS.length ? 'মাশাআল্লাহ! সব প্রশ্নের সঠিক উত্তর দিয়েছ।' : stars >= 5 ? 'খুব ভালো! আবার খেললে সব তারা পাবে, ইনশাআল্লাহ।' : 'ভালো চেষ্টা! গল্পগুলো আরেকবার পড়ে দেখো।';
+    $('sheet').innerHTML = `<div class="end"><div class="no">সফর সম্পূর্ণ</div><h2>তুমি মদিনায় পৌঁছে গেছ</h2><div class="stars">${'★'.repeat(Math.round(stars / STOPS.length * 5))}${'☆'.repeat(5 - Math.round(stars / STOPS.length * 5))}</div>
+      <p style="margin-top:6px">${bn(stars)} / ${bn(STOPS.length)} সঠিক · সেরা ${bn(best)}</p><p style="margin-top:8px;color:var(--muted)">${esc(msg)}</p>
+      <p class="src" style="text-align:left">এই হিজরত থেকেই ইসলামি হিজরি সনের গণনা শুরু হয়।</p>
+      <div class="row2"><button class="b1" id="again" type="button">আবার খেলো</button><button class="b2" id="share" type="button">শেয়ার করো</button></div>
+      <div class="row2"><a class="b2" href="/game-zone">আরও খেলা</a><a class="b2" href="/free-courses">ফ্রি কোর্স</a></div></div>`;
+    $('ov').classList.add('show');
+    $('again').onclick = () => { $('ov').classList.remove('show'); pos = 0; next = 0; stars = 0; paused = false; hud(); };
+    $('share').onclick = async () => { const text = `"ইতিহাসের পথে: মক্কা থেকে মদিনা" খেলায় আমি ${bn(stars)}/${bn(STOPS.length)} সঠিক উত্তর দিয়েছি। তুমিও খেলো: ${location.origin}/hijrah-game`; if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; } } window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'); };
+  }
+
+  const go = $('go');
+  const start = e => { if (e) e.preventDefault(); if (paused || next >= STOPS.length) return; holding = true; go.classList.add('on'); };
+  const stop = () => { holding = false; go.classList.remove('on'); };
+  go.addEventListener('pointerdown', start); go.addEventListener('pointerup', stop); go.addEventListener('pointerleave', stop); go.addEventListener('pointercancel', stop);
+  go.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'ArrowRight') && !$('ov').classList.contains('show')) { start(e); } });
+  document.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'ArrowRight') stop(); });
+  $('snd').onclick = () => { sound = !sound; $('snd').textContent = 'শব্দ: ' + (sound ? 'চালু' : 'বন্ধ'); $('snd').setAttribute('aria-pressed', sound); };
+  hud(); requestAnimationFrame(loop);
+  // শুরুতে প্রথম থামা (মক্কা) দেখাও
+  setTimeout(() => showStop(0), 400);
+  window.__hj = { STOPS };
+})();
+</script>
+<script src="/gic-nav-auth.js" defer></script>
+</body>
+</html>
