@@ -6199,6 +6199,20 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           </div>
 
+          <!-- EDUCATION & CERTIFICATES -->
+          <div class="ga-edu" style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:18px;margin-bottom:24px;">
+            <label for="app-education" style="display:block;font-size:14px;font-weight:800;color:var(--blue-dark);margin-bottom:2px;">কোথায় পড়াশোনা করেছেন <span class="ga-req">*</span></label>
+            <span style="display:block;font-size:12.5px;color:var(--text-muted);margin-bottom:8px;line-height:1.6;">নিজের ভাষায় লিখুন: কোন মাদ্রাসা বা প্রতিষ্ঠানে, কী পড়েছেন, কত সালে শেষ করেছেন। সনদ না থাকলেও এখানে লিখে জানান।</span>
+            <textarea id="app-education" rows="4" maxlength="1500" placeholder="যেমন: ২০১৫ সালে জামিয়া ইসলামিয়া, ফরিদপুর থেকে হিফজ শেষ করেছি। ২০২১ সালে একই মাদ্রাসা থেকে দাওরায়ে হাদিস (তাকমীল) পাস করেছি।" style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;line-height:1.7;box-sizing:border-box;resize:vertical;"></textarea>
+            <div style="margin-top:16px;">
+              <div style="font-size:14px;font-weight:800;color:var(--blue-dark);">সনদপত্রের ছবি <span class="ga-opt">(ঐচ্ছিক, সর্বোচ্চ ৩টি)</span></div>
+              <span style="display:block;font-size:12.5px;color:var(--text-muted);margin:2px 0 10px;line-height:1.6;">পরিষ্কার আলোয়, পুরো সনদ দেখা যায় এমন ছবি দিন। যাচাইয়ের পর এটি আপনার প্রোফাইলে দেখানো হতে পারে।</span>
+              <div id="ga-cert-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;"></div>
+              <input type="file" id="ga-cert-file" accept="image/*" onchange="gaAddCertificate(this)" style="display:none;">
+              <button type="button" id="ga-cert-btn" onclick="document.getElementById('ga-cert-file').click()" class="sugg-chip-sm" style="margin-top:10px;padding:8px 14px;">সনদের ছবি যোগ করুন</button>
+            </div>
+          </div>
+
           <!-- TERMS & CODE OF CONDUCT (MANDATORY AGREEMENT) -->
           <div class="ga-terms-wrap"><div class="ga-terms"><h4>শিক্ষকের আচরণবিধি ও শর্তাবলী</h4><p class="ga-terms-sub">আবেদন জমা দেওয়ার আগে মনোযোগ দিয়ে পড়ুন। পূর্ণাঙ্গ আচরণবিধি <a href="/policy#teacher-code" target="_blank" rel="noopener">নীতিমালা পেজে</a> সবসময় দেখা যাবে।</p><div class="ga-terms-group"><h5>ক্লাসের মান</h5><ol start="1"><li>অনলাইন ক্লাসের জন্য নিজস্ব ল্যাপটপ বা কম্পিউটার এবং নিরবচ্ছিন্ন, দ্রুতগতির ইন্টারনেট থাকতে হবে।</li><li>শান্ত পরিবেশ ও পরিচ্ছন্ন ব্যাকগ্রাউন্ডে ক্লাস নিতে হবে; পোশাক মার্জিত ও সুন্নতি হবে (শিক্ষিকাদের ক্ষেত্রে শরয়ী পর্দা আবশ্যক)।</li><li>নির্ধারিত সময়ে ক্লাস শুরু করে পূর্ণ সময় পড়াতে হবে এবং প্রতিদিন অভিভাবককে শিক্ষার্থীর অগ্রগতির সংক্ষিপ্ত রিপোর্ট দিতে হবে।</li><li>ক্লাস নিতে না পারলে আগেই অভিভাবককে জানাতে হবে এবং আলোচনা করে মেকআপ ক্লাস দিতে হবে; ক্লাস পুরোপুরি মিস হলে সেই ক্লাসের ফি সমন্বয় বা ফেরত দিতে হবে।</li></ol></div><div class="ga-terms-group"><h5>আচরণ ও শিশু সুরক্ষা</h5><ol start="5"><li>শিক্ষার্থীর সাথে সম্মানজনক ও কোমল আচরণ করতে হবে; কোনো ধরনের শারীরিক শাস্তি, গালমন্দ বা অপমান করা যাবে না।</li><li>অভিভাবকের অনুমতি ছাড়া শিক্ষার্থী বা পরিবারের কোনো তথ্য, ছবি বা ভিডিও কোথাও শেয়ার বা প্রকাশ করা যাবে না।</li><li>শিশু শিক্ষার্থীর সাথে যোগাযোগ শুধু অভিভাবকের জানা মাধ্যমে হবে; অভিভাবককে না জানিয়ে আলাদা বা গোপন যোগাযোগ করা যাবে না।</li></ol></div><div class="ga-terms-group"><h5>ফি ও দায়িত্ব</h5><ol start="8"><li>টিউশন ফি অভিভাবকের সাথে পারস্পরিক সম্মতিতে, স্বচ্ছভাবে ঠিক হবে; টিউশন ফি থেকে GIC কোনো কমিশন নেয় না।</li><li><b>মেইনটেইন ফি:</b> যোগ দেওয়ার পর প্রথম ৩ মাস সম্পূর্ণ ফ্রি। এরপর মাসিক মেইনটেইন ফি ১০০ টাকা।</li><li>কোনো শিক্ষার্থীকে পড়ানো বন্ধ করতে চাইলে চলতি মাস শেষ হওয়ার অন্তত ৫ দিন আগে GIC-কে জানাতে হবে; মাসের মাঝে হঠাৎ ছেড়ে দেওয়া যাবে না।</li><li>প্রোফাইলে দেওয়া যোগ্যতা, অভিজ্ঞতা ও তথ্য সত্য হতে হবে। আচরণবিধি ভাঙলে বা অভিযোগ প্রমাণিত হলে GIC প্রোফাইল স্থগিত বা বাতিল করতে পারে।</li></ol></div></div>
 
@@ -6763,6 +6777,21 @@ function setDocType(type) {
   }
 }
 
+// ── সনদপত্রের ছবি (সর্বোচ্চ ৩টি) ──
+window.gaCertificates = [];
+function gaRenderCertificates() {
+  const box = document.getElementById('ga-cert-list'); if (!box) return;
+  box.innerHTML = window.gaCertificates.map((c, i) => '<div style="position:relative;border:1.5px solid #e2e8f0;border-radius:10px;overflow:hidden;aspect-ratio:3/4;background:#fff">' +
+    '<img src="' + c + '" alt="সনদ ' + (i + 1) + '" style="width:100%;height:100%;object-fit:cover">' +
+    '<button type="button" onclick="gaRemoveCertificate(' + i + ')" aria-label="ছবিটি বাদ দিন" style="position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(15,39,68,.8);color:#fff;font-size:15px;cursor:pointer;line-height:1">×</button></div>').join('');
+  const b = document.getElementById('ga-cert-btn'); if (b) b.style.display = window.gaCertificates.length >= 3 ? 'none' : '';
+}
+function gaAddCertificate(input) {
+  if (!input.files || !input.files[0] || window.gaCertificates.length >= 3) return;
+  compressImageFile(input.files[0], 1400, 220, function (dataUrl) { window.gaCertificates.push(dataUrl); gaRenderCertificates(); });
+  input.value = '';
+}
+function gaRemoveCertificate(i) { window.gaCertificates.splice(i, 1); gaRenderCertificates(); }
 function handleDocUpload(input, type) {
   if (!input.files || !input.files[0]) return;
   const file = input.files[0];
@@ -7083,6 +7112,14 @@ async function submitTeacherApplication(event) {
     return;
   }
 
+  const educationDetails = (document.getElementById('app-education')?.value || '').trim();
+  if (educationDetails.length < 15 && !(window.gaCertificates || []).length) {
+    errEl.textContent = '❌ কোথায় পড়াশোনা করেছেন তা নিজের ভাষায় লিখুন, অথবা সনদের ছবি দিন।';
+    errEl.style.display = 'block';
+    document.getElementById('app-education')?.focus();
+    return;
+  }
+
   if (!termsAgreed) {
     errEl.textContent = '❌ আবেদন জমা দিতে প্রতিষ্ঠানের নীতিমালা ও শর্তাবলী স্বীকার করে টিক মার্ক দিতে হবে।';
     errEl.style.display = 'block';
@@ -7162,6 +7199,7 @@ async function submitTeacherApplication(event) {
     applicantLocation = presentAddress || country || 'বাংলাদেশ';
   }
 
+  if (educationDetails) enrichedNotes += `\n[পড়াশোনা: ${educationDetails}]`;
   // Append clear identity trace to notes
   enrichedNotes += `\n[আবেদনকারী শিক্ষক: ${name}]`;
   if (applicantIp) enrichedNotes += ` [IP: ${applicantIp}]`;
@@ -7214,6 +7252,8 @@ async function submitTeacherApplication(event) {
           nid_back_url: nidBackUrl,
           passport_url: passportUrl,
           terms_agreed: true,
+          education_details: educationDetails,
+          certificate_urls: (window.gaCertificates || []).map(img => ({ image: img })),
           private_notes: enrichedNotes,
           status: 'pending'
         };

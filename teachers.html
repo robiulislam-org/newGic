@@ -2508,6 +2508,7 @@ function renderProfileV2(t) {
       <section class="gp-sec" id="gp-video" hidden><h2>শিক্ষকের ভিডিও</h2><div id="gp-video-box"></div></section>
       ${t.bio ? `<section class="gp-sec"><h2>পরিচয়</h2><p class="gp-bio">${esc(t.bio)}</p></section>` : ''}
       ${quals.length ? `<section class="gp-sec"><h2>যোগ্যতা ও সনদ</h2><div class="gp-chips">${chips(quals)}</div></section>` : ''}
+      <section class="gp-sec" id="gp-certs" hidden><h2>সনদপত্র</h2><p style="color:#5f6b7d;font-size:14px;margin:-4px 0 12px">GIC যাচাই করে দেখেছে।</p><div id="gp-certs-box" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px"></div></section>
       ${specs.length ? `<section class="gp-sec"><h2>যা পড়ান</h2><div class="gp-chips">${chips(specs)}</div></section>` : ''}
       <section class="gp-sec"><h2>ক্লাসের ভাষা</h2><p>${langs.map(esc).join(', ')}</p></section>
       <section class="gp-sec"><h2>কীভাবে শুরু করবেন</h2>
@@ -2522,6 +2523,17 @@ function renderProfileV2(t) {
   if (sticky && cta && 'IntersectionObserver' in window) {
     new IntersectionObserver((en) => { sticky.hidden = en[0].isIntersecting || en[0].boundingClientRect.top > 0; }).observe(cta);
   } else if (sticky) { sticky.hidden = false; }
+
+  // অ্যাডমিন যেসব সনদ দেখাতে বলেছেন
+  if (t.id && db) {
+    db.rpc('gic_teacher_public_certificates', { p_teacher_id: t.id }).then(({ data }) => {
+      const list = Array.isArray(data) ? data : [];
+      if (!list.length) return;
+      const box = document.getElementById('gp-certs-box'); if (!box) return;
+      box.innerHTML = list.map((c, i) => '<a href="' + esc(c.image) + '" target="_blank" rel="noopener" style="display:block;border:1px solid #e4ddd0;border-radius:12px;overflow:hidden;background:#fff;aspect-ratio:3/4"><img src="' + esc(c.image) + '" alt="' + esc(c.title || ('সনদ ' + (i + 1))) + '" loading="lazy" style="width:100%;height:100%;object-fit:cover"></a>').join('');
+      document.getElementById('gp-certs').hidden = false;
+    }, () => {});
+  }
 
   if (t.demo_video_url && String(t.demo_video_url).trim()) {
     const box = document.getElementById('gp-video-box');

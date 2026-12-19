@@ -6181,6 +6181,15 @@ function openAppDetailModal(appId) {
           </div>
         </div>
 
+        <!-- পড়াশোনা ও সনদ -->
+        ${(app.education_details || (Array.isArray(app.certificate_urls) && app.certificate_urls.length)) ? `
+        <div style="grid-column:1/-1;margin-top:10px;background:rgba(0,0,0,0.25);border-radius:10px;padding:12px;">
+          <div style="font-size:11px;font-weight:700;color:var(--gold-light);margin-bottom:6px;">পড়াশোনা ও সনদ</div>
+          ${app.education_details ? `<div style="font-size:12.5px;color:#e2e8f0;line-height:1.7;white-space:pre-wrap;margin-bottom:8px;">${_tcEsc(app.education_details)}</div>` : ''}
+          ${(Array.isArray(app.certificate_urls) && app.certificate_urls.length) ? `<div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">যেগুলো পরিষ্কার ও সুন্দর, সেগুলোয় টিক দিন। অনুমোদনের সময় শুধু টিক দেওয়াগুলো প্রোফাইলে দেখাবে (পরে "শিক্ষক ব্যবস্থাপনা" থেকে বদলানো যাবে)।</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">${app.certificate_urls.map((c, i) => { const img = (c && c.image) || c; return `<label style="text-align:center;cursor:pointer;"><a href="${_tcEsc(img)}" target="_blank"><img src="${_tcEsc(img)}" style="width:110px;height:140px;object-fit:cover;border-radius:6px;border:1.5px solid rgba(255,255,255,0.2);display:block;" alt="সনদ ${i + 1}"></a><span style="display:flex;align-items:center;gap:6px;justify-content:center;font-size:11.5px;margin-top:4px;color:#e2e8f0;"><input type="checkbox" class="tc-cert-show" value="${i}"> প্রোফাইলে দেখান</span></label>`; }).join('')}</div>` : ''}
+        </div>` : ''}
+
         <!-- Terms Agreement Status -->
         <div style="grid-column:1/-1;margin-top:6px;">
           <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,0.15);color:var(--green);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:8px;">
@@ -6418,6 +6427,7 @@ async function submitApproveApp(appId) {
 
   try {
     const result = await _approveTeacherAppCore(appId, slug, sortOrder, teacherType);
+    if (result && result.success && result.teacher_id) { try { const show = Array.from(document.querySelectorAll('.tc-cert-show:checked')).map(x => parseInt(x.value, 10)); await db.rpc('admin_attach_application_certificates', { pass_code: authPwd, p_application_id: parseInt(appId, 10), p_teacher_id: result.teacher_id, p_show: show }); } catch (e) { console.warn('certificate attach', e); } }
 
     if (result && result.success) {
       toast(`✅ শিক্ষক সফলভাবে অনুমোদিত! ওয়েবসাইটে প্রোফাইল যুক্ত হয়েছে।`, 'ok');
@@ -6473,6 +6483,7 @@ async function quickApproveApp(appId, suggestedSlug) {
 
   try {
     const result = await _approveTeacherAppCore(appId, cleanSlug, 0, app?.teacher_type || 'fresher');
+    if (result && result.success && result.teacher_id) { try { await db.rpc('admin_attach_application_certificates', { pass_code: authPwd, p_application_id: parseInt(appId, 10), p_teacher_id: result.teacher_id, p_show: [] }); } catch (e) {} }
 
     if (result && result.success) {
       toast(`✅ শিক্ষক অনুমোদিত! ওয়েবসাইটে প্রোফাইল যুক্ত হয়েছে।`, 'ok');
