@@ -634,7 +634,7 @@ function renderMiniCourses() {
         ${realCommentCount > 0 ? `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; font-size:12.5px; font-weight:600; color:var(--text-muted); border-bottom:1px dashed var(--border); padding-bottom:12px;">
           <span style="display:flex; align-items:center; gap:6px;">
-            💬 <span style="color:var(--blue-dark); font-weight:700;">${realCommentCount}টি মন্তব্য</span>
+            <span style="color:var(--blue-dark); font-weight:700;">${realCommentCount}টি রিভিউ</span>
           </span>
         </div>
         ` : ''}
@@ -648,9 +648,7 @@ function renderMiniCourses() {
         </button>
         <!-- Social Bar -->
         <div class="course-social-bar" style="display:flex; align-items:center; gap:8px; padding-top:10px; border-top:1px solid var(--border);">
-          <button class="social-btn" onclick="openCommentModal(${course.id})" title="মন্তব্য করুন" style="font-size:11.5px; padding:6px 12px;">
-            💬 <span>${commentCount}</span>
-          </button>
+          ${realCommentCount > 0 ? `<button class="social-btn" onclick="openCommentModal(${course.id})" style="font-size:11.5px; padding:6px 12px;">${realCommentCount}টি রিভিউ</button>` : ''}
           <button class="social-btn share-btn" onclick="openShareModal(${course.id})" title="শেয়ার করুন" style="font-size:11.5px; padding:6px 12px; margin-left:auto;">
             📤 শেয়ার
           </button>
@@ -812,7 +810,14 @@ function openCommentModal(courseId) {
   if (!modal) return;
 
   modal.dataset.courseId = courseId;
-  document.getElementById('comment-modal-title').textContent = `💬 ${course.title} — মন্তব্য`;
+  document.getElementById('comment-modal-title').textContent = `${course.title} — রিভিউ`;
+  // শুধু যাঁরা পুরো কোর্স শেষ করেছেন তাঁরাই রিভিউ দিতে পারবেন
+  const finished = completedChapters.filter(k => k.startsWith(`${courseId}-`)).length >= course.chapters.length;
+  const row = modal.querySelector('.comment-input-row');
+  if (row) row.style.display = finished ? '' : 'none';
+  let note = modal.querySelector('#gic-review-note');
+  if (!note && row) { note = document.createElement('p'); note.id = 'gic-review-note'; note.style.cssText = 'color:var(--text-muted);font-size:14px;text-align:center;margin:8px 0 0;line-height:1.6;'; row.parentNode.insertBefore(note, row); }
+  if (note) note.textContent = finished ? '' : 'পুরো কোর্স শেষ করলে আপনিও রিভিউ দিতে পারবেন।';
   renderCommentsList(courseId);
   modal.classList.add('active');
 }
@@ -836,7 +841,7 @@ function renderCommentsList(courseId) {
     if (!Array.isArray(comments) || comments.length === 0) {
       list.innerHTML = `<div style="text-align:center;padding:32px;color:var(--text-muted);">
         <div style="font-size:40px;margin-bottom:12px;">💭</div>
-        <p>এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্য করুন!</p>
+        <p>এখনো কোনো রিভিউ নেই।</p>
       </div>`;
       return;
     }
@@ -860,6 +865,7 @@ function renderCommentsList(courseId) {
 }
 
 async function submitComment(courseId) {
+  { const c = miniCoursesData.find(x => String(x.id) === String(courseId)); if (!c || completedChapters.filter(k => k.startsWith(`${c.id}-`)).length < c.chapters.length) { showToast('পুরো কোর্স শেষ করলে রিভিউ দিতে পারবেন।', 'warning'); return; } }
   const nameEl   = document.getElementById('comment-name');
   const textEl   = document.getElementById('comment-text');
   const ratingEl = document.getElementById('comment-rating');
@@ -868,7 +874,7 @@ async function submitComment(courseId) {
   const text   = textEl   && textEl.value.trim();
   const rating = (ratingEl && parseInt(ratingEl.value)) || 5;
 
-  if (!text) { showToast('⚠️ মন্তব্য লিখুন!', 'warning'); return; }
+  if (!text) { showToast('⚠️ রিভিউ লিখুন!', 'warning'); return; }
 
   try {
     const studentSess = JSON.parse(localStorage.getItem('gic_student_session') || 'null');
@@ -893,7 +899,7 @@ async function submitComment(courseId) {
     if (textEl) textEl.value = '';
     if (nameEl) nameEl.value = '';
     addXP(5);
-    showToast('✅ মন্তব্য সফলভাবে পোস্ট হয়েছে! +5 XP');
+    showToast('✅ রিভিউ পোস্ট হয়েছে, জাযাকাল্লাহু খাইরান! +5 XP');
     renderCommentsList(courseId);
     renderMiniCourses();
   } catch (err) {
@@ -1116,12 +1122,7 @@ function renderCourseEngagementBar(courseId) {
   bar.style.cssText = `background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:70px;z-index:100;`;
   bar.innerHTML = `
     <span style="font-size:13px;font-weight:700;color:var(--text-muted);flex:1;">${course.title}</span>
-    <button class="social-btn cv-like-btn ${isLiked ? 'liked' : ''}" onclick="toggleLikeInViewer(${courseId}, this)" style="font-size:13px;">
-      ${isLiked ? '❤️' : '🤍'} লাইক (${getLikeCount(courseId)})
-    </button>
-    <button class="social-btn" onclick="openCommentModal(${courseId})" style="font-size:13px;">
-      💬 মন্তব্য (${commentCount})
-    </button>
+    ${commentCount > 0 ? `<button class="social-btn" onclick="openCommentModal(${courseId})" style="font-size:13px;">রিভিউ (${commentCount})</button>` : ''}
     <button class="social-btn share-btn" onclick="openShareModal(${courseId})" style="font-size:13px;">
       📤 শেয়ার করুন
     </button>
