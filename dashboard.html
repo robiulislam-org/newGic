@@ -6415,6 +6415,18 @@ ${metaTag}`.trim(),
   return { success: false, message: rpcErrMsg || 'অনুমোদন ব্যর্থ হয়েছে' };
 }
 
+// অনুমোদনের পর শিক্ষককে WhatsApp-এ অভিনন্দন (আপনি শুধু "পাঠান" চাপবেন)
+function gicNotifyApproved(appId, slug) {
+  const app = (allAdminApplications || []).find(a => String(a.id) === String(appId));
+  if (!app) return;
+  let wa = String(app.whatsapp_number || app.phone || '').replace(/\D/g, '');
+  if (/^01\d{9}$/.test(wa)) wa = '88' + wa;
+  if (wa.length < 10) return;
+  const msg = `আসসালামু আলাইকুম ${app.name},\n\nআলহামদুলিল্লাহ, যাচাই শেষে Global Islamic Care-এ আপনার শিক্ষক প্রোফাইল এখন লাইভ।\n\nআপনার প্রোফাইল: https://globalislamiccare.com/t/${slug}\n\nশিগগির আপনার নিজের শিক্ষক পাতার লগইন পিন পাঠানো হবে। সেখানে দেখবেন কতজন আপনার প্রোফাইল দেখছেন।\n\nমনে রাখবেন: প্রত্যেক নতুন শিক্ষার্থীর প্রথম ক্লাস ফ্রি। প্রথম ৩ মাস কোনো ফি নেই, এরপর মাসে ১০০ টাকা মেইনটেইন ফি।\n\nজাযাকাল্লাহু খাইরান।\nGlobal Islamic Care`;
+  if (confirm(`${app.name}-কে WhatsApp-এ অভিনন্দন বার্তা পাঠাবেন? (WhatsApp খুলবে, আপনি "পাঠান" চাপবেন)`)) {
+    window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  }
+}
 async function submitApproveApp(appId) {
   let slug = (document.getElementById('tc-app-slug-inp')?.value || '').trim();
   const sortOrder = parseInt(document.getElementById('tc-app-sort-inp')?.value || '0') || 0;
@@ -6434,6 +6446,7 @@ async function submitApproveApp(appId) {
 
     if (result && result.success) {
       toast(`✅ শিক্ষক সফলভাবে অনুমোদিত! ওয়েবসাইটে প্রোফাইল যুক্ত হয়েছে।`, 'ok');
+      try { gicNotifyApproved(appId, slug); } catch (e) {}
       closeAppDetailModal();
       await loadTeacherApplications();
       await loadTeachersAdmin();
@@ -6490,6 +6503,7 @@ async function quickApproveApp(appId, suggestedSlug) {
 
     if (result && result.success) {
       toast(`✅ শিক্ষক অনুমোদিত! ওয়েবসাইটে প্রোফাইল যুক্ত হয়েছে।`, 'ok');
+      try { gicNotifyApproved(appId, cleanSlug); } catch (e) {}
       await loadTeacherApplications();
       await loadTeachersAdmin();
     } else {
