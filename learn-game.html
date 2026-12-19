@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শেখার খেলা | Global Islamic Care</title>
+<meta name="description" content="খেলতে খেলতে শিখি: সূরা সাজাও, দোয়া মিলাও, সাপ্তাহিক ইসলামিক কুইজ আর আরবি হরফ চিনি। ছোট-বড় সবার জন্য, ফ্রি।">
+<link rel="icon" type="image/jpeg" href="/logo.jpg">
+<meta property="og:image" content="https://globalislamiccare.com/og-image.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0f2744;--navy2:#1e3d6e;--gold:#c8972a;--gold2:#e5b95c;--bg:#f7f4ee;--muted:#5f6b7d;--border:#e7e0d2;--ok:#16a34a;--bad:#dc2626}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:#1f2937;-webkit-font-smoothing:antialiased}
+  .top{background:var(--navy);padding:12px 16px}.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700}.brand img{width:34px;height:34px;border-radius:50%;border:2px solid var(--gold)}
+  .top a.back{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+  main{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+  .tabs a{flex:0 0 auto;border:1.5px solid var(--navy);border-radius:99px;padding:8px 14px;color:var(--navy);text-decoration:none;font-weight:700;font-size:14px;background:#fff}
+  .tabs a.on{background:var(--navy);color:#fff}
+  h1{font-size:clamp(22px,5vw,28px);color:var(--navy)}
+  .sub{color:var(--muted);font-size:15px;margin:4px 0 14px;line-height:1.6}
+  .card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 8px 26px rgba(15,39,68,.06)}
+  .prog{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:10px}
+  .prog b{color:var(--navy)}
+  .bar{height:6px;background:#f1ece2;border-radius:99px;overflow:hidden;margin-bottom:16px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
+  .q{font-size:clamp(18px,4vw,22px);font-weight:700;color:var(--navy);line-height:1.5;margin-bottom:14px}
+  .opts{display:grid;gap:10px}
+  .opt{width:100%;text-align:left;padding:14px 16px;border:1.5px solid var(--border);border-radius:14px;background:#fff;font:inherit;font-size:16px;cursor:pointer;line-height:1.5;color:#1f2937}
+  .opt:hover{border-color:var(--gold)}
+  .opt.ok{border-color:var(--ok);background:#ecfdf5;color:#065f46}.opt.no{border-color:var(--bad);background:#fef2f2;color:#991b1b}
+  .opt[disabled]{cursor:default}
+  .note{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.6;min-height:22px}
+  .next{margin-top:14px;width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a1628;font:inherit;font-weight:800;font-size:16px;cursor:pointer;display:none}
+  .ar{font-family:'Amiri',serif;font-size:96px;line-height:1.3;text-align:center;color:var(--navy);margin:4px 0 12px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{padding:12px 16px;border:1.5px solid var(--border);border-radius:14px;background:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+  .chip.done{background:#ecfdf5;border-color:var(--ok);color:#065f46;cursor:default}
+  .chip.wrong{animation:sh .3s}
+  @keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .order{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;min-height:44px;padding:10px;border:1.5px dashed var(--border);border-radius:14px;background:#faf8f3}
+  .order span{background:var(--navy);color:#fff;border-radius:10px;padding:6px 10px;font-size:14px}
+  .end{text-align:center;padding:10px 0}
+  .end b{display:block;font-size:44px;color:var(--navy)}
+  .end .btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .end .btns button,.end .btns a{flex:1;min-width:140px;padding:13px;border-radius:14px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;text-align:center}
+  .b1{border:0;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a1628}.b2{border:1.5px solid var(--navy);background:#fff;color:var(--navy)}
+  .lv{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.lv button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:99px;padding:7px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.lv button.on{background:var(--navy);color:#fff}
+  .src{font-size:12.5px;color:var(--muted);margin-top:4px}
+  footer{text-align:center;color:var(--muted);font-size:13.5px;padding:8px 16px 28px}footer a{margin:0 8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="/"><img src="/logo.jpg" alt="">Global Islamic Care</a><a class="back" href="/game-zone">গেম জোন</a></div></header>
+<main>
+  <nav class="tabs" aria-label="খেলা বাছাই">
+    <a href="?g=surah" data-g="surah">সূরা সাজাও</a><a href="?g=dua" data-g="dua">দোয়া মিলাও</a><a href="?g=quiz" data-g="quiz">সাপ্তাহিক কুইজ</a><a href="?g=harf" data-g="harf">আরবি হরফ চিনি</a>
+  </nav>
+  <h1 id="title"></h1><p class="sub" id="sub"></p>
+  <div class="card" id="game" aria-live="polite"></div>
+</main>
+<footer><a href="/game-zone">সব খেলা</a><a href="/free-courses">কোর্স</a><a href="/teachers">শিক্ষক খুঁজুন</a><div style="margin-top:8px">© Global Islamic Care</div></footer>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const G = $('game');
+  let actx = null;
+  function tone(ok) { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const o = actx.createOscillator(), g = actx.createGain(); o.type = 'triangle'; o.frequency.value = ok ? 740 : 200; g.gain.value = .05; o.connect(g); g.connect(actx.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + .25); o.stop(actx.currentTime + .25); } catch (e) {} }
+  function best(key, score) { const k = 'gic_lg_' + key; const b = +(localStorage.getItem(k) || 0); if (score > b) localStorage.setItem(k, score); return Math.max(b, score); }
+  function endScreen(key, score, total, msg, again) {
+    const b = best(key, score);
+    G.innerHTML = `<div class="end"><div style="color:var(--muted)">আপনার স্কোর</div><b>${bn(score)} / ${bn(total)}</b><p style="margin-top:6px;font-size:15px">${esc(msg)}</p><p class="src">আপনার সেরা: ${bn(b)}</p>
+      <div class="btns"><button class="b1" id="again" type="button">আবার খেলুন</button><button class="b2" id="share" type="button">শেয়ার করুন</button></div>
+      <p style="margin-top:14px;font-size:14px">আরও শিখতে চান? <a href="/free-courses" style="color:var(--navy);font-weight:700">ফ্রি কোর্স দেখুন</a></p></div>`;
+    $('again').onclick = again;
+    $('share').onclick = async () => { const text = `Global Islamic Care-এর "${$('title').textContent}" খেলায় আমি ${bn(score)}/${bn(total)} পেয়েছি। আপনিও খেলুন: ${location.origin}/learn-game?g=${key}`; if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; } } window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'); };
+  }
+  // সাধারণ প্রশ্ন-উত্তর খেলা
+  function mcq(key, items, makeOpts, render, finishMsg) {
+    let i = 0, score = 0;
+    const list = items;
+    function show() {
+      if (i >= list.length) return endScreen(key, score, list.length, finishMsg(score, list.length), () => start());
+      const it = list[i]; const opts = makeOpts(it);
+      G.innerHTML = `<div class="prog"><span>প্রশ্ন <b>${bn(i + 1)}</b> / ${bn(list.length)}</span><span>স্কোর <b>${bn(score)}</b></span></div><div class="bar"><i style="width:${i / list.length * 100}%"></i></div>${render(it)}
+        <div class="opts">${opts.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o.t)}</button>`).join('')}</div><div class="note" id="note"></div><button class="next" id="nx" type="button">${i + 1 < list.length ? 'পরের প্রশ্ন' : 'ফলাফল দেখুন'}</button>`;
+      G.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+        const o = opts[+b.dataset.k]; G.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (opts[+x.dataset.k].ok) x.classList.add('ok'); });
+        if (o.ok) { score++; tone(true); } else { b.classList.add('no'); tone(false); }
+        $('note').innerHTML = it.note ? esc(it.note) : (o.ok ? 'সঠিক, মাশাআল্লাহ!' : 'সঠিক উত্তর সবুজ দাগে দেখানো হলো।');
+        $('nx').style.display = 'block'; $('nx').focus();
+      });
+      $('nx').onclick = () => { i++; show(); };
+    }
+    function start() { i = 0; score = 0; show(); }
+    start();
+  }
+
+  // ═══ ১. সূরা সাজাও ═══
+  const SURAHS = [[95, 'আত-তীন'], [96, 'আল-আলাক'], [97, 'আল-কদর'], [98, 'আল-বাইয়্যিনাহ'], [99, 'আয-যিলযাল'], [100, 'আল-আদিয়াত'], [101, 'আল-কারিআহ'], [102, 'আত-তাকাসুর'], [103, 'আল-আসর'], [104, 'আল-হুমাযাহ'], [105, 'আল-ফীল'], [106, 'কুরাইশ'], [107, 'আল-মাঊন'], [108, 'আল-কাউসার'], [109, 'আল-কাফিরূন'], [110, 'আন-নাসর'], [111, 'আল-লাহাব'], [112, 'আল-ইখলাস'], [113, 'আল-ফালাক'], [114, 'আন-নাস']];
+  function surah() {
+    let lvl = 0;
+    function start() {
+      const n = [5, 10, 20][lvl]; const set = SURAHS.slice(-n); let next = 0, mistakes = 0;
+      const chips = shuffle(set);
+      G.innerHTML = `<div class="lv">${['সহজ (৫টি)', 'মাঝারি (১০টি)', 'কঠিন (২০টি)'].map((t, k) => `<button type="button" data-l="${k}" class="${k === lvl ? 'on' : ''}">${t}</button>`).join('')}</div>
+        <p class="q" style="font-size:17px">কুরআনে যে ক্রমে আছে, সেই ক্রমে সূরাগুলোতে চাপুন। প্রথমটা দিয়ে শুরু করুন।</p>
+        <div class="order" id="ord" aria-label="আপনার সাজানো"></div><div class="chips" id="ch">${chips.map(s => `<button class="chip" type="button" data-n="${s[0]}">${esc(s[1])}</button>`).join('')}</div><div class="note" id="note">ভুল: ০</div>`;
+      G.querySelectorAll('.lv button').forEach(b => b.onclick = () => { lvl = +b.dataset.l; start(); });
+      G.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+        if (b.classList.contains('done')) return;
+        const want = set[next][0];
+        if (+b.dataset.n === want) { b.classList.add('done'); b.disabled = true; $('ord').insertAdjacentHTML('beforeend', `<span>${bn(want)}. ${esc(set[next][1])}</span>`); next++; tone(true); if (next === set.length) { const score = Math.max(0, set.length - mistakes); setTimeout(() => endScreen('surah', score, set.length, mistakes ? 'আরেকবার খেললে আরও মনে থাকবে, ইনশাআল্লাহ।' : 'একটিও ভুল নেই, মাশাআল্লাহ!', start), 500); } }
+        else { mistakes++; tone(false); b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); $('note').textContent = 'ভুল: ' + bn(mistakes) + '। পরেরটা হবে ' + bn(want) + ' নম্বর সূরা।'; }
+      });
+    }
+    start();
+  }
+
+  // ═══ ২. দোয়া মিলাও ═══ (সহিহ সূত্র থেকে)
+  const DUAS = [
+    ['খাওয়া শুরুর আগে কী বলবেন?', 'বিসমিল্লাহ', 'সহিহ বুখারি ৫৩৭৬'],
+    ['ঘুমানোর আগে কোন দোয়া?', 'বিসমিকা আল্লাহুম্মা আমূতু ওয়া আহইয়া', 'সহিহ বুখারি ৬৩২৪'],
+    ['ঘুম থেকে উঠে কোন দোয়া?', 'আলহামদু লিল্লাহিল্লাযী আহইয়ানা বা\'দা মা আমাতানা ওয়া ইলাইহিন নুশূর', 'সহিহ বুখারি ৬৩২৪'],
+    ['টয়লেটে ঢোকার আগে কোন দোয়া?', 'আল্লাহুম্মা ইন্নী আঊযু বিকা মিনাল খুবুসি ওয়াল খাবাইস', 'সহিহ বুখারি ১৪২'],
+    ['টয়লেট থেকে বের হয়ে কী বলবেন?', 'গুফরানাকা', 'সুনানে আবু দাউদ ৩০'],
+    ['মসজিদে ঢোকার সময় কোন দোয়া?', 'আল্লাহুম্মাফতাহ লী আবওয়াবা রাহমাতিক', 'সহিহ মুসলিম ৭১৩'],
+    ['মসজিদ থেকে বের হওয়ার সময় কোন দোয়া?', 'আল্লাহুম্মা ইন্নী আসআলুকা মিন ফাদলিক', 'সহিহ মুসলিম ৭১৩'],
+    ['ঘর থেকে বের হওয়ার সময় কোন দোয়া?', 'বিসমিল্লাহি তাওয়াক্কালতু আলাল্লাহ, লা হাওলা ওয়ালা কুওয়াতা ইল্লা বিল্লাহ', 'সুনানে আবু দাউদ ৫০৯৫'],
+    ['কেউ হাঁচি দিয়ে "আলহামদুলিল্লাহ" বললে উত্তরে কী বলবেন?', 'ইয়ারহামুকাল্লাহ', 'সহিহ বুখারি ৬২২৪'],
+    ['নিজে হাঁচি দিলে কী বলবেন?', 'আলহামদুলিল্লাহ', 'সহিহ বুখারি ৬২২৪']
+  ];
+  function dua() {
+    mcq('dua', shuffle(DUAS).map(d => ({ q: d[0], a: d[1], note: 'সূত্র: ' + d[2] })),
+      it => shuffle([{ t: it.a, ok: true }].concat(shuffle(DUAS.filter(d => d[1] !== it.a)).slice(0, 3).map(d => ({ t: d[1], ok: false })))),
+      it => `<p class="q">${esc(it.q)}</p>`,
+      (s, t) => s === t ? 'সব দোয়া সঠিক, মাশাআল্লাহ! প্রতিদিন আমল করুন।' : 'যে দোয়াগুলো ভুল হলো, আজ থেকে মুখস্থ করে আমল শুরু করুন।');
+  }
+
+  // ═══ ৩. সাপ্তাহিক কুইজ ═══ (প্রতি সপ্তাহে নতুন ১০টি)
+  const QUIZ = [
+    ['কুরআনে মোট কয়টি সূরা আছে?', '১১৪টি', ['১১০টি', '১২০টি', '৯৯টি']],
+    ['কুরআনের সবচেয়ে বড় সূরা কোনটি?', 'আল-বাকারা', ['আল-ইমরান', 'আন-নিসা', 'ইয়াসিন']],
+    ['কুরআনের সবচেয়ে ছোট সূরা কোনটি?', 'আল-কাউসার', ['আল-ইখলাস', 'আন-নাস', 'আল-আসর']],
+    ['কুরআনের প্রথম নাযিল হওয়া আয়াতগুলো কোন সূরার?', 'আল-আলাক', ['আল-ফাতিহা', 'আল-বাকারা', 'আল-কদর']],
+    ['আয়াতুল কুরসি কোন সূরায়?', 'আল-বাকারা', ['আল-ফাতিহা', 'ইয়াসিন', 'আর-রহমান']],
+    ['কোন সূরার শুরুতে "বিসমিল্লাহ" নেই?', 'আত-তাওবা', ['আল-ফাতিহা', 'আল-মুলক', 'আন-নাস']],
+    ['কুরআন মোট কয় পারায় ভাগ করা?', '৩০ পারা', ['২০ পারা', '২৫ পারা', '৪০ পারা']],
+    ['সূরা ইয়াসিন কুরআনের কততম সূরা?', '৩৬তম', ['১৮তম', '৫৫তম', '৬৭তম']],
+    ['দিনে কত ওয়াক্ত নামাজ ফরজ?', '৫ ওয়াক্ত', ['৩ ওয়াক্ত', '৪ ওয়াক্ত', '৬ ওয়াক্ত']],
+    ['ইসলামের স্তম্ভ কয়টি?', '৫টি', ['৩টি', '৪টি', '৬টি']],
+    ['রমজান হিজরি সনের কততম মাস?', '৯ম', ['৭ম', '১০ম', '১২তম']],
+    ['লাইলাতুল কদর কোন মাসে?', 'রমজান', ['শাবান', 'রজব', 'যিলহজ']],
+    ['হজ কোন মাসে আদায় করা হয়?', 'যিলহজ', ['রমজান', 'মুহাররম', 'শাওয়াল']],
+    ['নবী মুহাম্মাদ ﷺ কোন শহরে জন্মগ্রহণ করেন?', 'মক্কা', ['মদিনা', 'তায়েফ', 'জেরুজালেম']],
+    ['নবী ﷺ মক্কা থেকে কোন শহরে হিজরত করেন?', 'মদিনা', ['তায়েফ', 'দামেস্ক', 'আবিসিনিয়া']],
+    ['নবী ﷺ-এর মায়ের নাম কী?', 'আমিনা', ['খাদিজা', 'হালিমা', 'ফাতিমা']],
+    ['ইসলামের প্রথম খলিফা কে?', 'আবু বকর (রা.)', ['উমর (রা.)', 'উসমান (রা.)', 'আলী (রা.)']],
+    ['ইসলামের প্রথম মুয়াজ্জিন কে?', 'বিলাল (রা.)', ['আবু হুরায়রা (রা.)', 'সালমান (রা.)', 'খালিদ (রা.)']],
+    ['কাবা শরিফ কোন শহরে?', 'মক্কা', ['মদিনা', 'জেদ্দা', 'রিয়াদ']],
+    ['প্রথম মানুষ ও প্রথম নবী কে?', 'আদম (আ.)', ['নূহ (আ.)', 'ইবরাহিম (আ.)', 'ইদরিস (আ.)']],
+    ['কোন নবী আল্লাহর আদেশে বিশাল নৌকা বানিয়েছিলেন?', 'নূহ (আ.)', ['মূসা (আ.)', 'ইউসুফ (আ.)', 'সুলাইমান (আ.)']],
+    ['কোন নবী মাছের পেটে ছিলেন?', 'ইউনুস (আ.)', ['আইয়ুব (আ.)', 'ইয়াকুব (আ.)', 'হুদ (আ.)']],
+    ['কোন নবীর জন্য আগুন ঠান্ডা ও নিরাপদ হয়ে গিয়েছিল?', 'ইবরাহিম (আ.)', ['মূসা (আ.)', 'ঈসা (আ.)', 'দাউদ (আ.)']],
+    ['কোন নবীর লাঠি আল্লাহর হুকুমে সাপ হয়ে গিয়েছিল?', 'মূসা (আ.)', ['হারুন (আ.)', 'সালিহ (আ.)', 'লূত (আ.)']],
+    ['ঈদুল আযহা কোন মাসে?', 'যিলহজ', ['রমজান', 'শাওয়াল', 'মুহাররম']],
+    ['ঈদুল ফিতর কোন মাসের প্রথম দিনে?', 'শাওয়াল', ['রমজান', 'যিলকদ', 'যিলহজ']],
+    ['নামাজে কোন দিকে মুখ করে দাঁড়াতে হয়?', 'কাবার দিকে', ['মদিনার দিকে', 'পূর্ব দিকে', 'বায়তুল মুকাদ্দাসের দিকে']],
+    ['কুরআন কত বছরে নাযিল হয়েছে?', 'প্রায় ২৩ বছরে', ['১০ বছরে', '৪০ বছরে', '১ বছরে']]
+  ];
+  function week() { const d = new Date(); const j = new Date(d.getFullYear(), 0, 1); return d.getFullYear() * 100 + Math.ceil(((d - j) / 86400000 + j.getDay() + 1) / 7); }
+  function seeded(seed) { return () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }; }
+  function quiz() {
+    const r = seeded(week()); const pool = QUIZ.slice();
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    mcq('quiz', pool.slice(0, 10).map(q => ({ q: q[0], a: q[1], w: q[2] })),
+      it => shuffle([{ t: it.a, ok: true }].concat(it.w.map(t => ({ t, ok: false })))),
+      it => `<p class="q">${esc(it.q)}</p>`,
+      (s, t) => s >= 8 ? 'চমৎকার! পরের সপ্তাহে নতুন প্রশ্ন আসবে।' : 'ভালো চেষ্টা! পরের সপ্তাহে নতুন প্রশ্ন আসবে, ইনশাআল্লাহ।');
+  }
+
+  // ═══ ৪. আরবি হরফ চিনি ═══
+  const HARF = [['ا', 'আলিফ'], ['ب', 'বা'], ['ت', 'তা'], ['ث', 'ছা'], ['ج', 'জীম'], ['ح', 'হা (ح)'], ['خ', 'খা'], ['د', 'দাল'], ['ذ', 'যাল'], ['ر', 'রা'], ['ز', 'যা'], ['س', 'সীন'], ['ش', 'শীন'], ['ص', 'সোয়াদ'], ['ض', 'দোয়াদ'], ['ط', 'ত্বোয়া'], ['ظ', 'যোয়া'], ['ع', 'আইন'], ['غ', 'গাইন'], ['ف', 'ফা'], ['ق', 'ক্বাফ'], ['ك', 'কাফ'], ['ل', 'লাম'], ['م', 'মীম'], ['ن', 'নূন'], ['و', 'ওয়াও'], ['ه', 'হা (ه)'], ['ء', 'হামযা'], ['ي', 'ইয়া']];
+  function harf() {
+    mcq('harf', shuffle(HARF).slice(0, 10).map(h => ({ l: h[0], a: h[1] })),
+      it => shuffle([{ t: it.a, ok: true }].concat(shuffle(HARF.filter(h => h[1] !== it.a)).slice(0, 3).map(h => ({ t: h[1], ok: false })))),
+      it => `<p class="q" style="text-align:center;margin-bottom:0">এই হরফের নাম কী?</p><div class="ar" lang="ar">${esc(it.l)}</div>`,
+      (s, t) => s === t ? 'সব হরফ চিনেছো, মাশাআল্লাহ!' : 'আবার খেললে হরফগুলো আরও ভালো মনে থাকবে।');
+  }
+
+  const GAMES = {
+    surah: ['সূরা সাজাও', 'কুরআনের শেষের দিকের সূরাগুলো সঠিক ক্রমে সাজাও।', surah],
+    dua: ['দোয়া মিলাও', 'কোন সময় কোন দোয়া পড়তে হয়? সঠিকটা বেছে নাও। প্রতিটি দোয়ার সূত্র দেওয়া আছে।', dua],
+    quiz: ['সাপ্তাহিক ইসলামিক কুইজ', 'প্রতি সপ্তাহে নতুন ১০টি প্রশ্ন। কুরআন, নবী-রাসূল আর ইসলামের মৌলিক বিষয়।', quiz],
+    harf: ['আরবি হরফ চিনি', 'বড় করে দেখানো হরফটার নাম বেছে নাও। ছোটদের নূরানী কায়দার সঙ্গী।', harf]
+  };
+  const g = new URLSearchParams(location.search).get('g');
+  const key = GAMES[g] ? g : 'surah';
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.g === key));
+  $('title').textContent = GAMES[key][0]; $('sub').textContent = GAMES[key][1];
+  document.title = GAMES[key][0] + ' | Global Islamic Care';
+  GAMES[key][2]();
+})();
+</script>
+</body>
+</html>
