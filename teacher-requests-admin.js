@@ -128,10 +128,36 @@
     } catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message)}</div></div>`; }
   }
 
+
+  // ── কোর্সের রিভিউ অনুমোদন — "রিভিউ ম্যানেজার" ট্যাবে ──
+  async function loadCourseReviews() {
+    const tab = $('tab-reviews'); if (!tab) return;
+    let box = $('tr-crev');
+    if (!box) {
+      const hdr = tab.querySelector('.page-hdr');
+      const w = document.createElement('div');
+      w.innerHTML = card('tr-crev', 'কোর্সের রিভিউ', 'শুধু পুরো কোর্স শেষ করা শিক্ষার্থী রিভিউ দিতে পারেন। আপনি অনুমোদন দিলেই ওয়েবসাইটে দেখা যাবে।');
+      if (hdr) hdr.parentNode.insertBefore(w, hdr.nextSibling); else tab.prepend(w);
+      box = $('tr-crev');
+    }
+    try {
+      const list = (await call('admin_course_reviews')) || [];
+      badge('tr-crev', list.filter((r) => !r.approved).length);
+      if (!list.length) { box.innerHTML = '<p style="color:var(--text-muted)">এখনো কোনো রিভিউ নেই।</p>'; return; }
+      box.innerHTML = list.slice(0, 60).map((r) => `<div style="border:1px solid var(--card-border);border-radius:12px;padding:10px 12px;margin-bottom:8px;">
+          <div style="font-weight:700">${esc(r.course_title)} · ${'★'.repeat(Math.max(1, Math.min(5, r.rating || 5)))}</div>
+          <div style="font-size:13.5px;margin:4px 0">${esc(r.message)}</div>
+          <div style="font-size:12px;color:var(--text-muted)">${esc(r.name)}${r.student_email ? ' · ' + esc(r.student_email) : ''} · ${esc(fmt(r.created_at))} · ${r.approved ? '<span style="color:#10b981">ওয়েবসাইটে দেখা যাচ্ছে</span>' : '<span style="color:#f59e0b">অনুমোদনের অপেক্ষায়</span>'}</div>
+          <div style="display:flex;gap:8px;margin-top:8px">${r.approved ? '' : `<button class="btn btn-green btn-sm" onclick="TR.crev(${r.id}, true)">অনুমোদন</button>`}<button class="btn btn-red btn-sm" onclick="TR.crev(${r.id}, false)">মুছে ফেলুন</button></div>
+        </div>`).join('');
+    } catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message)}</div></div>`; }
+  }
+
   function badge(id, n) { const b = $(id + '-badge'); if (!b) return; b.textContent = n; b.style.display = n > 0 ? 'inline-block' : 'none'; }
 
   window.TR = {
-    load() { mount(); loadReq(); loadFees(); loadInterest(); },
+    load() { mount(); loadReq(); loadFees(); loadInterest(); loadCourseReviews(); },
+    async crev(id, ok) { if (!ok && !confirm('রিভিউটি মুছে ফেলবেন?')) return; try { await call('admin_approve_course_review', { p_id: id, p_approve: ok }); } catch (e) { alert(e.message); } loadCourseReviews(); },
     async review(id, ok) {
       const r = reqs.find((x) => x.id === id) || {};
       if (!confirm(ok ? `"${r.teacher_name}" — ${kindName[r.kind]}: অনুমোদন দেবেন?` : 'অনুরোধটি বাতিল করবেন?')) return;

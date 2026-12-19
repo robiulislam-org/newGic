@@ -899,7 +899,7 @@ async function submitComment(courseId) {
     if (textEl) textEl.value = '';
     if (nameEl) nameEl.value = '';
     addXP(5);
-    showToast('✅ রিভিউ পোস্ট হয়েছে, জাযাকাল্লাহু খাইরান! +5 XP');
+    showToast('✅ জাযাকাল্লাহু খাইরান! রিভিউ জমা হয়েছে, যাচাইয়ের পর দেখা যাবে। +5 XP');
     renderCommentsList(courseId);
     renderMiniCourses();
   } catch (err) {
