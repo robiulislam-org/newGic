@@ -4,6 +4,14 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/tools",
+      "destination": "/tools.html"
+    },
+    {
+      "source": "/tools/",
+      "destination": "/tools.html"
+    },
+    {
       "source": "/review",
       "destination": "/review.html"
     },
