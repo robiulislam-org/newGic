@@ -44,7 +44,8 @@ module.exports = async (req, res) => {
       if (!isBot(ua) && q.s === '1') {
         fetch(`${SUPA_URL}/rest/v1/analytics_events`, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }, H), body: JSON.stringify({ event_type: 'teacher_share_visit', page: 'teacher-' + t.id }) }).catch(() => {});
       }
-      const img = /^https?:\/\//.test(t.photo_url || '') ? t.photo_url : DEFAULT_IMG;
+      const ph = String(t.photo_url || '');
+      const img = /^https?:\/\//.test(ph) ? ph : (/^\/?images\//.test(ph) ? SITE + '/' + ph.replace(/^\//, '') : DEFAULT_IMG);
       const desc = short(t.bio, 150) || 'যাচাইকৃত ইসলামিক শিক্ষক। অনলাইনে বা বাসায় এসে কুরআন ও দ্বীনি শিক্ষা।';
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=600');
