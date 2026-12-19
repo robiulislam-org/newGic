@@ -219,10 +219,34 @@
   }
   const bmText = (t) => (t.__custom || ($('tr-bm-msg').value || '')).replace(/\{নাম\}/g, t.name);
 
+
+  // ── শিক্ষকের রিভিউ (অভিভাবকের লিংক থেকে) — "রিভিউ ম্যানেজার" ট্যাবে ──
+  async function loadTeacherReviews() {
+    const tab = $('tab-reviews'); if (!tab) return;
+    let box = $('tr-trev');
+    if (!box) {
+      const hdr = tab.querySelector('.page-hdr');
+      const w = document.createElement('div');
+      w.innerHTML = card('tr-trev', 'শিক্ষকের রিভিউ (অভিভাবকের)', 'অভিভাবক একবার-ব্যবহারযোগ্য লিংক থেকে মতামত দেন। অনুমোদন দিলে শিক্ষকের প্রোফাইলে দেখাবে, আর তালিকায় শিক্ষক একটু উপরে আসবেন।');
+      if (hdr) hdr.parentNode.insertBefore(w, hdr.nextSibling); else tab.prepend(w);
+      box = $('tr-trev');
+    }
+    try {
+      const list = (await call('admin_teacher_reviews')) || [];
+      badge('tr-trev', list.filter((r) => !r.is_approved).length);
+      box.innerHTML = list.length ? list.slice(0, 60).map((r) => `<div style="border:1px solid var(--card-border);border-radius:12px;padding:10px 12px;margin-bottom:8px;">
+          <div style="font-weight:700">${esc(r.teacher_name || '')} · <span style="color:var(--gold-light)">${'★'.repeat(Math.max(1, Math.min(5, r.rating || 5)))}</span></div>
+          <div style="font-size:13.5px;margin:4px 0">${esc(r.message)}</div>
+          <div style="font-size:12px;color:var(--text-muted)">${esc(r.reviewer_name)} · ${esc(fmt(r.created_at))} · ${r.is_approved ? '<span style="color:#10b981">প্রোফাইলে দেখাচ্ছে</span>' : '<span style="color:#f59e0b">অনুমোদনের অপেক্ষায়</span>'}</div>
+          <div style="display:flex;gap:8px;margin-top:8px">${r.is_approved ? '' : `<button class="btn btn-green btn-sm" onclick="TR.trev(${r.id}, true)">অনুমোদন</button>`}<button class="btn btn-red btn-sm" onclick="TR.trev(${r.id}, false)">মুছে ফেলুন</button></div>
+        </div>`).join('') : '<p style="color:var(--text-muted);font-size:13px">এখনো কোনো রিভিউ আসেনি। শিক্ষকরা নিজের পাতা থেকে অভিভাবককে লিংক পাঠাতে পারেন।</p>';
+    } catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message)}</div></div>`; }
+  }
+
   function badge(id, n) { const b = $(id + '-badge'); if (!b) return; b.textContent = n; b.style.display = n > 0 ? 'inline-block' : 'none'; }
 
   window.TR = {
-    load() { mount(); loadReq(); loadFees(); loadInterest(); loadCourseReviews(); setTimeout(mountCerts, 800); setTimeout(mountBulk, 900); },
+    load() { mount(); loadReq(); loadFees(); loadInterest(); loadCourseReviews(); loadTeacherReviews(); setTimeout(mountCerts, 800); setTimeout(mountBulk, 900); },
 
     bmAll(on) { bmList.forEach((t) => { t.__off = !on; }); bmRender(); },
     bmToggle(id, on) { const t = bmList.find((x) => x.id === id); if (t) t.__off = !on; bmRender(); },
@@ -249,6 +273,7 @@
       const u = 'https://mail.google.com/mail/?view=cm&fs=1&bcc=' + encodeURIComponent(sel.map((t) => t.email).join(',')) + '&su=' + encodeURIComponent('Global Islamic Care — শিক্ষকদের জন্য বার্তা') + '&body=' + encodeURIComponent(body);
       if (!window.open(u, '_blank')) prompt('এই লিংকটি খুলে মেইল পাঠান:', u);
     },
+    async trev(id, ok) { if (!ok && !confirm('রিভিউটি মুছে ফেলবেন?')) return; try { await call('admin_approve_teacher_review', { p_id: id, p_approve: ok }); } catch (e) { alert(e.message); } loadTeacherReviews(); },
     loadCerts,
     async setCert(id, v) { try { await call('admin_set_certificate', { p_id: id, p_visible: v }); } catch (e) { alert(e.message); } loadCerts(); },
     async crev(id, ok) { if (!ok && !confirm('রিভিউটি মুছে ফেলবেন?')) return; try { await call('admin_approve_course_review', { p_id: id, p_approve: ok }); } catch (e) { alert(e.message); } loadCourseReviews(); },

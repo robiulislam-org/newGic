@@ -141,6 +141,12 @@
           <button class="btn ghost" type="button" style="margin-top:0;flex:1;min-width:140px" onclick="TP.share('copy')">লিংক কপি করুন</button>
         </div>
         <div class="msg" id="tp-share-msg"></div>
+        <div style="border-top:1px solid rgba(255,255,255,.15);margin-top:14px;padding-top:12px">
+          <b style="color:#fff">অভিভাবকের মতামত নিন</b>
+          <p style="margin:4px 0 10px;color:rgba(255,255,255,.8);font-size:14px;line-height:1.6">আপনার শিক্ষার্থীর অভিভাবককে একটা লিংক পাঠান। তিনি তারকা দিয়ে মতামত দেবেন, যাচাইয়ের পর প্রোফাইলে দেখাবে। প্রতিটি লিংক একবারই কাজ করে।</p>
+          <button class="btn ghost" type="button" style="margin-top:0;background:#fff" onclick="TP.reviewLink()">মতামতের লিংক বানিয়ে পাঠান</button>
+          <div class="msg" id="tp-rev-msg"></div>
+        </div>
       </div>` : ''}
 
       <div class="card">
@@ -224,6 +230,16 @@
   }
 
   window.TP = {
+    async reviewLink() {
+      try {
+        const r = await rpc('teacher_create_review_link', { p_token: token });
+        if (!r.success) return msg('tp-rev-msg', r.message || 'আবার চেষ্টা করুন।');
+        const url = 'https://globalislamiccare.com/review?k=' + r.key;
+        const text = 'আসসালামু আলাইকুম। আমার পড়ানো নিয়ে আপনার মতামত জানালে খুশি হব, এক মিনিট লাগবে:\n' + url;
+        if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      } catch (e) { msg('tp-rev-msg', netErr); }
+    },
     tok() { return token; },
     share(kind) {
       const r = ctx.r, p = ctx.p;

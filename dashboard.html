@@ -6695,7 +6695,8 @@ const GD_TODO = [
   ['tr-fee-badge', 'মেইনটেইন ফি যাচাই', 'TrxID মিলিয়ে নিন', "switchTab('teacherlogins')"],
   ['tr-mon-badge', 'মাসিক শিক্ষার্থী সংখ্যা', 'শিক্ষকের জানানো সংখ্যা নিশ্চিত করুন', "switchTab('teacherlogins')"],
   ['tr-crev-badge', 'কোর্সের রিভিউ', 'অনুমোদন দিলে সাইটে দেখাবে', "switchTab('reviews')"],
-  ['review-badge', 'শিক্ষকের রিভিউ', 'অনুমোদনের অপেক্ষায়', "switchTab('reviews')"],
+  ['review-badge', 'প্রতিষ্ঠানের রিভিউ', 'অনুমোদনের অপেক্ষায়', "switchTab('reviews')"],
+  ['tr-trev-badge', 'শিক্ষকের রিভিউ', 'অভিভাবকের মতামত, অনুমোদন দিন', "switchTab('reviews')"],
   ['booking-badge-sidebar', 'অভিভাবকের লিড', 'যোগাযোগ করুন', "openTeacherBookingsTab()"]
 ];
 function gdNum(id) { const e = document.getElementById(id); if (!e || e.style.display === 'none') return 0; return parseInt(String(e.textContent).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\D/g, ''), 10) || 0; }

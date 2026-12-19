@@ -4,6 +4,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/review",
+      "destination": "/review.html"
+    },
+    {
       "source": "/verify",
       "destination": "/verify.html"
     },
