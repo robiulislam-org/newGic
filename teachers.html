@@ -1975,7 +1975,7 @@ function renderTeacherDirectory(list) {
         <a class="gc-photo" href="${href}" aria-label="${name} — প্রোফাইল">${photo}</a>
         <div class="gc-body">
           <div class="gc-name-row"><h3 class="gc-name"><a href="${href}">${name}</a></h3>${seal}</div>
-          <p class="gc-role">${esc(t.designation || 'কুরআন শিক্ষক')}</p>
+          <p class="gc-role">${esc(t.designation || 'কুরআন শিক্ষক')}</p>${t.not_accepting ? '<p style="display:inline-block;margin:6px 0 4px;background:#eef2ff;color:#3730a3;font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px">এখন নতুন শিক্ষার্থী নিচ্ছেন না</p>' : ''}
           <dl class="gc-facts">
             <div><dt>অভিজ্ঞতা</dt><dd>${expText}</dd></div>
             <div><dt>ক্লাস</dt><dd>${modeText}</dd></div>
@@ -2490,7 +2490,7 @@ function renderProfileV2(t) {
           <div class="gp-id">
             <div class="gp-verified">${seal}<span>পরিচয় ও সনদ যাচাইকৃত</span></div>
             <h1 class="gp-name">${esc(t.name)}</h1>
-            <p class="gp-role">${esc(t.designation || 'কুরআন শিক্ষক')}</p>
+            <p class="gp-role">${esc(t.designation || 'কুরআন শিক্ষক')}</p>${t.not_accepting ? '<p style="display:inline-block;margin:6px 0 4px;background:#eef2ff;color:#3730a3;font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px">এখন নতুন শিক্ষার্থী নিচ্ছেন না</p>' : ''}
             <dl class="gp-facts">
               <div><dt>অভিজ্ঞতা</dt><dd>${exp > 0 ? bn(exp) + ' বছর' : 'নতুন'}</dd></div>
               <div><dt>ক্লাস</dt><dd>${modeText}</dd></div>

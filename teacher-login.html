@@ -339,6 +339,7 @@ async function openProfile(){
     renderBanner(r);
     show('profileView');
     loadStudentRequests();
+    if (window.gicTeacherPanel) window.gicTeacherPanel(r, profile);
   }catch(err){ if (err.message !== 'expired'){ show('loginView'); msg('lgMsg', netErr); } }
 }
 
@@ -429,5 +430,6 @@ async function submitEdit(e){
   if (token) await openProfile(); else show('loginView');
 })();
 </script>
+<script src="/teacher-panel.js"></script>
 </body>
 </html>

@@ -1,0 +1,144 @@
+// ══════════════════════════════════════════════════════════════════════
+// GIC অ্যাডমিন — শিক্ষকের অনুরোধ (লুকানো/চালু/মুছে ফেলা/ফিরিয়ে আনা),
+// মাসিক মেইনটেইন ফি ও "এ মাসে কয়জন নতুন শিক্ষার্থী"
+// "শিক্ষক লগইন ও এডিট" ট্যাবের উপরে কার্ড যোগ করে।
+// ══════════════════════════════════════════════════════════════════════
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pwd = () => { try { return authPwd; } catch (e) { return null; } };
+  const client = () => { try { return db; } catch (e) { return null; } };
+  const MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+  const bn = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+  const monthName = (d) => { const x = new Date(d); return MONTHS[x.getMonth()] + ' ' + bn(x.getFullYear()); };
+  const fmt = (s) => { try { return new Date(s).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return s; } };
+  const ymd = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-01';
+
+  async function call(fn, args) {
+    const c = client();
+    if (!c || !pwd()) throw new Error('আগে ড্যাশবোর্ডে লগইন করুন।');
+    const { data, error } = await c.rpc(fn, Object.assign({ pass_code: pwd() }, args || {}));
+    if (error) throw new Error(error.message || 'সমস্যা হয়েছে');
+    return data;
+  }
+
+  const card = (id, title, sub) => `<div class="card" style="margin-bottom:18px;"><h3 style="margin:0 0 6px;font-size:16px;">${title} <span id="${id}-badge" style="display:none;background:var(--red,#ef4444);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;margin-left:4px;"></span></h3><p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">${sub}</p><div id="${id}"></div></div>`;
+
+  function mount() {
+    const tab = $('tab-teacherlogins');
+    if (!tab || $('tr-req')) return;
+    const hdr = tab.querySelector('.page-hdr');
+    const wrap = document.createElement('div');
+    wrap.innerHTML =
+      card('tr-req', 'শিক্ষকের অনুরোধ (লুকানো / চালু / মুছে ফেলা)', 'মুছে ফেলার অনুরোধে প্রোফাইল সাথে সাথে লুকিয়ে যায়। শিক্ষক ৩০ দিনের মধ্যে ফিরিয়ে আনতে পারেন। ৩০ দিন পার হলে এখানে লেখা আসবে, তখন আপনি সিদ্ধান্ত নেবেন।') +
+      card('tr-fee', 'মাসিক মেইনটেইন ফি', 'শিক্ষক বিকাশ/নগদের TrxID দিলে এখানে আসবে। অ্যাপে মিলিয়ে অনুমোদন দিন। নগদ টাকা পেলে নিচ থেকে নিজে চিহ্ন দিন।') +
+      card('tr-mon', 'এ মাসে GIC থেকে নতুন শিক্ষার্থী (শিক্ষকের জানানো)', 'শিক্ষক মাসে একবার জানান। সঠিক মনে হলে নিশ্চিত করুন, তখন শিক্ষকের পাতায় গোনা হবে।');
+    hdr.parentNode.insertBefore(wrap, hdr.nextSibling);
+  }
+
+  const kindName = { hide: 'প্রোফাইল লুকাতে চান', unhide: 'প্রোফাইল আবার চালু করতে চান', delete: 'প্রোফাইল মুছে ফেলতে চান', restore: 'প্রোফাইল ফিরিয়ে আনতে চান' };
+  let reqs = [];
+  async function loadReq() {
+    const box = $('tr-req'); if (!box) return;
+    try {
+      reqs = (await call('admin_teacher_requests')) || [];
+      const open = reqs.filter((r) => r.status === 'pending');
+      badge('tr-req', open.length);
+      const old = reqs.filter((r) => r.kind === 'delete' && r.status === 'pending' && r.deleted_at && (Date.now() - new Date(r.deleted_at).getTime()) > 30 * 86400000);
+      if (!reqs.length) { box.innerHTML = '<p style="color:var(--text-muted)">কোনো অনুরোধ নেই।</p>'; return; }
+      box.innerHTML = reqs.slice(0, 40).map((r) => {
+        const over = old.includes(r);
+        return `<div style="border:1px solid var(--card-border);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:rgba(255,255,255,.02)">
+          <div style="font-weight:700;">${esc(r.teacher_name)} — ${esc(kindName[r.kind] || r.kind)}</div>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-top:3px;">${esc(fmt(r.created_at))}${r.reason ? ' · কারণ: ' + esc(r.reason) : ''}${r.status !== 'pending' ? ' · ' + (r.status === 'approved' ? 'অনুমোদিত' : 'বাতিল') : ''}</div>
+          ${over ? '<div style="margin-top:6px;color:#f59e0b;font-size:13px;font-weight:700;">৩০ দিন পার হয়েছে। চাইলে "অনুমোদন" দিয়ে চূড়ান্ত করুন (প্রোফাইল লুকানোই থাকবে, কোনো তথ্য মোছা হবে না)।</div>' : ''}
+          ${r.status === 'pending' ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <button class="btn btn-green btn-sm" onclick="TR.review(${r.id}, true)">অনুমোদন</button>
+            <button class="btn btn-red btn-sm" onclick="TR.review(${r.id}, false)">${r.kind === 'delete' ? 'বাতিল (প্রোফাইল আবার চালু হবে)' : 'বাতিল'}</button></div>` : ''}
+        </div>`;
+      }).join('');
+    } catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message)}</div></div>`; }
+  }
+
+  let feeData = { fees: [], teachers: [], monthly: [] };
+  async function loadFees() {
+    const box = $('tr-fee'), mon = $('tr-mon'); if (!box) return;
+    try {
+      feeData = (await call('admin_teacher_fees')) || feeData;
+      const pending = feeData.fees.filter((f) => f.status === 'pending');
+      badge('tr-fee', pending.length);
+      const now = new Date();
+      const thisMonth = ymd(now);
+      const active = feeData.teachers.filter((t) => t.is_active && !t.deleted_at);
+      // কার কত মাস বাকি
+      const dueRows = active.map((t) => {
+        const start = t.fee_free_until ? new Date(t.fee_free_until) : new Date(new Date(t.created_at).getTime() + 91 * 86400000);
+        const months = [];
+        for (let x = new Date(start.getFullYear(), start.getMonth(), 1); x <= now; x = new Date(x.getFullYear(), x.getMonth() + 1, 1)) months.push(ymd(x));
+        const paid = feeData.fees.filter((f) => f.teacher_id === t.id && f.status !== 'rejected').map((f) => String(f.month).slice(0, 7));
+        const due = months.filter((m) => !paid.includes(m.slice(0, 7)));
+        return { t, due, free: start > now, start };
+      });
+      box.innerHTML =
+        (pending.length ? '<div style="font-weight:700;margin-bottom:6px;">যাচাইয়ের অপেক্ষায়</div>' + pending.map((f) => `
+          <div style="border:1px solid var(--card-border);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;">
+            <div><b>${esc(f.teacher_name)}</b> · ${esc(monthName(f.month))} · ৳${esc(f.amount)}<br><span style="font-size:12.5px;color:var(--text-muted)">${f.method === 'nagad' ? 'নগদ' : 'বিকাশ'} · TrxID: <b style="color:var(--gold-light)">${esc(f.trx_id)}</b></span></div>
+            <div style="display:flex;gap:8px;"><button class="btn btn-green btn-sm" onclick="TR.fee(${f.id}, true)">পেয়েছি</button><button class="btn btn-red btn-sm" onclick="TR.fee(${f.id}, false)">পাইনি</button></div>
+          </div>`).join('') : '<p style="color:var(--text-muted);font-size:13px;">যাচাইয়ের অপেক্ষায় কোনো ফি নেই।</p>') +
+        '<div style="font-weight:700;margin:14px 0 6px;">শিক্ষকভিত্তিক হিসাব</div>' +
+        dueRows.map((x) => `<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--card-border);padding:8px 0;font-size:13.5px;">
+            <span>${esc(x.t.name)}</span>
+            <span>${x.free ? `<span style="color:#818cf8">ফ্রি · ${esc(monthName(x.start))} থেকে ফি</span>` : x.due.length ? `<span style="color:#ef4444;font-weight:700">বাকি ${bn(x.due.length)} মাস</span> <button class="btn btn-gold btn-sm" style="margin-left:6px" onclick="TR.cash(${x.t.id}, '${x.due[0]}')">নগদ পেয়েছি (${esc(monthName(x.due[0]))})</button>` : '<span style="color:#10b981">সব পরিশোধিত</span>'}</span>
+          </div>`).join('');
+
+      if (mon) {
+        const list = feeData.monthly || [];
+        const unconf = list.filter((m) => !m.confirmed);
+        badge('tr-mon', unconf.length);
+        mon.innerHTML = list.length ? list.slice(0, 40).map((m) => `<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--card-border);padding:8px 0;font-size:13.5px;">
+            <span><b>${esc(m.teacher_name)}</b> · ${esc(monthName(m.month))}: <b>${bn(m.new_students)} জন</b></span>
+            ${m.confirmed ? '<span style="color:#10b981">নিশ্চিত</span>' : `<button class="btn btn-green btn-sm" onclick="TR.confirm(${m.id})">নিশ্চিত করুন</button>`}
+          </div>`).join('') : '<p style="color:var(--text-muted);font-size:13px;">এখনো কেউ জানাননি।</p>';
+      }
+    } catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message)}</div></div>`; }
+  }
+
+  function badge(id, n) { const b = $(id + '-badge'); if (!b) return; b.textContent = n; b.style.display = n > 0 ? 'inline-block' : 'none'; }
+
+  window.TR = {
+    load() { mount(); loadReq(); loadFees(); },
+    async review(id, ok) {
+      const r = reqs.find((x) => x.id === id) || {};
+      if (!confirm(ok ? `"${r.teacher_name}" — ${kindName[r.kind]}: অনুমোদন দেবেন?` : 'অনুরোধটি বাতিল করবেন?')) return;
+      try { const x = await call('admin_review_teacher_request', { p_id: id, p_approve: ok, p_note: '' }); if (!x.success) alert(x.message); } catch (e) { alert(e.message); }
+      loadReq();
+    },
+    async fee(id, ok) {
+      const note = ok ? '' : prompt('কারণ (শিক্ষক দেখবেন):', 'পেমেন্ট পাওয়া যায়নি');
+      if (note === null) return;
+      try { await call('admin_review_teacher_fee', { p_id: id, p_approve: ok, p_note: note }); } catch (e) { alert(e.message); }
+      loadFees();
+    },
+    async cash(tid, month) {
+      if (!confirm(`${monthName(month)} মাসের ফি নগদে পেয়েছেন? চিহ্ন দেওয়া হবে।`)) return;
+      try { await call('admin_mark_teacher_fee_cash', { p_teacher_id: tid, p_month: month, p_amount: 100 }); } catch (e) { alert(e.message); }
+      loadFees();
+    },
+    async confirm(id) {
+      try { await call('admin_confirm_teacher_month', { p_id: id, p_confirm: true }); } catch (e) { alert(e.message); }
+      loadFees();
+    }
+  };
+
+  // ট্যাবে ঢুকলে বা "রিফ্রেশ" চাপলে
+  const origTL = () => window.TL && window.TL.load;
+  let tries = 0;
+  const t = setInterval(() => {
+    tries++;
+    if (window.TL && window.TL.load && !window.TL.__trWrapped) {
+      const o = window.TL.load; window.TL.load = async function () { const r = await o.apply(this, arguments); window.TR.load(); return r; }; window.TL.__trWrapped = true;
+    }
+    if (pwd() && client()) { clearInterval(t); window.TR.load(); }
+    else if (tries > 120) clearInterval(t);
+  }, 2000);
+})();
