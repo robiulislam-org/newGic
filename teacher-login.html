@@ -212,7 +212,7 @@ const bnToEn = s => String(s || '').replace(/[০-৯]/g, d => '০১২৩৪�
 function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function show(id){ ['loginView','pinView','loadingView','profileView'].forEach(v => $(v).classList.toggle('hidden', v !== id)); $('logoutBtn').classList.toggle('hidden', id === 'loginView' || id === 'loadingView'); window.scrollTo(0,0); }
 function msg(id, text, ok){ const el = $(id); el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); }
-function clearMsg(id){ $(id).className = 'msg'; $(id).textContent = ''; }
+function clearMsg(id){ $(id).className = 'msg'; $(id).textContent = ''; $(id).style.display = ''; $(id).style.padding = ''; }
 function busy(id, on, label){ const b = $(id); if (on){ b.dataset.label = b.textContent; b.textContent = '⏳ অপেক্ষা করুন...'; b.disabled = true; } else { b.textContent = label || b.dataset.label; b.disabled = false; } }
 async function rpc(fn, args){
   const { data, error } = await db.rpc(fn, args);
@@ -229,11 +229,36 @@ async function doLogin(e){
   busy('lgBtn', true);
   try{
     const r = await rpc('teacher_login', { p_phone: bnToEn(phone), p_pin: pin });
-    if (!r.success){ msg('lgMsg', r.message); return; }
+    if (!r.success){ if (!(await explainAccount(phone))) msg('lgMsg', r.message); return; }
     token = r.token; lastPin = pin; store(TOKEN_KEY, token); $('lgPin').value = '';
     if (r.must_change_pin) show('pinView'); else await openProfile();
   }catch(err){ if (err.message !== 'expired') msg('lgMsg', netErr); }
   finally{ busy('lgBtn', false); }
+}
+
+// নম্বরটি শিক্ষক না হলে / আবেদন যাচাই চলছে হলে সুন্দর করে বুঝিয়ে বলা
+async function explainAccount(phone){
+  try{
+    const r = await rpc('gic_teacher_account_status', { p_phone: bnToEn(phone) });
+    const st = r && r.status;
+    if (!st || st === 'teacher') return false;
+    const box = $('lgMsg');
+    const card = (title, body, btns) => '<div style="text-align:left;background:#fffdf8;border:1px solid var(--border);border-radius:14px;padding:16px 16px 6px;margin-top:6px;color:var(--navy)">' +
+      '<b style="display:block;font-size:16px;margin-bottom:6px">' + title + '</b><div style="font-size:14.5px;line-height:1.7;color:#4b5565">' + body + '</div>' + (btns || '') + '</div>';
+    const b1 = '<a class="btn" style="text-decoration:none;font-size:15px;padding:12px;margin-top:14px" href="/?apply=teacher">শিক্ষক হিসেবে আবেদন করুন</a>';
+    const b2 = '<a class="btn ghost" style="text-decoration:none;margin:10px 0 10px" href="/free-courses?login=1">আমি শিক্ষার্থী</a>';
+    let h = '';
+    if (st === 'none') h = card('এই নম্বরে কোনো শিক্ষক অ্যাকাউন্ট নেই', 'শিক্ষক হিসেবে যুক্ত হতে আগে আবেদন করুন। যাচাইয়ের পর আপনার প্রোফাইল ওয়েবসাইটে আসবে আর লগইনের পিন পাবেন।', b1 + b2);
+    else if (st === 'pending'){
+      let d = ''; try{ d = new Date(r.applied_at).toLocaleDateString('bn-BD', { day:'numeric', month:'long', year:'numeric' }); }catch(e){}
+      h = card('আপনার আবেদন যাচাই চলছে', (d ? 'আবেদনের তারিখ: ' + esc(d) + '।<br>' : '') + 'যাচাই শেষ হলে প্রোফাইল লাইভ হবে আর লগইনের পিন আপনার WhatsApp-এ পাঠানো হবে, ইনশাআল্লাহ। সাধারণত কয়েক দিন লাগে।', '<div style="height:10px"></div>');
+    }
+    else if (st === 'rejected') h = card('আবেদনটি এবার অনুমোদন পায়নি', 'তথ্য বা কাগজপত্র সম্পূর্ণ না থাকলে এমন হতে পারে। চাইলে সঠিক তথ্য দিয়ে আবার আবেদন করতে পারেন।', b1.replace('শিক্ষক হিসেবে আবেদন করুন', 'আবার আবেদন করুন') + '<div style="height:10px"></div>');
+    else if (st === 'no_pin') h = card('আপনার লগইন এখনো চালু হয়নি', 'আপনি আমাদের যাচাইকৃত শিক্ষক। লগইনের পিন শিগগির আপনার WhatsApp-এ পাঠানো হবে। দেরি হলে নিচের WhatsApp লিংকে জানান।', '<div style="height:10px"></div>');
+    else return false;
+    box.className = 'msg'; box.style.display = 'block'; box.style.padding = '0'; box.innerHTML = h;
+    return true;
+  }catch(e){ return false; }
 }
 
 async function doChangePin(e, first){
