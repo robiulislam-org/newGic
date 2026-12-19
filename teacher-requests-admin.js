@@ -103,10 +103,35 @@
     } catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message)}</div></div>`; }
   }
 
+
+  // ── শিক্ষকদের প্রতি আগ্রহ (প্রোফাইল দেখা ও যোগাযোগে চাপ) — "শিক্ষক ব্যবস্থাপনা" ট্যাবে ──
+  async function loadInterest() {
+    const tab = $('tab-teachers'); if (!tab) return;
+    let box = $('tr-int');
+    if (!box) {
+      const hdr = tab.querySelector('.page-hdr');
+      const w = document.createElement('div');
+      w.innerHTML = card('tr-int', 'শিক্ষকদের প্রতি আগ্রহ', 'কতজন প্রোফাইল দেখেছেন আর কতবার যোগাযোগে চেপেছেন (একই মানুষ একবার গোনা)। শুধু সংখ্যা, কারো নাম-নম্বর নয়। হার কম হলে প্রোফাইলের ছবি, পরিচিতি ও ফি পরিষ্কার করার পরামর্শ দিন।');
+      if (hdr) hdr.parentNode.insertBefore(w, hdr.nextSibling); else tab.prepend(w);
+      box = $('tr-int');
+    }
+    try {
+      const list = (await call('admin_teacher_interest')) || [];
+      if (!list.length) { box.innerHTML = '<p style="color:var(--text-muted)">এখনো কোনো হিসাব নেই।</p>'; return; }
+      box.innerHTML = `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px">
+        <thead><tr style="text-align:left;color:var(--text-muted)"><th style="padding:8px 6px">শিক্ষক</th><th>দেখা (৭ দিন)</th><th>দেখা (৩০ দিন)</th><th>মোট দেখা</th><th>যোগাযোগ (৩০ দিন)</th><th>হার</th></tr></thead>
+        <tbody>${list.map((t) => {
+          const rate = t.views_30 ? Math.round(t.contacts_30 / t.views_30 * 100) : 0;
+          const low = t.views_30 >= 10 && rate < 5;
+          return `<tr style="border-top:1px solid var(--card-border)"><td style="padding:9px 6px;font-weight:700">${esc(t.name)}${low ? '<div style="font-weight:400;font-size:12px;color:#f59e0b">দেখছেন কিন্তু কম যোগাযোগ, প্রোফাইল ঠিক করার পরামর্শ দিন</div>' : ''}</td><td>${bn(t.views_7)}</td><td>${bn(t.views_30)}</td><td>${bn(t.views_all)}</td><td>${bn(t.contacts_30)}</td><td style="font-weight:700;color:${rate >= 10 ? '#10b981' : rate >= 5 ? 'var(--gold-light)' : 'var(--text-muted)'}">${bn(rate)}%</td></tr>`;
+        }).join('')}</tbody></table></div>`;
+    } catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message)}</div></div>`; }
+  }
+
   function badge(id, n) { const b = $(id + '-badge'); if (!b) return; b.textContent = n; b.style.display = n > 0 ? 'inline-block' : 'none'; }
 
   window.TR = {
-    load() { mount(); loadReq(); loadFees(); },
+    load() { mount(); loadReq(); loadFees(); loadInterest(); },
     async review(id, ok) {
       const r = reqs.find((x) => x.id === id) || {};
       if (!confirm(ok ? `"${r.teacher_name}" — ${kindName[r.kind]}: অনুমোদন দেবেন?` : 'অনুরোধটি বাতিল করবেন?')) return;
