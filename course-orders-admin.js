@@ -299,7 +299,31 @@
     loadStudents();
   }
 
-  window.CO = { load: () => { loadOrders(); loadSettings().then(loadEmailAccess); loadGifts(); loadStudentReq(); loadStudents(); }, loadStudents, renderStudents, blockStudent, loadStudentReq, reviewStudentReq, giftEmail, loadEmailAccess, revokeEmailAccess, loadOrders, review, grant, saveSettings, refreshBadge, loadGifts, reviewGift, uploadContent };
+  // ── কোর্সের হিসাব ──────────────────────────────────────────────────────
+  let cstats = [], cstatsAll = false;
+  async function loadCourseStats() {
+    let box = $('cs-list');
+    if (!box) {
+      const anchor = $('st-list') && $('st-list').closest('.card');
+      if (!anchor) return;
+      const w = document.createElement('div');
+      w.innerHTML = `<div class="card" style="margin-bottom:18px;"><h3 style="margin:0 0 6px;font-size:16px;">কোর্সের হিসাব</h3><p style="font-size:12px;color:var(--text-muted);margin:0 0 10px;">কোন কোর্স কতজন পড়ছেন (লগইন করা শিক্ষার্থী), কতজন শেষ করে সনদ নিয়েছেন, কত বিক্রি হয়েছে। শুধু আপনি দেখছেন।</p><div id="cs-list"></div></div>`;
+      anchor.parentNode.insertBefore(w, anchor);
+      box = $('cs-list');
+    }
+    try { cstats = (await call('admin_course_stats')) || []; renderCourseStats(); }
+    catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message)}</div></div>`; }
+  }
+  function renderCourseStats() {
+    const box = $('cs-list'); if (!box) return;
+    const list = cstats.filter((c) => cstatsAll || c.started || c.orders || c.certificates);
+    const tot = cstats.reduce((a, c) => ({ s: a.s + c.started, o: a.o + c.orders, r: a.r + Number(c.revenue || 0), z: a.z + c.certificates }), { s: 0, o: 0, r: 0, z: 0 });
+    box.innerHTML = `<div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px;font-size:13.5px"><span>মোট বিক্রি: <b style="color:var(--gold-light)">${bnN(tot.o)}টি · ৳${bnN(tot.r)}</b></span><span>সনদ দেওয়া হয়েছে: <b>${bnN(tot.z)}</b></span></div>` +
+      (list.length ? `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:480px"><thead><tr style="text-align:left;color:var(--text-muted)"><th style="padding:6px">কোর্স</th><th>পড়ছেন</th><th>সনদ</th><th>বিক্রি</th><th>আয়</th><th>রিভিউ</th></tr></thead><tbody>${list.map((c) => `<tr style="border-top:1px solid var(--card-border)"><td style="padding:8px 6px">${esc(c.title)}</td><td>${bnN(c.started)}</td><td>${bnN(c.certificates)}</td><td>${bnN(c.orders)}</td><td>৳${bnN(c.revenue || 0)}</td><td>${bnN(c.reviews)}</td></tr>`).join('')}</tbody></table></div>` : '<p style="color:var(--text-muted);font-size:13px">এখনো কোনো হিসাব নেই।</p>') +
+      `<button class="btn btn-sm btn-blue" style="margin-top:10px" onclick="CO.toggleStats()">${cstatsAll ? 'শুধু চালু কোর্স' : 'সব কোর্স দেখুন'}</button>`;
+  }
+
+  window.CO = { load: () => { loadOrders(); loadSettings().then(loadEmailAccess); loadGifts(); loadStudentReq(); loadStudents().then(loadCourseStats); }, loadStudents, toggleStats() { cstatsAll = !cstatsAll; renderCourseStats(); }, renderStudents, blockStudent, loadStudentReq, reviewStudentReq, giftEmail, loadEmailAccess, revokeEmailAccess, loadOrders, review, grant, saveSettings, refreshBadge, loadGifts, reviewGift, uploadContent };
 
   let tries = 0;
   const t = setInterval(() => { tries++; if (pwd() && client()) { clearInterval(t); refreshBadge(); loadStudentReq(); } else if (tries > 120) clearInterval(t); }, 2000);
