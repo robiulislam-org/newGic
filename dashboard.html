@@ -353,6 +353,32 @@
   display:flex !important;
 }
 
+
+/* ── ফোনে সাইডবার: পাশ থেকে আসা মেনু ── */
+#gd-mbar{display:none}
+@media(max-width:900px){
+  #gd-mbar{display:flex;position:sticky;top:0;z-index:90;align-items:center;justify-content:space-between;gap:10px;background:var(--sidebar-bg,#0b1424);border-bottom:1px solid var(--card-border);padding:10px 14px;margin:-16px -14px 16px}
+  #gd-mbar button{background:rgba(255,255,255,.06);border:1px solid var(--card-border);color:var(--text);border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+  #gd-mbar b{font-size:15px}
+  #sidebar{transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 0 40px rgba(0,0,0,.5);width:min(84vw,300px)!important}
+  body.gd-menu-open #sidebar{transform:none}
+  #gd-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99}
+  body.gd-menu-open #gd-overlay{display:block}
+  #main-content{margin-left:0!important;padding:16px 14px 60px!important}
+  .page-hdr{flex-wrap:wrap;gap:10px}
+}
+/* ── আজকের কাজ ── */
+.gd-live{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-muted);margin-bottom:16px}
+.gd-live i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18);display:inline-block}
+.gd-live b{color:#22c55e}
+.gd-todo{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gd-t{display:flex;align-items:center;gap:12px;background:var(--card,#0f1b2d);border:1px solid var(--card-border);border-radius:16px;padding:14px 16px;cursor:pointer;text-align:left;color:var(--text);font:inherit;width:100%}
+.gd-t:hover{border-color:var(--gold)}
+.gd-t .n{min-width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;background:rgba(255,255,255,.05);color:var(--text-muted)}
+.gd-t.on .n{background:var(--gold);color:#0a1628}
+.gd-t span{font-size:14px;line-height:1.4}
+.gd-t small{display:block;color:var(--text-muted);font-size:12px}
+.gd-clear{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.25);color:#34d399;font-weight:700;display:none}
 /* ── CMS SPLIT WORKSPACE & LIVE PREVIEW ── */
 .cms-workspace-split {
   display: grid;
@@ -723,7 +749,10 @@
   </div>
 
   <div class="nav-section">প্রধান মেনু</div>
-  <div class="nav-item active" onclick="switchTab('analytics')" id="nav-analytics">
+  <div class="nav-item active" onclick="switchTab('today')" id="nav-today">
+    <span class="nav-icon">✅</span> আজকের কাজ <span id="today-badge" style="display:none;background:var(--gold);color:#000;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:auto;font-weight:800;"></span>
+  </div>
+  <div class="nav-item" onclick="switchTab('analytics')" id="nav-analytics">
     <span class="nav-icon">📊</span> ভিজিটর ও প্ল্যাটফর্ম ট্রাফিক
   </div>
   <div class="nav-item" onclick="switchTab('teachers'); switchTeacherSubTab('list');" id="nav-teachers">
@@ -753,9 +782,20 @@
 
 <!-- ══════════════ MAIN CONTENT ══════════════ -->
 <div id="main-content">
+  <div id="gd-mbar"><button type="button" onclick="gdMenu(true)" aria-label="মেনু খুলুন">☰ মেনু</button><b id="gd-mtitle">আজকের কাজ</b><span style="font-size:12.5px;color:#22c55e">● <span id="gd-mlive">০</span></span></div>
+  <div id="gd-overlay" onclick="gdMenu(false)"></div>
+
+  <!-- ═══ আজকের কাজ ═══ -->
+  <div class="tab-page active" id="tab-today">
+    <div class="page-hdr"><div><h1 class="page-title">আজকের কাজ</h1><p class="page-sub" id="gd-date"></p></div></div>
+    <div class="gd-live"><i></i>এখন সাইটে আছেন <b id="gd-live">০</b> জন · আজ এসেছেন <b id="gd-today">—</b> জন</div>
+    <div class="gd-todo" id="gd-todo"></div>
+    <div class="gd-clear" id="gd-clear">আলহামদুলিল্লাহ, এখন কোনো কাজ বাকি নেই।</div>
+  </div>
+
 
   <!-- ═══ TAB 1: VISITOR & PLATFORM TRAFFIC ═══ -->
-  <div class="tab-page active" id="tab-analytics">
+  <div class="tab-page" id="tab-analytics">
     <div class="page-hdr">
       <div>
         <h1>📊 প্ল্যাটফর্ম ট্রাফিক ও ভিজিটর অ্যানালিটিক্স</h1>
@@ -6630,13 +6670,47 @@ function renderGmailHub() {}
 function loadCourseComments() {}
 function loadSettingsInfo() {}
 
+
+// ══ ফোনের মেনু ও "আজকের কাজ" ══
+function gdMenu(open) { document.body.classList.toggle('gd-menu-open', !!open); }
+document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#sidebar .nav-item') && window.innerWidth <= 900) gdMenu(false); });
+const GD_TODO = [
+  ['app-badge-sidebar', 'নতুন শিক্ষক আবেদন', 'যাচাই করে অনুমোদন দিন', "openTeacherApplicationsTab()"],
+  ['co-badge', 'কোর্স অর্ডার', 'পেমেন্ট মিলিয়ে কোড দিন', "switchTab('courseorders')"],
+  ['sr-badge', 'GIC শিক্ষার্থীর ফ্রি কোর্সের আবেদন', 'শিক্ষক নিশ্চিত করলে অনুমোদন দিন', "switchTab('courseorders')"],
+  ['tl-badge', 'শিক্ষকের প্রোফাইল এডিট', 'দেখে অনুমোদন দিন', "switchTab('teacherlogins')"],
+  ['tr-req-badge', 'শিক্ষকের অনুরোধ', 'লুকানো / চালু / মুছে ফেলা', "switchTab('teacherlogins')"],
+  ['tr-fee-badge', 'মেইনটেইন ফি যাচাই', 'TrxID মিলিয়ে নিন', "switchTab('teacherlogins')"],
+  ['tr-mon-badge', 'মাসিক শিক্ষার্থী সংখ্যা', 'শিক্ষকের জানানো সংখ্যা নিশ্চিত করুন', "switchTab('teacherlogins')"],
+  ['tr-crev-badge', 'কোর্সের রিভিউ', 'অনুমোদন দিলে সাইটে দেখাবে', "switchTab('reviews')"],
+  ['review-badge', 'শিক্ষকের রিভিউ', 'অনুমোদনের অপেক্ষায়', "switchTab('reviews')"],
+  ['booking-badge-sidebar', 'অভিভাবকের লিড', 'যোগাযোগ করুন', "openTeacherBookingsTab()"]
+];
+function gdNum(id) { const e = document.getElementById(id); if (!e || e.style.display === 'none') return 0; return parseInt(String(e.textContent).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\D/g, ''), 10) || 0; }
+function gdBn(n) { return String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]); }
+function gdRenderToday() {
+  const box = document.getElementById('gd-todo'); if (!box) return;
+  let total = 0;
+  const items = GD_TODO.map(([id, t, sub, go]) => { const n = gdNum(id); total += n; return { n, t, sub, go }; }).sort((a, b) => b.n - a.n);
+  box.innerHTML = items.filter(x => x.n > 0).map(x => `<button type="button" class="gd-t on" onclick="${x.go}"><div class="n">${gdBn(x.n)}</div><span>${x.t}<small>${x.sub}</small></span></button>`).join('');
+  document.getElementById('gd-clear').style.display = total ? 'none' : 'block';
+  const b = document.getElementById('today-badge'); if (b) { b.textContent = gdBn(total); b.style.display = total ? 'inline-block' : 'none'; }
+  const live = (document.getElementById('sb-live') || {}).textContent || '0';
+  ['gd-live', 'gd-mlive'].forEach(i => { const e = document.getElementById(i); if (e) e.textContent = gdBn(live.trim() || '0'); });
+  const td = document.getElementById('ta-today-n'); const g = document.getElementById('gd-today'); if (td && g) g.textContent = td.textContent;
+  const d = document.getElementById('gd-date'); if (d && !d.textContent) d.textContent = new Date().toLocaleDateString('bn-BD', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+setInterval(function () { try { if (!window.__gdBoot && typeof authPwd !== 'undefined' && authPwd) { window.__gdBoot = 1; if (window.CO) CO.load(); if (window.TL) TL.load(); if (typeof loadTeacherApplications === 'function') loadTeacherApplications(); if (typeof loadAdminReviews === 'function') loadAdminReviews(); } } catch (e) {} gdRenderToday(); }, 2500);
+(function () { const o = switchTab; switchTab = function (id) { o(id); const t = document.querySelector('#nav-' + id); const m = document.getElementById('gd-mtitle'); if (m && t) m.textContent = t.textContent.replace(/[\d০-৯]+\s*$/, '').trim(); if (id === 'today') gdRenderToday(); window.scrollTo(0, 0); }; })();
 // Enhance showDashboard to load all 3 tabs properly
 const originalShowDashboard = showDashboard;
 showDashboard = function(data) {
   originalShowDashboard(data);
   loadVisitorLog();
   loadAdminReviews();
-  switchTab('analytics');
+  switchTab('today');
+  // অন্য ট্যাবের সংখ্যা আনতে কাজগুলো পেছনে একবার লোড করো
+  try { if (window.CO) CO.load(); if (window.TL) TL.load(); if (window.TR) TR.load(); } catch (e) {}
 };
 </script>
 </body>
