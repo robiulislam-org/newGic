@@ -49,6 +49,9 @@
     return r.json();
   }
   let myReq = null, syncing = false;
+  window.gicMyRequest = () => myReq;
+  window.gicHasAccess = (course) => hasAccess(course);
+  window.gicIsPaid = (course) => isPaid(course);
   window.gicSyncMyCodes = async function () {
     if (syncing || !authToken()) return false;
     syncing = true;

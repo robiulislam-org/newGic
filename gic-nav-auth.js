@@ -127,6 +127,7 @@
     var wrap = document.createElement('span'); wrap.className = 'gna-wrap';
     var items = '';
     if (st.teacher) items += '<a class="gna-item" href="/teacher-login">' + IC.user + 'আমার শিক্ষক প্রোফাইল</a>';
+    if (st.student) items += '<a class="gna-item" href="/free-courses?me=1" data-me="1">' + IC.user + 'আমার পাতা</a>';
     if (st.student) items += '<a class="gna-item" href="/free-courses">' + IC.book + 'আমার কোর্স</a>';
     items += '<button type="button" class="gna-item out" data-out="1">' + IC.out + 'লগআউট</button>';
     wrap.innerHTML = '<button type="button" class="gna-avatar" aria-haspopup="true" aria-expanded="false" aria-label="আমার অ্যাকাউন্ট">' + esc(letter) + '</button>' +
@@ -140,6 +141,8 @@
     });
     document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) { menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } });
     menu.querySelector('[data-out]').addEventListener('click', function () { logout(st); });
+    var me = menu.querySelector('[data-me]');
+    if (me) me.addEventListener('click', function (e) { if (typeof window.gicOpenStudentProfile === 'function') { e.preventDefault(); menu.classList.remove('open'); window.gicOpenStudentProfile(); } });
   }
 
   function navLinks() {

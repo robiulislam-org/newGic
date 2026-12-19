@@ -123,6 +123,7 @@
       </div>`);
   }
   window.gicOpenRewards = openPanel;
+  window.gicRewardsState = () => Object.assign({ goal: GOAL, tiers: TIERS }, state);
 
   window.gicRequestGift = async function () {
     const v = id => (document.getElementById(id).value || '').trim();

@@ -1,0 +1,140 @@
+/* Global Islamic Care — শিক্ষার্থীর নিজের পাতা ("আমার পাতা")
+   কোর্স পেজে (index.html) free-courses.js, course-access.js, rewards.js-এর পরে লোড হয়। */
+(function () {
+  'use strict';
+  const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const sess = () => { try { return JSON.parse(localStorage.getItem('gic_student_session') || 'null'); } catch (e) { return null; } };
+  const done = () => (typeof completedChapters !== 'undefined' && Array.isArray(completedChapters)) ? completedChapters : [];
+  const courses = () => (typeof miniCoursesData !== 'undefined' && Array.isArray(miniCoursesData)) ? miniCoursesData : [];
+
+  const CSS = `
+  .sp-back{position:fixed;inset:0;background:rgba(10,22,40,.6);z-index:100001;display:flex;align-items:flex-end;justify-content:center}
+  .sp-sheet{background:#f7f4ee;width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;font-family:inherit;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  @media(min-width:640px){.sp-back{align-items:center}.sp-sheet{border-radius:22px}}
+  .sp-top{background:linear-gradient(150deg,#0a1628,#0f2a4a);color:#fff;padding:22px 20px 26px;position:relative}
+  .sp-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}
+  .sp-id{display:flex;gap:14px;align-items:center}
+  .sp-av{width:58px;height:58px;border-radius:50%;background:#0f2744;border:2px solid #c8972a;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;flex:0 0 58px}
+  .sp-id b{display:block;font-size:17px;word-break:break-all}
+  .sp-id span{font-size:13px;color:rgba(255,255,255,.7)}
+  .sp-pts{margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(200,151,42,.35);border-radius:16px;padding:14px 16px}
+  .sp-pts-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .sp-pts-row b{font-size:26px;color:#e4b94a}
+  .sp-bar{height:8px;background:rgba(255,255,255,.12);border-radius:99px;margin-top:10px;overflow:hidden}
+  .sp-bar i{display:block;height:100%;background:linear-gradient(90deg,#c8972a,#f0d27a);border-radius:99px}
+  .sp-sec{background:#fff;margin:14px 14px 0;border-radius:18px;padding:16px;border:1px solid #ece6d8}
+  .sp-sec h4{margin:0 0 10px;color:#0f2744;font-size:15.5px}
+  .sp-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:14px;border:0;background:linear-gradient(135deg,#c8972a,#e5b95c);color:#0a1628;font-weight:800;font-size:15.5px;cursor:pointer;font-family:inherit}
+  .sp-c{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #f1ece2;cursor:pointer}
+  .sp-c:last-child{border-bottom:0}
+  .sp-c-t{flex:1;min-width:0}
+  .sp-c-t b{display:block;color:#0f2744;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sp-c-t small{color:#6b7689;font-size:12.5px}
+  .sp-mini{height:6px;background:#f1ece2;border-radius:99px;margin-top:6px;overflow:hidden}
+  .sp-mini i{display:block;height:100%;background:#16a34a;border-radius:99px}
+  .sp-pct{font-weight:800;color:#0f2744;font-size:14px;min-width:44px;text-align:right}
+  .sp-empty{color:#6b7689;font-size:14px;line-height:1.6}
+  .sp-status{display:flex;gap:10px;align-items:center;font-size:14px;color:#334155;line-height:1.5}
+  .sp-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+  .sp-out{display:block;margin:16px auto 0;background:none;border:0;color:#b42318;font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit;padding:10px}
+  `;
+
+  function addCss() { if (document.getElementById('sp-css')) return; const st = document.createElement('style'); st.id = 'sp-css'; st.textContent = CSS; document.head.appendChild(st); }
+
+  function progressList() {
+    const d = done();
+    return courses().map(c => {
+      const n = d.filter(k => k.startsWith(c.id + '-')).length;
+      const total = (c.chapters && c.chapters.length) || 1;
+      return { c, n, total, pct: Math.min(100, Math.round(n / total * 100)) };
+    });
+  }
+
+  function open() {
+    const s = sess();
+    if (!s || !s.email) { if (typeof openStudentAuth === 'function') openStudentAuth(); return; }
+    addCss();
+    const rw = typeof window.gicRewardsState === 'function' ? window.gicRewardsState() : null;
+    const pts = rw && rw.ready ? (rw.balance || 0) : (typeof totalXP !== 'undefined' ? totalXP : 0);
+    const tiers = (rw && rw.tiers) || { course: 1000, book: 2000, cash: 5000 };
+    const next = [['প্রিমিয়াম কোর্স', tiers.course], ['ইসলামিক বই', tiers.book], ['বড় উপহার', tiers.cash]].find(t => pts < t[1]) || ['বড় উপহার', tiers.cash];
+    const pct = Math.min(100, Math.round(pts / next[1] * 100));
+
+    const list = progressList();
+    const started = list.filter(x => x.n > 0).sort((a, b) => b.pct - a.pct);
+    const owned = list.filter(x => x.n === 0 && typeof window.gicIsPaid === 'function' && window.gicIsPaid(x.c) && window.gicHasAccess(x.c));
+    const finished = list.filter(x => x.pct >= 100);
+    const lastId = parseInt(localStorage.getItem('gic_last_read') || '', 10);
+    const last = list.find(x => x.c.id === lastId && x.pct < 100) || started.find(x => x.pct < 100);
+
+    const row = x => `<div class="sp-c" data-cid="${x.c.id}"><div class="sp-c-t"><b>${esc(x.c.title)}</b><small>${bn(x.n)} / ${bn(x.total)} পার্ট${x.pct >= 100 ? ' · শেষ' : ''}</small><div class="sp-mini"><i style="width:${x.pct}%"></i></div></div><div class="sp-pct">${bn(x.pct)}%</div></div>`;
+
+    const req = typeof window.gicMyRequest === 'function' ? window.gicMyRequest() : null;
+    const reqMap = { pending: ['#f59e0b', 'GIC শিক্ষার্থী হিসেবে ফ্রি কোর্সের আবেদন: শিক্ষকের যাচাইয়ের অপেক্ষায়'], teacher_ok: ['#f59e0b', 'GIC শিক্ষার্থী আবেদন: শিক্ষক নিশ্চিত করেছেন, অনুমোদন বাকি'], approved: ['#16a34a', 'GIC শিক্ষার্থী আবেদন: অনুমোদিত, সব প্রিমিয়াম কোর্স খোলা'], rejected: ['#b42318', 'GIC শিক্ষার্থী আবেদন: মেলেনি'], teacher_no: ['#b42318', 'GIC শিক্ষার্থী আবেদন: শিক্ষক নিশ্চিত করেননি'] };
+    const giftReqs = rw && Array.isArray(rw.requests) ? rw.requests : [];
+    const statusRows = [];
+    if (req && reqMap[req.status]) statusRows.push(`<div class="sp-status"><span class="sp-dot" style="background:${reqMap[req.status][0]}"></span>${esc(reqMap[req.status][1])}</div>`);
+    giftReqs.slice(0, 3).forEach(g => statusRows.push(`<div class="sp-status" style="margin-top:8px"><span class="sp-dot" style="background:${g.status === 'approved' ? '#16a34a' : g.status === 'rejected' ? '#b42318' : '#f59e0b'}"></span>পুরস্কারের আবেদন: ${g.status === 'approved' ? 'অনুমোদিত' : g.status === 'rejected' ? 'বাতিল' : 'যাচাই চলছে'}</div>`));
+
+    const letter = (s.email || '?').charAt(0).toUpperCase();
+    const back = document.createElement('div');
+    back.className = 'sp-back'; back.id = 'sp-back';
+    back.setAttribute('role', 'dialog'); back.setAttribute('aria-modal', 'true'); back.setAttribute('aria-label', 'আমার পাতা');
+    back.innerHTML = `<div class="sp-sheet">
+      <div class="sp-top">
+        <button class="sp-x" type="button" aria-label="বন্ধ করুন">×</button>
+        <div class="sp-id"><div class="sp-av">${esc(letter)}</div><div><b>${esc(s.email)}</b><span>শিক্ষার্থী আইডি: ${esc(s.student_id || '')}</span></div></div>
+        <div class="sp-pts">
+          <div class="sp-pts-row"><span style="font-size:13.5px;color:rgba(255,255,255,.8)">ইলম পয়েন্ট</span><b>${bn(pts)}</b></div>
+          <div class="sp-bar"><i style="width:${pct}%"></i></div>
+          <div style="font-size:12.5px;color:rgba(255,255,255,.75);margin-top:8px">${pts >= tiers.cash ? 'সব উপহারের জন্য যোগ্য, মাশাআল্লাহ' : `${esc(next[0])} পেতে আর ${bn(Math.max(0, next[1] - pts))} পয়েন্ট`}</div>
+        </div>
+      </div>
+      ${last ? `<div class="sp-sec"><h4>যেখানে থেমেছিলেন</h4><div style="color:#334155;font-size:14.5px;margin-bottom:12px">${esc(last.c.title)} · ${bn(last.pct)}% শেষ</div><button class="sp-btn" type="button" data-go="${last.c.id}">পড়া চালিয়ে যান</button></div>` : ''}
+      <div class="sp-sec"><h4>আমার কোর্স</h4>${started.length || owned.length ? started.map(row).join('') + owned.map(row).join('') : '<div class="sp-empty">এখনো কোনো কোর্স শুরু করেননি। নিচের তালিকা থেকে একটি কোর্স বেছে পড়া শুরু করুন।</div>'}</div>
+      <div class="sp-sec"><h4>সার্টিফিকেট</h4>${finished.length ? finished.map(x => `<div class="sp-c" data-cid="${x.c.id}"><div class="sp-c-t"><b>${esc(x.c.title)}</b><small>কোর্স শেষ, সার্টিফিকেট নিতে কোর্সের শেষ পার্টে যান</small></div><div class="sp-pct" style="color:#16a34a">✓</div></div>`).join('') : '<div class="sp-empty">কোনো কোর্স পুরো শেষ করলে এখানে সার্টিফিকেট আসবে।</div>'}</div>
+      ${statusRows.length ? `<div class="sp-sec"><h4>আবেদনের অবস্থা</h4>${statusRows.join('')}</div>` : ''}
+      <button class="sp-out" type="button" data-out="1">লগআউট</button>
+    </div>`;
+    document.body.appendChild(back);
+    document.documentElement.style.overflow = 'hidden';
+    const close = () => { back.remove(); document.documentElement.style.overflow = ''; };
+    back.addEventListener('click', e => {
+      if (e.target === back || e.target.closest('.sp-x')) return close();
+      const go = e.target.closest('[data-go],[data-cid]');
+      if (go) { const id = parseInt(go.getAttribute('data-go') || go.getAttribute('data-cid'), 10); close(); if (typeof openCourseViewer === 'function') openCourseViewer(id); return; }
+      if (e.target.closest('[data-out]')) { close(); if (typeof logoutStudent === 'function') logoutStudent(); location.reload(); }
+    });
+    document.addEventListener('keydown', function esc_(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc_); } });
+    back.querySelector('.sp-x').focus();
+  }
+
+  window.gicOpenStudentProfile = open;
+
+  // কোর্স পেজের উপরের লগইন বারে "আমার পাতা" বাটন
+  function patchAuthBar() {
+    const bar = document.getElementById('student-auth-bar');
+    const s = sess();
+    if (!bar || !s || !s.email || bar.querySelector('[data-sp]')) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('data-sp', '1');
+    b.textContent = 'আমার পাতা';
+    b.style.cssText = 'background:#0f2744;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit;margin-right:8px';
+    b.onclick = open;
+    const out = bar.querySelector('button');
+    if (out) out.parentNode.insertBefore(b, out); else bar.appendChild(b);
+  }
+  if (typeof window.updateAuthUI === 'function') {
+    const orig = window.updateAuthUI;
+    window.updateAuthUI = function () { const r = orig.apply(this, arguments); try { patchAuthBar(); } catch (e) {} return r; };
+  }
+  function boot() {
+    patchAuthBar();
+    if (/[?&]me=1\b/.test(location.search)) {
+      setTimeout(() => { if (typeof showPage === 'function') try { showPage('free-courses'); } catch (e) {} open(); }, 500);
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

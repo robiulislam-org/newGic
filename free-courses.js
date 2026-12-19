@@ -1246,6 +1246,7 @@ function copyArabicText(text) {
 function showChapter(index) {
   const course = miniCoursesData.find(c => c.id === currentCourseId);
   if (!course || index < 0 || index >= course.chapters.length) return;
+  try { localStorage.setItem('gic_last_read', String(currentCourseId)); } catch (e) {}
 
   currentChapterIndex = index;
   quizAnswered = false;
