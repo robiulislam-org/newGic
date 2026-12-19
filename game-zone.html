@@ -115,5 +115,6 @@ function card(g){
 document.getElementById('liveGames').innerHTML = GAMES.filter(g => g.live).map(card).join('');
 document.getElementById('soonGames').innerHTML = GAMES.filter(g => !g.live).map(card).join('');
 </script>
+<script src="/gic-nav-auth.js" defer></script>
 </body>
 </html>

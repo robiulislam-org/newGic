@@ -256,7 +256,7 @@ async function doChangePin(e, first){
 
 async function logout(){
   try{ if (token) await db.rpc('teacher_logout', { p_token: token }); }catch(e){}
-  store(TOKEN_KEY, null); token = null; profile = null; show('loginView');
+  store(TOKEN_KEY, null); store('gic_teacher_name', null); token = null; profile = null; show('loginView');
 }
 
 const lines = v => String(v || '').split('\n').map(s => s.trim()).filter(Boolean);
@@ -305,6 +305,7 @@ async function openProfile(){
     if (!r.success){ show('loginView'); return; }
     if (r.must_change_pin && lastPin){ show('pinView'); return; }
     profile = r.profile;
+    try { if (profile && profile.name) store('gic_teacher_name', profile.name); } catch(e) {}
     $('pvTitle').textContent = 'আসসালামু আলাইকুম, ' + (profile.name || '');
     $('pvLink').href = '/teachers?id=' + encodeURIComponent(r.slug || r.teacher_id);
     // অপেক্ষমাণ পরিবর্তন থাকলে ফর্মে সেটাই দেখাই, যাতে শিক্ষক বুঝতে পারেন কী জমা আছে
