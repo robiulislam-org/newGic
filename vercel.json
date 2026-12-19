@@ -4,6 +4,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/verify",
+      "destination": "/verify.html"
+    },
+    {
       "source": "/t/:id",
       "destination": "/api/share?type=t&id=:id"
     },

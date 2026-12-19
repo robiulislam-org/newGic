@@ -1563,6 +1563,18 @@ function generateDynamicCertificate() {
   
   document.getElementById('complete-success-box').style.display = 'none';
   document.getElementById('gic-certificate-view-container').style.display = 'flex';
+  // সার্ভার থেকে আসল যাচাই নম্বর (globalislamiccare.com/verify-এ মিলিয়ে দেখা যায়)
+  (async () => {
+    try {
+      const headers = { 'Content-Type': 'application/json', apikey: gicSupabaseKey, Authorization: `Bearer ${gicSupabaseKey}` };
+      try { const raw = localStorage.getItem('sb-abpweawndpnaftkcsdcp-auth-token'); const j = raw && JSON.parse(raw); if (j && j.access_token) headers.Authorization = `Bearer ${j.access_token}`; } catch (e) {}
+      const r = await fetch(`${gicSupabaseUrl}/rest/v1/rpc/gic_issue_certificate`, { method: 'POST', headers, body: JSON.stringify({ p_name: name, p_course_id: course ? course.id : currentCourseId, p_course_title: course ? course.title : '' }) });
+      const d = r.ok ? await r.json() : null;
+      if (d && d.success && d.cert_id) { document.getElementById('cert-id').innerText = d.cert_id; window.__gicCertId = d.cert_id; }
+    } catch (e) {}
+  })();
+  window.__gicCertName = name; window.__gicCertCourse = course ? course.title : '';
+  setTimeout(() => { try { gicAddCardButton(); } catch (e) {} }, 50);
   
   // Store in Certificate Log for Admin Dashboard
   try {
