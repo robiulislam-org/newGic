@@ -133,7 +133,7 @@
 
       ${!deleted && d.is_active ? `<div class="card" style="background:linear-gradient(150deg,#0f2744,#1e3d6e);color:#fff;border:0">
         <h2 style="margin-top:0;color:#fff">আপনার প্রোফাইল শেয়ার করুন</h2>
-        <p style="margin:0 0 12px;color:rgba(255,255,255,.82);font-size:14.5px;line-height:1.7">পরিচিত অভিভাবকদের গ্রুপে বা নিজের Facebook-এ শেয়ার করুন। যত বেশি মানুষ দেখবেন, তত বেশি শিক্ষার্থী পাওয়ার সম্ভাবনা।</p>
+        <p style="margin:0 0 12px;color:rgba(255,255,255,.82);font-size:14.5px;line-height:1.7">পরিচিত অভিভাবকদের গ্রুপে বা নিজের Facebook-এ শেয়ার করুন। সম্পূর্ণ প্রোফাইল, বেশি শেয়ার আর অভিভাবকদের আগ্রহ থাকলে শিক্ষক তালিকায় আপনার প্রোফাইল উপরের দিকে আসে।</p>
         <div style="font-size:14px;color:#e5b95c;font-weight:700;margin-bottom:12px">আপনার লিংক থেকে এসেছেন: ${bn(d.share_visits || 0)} জন</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn" type="button" style="margin-top:0;flex:1;min-width:140px;font-size:15px;padding:12px" onclick="TP.share('wa')">WhatsApp-এ শেয়ার</button>
