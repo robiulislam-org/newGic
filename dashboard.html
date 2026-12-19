@@ -1544,6 +1544,28 @@
       <div id="co-orders"></div>
     </div>
     <div class="card" style="margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+        <h3 style="margin:0;font-size:16px;">GIC শিক্ষার্থীদের ফ্রি অ্যাক্সেসের আবেদন <span id="sr-badge" style="display:none;background:var(--red,#ef4444);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;margin-left:4px;"></span></h3>
+        <button class="btn btn-blue btn-sm" onclick="CO.loadStudentReq()">রিফ্রেশ</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">শিক্ষার্থী নিজের শিক্ষক বেছে আবেদন করেন। শিক্ষক নিজের লগইনে "হ্যাঁ, আমার শিক্ষার্থী" চাপলে সবুজ দেখাবে। আপনি অনুমোদন দিলে তাঁর Gmail-এ সব প্রিমিয়াম কোর্স খুলে যাবে।</p>
+      <div id="sr-list"></div>
+    </div>
+    <div class="card" style="margin-bottom:18px;">
+      <h3 style="margin:0 0 6px;font-size:16px;">উপহার হিসেবে কোর্স দিন (Gmail দিয়ে)</h3>
+      <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">যাঁকে দেবেন তাঁর Gmail লিখুন। তিনি ওই Gmail দিয়ে কোর্স পেজে লগইন করলেই কোর্স খোলা পাবেন, কোনো কোড লাগবে না।</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+        <input id="ga-email" type="email" placeholder="example@gmail.com" style="padding:10px 12px;border-radius:9px;border:1px solid var(--card-border);background:#0b1424;color:var(--text);width:100%;">
+        <select id="ga-course" style="padding:10px 12px;border-radius:9px;border:1px solid var(--card-border);background:#0b1424;color:var(--text);width:100%;"><option value="0">সব প্রিমিয়াম কোর্স</option></select>
+        <select id="ga-months" style="padding:10px 12px;border-radius:9px;border:1px solid var(--card-border);background:#0b1424;color:var(--text);width:100%;"><option value="0">সবসময়ের জন্য</option><option value="3">৩ মাস</option><option value="6">৬ মাস</option><option value="12">১ বছর</option></select>
+        <input id="ga-note" placeholder="নোট (যেমন: পুরনো ছাত্র)" style="padding:10px 12px;border-radius:9px;border:1px solid var(--card-border);background:#0b1424;color:var(--text);width:100%;">
+      </div>
+      <button class="btn btn-gold" style="margin-top:12px;" onclick="CO.giftEmail()">উপহার দিন</button>
+      <div id="ga-msg" style="margin-top:8px;font-size:13px;"></div>
+      <h4 style="margin:18px 0 8px;font-size:14px;">যাঁদের দেওয়া হয়েছে</h4>
+      <div id="ga-list"></div>
+    </div>
+    <div class="card" style="margin-bottom:18px;">
       <h3 style="margin:0 0 6px;font-size:16px;">💳 পেমেন্ট ও অফার সেটিং</h3>
       <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">যে নম্বরে শিক্ষার্থী টাকা পাঠাবে সেটা দিন (খালি রাখলে শুধু WhatsApp-এ অর্ডারের অপশন দেখাবে)। অফারের শেষ দিনের পর ওয়েবসাইটে নিজে থেকেই আসল দাম দেখাবে।</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">

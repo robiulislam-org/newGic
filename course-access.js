@@ -25,6 +25,54 @@
     return r.json();
   }
 
+  // ── Google লগইন করা শিক্ষার্থীর অ্যাকাউন্টের কোড (উপহার / GIC শিক্ষার্থী) ──
+  const EMAIL_CODES_KEY = 'gic_email_codes';
+  function authToken() {
+    try {
+      const raw = localStorage.getItem('sb-abpweawndpnaftkcsdcp-auth-token');
+      if (!raw) return null;
+      const j = JSON.parse(raw); const t = j && (j.access_token || (j.currentSession && j.currentSession.access_token));
+      const exp = j && (j.expires_at || (j.currentSession && j.currentSession.expires_at));
+      if (!t) return null;
+      if (exp && exp * 1000 < Date.now() - 5000) return null;
+      return t;
+    } catch (e) { return null; }
+  }
+  async function rpcAuth(fn, args) {
+    const t = authToken(); if (!t) throw new Error('no-login');
+    const r = await fetch(`${SUPA_URL}/rest/v1/rpc/${fn}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: SUPA_KEY, Authorization: `Bearer ${t}` },
+      body: JSON.stringify(args || {})
+    });
+    if (!r.ok) throw new Error('rpc ' + fn + ' ' + r.status);
+    return r.json();
+  }
+  let myReq = null, syncing = false;
+  window.gicSyncMyCodes = async function () {
+    if (syncing || !authToken()) return false;
+    syncing = true;
+    try {
+      const r = await rpcAuth('gic_my_codes');
+      if (!r || !r.success) return false;
+      myReq = r.request || null;
+      const codes = loadCodes();
+      let prev = []; try { prev = JSON.parse(localStorage.getItem(EMAIL_CODES_KEY) || '[]'); } catch (e) {}
+      const now = (r.codes || []).map(x => x.code);
+      // বাতিল/মেয়াদ শেষ হওয়া উপহারের কোড সরাও
+      Object.keys(codes).forEach(k => { if (prev.includes(codes[k]) && !now.includes(codes[k])) delete codes[k]; });
+      let changed = false;
+      (r.codes || []).forEach(x => { if (codes[x.course_id] !== x.code) { codes[x.course_id] = x.code; changed = true; } });
+      localStorage.setItem(CODES_KEY, JSON.stringify(codes));
+      localStorage.setItem(EMAIL_CODES_KEY, JSON.stringify(now));
+      if (changed) {
+        if (typeof renderMiniCourses === 'function') { try { renderMiniCourses(); } catch (e) {} }
+        if (window.gicPaintBundle) window.gicPaintBundle();
+      }
+      return true;
+    } catch (e) { return false; } finally { syncing = false; }
+  };
+
   function loadCodes() { try { return JSON.parse(localStorage.getItem(CODES_KEY) || '{}'); } catch (e) { return {}; } }
   function saveCode(courseId, code) { try { const c = loadCodes(); c[courseId] = code; localStorage.setItem(CODES_KEY, JSON.stringify(c)); } catch (e) {} }
   function codeFor(courseId) { const c = loadCodes(); return c[courseId] || c[0] || null; }
@@ -104,6 +152,10 @@
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
           <button onclick="gicOpenCode(${course.id})" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;">🔑 অ্যাক্সেস কোড আছে?</button>
           <button onclick="gicOpenStatus()" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;">📦 অর্ডারের অবস্থা দেখুন</button>
+        </div>
+        <div style="margin-top:16px;padding:14px 16px;border-radius:14px;background:#f0fdf4;border:1px solid #bbf7d0;font-size:14px;color:#14532d;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+          <span style="flex:1;min-width:200px;line-height:1.6;"><b>Global Islamic Care-এর শিক্ষকের কাছে পড়েন?</b><br>সব প্রিমিয়াম কোর্স আপনার জন্য ফ্রি।</span>
+          <button onclick="gicOpenStudentFree()" style="background:#166534;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;">ফ্রি অ্যাক্সেস নিন</button>
         </div>
         <div style="margin-top:16px;padding:12px 14px;border-radius:14px;background:#fffbeb;border:1px dashed #f59e0b;font-size:14px;color:#78350f;">
           💡 আরও কোর্স পড়তে চান? <b>সব ${bn(premiumCount())}টি প্রিমিয়াম কোর্স একসাথে ৳${bn(priceNow({ id: 0 }))}</b>${offerActive() ? ` <span style="text-decoration:line-through;color:#a16207;">৳${bn(bundle.price)}</span>` : ''}
@@ -189,6 +241,7 @@
       const ok = await rpc('gic_verify_course_code', { p_course_id: courseId, p_code: code });
       if (!ok) { if (out) { out.style.color = '#b91c1c'; out.textContent = 'কোডটি এই কোর্সের জন্য সঠিক নয়।'; } return false; }
       saveCode(courseId, code);
+      if (authToken()) rpcAuth('gic_attach_code', { p_code: code }).catch(() => {});
       gicCloseModal();
       if (typeof showToast === 'function') showToast('🎉 কোর্স খুলে গেছে! পড়া শুরু করুন।');
       if (typeof currentCourseId !== 'undefined' && currentCourseId === courseId && typeof showChapter === 'function') showChapter(currentChapterIndex);
@@ -218,8 +271,60 @@
     } catch (e) { out.style.color = '#b91c1c'; out.textContent = '⚠️ সংযোগে সমস্যা হয়েছে।'; }
   };
 
+  // ── GIC শিক্ষার্থীদের জন্য ফ্রি অ্যাক্সেসের আবেদন ──
+  window.gicOpenStudentFree = async function () {
+    if (!authToken()) {
+      modal(`<div style="font-weight:800;font-size:19px;color:#14532d;">GIC শিক্ষার্থীদের জন্য ফ্রি</div>
+        <p style="color:#475569;font-size:15px;line-height:1.7;margin:8px 0 0;">আপনি যদি আমাদের কোনো শিক্ষকের কাছে পড়েন, সব প্রিমিয়াম কোর্স ফ্রিতে পাবেন। প্রথমে Google দিয়ে লগইন করুন, তারপর আপনার শিক্ষকের নাম বেছে আবেদন করুন।</p>
+        <button style="${btn}" onclick="gicCloseModal(); if (typeof openStudentAuth === 'function') openStudentAuth(); else location.href='/free-courses?login=1';">Google দিয়ে লগইন করুন</button>`);
+      return;
+    }
+    await window.gicSyncMyCodes();
+    if (codeFor(0)) { modal(`<div style="font-weight:800;font-size:19px;color:#14532d;">সব কোর্স খোলা</div><p style="color:#475569;font-size:15px;line-height:1.7;">আপনার অ্যাকাউন্টে সব প্রিমিয়াম কোর্স খোলা আছে। পড়া শুরু করুন।</p><button style="${btn}" onclick="gicCloseModal()">ঠিক আছে</button>`); return; }
+    if (myReq && (myReq.status === 'pending' || myReq.status === 'teacher_ok')) {
+      modal(`<div style="font-weight:800;font-size:19px;color:#14532d;">আবেদন যাচাই চলছে</div>
+        <p style="color:#475569;font-size:15px;line-height:1.7;">আপনার শিক্ষকের কাছ থেকে নিশ্চিত হয়ে অনুমোদন দেওয়া হবে। অনুমোদন হলে এই অ্যাকাউন্টে লগইন করলেই সব কোর্স খোলা পাবেন, ইনশাআল্লাহ।</p>
+        <button style="${btn}" onclick="gicCloseModal()">ঠিক আছে</button>`);
+      return;
+    }
+    modal(`<div style="font-weight:800;font-size:19px;color:#14532d;">আমি Global Islamic Care-এর শিক্ষার্থী</div>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:6px 0 0;">আপনার শিক্ষকের কাছ থেকে যাচাই করে সব প্রিমিয়াম কোর্স খুলে দেওয়া হবে।</p>
+      ${myReq && (myReq.status === 'rejected' || myReq.status === 'teacher_no') ? '<p style="color:#b45309;font-size:13.5px;margin:8px 0 0;">আগের আবেদনটি মেলেনি। তথ্য ঠিক করে আবার পাঠাতে পারেন।</p>' : ''}
+      <label style="${lbl}">আপনার শিক্ষক</label><select id="sf-teacher" style="${inp}"><option value="">লোড হচ্ছে…</option></select>
+      <label style="${lbl}">আপনার নাম</label><input id="sf-name" style="${inp}" maxlength="80">
+      <label style="${lbl}">যে WhatsApp নম্বরে শিক্ষকের কাছে পড়েন</label><input id="sf-wa" style="${inp}" inputmode="tel" placeholder="01XXXXXXXXX">
+      <button id="sf-btn" style="${btn}" onclick="gicSubmitStudentFree()">আবেদন পাঠান</button>
+      <div id="sf-msg" style="margin-top:12px;font-size:14px;line-height:1.7;"></div>`);
+    try {
+      const r = await fetch(`${SUPA_URL}/rest/v1/teachers?select=id,name&is_active=eq.true&order=name.asc`, { headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}` } });
+      const list = r.ok ? await r.json() : [];
+      const sel = document.getElementById('sf-teacher');
+      if (sel) sel.innerHTML = '<option value="">শিক্ষক বেছে নিন</option>' + list.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join('');
+    } catch (e) {}
+  };
+  window.gicSubmitStudentFree = async function () {
+    const out = document.getElementById('sf-msg'), b = document.getElementById('sf-btn');
+    const v = id => (document.getElementById(id).value || '').trim();
+    if (!v('sf-teacher')) { out.style.color = '#b91c1c'; out.textContent = 'আপনার শিক্ষক বেছে নিন।'; return; }
+    b.disabled = true; b.textContent = 'পাঠানো হচ্ছে…';
+    try {
+      const r = await rpcAuth('gic_request_student_access', { p_name: v('sf-name'), p_whatsapp: v('sf-wa'), p_teacher_id: +v('sf-teacher') });
+      if (r.success) {
+        myReq = { status: r.status };
+        out.style.color = '#047857';
+        out.textContent = r.status === 'approved' ? 'আপনার অ্যাক্সেস আগেই অনুমোদিত। কোর্সগুলো খুলে যাচ্ছে।' : 'জাযাকাল্লাহু খাইরান। আবেদন জমা হয়েছে। শিক্ষকের কাছ থেকে যাচাই হলে সব কোর্স খুলে যাবে।';
+        b.style.display = 'none';
+        if (r.status === 'approved') window.gicSyncMyCodes();
+      } else { out.style.color = '#b91c1c'; out.textContent = r.message || 'আবার চেষ্টা করুন।'; }
+    } catch (e) { out.style.color = '#b91c1c'; out.textContent = 'সংযোগে সমস্যা হয়েছে। আবার লগইন করে চেষ্টা করুন।'; }
+    finally { if (b.style.display !== 'none') { b.disabled = false; b.textContent = 'আবেদন পাঠান'; } }
+  };
+
   // ── পার্ট দেখানোর আগে অ্যাক্সেস যাচাই ─────────────────────────────────
   window.addEventListener('DOMContentLoaded', () => {
+    // লগইন করা থাকলে অ্যাকাউন্টের কোড নিয়ে আসো (Google লগইনের পর টোকেন একটু পরে আসে)
+    window.gicSyncMyCodes();
+    { let n = 0; const iv = setInterval(() => { n++; if (authToken()) { window.gicSyncMyCodes(); clearInterval(iv); } if (n > 20) clearInterval(iv); }, 3000); }
     // সার্ভার থেকে অফারের তারিখ ও পেমেন্ট নম্বর
     rpc('gic_course_public_info').then(r => {
       if (r && typeof r === 'object') {

@@ -124,6 +124,7 @@
     </div>
 
     <div id="pvBanner"></div>
+    <div id="pvStudents"></div>
 
     <form class="card" onsubmit="submitEdit(event)" id="editForm">
       <h2>আমার প্রোফাইল</h2>
@@ -312,7 +313,30 @@ async function openProfile(){
     fillForm(Object.assign({}, profile, (r.pending && r.pending.changes) || {}));
     renderBanner(r);
     show('profileView');
+    loadStudentRequests();
   }catch(err){ if (err.message !== 'expired'){ show('loginView'); msg('lgMsg', netErr); } }
+}
+
+// ── আমার শিক্ষার্থীর ফ্রি কোর্সের অনুরোধ (শিক্ষক নিশ্চিত করবেন) ──
+async function loadStudentRequests(){
+  const box = $('pvStudents'); if (!box) return;
+  try{
+    const r = await rpc('teacher_student_requests', { p_token: token });
+    const items = (r && r.items) || [];
+    if (!items.length){ box.innerHTML = ''; return; }
+    const st = s => s === 'teacher_ok' ? '<span style="color:#047857;font-weight:700">আপনি নিশ্চিত করেছেন</span>' : s === 'teacher_no' ? '<span style="color:#b42318;font-weight:700">আপনি "না" বলেছেন</span>' : '<span style="color:#b45309;font-weight:700">আপনার উত্তরের অপেক্ষায়</span>';
+    box.innerHTML = '<div class="card"><h2 style="margin-bottom:4px">আমার শিক্ষার্থী কিনা নিশ্চিত করুন</h2>' +
+      '<p class="sub" style="margin-bottom:12px">এঁরা বলেছেন আপনার কাছে পড়েন। "হ্যাঁ" চাপলে অ্যাডমিন অনুমোদন দিয়ে তাঁদের জন্য সব প্রিমিয়াম কোর্স ফ্রি খুলে দেবেন।</p>' +
+      items.map(it => '<div style="border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:10px">' +
+        '<b style="font-size:16px">' + esc(it.student_name) + '</b><div style="color:#5b6472;font-size:14px;margin:2px 0 6px">WhatsApp: ' + esc(it.whatsapp) + '</div>' +
+        '<div style="font-size:13.5px;margin-bottom:8px">' + st(it.status) + '</div>' +
+        '<div style="display:flex;gap:8px"><button type="button" class="btn" style="flex:1;padding:10px;margin-top:0;font-size:15px" onclick="confirmStudent(' + it.id + ',true)">হ্যাঁ, আমার শিক্ষার্থী</button>' +
+        '<button type="button" class="btn ghost" style="flex:1;padding:10px;margin-top:0" onclick="confirmStudent(' + it.id + ',false)">না</button></div></div>').join('') + '</div>';
+  }catch(e){ box.innerHTML = ''; }
+}
+async function confirmStudent(id, yes){
+  try{ await rpc('teacher_confirm_student', { p_token: token, p_id: id, p_yes: yes }); }catch(e){}
+  loadStudentRequests();
 }
 
 async function cancelEdit(){

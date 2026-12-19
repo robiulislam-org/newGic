@@ -188,8 +188,88 @@
     } catch (e) { say(`❌ ${esc(e.message)} — (${done}টি সেভ হয়েছে; আবার চাপলে বাকিটা হবে)`); }
   }
 
-  window.CO = { load: () => { loadOrders(); loadSettings(); loadGifts(); }, loadOrders, review, grant, saveSettings, refreshBadge, loadGifts, reviewGift, uploadContent };
+
+  // ── GIC শিক্ষার্থীর ফ্রি অ্যাক্সেস আবেদন ───────────────────────────────
+  const srStatus = { pending: ['শিক্ষকের উত্তরের অপেক্ষায়', '#f59e0b'], teacher_ok: ['শিক্ষক নিশ্চিত করেছেন', '#10b981'], teacher_no: ['শিক্ষক "না" বলেছেন', '#ef4444'], approved: ['অনুমোদিত, কোর্স খোলা', '#10b981'], rejected: ['বাতিল', '#94a3b8'] };
+  let srItems = [];
+  async function loadStudentReq() {
+    const box = $('sr-list'); if (!box) return;
+    box.innerHTML = '<p style="color:var(--text-muted)">লোড হচ্ছে...</p>';
+    try {
+      srItems = (await call('admin_student_requests')) || [];
+      const open = srItems.filter((x) => x.status === 'pending' || x.status === 'teacher_ok').length;
+      const b = $('sr-badge'); if (b) { b.textContent = open; b.style.display = open ? 'inline-block' : 'none'; }
+      if (!srItems.length) { box.innerHTML = '<p style="color:var(--text-muted)">এখনো কোনো আবেদন নেই।</p>'; return; }
+      box.innerHTML = srItems.map((r) => {
+        const st = srStatus[r.status] || [r.status, '#94a3b8'];
+        let wa = String(r.whatsapp || '').replace(/\D/g, ''); if (/^01\d{9}$/.test(wa)) wa = '88' + wa;
+        return `<div style="border:1px solid var(--card-border);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:rgba(255,255,255,.02)">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:700;font-size:15px;">${esc(r.student_name)} <span style="font-weight:400;color:var(--text-muted);font-size:13px;">· ${esc(r.email)}</span></div>
+              <div style="font-size:13px;margin-top:4px;">শিক্ষক: <b>${esc(r.teacher_name || '—')}</b> · WhatsApp: ${esc(r.whatsapp)}</div>
+              <div style="font-size:12.5px;margin-top:4px;"><span style="color:${st[1]};font-weight:700;">${esc(st[0])}</span> · ${esc(fmt(r.created_at))}${r.admin_note ? ' · ' + esc(r.admin_note) : ''}</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              ${r.status !== 'approved' ? `<button class="btn btn-green" onclick="CO.reviewStudentReq(${r.id}, true)">অনুমোদন দিন</button>` : ''}
+              ${r.status !== 'rejected' ? `<button class="btn btn-red" onclick="CO.reviewStudentReq(${r.id}, false)">${r.status === 'approved' ? 'বাতিল করুন' : 'বাতিল'}</button>` : ''}
+              <a class="btn btn-blue" target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}">WhatsApp</a>
+            </div>
+          </div></div>`;
+      }).join('');
+    } catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message)}</div></div>`; }
+  }
+  async function reviewStudentReq(id, approve) {
+    const r = srItems.find((x) => x.id === id) || {};
+    if (approve && r.status !== 'teacher_ok' && !confirm('শিক্ষক এখনো নিশ্চিত করেননি। তবুও অনুমোদন দেবেন?')) return;
+    if (!approve && !confirm(r.status === 'approved' ? 'অনুমোদন বাতিল করলে তাঁর ফ্রি কোর্স বন্ধ হয়ে যাবে। নিশ্চিত?' : 'আবেদনটি বাতিল করবেন?')) return;
+    try { const x = await call('admin_review_student_request', { p_id: id, p_approve: approve, p_note: '' }); if (!x.success) alert(x.message); }
+    catch (e) { alert(e.message); }
+    loadStudentReq();
+  }
+
+  // ── Gmail দিয়ে উপহার ──────────────────────────────────────────────────
+  async function giftEmail() {
+    const out = $('ga-msg');
+    const email = ($('ga-email').value || '').trim();
+    const course = parseInt($('ga-course').value || '0', 10);
+    const months = parseInt($('ga-months').value || '0', 10);
+    const note = ($('ga-note').value || '').trim();
+    try {
+      const r = await call('admin_gift_course', { p_email: email, p_course_id: course, p_months: months, p_note: note });
+      if (!r.success) { out.style.color = 'var(--red)'; out.textContent = r.message; return; }
+      out.style.color = 'var(--green)'; out.textContent = 'উপহার দেওয়া হয়েছে। তিনি এই Gmail দিয়ে কোর্স পেজে লগইন করলেই কোর্স খোলা পাবেন।';
+      $('ga-email').value = ''; $('ga-note').value = '';
+      loadEmailAccess();
+    } catch (e) { out.style.color = 'var(--red)'; out.textContent = e.message; }
+  }
+  async function loadEmailAccess() {
+    const box = $('ga-list'); if (!box) return;
+    const sel = $('ga-course'), src = $('co-grant-course');
+    if (sel && src && sel.options.length <= 1 && src.options.length > 1) {
+      Array.from(src.options).slice(1).forEach((o) => { const n = document.createElement('option'); n.value = o.value; n.textContent = o.textContent; sel.appendChild(n); });
+    }
+    try {
+      const list = (await call('admin_email_access_list')) || [];
+      if (!list.length) { box.innerHTML = '<p style="color:var(--text-muted);font-size:13px;">এখনো কাউকে দেওয়া হয়নি।</p>'; return; }
+      box.innerHTML = list.map((g) => {
+        const state = g.revoked ? '<span style="color:#94a3b8">বাতিল</span>' : g.expired ? '<span style="color:#f59e0b">মেয়াদ শেষ</span>' : '<span style="color:#10b981">চালু</span>';
+        const until = g.expires_at ? ' · ' + esc(new Date(g.expires_at).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric' })) + ' পর্যন্ত' : ' · সবসময়';
+        return `<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--card-border);padding:10px 0;font-size:13px;">
+          <div><b>${esc(g.email)}</b> · ${esc(g.course_title || ('কোর্স #' + g.course_id))}${until}<br><span style="color:var(--text-muted)">${g.source === 'gic_student' ? 'GIC শিক্ষার্থী' : 'উপহার'} · ${esc(fmt(g.created_at))}${g.note ? ' · ' + esc(g.note) : ''}</span> · ${state}</div>
+          ${!g.revoked ? `<button class="btn btn-red btn-sm" onclick="CO.revokeEmailAccess(${g.id})">বাতিল</button>` : ''}
+        </div>`;
+      }).join('');
+    } catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message)}</div></div>`; }
+  }
+  async function revokeEmailAccess(id) {
+    if (!confirm('এই উপহার বাতিল করলে তাঁর জন্য কোর্সটি বন্ধ হয়ে যাবে। নিশ্চিত?')) return;
+    try { await call('admin_revoke_email_access', { p_id: id }); } catch (e) { alert(e.message); }
+    loadEmailAccess();
+  }
+
+  window.CO = { load: () => { loadOrders(); loadSettings().then(loadEmailAccess); loadGifts(); loadStudentReq(); }, loadStudentReq, reviewStudentReq, giftEmail, loadEmailAccess, revokeEmailAccess, loadOrders, review, grant, saveSettings, refreshBadge, loadGifts, reviewGift, uploadContent };
 
   let tries = 0;
-  const t = setInterval(() => { tries++; if (pwd() && client()) { clearInterval(t); refreshBadge(); } else if (tries > 120) clearInterval(t); }, 2000);
+  const t = setInterval(() => { tries++; if (pwd() && client()) { clearInterval(t); refreshBadge(); loadStudentReq(); } else if (tries > 120) clearInterval(t); }, 2000);
 })();
