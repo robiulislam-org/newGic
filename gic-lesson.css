@@ -1,0 +1,14 @@
+/* নতুন ধরনের কোর্স পাঠ (courses-v2) */
+.gic-chapter-body .ls-ar{font-family:'Amiri',serif;font-size:1.45em;direction:rtl;text-align:center;line-height:2;margin:.4em 0;color:#0f2744}
+.gic-chapter-body .ls-q{background:#faf6ec;border-radius:14px;padding:.8em .95em;margin:.75em 0}
+.gic-chapter-body .ls-s{display:block;font-size:.82em;color:#6b7280;margin-top:.35em}
+.gic-chapter-body .ls-src{display:inline-block;font-size:.78em;color:#6b7280;margin-left:4px}
+.gic-chapter-body h4{font-size:1.12em;color:#0f2744;margin:1.3em 0 .5em}
+.gic-chapter-body .ls-steps{display:grid;gap:8px;margin:.6em 0;padding:0;list-style:none;counter-reset:s}
+.gic-chapter-body .ls-steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;background:#f8f6f1;border-radius:12px;padding:.6em .75em;counter-increment:s}
+.gic-chapter-body .ls-steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0f2744;color:#fff;font-weight:700;font-size:14px}
+.gic-chapter-body .ls-task{border:2px solid #c8972a;border-radius:16px;padding:.8em .95em;margin:1.1em 0 .4em;background:#fffdf7}
+.gic-chapter-body .ls-task b{color:#a8780f}
+.gic-chapter-body .ls-fig{margin:.9em 0;text-align:center}
+.gic-chapter-body .ls-fig svg{width:100%;max-width:400px;height:auto}
+.gic-chapter-body .ls-fig figcaption{font-size:.82em;color:#6b7280}

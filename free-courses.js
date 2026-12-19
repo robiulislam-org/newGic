@@ -1179,6 +1179,12 @@ function toggleViewerDarkMode() {
           #page-course-viewer .cv-chapter-btn.active { background:#1e3552 !important; color:#fff !important; }
           #page-course-viewer blockquote { background:rgba(255,255,255,0.05) !important; border-left-color:var(--gold) !important; color:#e2e8f0 !important; }
           #page-course-viewer blockquote p { color:#e2e8f0 !important; }
+          #page-course-viewer .ls-q, #page-course-viewer .ls-steps li { background:#162a45 !important; }
+          #page-course-viewer .ls-task { background:#13263f !important; }
+          #page-course-viewer .ls-steps li::before { background:#c8972a !important; color:#0a1628 !important; }
+          #page-course-viewer .ls-ar, #page-course-viewer .gic-chapter-body h4 { color:#e5b95c !important; }
+          #page-course-viewer .ls-s, #page-course-viewer .ls-src, #page-course-viewer .ls-fig figcaption { color:#9fb0c4 !important; }
+          #page-course-viewer .ls-fig svg { background:#f7f4ee; border-radius:12px; }
         `;
         document.head.appendChild(styles);
       }

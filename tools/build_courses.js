@@ -15,6 +15,13 @@ const PRIV = path.join(ROOT, 'private');
 if (fs.existsSync(PRIV)) for (const f of fs.readdirSync(PRIV).filter(f => f.endsWith('.js')).sort()) src += '\n' + fs.readFileSync(path.join(PRIV, f), 'utf8');
 const ctx = {};
 new Function('ctx', src + '\nctx.cats = categoriesData; ctx.courses = miniCoursesData;')(ctx);
+// নতুন লেখা (v2): courses-v2/course-<id>.json থাকলে সেই কোর্সের পাঠগুলো বদলে দেয় (মূল লেখা courses-data.js-এ অপরিবর্তিত থাকে)
+const V2 = path.join(ROOT, 'courses-v2');
+if (fs.existsSync(V2)) for (const f of fs.readdirSync(V2).filter(f => /^course-\d+\.json$/.test(f))) {
+  const v = JSON.parse(fs.readFileSync(path.join(V2, f), 'utf8'));
+  const c = ctx.courses.find(x => x.id === v.id);
+  if (c && Array.isArray(v.chapters) && v.chapters.length) { c.chapters = v.chapters; c.v2 = true; console.log('v2 applied: course', v.id); }
+}
 
 // ── নীতিমালা ────────────────────────────────────────────────
 // ফ্রি: নামাজ ও কুরআন শিক্ষার মৌলিক কোর্স
