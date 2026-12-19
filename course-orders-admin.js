@@ -268,7 +268,38 @@
     loadEmailAccess();
   }
 
-  window.CO = { load: () => { loadOrders(); loadSettings().then(loadEmailAccess); loadGifts(); loadStudentReq(); }, loadStudentReq, reviewStudentReq, giftEmail, loadEmailAccess, revokeEmailAccess, loadOrders, review, grant, saveSettings, refreshBadge, loadGifts, reviewGift, uploadContent };
+  // ── শিক্ষার্থী তালিকা ─────────────────────────────────────────────────
+  let students = [];
+  const bnN = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+  async function loadStudents() {
+    const box = $('st-list'); if (!box) return;
+    box.innerHTML = '<p style="color:var(--text-muted)">লোড হচ্ছে...</p>';
+    try { students = (await call('admin_students_v2')) || []; renderStudents(); }
+    catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message)}</div></div>`; }
+  }
+  function renderStudents() {
+    const box = $('st-list'); if (!box) return;
+    const t = $('st-total'); if (t) t.textContent = '· মোট ' + bnN(students.length) + ' জন';
+    const q = ($('st-q')?.value || '').trim().toLowerCase();
+    const list = students.filter((s) => !q || (s.email || '').toLowerCase().includes(q) || (s.student_id || '').toLowerCase().includes(q) || (s.phone || '').includes(q));
+    if (!list.length) { box.innerHTML = '<p style="color:var(--text-muted)">কাউকে পাওয়া যায়নি।</p>'; return; }
+    box.innerHTML = list.slice(0, 200).map((s) => {
+      const done = Array.isArray(s.completed) ? s.completed : [];
+      const courses = new Set(done.map((k) => String(k).split('-')[0])).size;
+      return `<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--card-border);padding:10px 0;font-size:13.5px;${s.blocked ? 'opacity:.6' : ''}">
+        <div style="min-width:0"><b>${esc(s.email || s.phone || '—')}</b> <span style="color:var(--text-muted)">· ${esc(s.student_id || '')}</span>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px">যোগ দিয়েছেন ${esc(fmt(s.created_at))} · ${bnN(courses)}টি কোর্সে ${bnN(done.length)}টি পার্ট শেষ · ইলম পয়েন্ট ${bnN(s.xp || 0)}${s.grants ? ' · উপহার/ফ্রি অ্যাক্সেস আছে' : ''}${s.blocked ? ' · <span style="color:#ef4444">আটকানো</span>' : ''}</div></div>
+        <button class="btn ${s.blocked ? 'btn-green' : 'btn-red'} btn-sm" onclick="CO.blockStudent('${esc(s.student_id)}', ${!s.blocked})">${s.blocked ? 'আটকানো তুলে দিন' : 'আটকান'}</button>
+      </div>`;
+    }).join('');
+  }
+  async function blockStudent(id, block) {
+    if (!confirm(block ? 'এই শিক্ষার্থীকে আটকাবেন? তিনি উপহার/ফ্রি কোর্স ও পুরস্কারের আবেদন করতে পারবেন না।' : 'আটকানো তুলে দেবেন?')) return;
+    try { await call('admin_block_student', { p_student_id: id, p_blocked: block }); } catch (e) { alert(e.message); }
+    loadStudents();
+  }
+
+  window.CO = { load: () => { loadOrders(); loadSettings().then(loadEmailAccess); loadGifts(); loadStudentReq(); loadStudents(); }, loadStudents, renderStudents, blockStudent, loadStudentReq, reviewStudentReq, giftEmail, loadEmailAccess, revokeEmailAccess, loadOrders, review, grant, saveSettings, refreshBadge, loadGifts, reviewGift, uploadContent };
 
   let tries = 0;
   const t = setInterval(() => { tries++; if (pwd() && client()) { clearInterval(t); refreshBadge(); loadStudentReq(); } else if (tries > 120) clearInterval(t); }, 2000);

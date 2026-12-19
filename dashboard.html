@@ -1545,6 +1545,15 @@
       <div id="co-orders"></div>
     </div>
     <div class="card" style="margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+        <h3 style="margin:0;font-size:16px;">শিক্ষার্থী <span id="st-total" style="color:var(--gold-light);font-weight:800;"></span></h3>
+        <button class="btn btn-blue btn-sm" onclick="CO.loadStudents()">রিফ্রেশ</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin:0 0 10px;">কোর্স পেজে Google দিয়ে লগইন করা শিক্ষার্থী। ইমেইল শুধু আপনি দেখছেন। কেউ নিয়ম ভাঙলে "আটকান" চাপুন: তিনি উপহার/ফ্রি কোর্স ও পুরস্কারের আবেদন করতে পারবেন না।</p>
+      <input id="st-q" placeholder="নাম, ইমেইল বা আইডি দিয়ে খুঁজুন" oninput="CO.renderStudents()" style="padding:10px 12px;border-radius:9px;border:1px solid var(--card-border);background:#0b1424;color:var(--text);width:100%;margin-bottom:10px;">
+      <div id="st-list"></div>
+    </div>
+    <div class="card" style="margin-bottom:18px;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
         <h3 style="margin:0;font-size:16px;">GIC শিক্ষার্থীদের ফ্রি অ্যাক্সেসের আবেদন <span id="sr-badge" style="display:none;background:var(--red,#ef4444);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;margin-left:4px;"></span></h3>
         <button class="btn btn-blue btn-sm" onclick="CO.loadStudentReq()">রিফ্রেশ</button>
