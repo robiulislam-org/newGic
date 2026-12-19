@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ফ্রি টুলস | Global Islamic Care</title>
+<meta name="description" content="নামাজের সময়, কিবলার দিক, হিজরি তারিখ, তাসবিহ, হিফজের হিসাব আর খরচের খাতা। সব ফ্রি, ফোনেই চলে।">
+<link rel="icon" type="image/jpeg" href="/logo.jpg">
+<meta property="og:image" content="https://globalislamiccare.com/og-image.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0f2744;--gold:#c8972a;--gold2:#e5b95c;--bg:#f7f4ee;--muted:#5f6b7d;--border:#e7e0d2;--ok:#16a34a;--bad:#dc2626}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:#1f2937;-webkit-font-smoothing:antialiased}
+  .top{background:var(--navy);padding:12px 16px}.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700}.brand img{width:34px;height:34px;border-radius:50%;border:2px solid var(--gold)}
+  .top a.back{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+  main{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+  .tabs a{flex:0 0 auto;border:1.5px solid var(--navy);border-radius:99px;padding:8px 14px;color:var(--navy);text-decoration:none;font-weight:700;font-size:14px;background:#fff}
+  .tabs a.on{background:var(--navy);color:#fff}
+  h1{font-size:clamp(22px,5vw,28px);color:var(--navy)}
+  .sub{color:var(--muted);font-size:15px;margin:4px 0 14px;line-height:1.6}
+  .card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 8px 26px rgba(15,39,68,.06);margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:1px solid #f1ece2;font-size:17px}
+  .row:last-child{border-bottom:0}.row b{color:var(--navy);font-size:19px}
+  .row.now{background:#fdf6e6;border-radius:12px;padding:12px 10px;border-bottom-color:transparent}
+  .row.now span:first-child::after{content:' • এখন';color:var(--gold);font-size:13px;font-weight:700}
+  select,input{font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--border);border-radius:12px;background:#fff;width:100%;color:#1f2937}
+  .btn{display:inline-block;border:0;border-radius:14px;padding:13px 18px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a1628;font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-align:center}
+  .btn2{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:14px;padding:11px 16px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  .small{font-size:13px;color:var(--muted);line-height:1.6;margin-top:10px}
+  .big{font-size:clamp(40px,12vw,64px);font-weight:700;color:var(--navy);text-align:center;line-height:1.2}
+  .center{text-align:center}
+  .compass{width:230px;height:230px;margin:10px auto;border-radius:50%;border:2px solid var(--border);position:relative;background:radial-gradient(circle,#fff 60%,#faf6ec)}
+  .compass .n{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-weight:800;color:var(--bad)}
+  .needle{position:absolute;left:50%;top:50%;width:6px;height:96px;margin-left:-3px;margin-top:-96px;transform-origin:50% 100%;background:linear-gradient(var(--gold),var(--navy));border-radius:3px;transition:transform .2s}
+  .needle::before{content:'';position:absolute;top:-14px;left:-9px;border:12px solid transparent;border-bottom-color:var(--gold);border-top:0}
+  .dial{transition:transform .2s;position:absolute;inset:0}
+  .tap{width:220px;height:220px;border-radius:50%;margin:16px auto;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at 35% 30%,#1e3d6e,#0f2744);color:#fff;border:6px solid var(--gold2);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .08s}
+  .tap:active{transform:scale(.96)}.tap b{font-size:58px;line-height:1}.tap span{font-size:14px;opacity:.8;margin-top:6px}
+  .seg{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.seg button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:99px;padding:7px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}.seg button.on{background:var(--navy);color:#fff}
+  .paras{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .paras button{aspect-ratio:1;border:1.5px solid var(--border);border-radius:12px;background:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;color:var(--navy)}
+  .paras button.d{background:var(--navy);color:#fff;border-color:var(--navy)}.paras button.h{background:#fdf1d6;border-color:var(--gold)}
+  .barw{height:10px;background:#f1ece2;border-radius:99px;overflow:hidden;margin:8px 0}.barw i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.sum div{background:#faf8f3;border-radius:12px;padding:10px 4px}.sum b{display:block;font-size:18px;color:var(--navy)}.sum small{color:var(--muted);font-size:12.5px}
+  .ent{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1ece2;font-size:15px}
+  .ent .amt{font-weight:700;white-space:nowrap}.ent .in{color:var(--ok)}.ent .out{color:var(--bad)}
+  .ent button{border:0;background:none;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;display:none;gap:12px;align-items:center;z-index:9}.toast button{background:none;border:0;color:var(--gold2);font:inherit;font-weight:700;cursor:pointer}
+  footer{text-align:center;color:var(--muted);font-size:13.5px;padding:8px 16px 28px}footer a{margin:0 8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="/"><img src="/logo.jpg" alt="">Global Islamic Care</a><a class="back" href="/game-zone">গেম জোন</a></div></header>
+<main>
+  <nav class="tabs" aria-label="টুল বাছাই">
+    <a href="?t=salah" data-t="salah">নামাজের সময়</a><a href="?t=qibla" data-t="qibla">কিবলা</a><a href="?t=hijri" data-t="hijri">হিজরি তারিখ</a><a href="?t=tasbih" data-t="tasbih">তাসবিহ</a><a href="?t=hifz" data-t="hifz">হিফজের হিসাব</a><a href="?t=khata" data-t="khata">খরচের খাতা</a>
+  </nav>
+  <h1 id="title"></h1><p class="sub" id="sub"></p>
+  <div id="tool"></div>
+</main>
+<div class="toast" id="toast"><span id="tmsg"></span><button id="tundo" type="button">ফিরিয়ে আনুন</button></div>
+<footer><a href="/game-zone">গেম জোন</a><a href="/free-courses">কোর্স</a><a href="/teachers">শিক্ষক খুঁজুন</a><div style="margin-top:8px">© Global Islamic Care · আপনার তথ্য শুধু আপনার ফোনেই থাকে</div></footer>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const T = $('tool');
+  const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
+  const fix = (a, b) => { a = a - b * Math.floor(a / b); return a < 0 ? a + b : a; };
+
+  // বাংলাদেশের জেলা/বিভাগ শহর (অক্ষাংশ, দ্রাঘিমাংশ)
+  const CITIES = [['ঢাকা', 23.8103, 90.4125], ['চট্টগ্রাম', 22.3569, 91.7832], ['রাজশাহী', 24.3745, 88.6042], ['খুলনা', 22.8456, 89.5403], ['বরিশাল', 22.701, 90.3535], ['সিলেট', 24.8949, 91.8687], ['রংপুর', 25.7439, 89.2752], ['ময়মনসিংহ', 24.7471, 90.4203], ['রাজবাড়ী', 23.7574, 89.6445], ['ফরিদপুর', 23.6071, 89.8429], ['কুমিল্লা', 23.4607, 91.1809], ['গাজীপুর', 23.9999, 90.4203], ['নারায়ণগঞ্জ', 23.6238, 90.5], ['বগুড়া', 24.8465, 89.3773], ['যশোর', 23.1664, 89.2081], ['কক্সবাজার', 21.4272, 92.0058]];
+  function loc() { return ls.get('gic_tools_loc', { name: 'ঢাকা', lat: 23.8103, lng: 90.4125 }); }
+  function locPicker(onChange) {
+    const L = loc();
+    const box = document.createElement('div'); box.className = 'card';
+    box.innerHTML = `<label style="font-weight:700;color:var(--navy);display:block;margin-bottom:8px">আপনার এলাকা</label>
+      <select id="city">${CITIES.map(c => `<option ${c[0] === L.name ? 'selected' : ''}>${c[0]}</option>`).join('')}${CITIES.some(c => c[0] === L.name) ? '' : `<option selected>${esc(L.name)}</option>`}</select>
+      <button class="btn2" id="gps" type="button" style="margin-top:10px;width:100%">আমার অবস্থান ব্যবহার করুন</button><p class="small" id="gpsm"></p>`;
+    box.querySelector('#city').onchange = e => { const c = CITIES.find(x => x[0] === e.target.value); if (c) { ls.set('gic_tools_loc', { name: c[0], lat: c[1], lng: c[2] }); onChange(); } };
+    box.querySelector('#gps').onclick = () => {
+      const m = box.querySelector('#gpsm');
+      if (!navigator.geolocation) { m.textContent = 'এই ফোনে অবস্থান পাওয়া যাচ্ছে না, তালিকা থেকে এলাকা বেছে নিন।'; return; }
+      m.textContent = 'অবস্থান খোঁজা হচ্ছে…';
+      navigator.geolocation.getCurrentPosition(p => { ls.set('gic_tools_loc', { name: 'আমার অবস্থান', lat: +p.coords.latitude.toFixed(4), lng: +p.coords.longitude.toFixed(4) }); onChange(); },
+        () => { m.textContent = 'অবস্থানের অনুমতি পাওয়া যায়নি। তালিকা থেকে এলাকা বেছে নিন।'; }, { timeout: 10000 });
+    };
+    return box;
+  }
+
+  // ═══ নামাজের সময় ═══ (কারাচি পদ্ধতি: ফজর ও এশা ১৮°, আসর হানাফি — বাংলাদেশে প্রচলিত)
+  function prayerTimes(date, lat, lng, tz) {
+    const jd0 = (y, m, d) => { if (m <= 2) { y--; m += 12; } const A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4); return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5; };
+    const JD = jd0(date.getFullYear(), date.getMonth() + 1, date.getDate()) - lng / (15 * 24);
+    function sun(jd) { const D = jd - 2451545, g = fix(357.529 + 0.98560028 * D, 360), q = fix(280.459 + 0.98564736 * D, 360), L = fix(q + 1.915 * Math.sin(rad(g)) + 0.02 * Math.sin(rad(2 * g)), 360), e = 23.439 - 0.00000036 * D; const RA = fix(deg(Math.atan2(Math.cos(rad(e)) * Math.sin(rad(L)), Math.cos(rad(L)))) / 15, 24); return { decl: deg(Math.asin(Math.sin(rad(e)) * Math.sin(rad(L)))), eqt: q / 15 - RA }; }
+    const mid = t => fix(12 - sun(JD + t).eqt, 24);
+    const angleT = (a, t, ccw) => { const d = sun(JD + t).decl; const x = deg(Math.acos((-Math.sin(rad(a)) - Math.sin(rad(d)) * Math.sin(rad(lat))) / (Math.cos(rad(d)) * Math.cos(rad(lat))))) / 15; return mid(t) + (ccw ? -x : x); };
+    const asr = t => { const d = sun(JD + t).decl; const a = -deg(Math.atan(1 / (2 + Math.tan(rad(Math.abs(lat - d)))))); return angleT(a, t); };
+    const adj = h => h + tz - lng / 15;
+    let t = { fajr: 5, rise: 6, dhuhr: 12, asr: 13, maghrib: 18, isha: 18 };
+    for (let k = 0; k < 2; k++) { const p = Object.fromEntries(Object.entries(t).map(([n, v]) => [n, v / 24]));
+      t = { fajr: angleT(18, p.fajr, true), rise: angleT(0.833, p.rise, true), dhuhr: mid(p.dhuhr), asr: asr(p.asr), maghrib: angleT(0.833, p.maghrib), isha: angleT(18, p.isha) }; }
+    const out = {}; for (const n in t) out[n] = adj(t[n]);
+    out.dhuhr += 1 / 60; out.maghrib += 1 / 60; // সতর্কতার জন্য ১ মিনিট
+    return out;
+  }
+  const hm = h => { h = fix(h + 0.5 / 60, 24); let H = Math.floor(h), M = Math.floor((h - H) * 60); const x = H + M / 60; const ap = x < 4 ? 'রাত' : x < 11 ? 'সকাল' : x < 15 ? 'দুপুর' : x < 17 ? 'বিকাল' : x < 18.5 ? 'সন্ধ্যা' : 'রাত'; const h12 = H % 12 || 12; return ap + ' ' + bn(h12) + ':' + bn(String(M).padStart(2, '0')); };
+  function salah() {
+    T.innerHTML = '';
+    const L = loc(); const now = new Date(); const tz = -now.getTimezoneOffset() / 60;
+    const p = prayerTimes(now, L.lat, L.lng, tz);
+    const names = [['fajr', 'ফজর'], ['rise', 'সূর্যোদয়'], ['dhuhr', 'যোহর'], ['asr', 'আসর'], ['maghrib', 'মাগরিব'], ['isha', 'এশা']];
+    const cur = now.getHours() + now.getMinutes() / 60;
+    let curKey = 'isha'; for (const [k] of names) if (cur >= p[k]) curKey = k; if (cur < p.fajr) curKey = 'isha';
+    const nxt = names.find(([k]) => k !== 'rise' && p[k] > cur);
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = `<div class="center" style="margin-bottom:8px"><div style="color:var(--muted)">${esc(L.name)} · ${now.toLocaleDateString('bn-BD', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+      ${nxt ? `<div style="font-size:18px;margin-top:4px">পরের ওয়াক্ত <b style="color:var(--navy)">${nxt[1]}</b>, ${hm(p[nxt[0]])}</div>` : ''}</div>
+      ${names.map(([k, n]) => `<div class="row ${k === curKey && k !== 'rise' ? 'now' : ''}"><span>${n}</span><b>${hm(p[k])}</b></div>`).join('')}
+      <p class="small">হিসাব: ফজর ও এশা ১৮°, আসর হানাফি মত অনুযায়ী (বাংলাদেশে প্রচলিত)। মসজিদের জামাতের সময় আলাদা হয়, আর স্থানীয় ক্যালেন্ডারের সাথে ১-২ মিনিট পার্থক্য হতে পারে। সাহরি শেষ করুন ফজরের কয়েক মিনিট আগে।</p>`;
+    T.appendChild(card); T.appendChild(locPicker(salah));
+  }
+
+  // ═══ কিবলা ═══
+  function qiblaDeg(lat, lng) { const K = [21.4225, 39.8262]; const d = rad(K[1] - lng); return fix(deg(Math.atan2(Math.sin(d), Math.cos(rad(lat)) * Math.tan(rad(K[0])) - Math.sin(rad(lat)) * Math.cos(d))), 360); }
+  function qibla() {
+    T.innerHTML = '';
+    const L = loc(); const q = qiblaDeg(L.lat, L.lng);
+    const card = document.createElement('div'); card.className = 'card center';
+    card.innerHTML = `<div style="color:var(--muted)">${esc(L.name)} থেকে কিবলা</div><div class="big">${bn(Math.round(q))}°</div><div style="color:var(--muted);font-size:14px">উত্তর দিক থেকে ঘড়ির কাঁটার দিকে</div>
+      <div class="compass"><div class="dial" id="dial"><span class="n">উ</span><div class="needle" style="transform:rotate(${q}deg)"></div></div></div>
+      <button class="btn" id="cmp" type="button">কম্পাস চালু করুন</button>
+      <p class="small" id="cmpm">ফোনটা সমান করে ধরুন। কম্পাস চালু করলে সোনালি কাঁটা কিবলার দিক দেখাবে। লোহা বা চুম্বকের কাছে কম্পাস ভুল দেখাতে পারে, তাই সন্দেহ হলে মসজিদের দিকের সাথে মিলিয়ে নিন।</p>`;
+    T.appendChild(card); T.appendChild(locPicker(qibla));
+    card.querySelector('#cmp').onclick = async () => {
+      const m = card.querySelector('#cmpm');
+      try { if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') { const r = await DeviceOrientationEvent.requestPermission(); if (r !== 'granted') { m.textContent = 'কম্পাসের অনুমতি পাওয়া যায়নি।'; return; } } } catch (e) {}
+      let got = false;
+      const h = e => { let head = e.webkitCompassHeading != null ? e.webkitCompassHeading : (e.absolute && e.alpha != null ? 360 - e.alpha : null); if (head == null) return; got = true; $('dial').style.transform = `rotate(${-head}deg)`; };
+      window.addEventListener('deviceorientationabsolute', h); window.addEventListener('deviceorientation', h);
+      setTimeout(() => { if (!got) m.textContent = 'এই ফোনে কম্পাস পাওয়া যাচ্ছে না। উপরের ডিগ্রি দেখে ফোনের কম্পাস অ্যাপ দিয়ে দিক মিলিয়ে নিন।'; }, 2500);
+      m.textContent = 'কম্পাস চালু হয়েছে। ফোনটা ধীরে ঘোরান।';
+    };
+  }
+
+  // ═══ হিজরি তারিখ ═══
+  function hijri() {
+    const adjDays = ls.get('gic_hijri_adj', -1);
+    const d = new Date(Date.now() + adjDays * 86400000);
+    let h = '';
+    try { h = new Intl.DateTimeFormat('bn-BD-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(d); } catch (e) { h = 'এই ব্রাউজারে হিজরি তারিখ দেখানো যাচ্ছে না'; }
+    T.innerHTML = `<div class="card center"><div style="color:var(--muted)">আজ</div><div style="font-size:clamp(26px,7vw,36px);font-weight:700;color:var(--navy);margin:6px 0">${esc(h)}</div>
+      <div style="color:var(--muted)">${new Date().toLocaleDateString('bn-BD', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div>
+      <div class="seg" style="margin-top:16px"><button type="button" data-a="-2">−২ দিন</button><button type="button" data-a="-1">−১ দিন</button><button type="button" data-a="0">সৌদি তারিখ</button><button type="button" data-a="1">+১ দিন</button></div>
+      <p class="small">বাংলাদেশে চাঁদ দেখা সাধারণত সৌদি আরবের এক দিন পরে হয়, তাই শুরুতে −১ দিন রাখা আছে। ইসলামিক ফাউন্ডেশনের ঘোষণার সাথে না মিললে বাটন দিয়ে ঠিক করে নিন, আপনার ফোনে মনে থাকবে। মাগরিবের পর হিজরি নতুন দিন শুরু হয়।</p></div>`;
+    T.querySelectorAll('.seg button').forEach(b => { b.classList.toggle('on', +b.dataset.a === adjDays); b.onclick = () => { ls.set('gic_hijri_adj', +b.dataset.a); hijri(); }; });
+  }
+
+  // ═══ তাসবিহ ═══
+  const ZIKR = ['সুবহানাল্লাহ', 'আলহামদুলিল্লাহ', 'আল্লাহু আকবার', 'লা ইলাহা ইল্লাল্লাহ', 'আস্তাগফিরুল্লাহ', 'সুবহানাল্লাহি ওয়া বিহামদিহি'];
+  function tasbih() {
+    const s = ls.get('gic_tasbih', { z: 0, target: 33, count: 0, total: 0 });
+    const save = () => ls.set('gic_tasbih', s);
+    T.innerHTML = `<div class="card center"><select id="zk">${ZIKR.map((z, i) => `<option value="${i}" ${i === s.z ? 'selected' : ''}>${z}</option>`).join('')}</select>
+      <div class="tap" id="tap" role="button" tabindex="0" aria-label="গণনা করুন"><b id="cnt">${bn(s.count)}</b><span id="tg">লক্ষ্য ${bn(s.target)}</span></div>
+      <div class="seg">${[33, 99, 100, 0].map(n => `<button type="button" data-n="${n}" class="${n === s.target ? 'on' : ''}">${n ? bn(n) : 'সীমাহীন'}</button>`).join('')}</div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:14px"><button class="btn2" id="rs" type="button">শূন্য করুন</button></div>
+      <p class="small">মোট গণনা: <b id="tot">${bn(s.total)}</b>। লক্ষ্য পূরণ হলে ফোন একটু কাঁপবে।</p></div>`;
+    const draw = () => { $('cnt').textContent = bn(s.count); $('tot').textContent = bn(s.total); $('tg').textContent = s.target ? 'লক্ষ্য ' + bn(s.target) : 'সীমাহীন'; };
+    const tap = () => { s.count++; s.total++; if (s.target && s.count % s.target === 0) { try { navigator.vibrate && navigator.vibrate([80, 60, 80]); } catch (e) {} } else { try { navigator.vibrate && navigator.vibrate(15); } catch (e) {} } save(); draw(); };
+    $('tap').onclick = tap; $('tap').onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); tap(); } };
+    $('zk').onchange = e => { s.z = +e.target.value; s.count = 0; save(); draw(); };
+    T.querySelectorAll('.seg button').forEach(b => b.onclick = () => { s.target = +b.dataset.n; s.count = 0; save(); tasbih(); });
+    $('rs').onclick = () => { const old = s.count; s.count = 0; save(); draw(); toast('গণনা শূন্য করা হলো', () => { s.count = old; save(); draw(); }); };
+  }
+
+  // ═══ হিফজের হিসাব ═══
+  function hifz() {
+    const st = ls.get('gic_hifz', {}); // পারা -> 1 (চলছে) / 2 (মুখস্থ)
+    const done = Object.values(st).filter(v => v === 2).length, half = Object.values(st).filter(v => v === 1).length;
+    T.innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between"><b style="color:var(--navy)">মুখস্থ ${bn(done)} / ৩০ পারা</b><span style="color:var(--muted)">চলছে ${bn(half)}</span></div>
+      <div class="barw"><i style="width:${done / 30 * 100}%"></i></div>
+      <div class="paras">${Array.from({ length: 30 }, (_, i) => i + 1).map(n => `<button type="button" data-p="${n}" class="${st[n] === 2 ? 'd' : st[n] === 1 ? 'h' : ''}" aria-label="পারা ${n}">${bn(n)}</button>`).join('')}</div>
+      <p class="small">একবার চাপলে "চলছে" (হলুদ), আবার চাপলে "মুখস্থ" (নীল), আরেকবার চাপলে মুছে যায়। শিশুর হিফজের অগ্রগতি রাখতে কাজে লাগবে। তথ্য শুধু এই ফোনেই থাকে।</p></div>`;
+    T.querySelectorAll('.paras button').forEach(b => b.onclick = () => { const n = b.dataset.p; st[n] = ((st[n] || 0) + 1) % 3; if (!st[n]) delete st[n]; ls.set('gic_hifz', st); hifz(); });
+  }
+
+  // ═══ খরচের খাতা ═══
+  function khata() {
+    const all = ls.get('gic_khata', []);
+    const now = new Date(); const ym = now.toISOString().slice(0, 7);
+    const sel = ls.get('gic_khata_m', ym);
+    const items = all.filter(e => e.d.slice(0, 7) === sel);
+    const inc = items.filter(e => e.t === 'in').reduce((a, e) => a + e.a, 0), out = items.filter(e => e.t === 'out').reduce((a, e) => a + e.a, 0);
+    const months = [...new Set([ym].concat(all.map(e => e.d.slice(0, 7))))].sort().reverse();
+    const mName = m => new Date(m + '-01T00:00').toLocaleDateString('bn-BD', { month: 'long', year: 'numeric' });
+    const tk = n => '৳' + bn(n.toLocaleString('en-IN'));
+    T.innerHTML = `<div class="card"><div class="grid2"><input id="am" type="number" inputmode="decimal" min="0" placeholder="টাকার পরিমাণ"><input id="nt" maxlength="60" placeholder="কীসের জন্য (যেমন: বাজার)"></div>
+      <div class="grid2" style="margin-top:10px"><button class="btn" id="aout" type="button">খরচ যোগ করুন</button><button class="btn2" id="ain" type="button">আয় যোগ করুন</button></div><p class="small" id="km"></p></div>
+      <div class="card"><select id="mo">${months.map(m => `<option value="${m}" ${m === sel ? 'selected' : ''}>${mName(m)}</option>`).join('')}</select>
+      <div class="sum" style="margin-top:12px"><div><b style="color:var(--ok)">${tk(inc)}</b><small>আয়</small></div><div><b style="color:var(--bad)">${tk(out)}</b><small>খরচ</small></div><div><b>${tk(inc - out)}</b><small>বাকি</small></div></div>
+      <div style="margin-top:8px">${items.length ? items.slice().reverse().map(e => `<div class="ent"><div><div>${esc(e.n || (e.t === 'in' ? 'আয়' : 'খরচ'))}</div><div style="color:var(--muted);font-size:12.5px">${new Date(e.d).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short' })}</div></div><div style="text-align:right"><div class="amt ${e.t}">${e.t === 'in' ? '+' : '−'}${tk(e.a)}</div><button type="button" data-id="${e.id}">মুছুন</button></div></div>`).join('') : '<p class="small center">এই মাসে এখনো কিছু লেখা হয়নি।</p>'}</div>
+      <p class="small">হিসাব শুধু এই ফোনের ব্রাউজারে থাকে, কারো কাছে যায় না। ব্রাউজারের ডেটা মুছলে হিসাবও মুছে যাবে।</p></div>`;
+    const add = t => { const a = parseFloat($('am').value); if (!(a > 0)) { $('km').textContent = 'টাকার পরিমাণ লিখুন।'; $('am').focus(); return; }
+      all.push({ id: Date.now(), t, a: Math.round(a * 100) / 100, n: $('nt').value.trim().slice(0, 60), d: new Date().toISOString() }); ls.set('gic_khata', all); ls.set('gic_khata_m', ym); khata(); };
+    $('aout').onclick = () => add('out'); $('ain').onclick = () => add('in');
+    $('mo').onchange = e => { ls.set('gic_khata_m', e.target.value); khata(); };
+    T.querySelectorAll('.ent button').forEach(b => b.onclick = () => { const i = all.findIndex(e => String(e.id) === b.dataset.id); if (i < 0) return; const [rm] = all.splice(i, 1); ls.set('gic_khata', all); khata(); toast('একটা হিসাব মুছে ফেলা হলো', () => { all.push(rm); all.sort((x, y) => x.id - y.id); ls.set('gic_khata', all); khata(); }); });
+  }
+
+  let tt;
+  function toast(msg, undo) { $('tmsg').textContent = msg; $('toast').style.display = 'flex'; $('tundo').onclick = () => { undo(); $('toast').style.display = 'none'; }; clearTimeout(tt); tt = setTimeout(() => { $('toast').style.display = 'none'; }, 5000); }
+
+  const TOOLS = {
+    salah: ['নামাজের সময়', 'আপনার এলাকার আজকের নামাজের সময়, পরের ওয়াক্তসহ।', salah],
+    qibla: ['কিবলার দিক', 'যেকোনো জায়গা থেকে কাবা শরিফের দিক।', qibla],
+    hijri: ['আজকের হিজরি তারিখ', 'বাংলাদেশের চাঁদ দেখার সাথে মিলিয়ে নেওয়ার সুবিধাসহ।', hijri],
+    tasbih: ['ডিজিটাল তাসবিহ', 'বড় বোতামে চাপুন, গণনা ফোনে মনে থাকবে।', tasbih],
+    hifz: ['হিফজের হিসাব', 'কোন পারা মুখস্থ হলো, কোনটা চলছে, এক নজরে দেখুন।', hifz],
+    khata: ['খরচের খাতা', 'সংসারের আয়-খরচ মাস ধরে লিখে রাখুন।', khata]
+  };
+  const q = new URLSearchParams(location.search).get('t');
+  const key = TOOLS[q] ? q : 'salah';
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === key));
+  const on = document.querySelector('.tabs a.on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+  $('title').textContent = TOOLS[key][0]; $('sub').textContent = TOOLS[key][1]; document.title = TOOLS[key][0] + ' | Global Islamic Care';
+  TOOLS[key][2]();
+  window.__gicPrayer = prayerTimes; window.__gicQibla = qiblaDeg;
+})();
+</script>
+<script src="/gic-nav-auth.js" defer></script>
+</body>
+</html>
