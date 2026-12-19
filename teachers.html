@@ -2048,7 +2048,7 @@ async function init() {
   }
 
   // র‍্যাংকিং: আগ্রহ, যোগাযোগ, শেয়ার, রিভিউ ও সম্পূর্ণ প্রোফাইল অনুযায়ী (নতুনদের কিছুদিন সুযোগ)
-  if (!slug) { try { const { data: rk } = await db.rpc('gic_teacher_rank'); window.gicRank = {}; (Array.isArray(rk) ? rk : []).forEach(r => { window.gicRank[r.id] = r.score; }); } catch (e) {} }
+  const gicRankP = slug ? null : db.rpc('gic_teacher_rank').then(({ data: rk }) => { window.gicRank = {}; (Array.isArray(rk) ? rk : []).forEach(r => { window.gicRank[r.id] = r.score; }); }, () => {});
 
   // Load all teachers for directory roster (Active only)
   let allTeachers = []; // শুধু ডাটাবেসের যাচাই করা (লাইভ) শিক্ষক
@@ -2099,6 +2099,7 @@ async function init() {
     console.warn('Could not fetch DB teachers:', e);
   }
 
+  if (gicRankP) { try { await gicRankP; } catch (e) {} }
   { const g = document.getElementById('teacher-grid'); if (g) g.removeAttribute('aria-busy'); }
   rawTeachersList = allTeachers;
   filterAndRenderTeachers();
