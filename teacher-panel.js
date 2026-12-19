@@ -171,6 +171,29 @@
         </div>` : ''}
       </div>
 
+      ${!deleted ? `<div class="card" id="tools">
+        <h2 style="margin-top:0">শিক্ষক টুল (GIC Bot)</h2>
+        <p class="sub" style="margin-bottom:10px">বিনামূল্যে, শুধু GIC শিক্ষকদের জন্য। আপনার Windows কম্পিউটারে চলে।</p>
+        <div class="tp-row"><span>ক্লাসের আগে শিক্ষার্থীর WhatsApp-এ Meet লিংক নিজে যায়</span></div>
+        <div class="tp-row"><span>অভিভাবককে প্রতিদিনের রিপোর্ট পাঠান</span></div>
+        <div class="tp-row"><span>মাসিক রসিদ আর কার বেতন বাকি, এক নজরে</span></div>
+        <details style="margin-top:12px;background:#faf8f3;border:1px solid var(--border);border-radius:14px;padding:12px 14px">
+          <summary style="font-weight:700;cursor:pointer;color:var(--navy)">কীভাবে চালু করবেন (৪ ধাপ)</summary>
+          <ol style="margin:10px 0 0 20px;font-size:15px;line-height:1.8">
+            <li><a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a> থেকে Node.js (LTS) ইন্সটল করুন।</li>
+            <li>নিচের বাটন থেকে ZIP নামিয়ে <b>C:\\GIC_Bot</b> ফোল্ডারে Extract করুন।</li>
+            <li>একবার <b>SETUP.bat</b>-এ ডাবল-ক্লিক করুন (কয়েক মিনিট লাগবে)।</li>
+            <li>এরপর প্রতিদিন <b>GIC_Start.bat</b> চালান। প্রথমবার স্ক্রিনের QR কোড WhatsApp → Linked Devices থেকে স্ক্যান করুন।</li>
+          </ol>
+        </details>
+        <p style="margin:12px 0 0;font-size:13.5px;color:var(--amber);line-height:1.6">শুধু নিজের শিক্ষার্থী ও অভিভাবকদের মেসেজ পাঠান। অপরিচিত নম্বরে একসাথে অনেক মেসেজ গেলে WhatsApp নম্বর বন্ধ করে দিতে পারে।</p>
+        <form method="POST" action="/api/bot" id="tp-bot-form" style="margin:0">
+          <input type="hidden" name="token" value="">
+          <button class="btn" type="submit" onclick="this.form.elements.token.value = TP.tok()">GIC Bot ডাউনলোড করুন</button>
+        </form>
+        <p class="sub" style="margin:8px 0 0;font-size:13px;text-align:center">সমস্যা হলে WhatsApp করুন: <a href="https://wa.me/8801733017521" target="_blank" rel="noopener">01733-017521</a></p>
+      </div>` : ''}
+
       <div class="card">
         <h2 style="margin-top:0">প্রোফাইল সেটিং</h2>
         ${deleted ? '<p class="sub">প্রোফাইল ফিরিয়ে আনলে এখানের সেটিং আবার পাবেন।</p>' : `
@@ -201,6 +224,7 @@
   }
 
   window.TP = {
+    tok() { return token; },
     share(kind) {
       const r = ctx.r, p = ctx.p;
       const url = 'https://globalislamiccare.com/t/' + encodeURIComponent(r.slug || r.teacher_id) + '?s=1';
@@ -253,6 +277,7 @@
       const d = await rpc('teacher_dashboard', { p_token: token });
       if (!d || !d.success) { const f = document.querySelector('#profileView > .card'); if (f) f.style.display = ''; return; }
       ctx.d = d; render();
+      if (location.hash === '#tools' && $('tools')) setTimeout(() => $('tools').scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
     } catch (e) { const f = document.querySelector('#profileView > .card'); if (f) f.style.display = ''; }
   };
 })();
