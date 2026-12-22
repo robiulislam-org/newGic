@@ -5,9 +5,12 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const OUT = process.argv[2];
 if (!OUT) { console.error('usage: node tools/export_content_json.js <output.json>'); process.exit(1); }
-let src = fs.readFileSync(path.join(ROOT, 'courses-data.js'), 'utf8');
+// মূল কোর্সের ফাইল এখন গিটহাবে থাকে না (পেইড লেখা গোপন রাখতে): private/courses-data.js-এ রাখুন
+const MAIN = [path.join(ROOT, 'private', 'courses-data.js'), path.join(ROOT, 'courses-data.js')].find(f => fs.existsSync(f));
+if (!MAIN) { console.error('courses-data.js পাওয়া যায়নি: private/ ফোল্ডারে রাখুন'); process.exit(1); }
+let src = fs.readFileSync(MAIN, 'utf8');
 const PRIV = path.join(ROOT, 'private');
-if (fs.existsSync(PRIV)) for (const f of fs.readdirSync(PRIV).filter(f => f.endsWith('.js')).sort()) src += '\n' + fs.readFileSync(path.join(PRIV, f), 'utf8');
+if (fs.existsSync(PRIV)) for (const f of fs.readdirSync(PRIV).filter(f => f.endsWith('.js') && f !== 'courses-data.js').sort()) src += '\n' + fs.readFileSync(path.join(PRIV, f), 'utf8');
 const ctx = {};
 new Function('ctx', src + '\nctx.courses = miniCoursesData;')(ctx);
 const FREE = [1, 2, 3, 4, 5, 24, 45, 54];

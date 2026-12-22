@@ -9,10 +9,13 @@ const ROOT = path.join(__dirname, '..');
 const OUT_SQL = process.argv[2];
 if (!OUT_SQL) { console.error('usage: node tools/build_courses.js <sql-output-folder>'); process.exit(1); }
 
-let src = fs.readFileSync(path.join(ROOT, 'courses-data.js'), 'utf8');
+// মূল কোর্সের ফাইল এখন গিটহাবে থাকে না (পেইড লেখা গোপন রাখতে): private/courses-data.js-এ রাখুন
+const MAIN = [path.join(ROOT, 'private', 'courses-data.js'), path.join(ROOT, 'courses-data.js')].find(f => fs.existsSync(f));
+if (!MAIN) { console.error('courses-data.js পাওয়া যায়নি: private/ ফোল্ডারে রাখুন'); process.exit(1); }
+let src = fs.readFileSync(MAIN, 'utf8');
 // private/ ফোল্ডারের কোর্স (গিটহাবে থাকে না — পেইড কোর্সের লেখা গোপন রাখতে)
 const PRIV = path.join(ROOT, 'private');
-if (fs.existsSync(PRIV)) for (const f of fs.readdirSync(PRIV).filter(f => f.endsWith('.js')).sort()) src += '\n' + fs.readFileSync(path.join(PRIV, f), 'utf8');
+if (fs.existsSync(PRIV)) for (const f of fs.readdirSync(PRIV).filter(f => f.endsWith('.js') && f !== 'courses-data.js').sort()) src += '\n' + fs.readFileSync(path.join(PRIV, f), 'utf8');
 const ctx = {};
 new Function('ctx', src + '\nctx.cats = categoriesData; ctx.courses = miniCoursesData;')(ctx);
 // নতুন লেখা (v2): courses-v2/course-<id>.json থাকলে সেই কোর্সের পাঠগুলো বদলে দেয় (মূল লেখা courses-data.js-এ অপরিবর্তিত থাকে)
