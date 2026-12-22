@@ -65,7 +65,9 @@
       <li>প্রতিটি পার্ট মন দিয়ে পড়ে কুইজে প্রথমবারেই সঠিক উত্তর দিলে ১০ পয়েন্ট। প্রতিটি পার্টের উত্তর একবারই গণ্য হয়।</li>
       <li>পার্টটি অন্তত ৪০ সেকেন্ড না পড়ে উত্তর দিলে সেই পার্টে আর পয়েন্ট পাওয়া যায় না।</li>
       <li>পুরো কোর্স শেষ করলে বোনাস ৫০ পয়েন্ট।</li>
-      <li>পুরস্কারের ধাপ: ${bn(TIERS.course)} পয়েন্টে প্রিমিয়াম কোর্স, ${bn(TIERS.book)} পয়েন্টে ইসলামিক বই, ${bn(TIERS.cash)} পয়েন্টে নগদ বা বড় উপহার। আবেদনের পর আমরা আপনার পড়াশোনা যাচাই করে সিদ্ধান্ত WhatsApp-এ জানাই।</li>
+      <li>${bn(TIERS.course)} পয়েন্ট হলে যেকোনো একটি প্রিমিয়াম কোর্স নিজেই বেছে নিয়ে সাথে সাথে খুলতে পারবেন, কোনো আবেদন লাগবে না।</li>
+      <li>অন্য উপহার: ${bn(TIERS.book)} পয়েন্টে ইসলামিক বই, ${bn(TIERS.cash)} পয়েন্টে নগদ বা বড় উপহার। আবেদনের পর আমরা আপনার পড়াশোনা যাচাই করে সিদ্ধান্ত WhatsApp-এ জানাই।</li>
+      <li>কিছু না নিলে পয়েন্ট জমা থাকে, পরে বড় উপহার নিতে পারবেন।</li>
       <li>একজন মানুষের একটাই অ্যাকাউন্ট। ভুয়া অ্যাকাউন্ট বা অসৎ উপায় ধরা পড়লে পয়েন্ট ও আবেদন বাতিল হবে।</li>
       <li>ইলম পয়েন্টের নিজস্ব কোনো টাকার মূল্য নেই, বিক্রি বা হস্তান্তর করা যায় না।</li>
     </ul></details>`;
@@ -98,31 +100,87 @@
       const lb = await rpc('gic_points_leaderboard');
       if (lb && lb.length) board = `<div style="font-weight:800;margin:16px 0 6px;color:#0f172a;">🏆 সেরা ১০</div>` + lb.map((x, i) => `<div style="display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;"><span>${bn(i + 1)}. ${esc(x.who)}</span><b>${bn(x.points)}</b></div>`).join('');
     } catch (e) {}
-    const canAsk = bal >= GOAL && !pending;
+    const locked = lockedPremium();
+    const canCourse = bal >= TIERS.course && locked.length > 0;
+    const canGift = bal >= TIERS.book && !pending;
+    const card = 'background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-top:10px;';
     modal(`<div style="background:linear-gradient(135deg,#0a1628,#1e3d6e);color:#fff;padding:26px 24px 22px;">
         <div style="opacity:.8;font-size:13px;">আপনার ইলম পয়েন্ট</div>
         <div style="font-size:40px;font-weight:900;color:#f3d27a;line-height:1.1;">${bn(bal)}</div>
         <div style="background:rgba(255,255,255,.15);border-radius:99px;height:10px;margin-top:12px;overflow:hidden;"><div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#c8972a,#f3d27a);"></div></div>
-        <div style="font-size:13px;opacity:.85;margin-top:6px;">${bal >= GOAL ? '🎉 পুরস্কারের আবেদন করতে পারবেন!' : `পুরস্কারের আবেদন পর্যন্ত আর ${bn(GOAL - bal)} পয়েন্ট`}</div>
+        <div style="font-size:13px;opacity:.85;margin-top:6px;">${bal >= GOAL ? '🎉 পয়েন্ট দিয়ে পুরস্কার নিতে পারবেন!' : `প্রিমিয়াম কোর্স পর্যন্ত আর ${bn(GOAL - bal)} পয়েন্ট`}</div>
         <div style="display:flex;gap:16px;margin-top:12px;font-size:13px;opacity:.9;"><span>✅ সঠিক উত্তর: ${bn(state.chapters || 0)}</span><span>🎓 শেষ করা কোর্স: ${bn(state.courses_done || 0)}</span></div>
       </div>
       <div style="padding:18px 24px 22px;">
-        ${canAsk ? `<div style="font-weight:800;color:#0f172a;margin-bottom:6px;">🎁 পুরস্কারের আবেদন</div>
-          <input id="gf-name" placeholder="পূর্ণ নাম" style="width:100%;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:11px;font:inherit;margin-top:6px;">
-          <input id="gf-phone" placeholder="মোবাইল (WhatsApp)" inputmode="tel" style="width:100%;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:11px;font:inherit;margin-top:8px;">
-          <select id="gf-choice" style="width:100%;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:11px;font:inherit;margin-top:8px;">
-            ${[['course', '💎 প্রিমিয়াম কোর্স ফ্রি'], ['book', '📖 ইসলামিক বই'], ['cash', '💰 নগদ বা বড় উপহার']].filter(([k]) => bal >= TIERS[k]).map(([k, t]) => `<option value="${k}">${t} — ${bn(TIERS[k])} পয়েন্ট</option>`).join('')}
-          </select>
-          <input id="gf-note" placeholder="কিছু বলতে চাইলে (ঐচ্ছিক)" style="width:100%;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:11px;font:inherit;margin-top:8px;">
-          <button id="gf-btn" onclick="gicRequestGift()" style="width:100%;margin-top:12px;background:linear-gradient(135deg,#c8972a,#e5b95c);color:#0a1628;border:0;border-radius:12px;padding:13px;font-weight:800;font-size:16px;cursor:pointer;">আবেদন জমা দিন</button>
-          <div id="gf-msg" style="margin-top:10px;font-size:14px;"></div>`
-        : `<div style="font-size:14px;color:#475569;line-height:1.8;">📖 প্রতিটি পার্ট পড়ে কুইজে সঠিক উত্তর দিন: <b>+১০</b><br>🎓 পুরো কোর্স শেষ করুন: <b>+৫০ বোনাস</b><br>🎁 ${bn(TIERS.course)} পয়েন্টে প্রিমিয়াম কোর্স · ${bn(TIERS.book)}-এ বই · ${bn(TIERS.cash)}-এ নগদ বা বড় উপহার</div>`}
+        <div style="font-weight:800;color:#0f172a;">🎁 পয়েন্ট দিয়ে কী করবেন?</div>
+        <div style="${card}">
+          <div style="font-weight:800;color:#0f172a;">💎 প্রিমিয়াম কোর্স নিন · ${bn(TIERS.course)} পয়েন্ট</div>
+          ${canCourse ? `<div style="font-size:13px;color:#475569;margin-top:4px;">কোর্স বেছে নিন, সাথে সাথে খুলে যাবে।</div>
+            <select id="gr-course" style="width:100%;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:11px;font:inherit;margin-top:8px;">${locked.map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</select>
+            <button id="gr-btn" onclick="gicRedeemFromPanel()" style="width:100%;margin-top:10px;background:linear-gradient(135deg,#1a5f9e,#2f80c8);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:800;font-size:15px;cursor:pointer;">${bn(TIERS.course)} পয়েন্ট দিয়ে কোর্সটি খুলুন</button>
+            <div id="gr-msg" style="margin-top:8px;font-size:14px;"></div>`
+          : `<div style="font-size:13.5px;color:#475569;margin-top:4px;">${bal < TIERS.course ? `আর ${bn(TIERS.course - bal)} পয়েন্ট জমালে নিজেই একটি প্রিমিয়াম কোর্স খুলতে পারবেন।` : 'সব প্রিমিয়াম কোর্স আপনার জন্য খোলা আছে, মাশাআল্লাহ।'}</div>`}
+        </div>
+        <div style="${card}">
+          <div style="font-weight:800;color:#0f172a;">📖 অন্য উপহারের আবেদন</div>
+          <div style="font-size:13px;color:#475569;margin-top:4px;">ইসলামিক বই ${bn(TIERS.book)} · নগদ বা বড় উপহার ${bn(TIERS.cash)} পয়েন্ট। GIC যাচাই করে WhatsApp-এ জানাবে।</div>
+          ${canGift ? `<input id="gf-name" placeholder="পূর্ণ নাম" style="width:100%;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:11px;font:inherit;margin-top:8px;">
+            <input id="gf-phone" placeholder="মোবাইল (WhatsApp)" inputmode="tel" style="width:100%;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:11px;font:inherit;margin-top:8px;">
+            <select id="gf-choice" style="width:100%;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:11px;font:inherit;margin-top:8px;">
+              ${[['book', '📖 ইসলামিক বই'], ['cash', '💰 নগদ বা বড় উপহার']].filter(([k]) => bal >= TIERS[k]).map(([k, t]) => `<option value="${k}">${t} — ${bn(TIERS[k])} পয়েন্ট</option>`).join('')}
+            </select>
+            <input id="gf-note" placeholder="কিছু বলতে চাইলে (ঐচ্ছিক)" style="width:100%;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:11px;font:inherit;margin-top:8px;">
+            <button id="gf-btn" onclick="gicRequestGift()" style="width:100%;margin-top:10px;background:linear-gradient(135deg,#c8972a,#e5b95c);color:#0a1628;border:0;border-radius:12px;padding:13px;font-weight:800;font-size:15px;cursor:pointer;">আবেদন জমা দিন</button>
+            <div id="gf-msg" style="margin-top:8px;font-size:14px;"></div>`
+          : `<div style="font-size:13.5px;color:#475569;margin-top:6px;">${pending ? '⏳ আপনার একটি আবেদন যাচাই চলছে।' : `আর ${bn(Math.max(0, TIERS.book - bal))} পয়েন্ট জমালে আবেদন করতে পারবেন।`}</div>`}
+        </div>
+        <div style="${card}">
+          <div style="font-weight:800;color:#0f172a;">🏦 জমিয়ে রাখুন</div>
+          <div style="font-size:13.5px;color:#475569;margin-top:4px;">কিছু না নিলে পয়েন্ট জমা থাকবে। পড়া চালিয়ে যান: প্রতিটি সঠিক উত্তরে +১০, কোর্স শেষে +৫০।</div>
+        </div>
         ${reqList ? `<div style="font-weight:800;margin:16px 0 4px;color:#0f172a;">আমার আবেদন</div>${reqList}` : ''}
         ${board}
         ${rules}
       </div>`);
   }
   window.gicOpenRewards = openPanel;
+
+  // যে প্রিমিয়াম কোর্সগুলো এখনো খোলা নেই
+  function lockedPremium() {
+    const list = (typeof miniCoursesData !== 'undefined' && Array.isArray(miniCoursesData)) ? miniCoursesData : [];
+    return list.filter(c => c && c.id > 0 && typeof window.gicIsPaid === 'function' && window.gicIsPaid(c) && !window.gicHasAccess(c));
+  }
+  window.gicLockedPremium = lockedPremium;
+
+  // ১০০০ পয়েন্ট দিয়ে একটি প্রিমিয়াম কোর্স খোলা। হিসাব ও যাচাই পুরোটাই সার্ভারে।
+  let redeeming = false;
+  window.gicRedeemCourse = async function (courseId) {
+    if (redeeming) return { success: false, message: 'একটু অপেক্ষা করুন...' };
+    redeeming = true;
+    try {
+      const r = await rpc('gic_redeem_course', { p_course_id: parseInt(courseId, 10) });
+      if (r && r.success) {
+        if (typeof window.gicSyncMyCodes === 'function') { try { await window.gicSyncMyCodes(); } catch (e) {} }
+        refresh();
+      }
+      return r || { success: false, message: 'আবার চেষ্টা করুন।' };
+    } catch (e) { return { success: false, message: 'সংযোগে সমস্যা হয়েছে। আবার লগইন করে চেষ্টা করুন।' }; }
+    finally { redeeming = false; }
+  };
+  window.gicRedeemFromPanel = async function () {
+    const sel = document.getElementById('gr-course'), b = document.getElementById('gr-btn'), out = document.getElementById('gr-msg');
+    if (!sel || !b) return;
+    const id = parseInt(sel.value, 10);
+    const title = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
+    if (!confirm(`${bn(TIERS.course)} পয়েন্ট দিয়ে "${title}" কোর্সটি খুলবেন?`)) return;
+    b.disabled = true;
+    const r = await window.gicRedeemCourse(id);
+    out.style.color = r.success ? '#047857' : '#b91c1c'; out.textContent = (r.success ? '✅ ' : '') + (r.message || '');
+    if (r.success) {
+      b.style.display = 'none';
+      setTimeout(() => { const m = document.getElementById('gic-reward-modal'); if (m) m.style.display = 'none'; if (typeof openCourseViewer === 'function') openCourseViewer(id); }, 1400);
+    } else b.disabled = false;
+  };
   window.gicRewardsState = () => Object.assign({ goal: GOAL, tiers: TIERS }, state);
 
   window.gicRequestGift = async function () {

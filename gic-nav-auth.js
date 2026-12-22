@@ -88,7 +88,7 @@
         '<div class="gna-head"><h3 id="gna-title">লগইন করুন</h3><button type="button" class="gna-x" aria-label="বন্ধ করুন">×</button></div>' +
         '<p class="gna-sub">আপনি কে হিসেবে ঢুকতে চান?</p>' +
         '<a class="gna-opt" href="/teacher-login"><span class="gna-ic">' + IC.teacher + '</span><span><b>শিক্ষক</b></span><span class="gna-arrow" aria-hidden="true">›</span></a>' +
-        '<button type="button" class="gna-opt" data-gna="student"><span class="gna-ic">' + IC.student + '</span><span><b>শিক্ষার্থী</b><span>Google দিয়ে, কোর্স ও সার্টিফিকেটের জন্য</span></span><span class="gna-arrow" aria-hidden="true">›</span></button>' +
+        '<button type="button" class="gna-opt" data-gna="student"><span class="gna-ic">' + IC.student + '</span><span><b>শিক্ষার্থী</b></span><span class="gna-arrow" aria-hidden="true">›</span></button>' +
         '<p class="gna-foot">শিক্ষক হতে চান? <a href="/?apply=teacher" data-gna="apply">আবেদন করুন</a></p>' +
         '</div>';
       document.body.appendChild(back);
@@ -115,7 +115,7 @@
   function logout(st) {
     if (st.student) {
       if (typeof window.logoutStudent === 'function') { try { window.logoutStudent(); } catch (e) {} }
-      ['gic_student_session', 'gic_xp', 'gic_completed', 'gic_streak'].forEach(del);
+      ['gic_student_session', 'gic_student_photo', 'gic_xp', 'gic_completed', 'gic_streak'].forEach(del);
       try { Object.keys(localStorage).forEach(function (k) { if (/^sb-.*-auth-token/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
     }
     if (st.teacher) { del('gic_teacher_token'); del('gic_teacher_name'); }
@@ -124,15 +124,17 @@
 
   function buildAvatar(link, st) {
     addCss();
-    var name = st.teacher ? (st.teacherName || 'শিক্ষক') : (st.student.email || '');
-    var letter = firstChar(st.teacher && st.teacherName ? st.teacherName : (st.student ? st.student.email : 'শ')) || 'G';
+    var name = st.teacher ? (st.teacherName || 'শিক্ষক') : (st.student.name || st.student.email || '');
+    var letter = firstChar(st.teacher && st.teacherName ? st.teacherName : (st.student ? (st.student.name || st.student.email) : 'শ')) || 'G';
+    var photo = '';
+    if (!st.teacher && st.student) { try { photo = get('gic_student_photo') || ''; } catch (e) {} if (!/^data:image\/(jpeg|webp);base64,/.test(photo)) photo = ''; }
     var wrap = document.createElement('span'); wrap.className = 'gna-wrap';
     var items = '';
     if (st.teacher) items += '<a class="gna-item" href="/teacher-login">' + IC.user + 'আমার শিক্ষক প্রোফাইল</a>';
     if (st.student) items += '<a class="gna-item" href="/free-courses?me=1" data-me="1">' + IC.user + 'আমার পাতা</a>';
     if (st.student) items += '<a class="gna-item" href="/free-courses">' + IC.book + 'আমার কোর্স</a>';
     items += '<button type="button" class="gna-item out" data-out="1">' + IC.out + 'লগআউট</button>';
-    wrap.innerHTML = '<button type="button" class="gna-avatar" aria-haspopup="true" aria-expanded="false" aria-label="আমার অ্যাকাউন্ট">' + esc(letter) + '</button>' +
+    wrap.innerHTML = '<button type="button" class="gna-avatar" aria-haspopup="true" aria-expanded="false" aria-label="আমার অ্যাকাউন্ট"' + (photo ? ' style="background:#0f2744 center/cover no-repeat url(\'' + photo + '\');color:transparent"' : '') + '>' + esc(letter) + '</button>' +
       '<div class="gna-menu" role="menu"><div class="gna-who"><b>' + esc(name) + '</b><span>' + (st.teacher ? 'শিক্ষক অ্যাকাউন্ট' : 'শিক্ষার্থী অ্যাকাউন্ট') + '</span></div>' + items + '</div>';
     link.replaceWith(wrap);
     var btn = wrap.querySelector('.gna-avatar'), menu = wrap.querySelector('.gna-menu');

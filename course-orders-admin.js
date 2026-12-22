@@ -281,17 +281,22 @@
     const box = $('st-list'); if (!box) return;
     const t = $('st-total'); if (t) t.textContent = '· মোট ' + bnN(students.length) + ' জন';
     const q = ($('st-q')?.value || '').trim().toLowerCase();
-    const list = students.filter((s) => !q || (s.email || '').toLowerCase().includes(q) || (s.student_id || '').toLowerCase().includes(q) || (s.phone || '').includes(q));
+    const list = students.filter((s) => !q || (s.email || '').toLowerCase().includes(q) || (s.name || '').toLowerCase().includes(q) || (s.student_id || '').toLowerCase().includes(q) || (s.phone || '').includes(q));
     if (!list.length) { box.innerHTML = '<p style="color:var(--text-muted)">কাউকে পাওয়া যায়নি।</p>'; return; }
     box.innerHTML = list.slice(0, 200).map((s) => {
       const done = Array.isArray(s.completed) ? s.completed : [];
       const courses = new Set(done.map((k) => String(k).split('-')[0])).size;
       return `<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--card-border);padding:10px 0;font-size:13.5px;${s.blocked ? 'opacity:.6' : ''}">
-        <div style="min-width:0"><b>${esc(s.email || s.phone || '—')}</b> <span style="color:var(--text-muted)">· ${esc(s.student_id || '')}</span>
-          <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px">যোগ দিয়েছেন ${esc(fmt(s.created_at))} · ${bnN(courses)}টি কোর্সে ${bnN(done.length)}টি পার্ট শেষ · ইলম পয়েন্ট ${bnN(s.xp || 0)}${s.grants ? ' · উপহার/ফ্রি অ্যাক্সেস আছে' : ''}${s.blocked ? ' · <span style="color:#ef4444">আটকানো</span>' : ''}</div></div>
+        <div style="min-width:0;display:flex;gap:10px;align-items:flex-start">${/^data:image\/(jpeg|webp);base64,/.test(s.photo || '') ? `<img src="${s.photo}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex:0 0 40px">` : ''}<div style="min-width:0">${s.name ? `<b>${esc(s.name)}</b> · ` : ''}<b>${esc(s.email || s.phone || '—')}</b> <span style="color:var(--text-muted)">· ${esc(s.student_id || '')}</span>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px">যোগ দিয়েছেন ${esc(fmt(s.created_at))} · ${bnN(courses)}টি কোর্সে ${bnN(done.length)}টি পার্ট শেষ · ইলম পয়েন্ট ${bnN(s.xp || 0)}${s.grants ? ' · উপহার/ফ্রি অ্যাক্সেস আছে' : ''}${s.blocked ? ' · <span style="color:#ef4444">আটকানো</span>' : ''}</div>${s.name || s.photo ? `<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${s.name ? `<button class="btn btn-sm" onclick="CO.clearProfile('${esc(s.student_id)}', true, false)">নাম মুছুন</button>` : ''}${s.photo ? `<button class="btn btn-sm" onclick="CO.clearProfile('${esc(s.student_id)}', false, true)">ছবি মুছুন</button>` : ''}</div>` : ''}</div></div>
         <button class="btn ${s.blocked ? 'btn-green' : 'btn-red'} btn-sm" onclick="CO.blockStudent('${esc(s.student_id)}', ${!s.blocked})">${s.blocked ? 'আটকানো তুলে দিন' : 'আটকান'}</button>
       </div>`;
     }).join('');
+  }
+  async function clearProfile(id, clearName, clearPhoto) {
+    if (!confirm(clearPhoto ? 'এই শিক্ষার্থীর ছবি মুছে ফেলবেন?' : 'এই শিক্ষার্থীর নাম মুছে ফেলবেন?')) return;
+    try { await call('admin_clear_student_profile', { p_student_id: id, p_clear_name: !!clearName, p_clear_photo: !!clearPhoto }); } catch (e) { alert(e.message); }
+    loadStudents();
   }
   async function blockStudent(id, block) {
     if (!confirm(block ? 'এই শিক্ষার্থীকে আটকাবেন? তিনি উপহার/ফ্রি কোর্স ও পুরস্কারের আবেদন করতে পারবেন না।' : 'আটকানো তুলে দেবেন?')) return;
@@ -323,7 +328,7 @@
       `<button class="btn btn-sm btn-blue" style="margin-top:10px" onclick="CO.toggleStats()">${cstatsAll ? 'শুধু চালু কোর্স' : 'সব কোর্স দেখুন'}</button>`;
   }
 
-  window.CO = { load: () => { loadOrders(); loadSettings().then(loadEmailAccess); loadGifts(); loadStudentReq(); loadStudents().then(loadCourseStats); }, loadStudents, toggleStats() { cstatsAll = !cstatsAll; renderCourseStats(); }, renderStudents, blockStudent, loadStudentReq, reviewStudentReq, giftEmail, loadEmailAccess, revokeEmailAccess, loadOrders, review, grant, saveSettings, refreshBadge, loadGifts, reviewGift, uploadContent };
+  window.CO = { load: () => { loadOrders(); loadSettings().then(loadEmailAccess); loadGifts(); loadStudentReq(); loadStudents().then(loadCourseStats); }, loadStudents, toggleStats() { cstatsAll = !cstatsAll; renderCourseStats(); }, renderStudents, blockStudent, clearProfile, loadStudentReq, reviewStudentReq, giftEmail, loadEmailAccess, revokeEmailAccess, loadOrders, review, grant, saveSettings, refreshBadge, loadGifts, reviewGift, uploadContent };
 
   let tries = 0;
   const t = setInterval(() => { tries++; if (pwd() && client()) { clearInterval(t); refreshBadge(); loadStudentReq(); } else if (tries > 120) clearInterval(t); }, 2000);

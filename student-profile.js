@@ -9,6 +9,7 @@
   const courses = () => (typeof miniCoursesData !== 'undefined' && Array.isArray(miniCoursesData)) ? miniCoursesData : [];
 
   const CSS = `
+  .sp-rd{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin-top:10px}.sp-rd b{display:block;color:#0f172a;font-size:14.5px}.sp-rd small{display:block;color:#475569;font-size:13px;margin-top:4px;line-height:1.6}.sp-rd select{width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font:inherit;margin:8px 0}.sp-rd .sp-sm{margin-top:8px}
   .sp-back{position:fixed;inset:0;background:rgba(10,22,40,.6);z-index:100001;display:flex;align-items:flex-end;justify-content:center}
   .sp-sheet{background:#f7f4ee;width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;font-family:inherit;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
   @media(min-width:640px){.sp-back{align-items:center}.sp-sheet{border-radius:22px}}
@@ -37,10 +38,62 @@
   .sp-empty{color:#6b7689;font-size:14px;line-height:1.6}
   .sp-status{display:flex;gap:10px;align-items:center;font-size:14px;color:#334155;line-height:1.5}
   .sp-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+  .sp-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+  .sp-av{overflow:hidden}
+  .sp-f label{display:block;font-size:13.5px;color:#334155;font-weight:700;margin:0 0 6px}
+  .sp-f input[type=text]{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #e2e8f0;border-radius:12px;font:inherit;font-size:15px}
+  .sp-ph{display:flex;gap:12px;align-items:center;margin:14px 0}
+  .sp-ph-prev{width:64px;height:64px;border-radius:50%;background:#e2e8f0;flex:0 0 64px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:24px;font-weight:800}
+  .sp-ph-prev img{width:100%;height:100%;object-fit:cover}
+  .sp-ph-btns{display:flex;flex-wrap:wrap;gap:8px}
+  .sp-sm{background:#fff;border:1.5px solid #0f2744;color:#0f2744;border-radius:10px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+  .sp-sm.rm{border-color:#e2e8f0;color:#b42318}
+  .sp-msg{font-size:13.5px;margin-top:10px;min-height:18px}
   .sp-out{display:block;margin:16px auto 0;background:none;border:0;color:#b42318;font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit;padding:10px}
   `;
 
   function addCss() { if (document.getElementById('sp-css')) return; const st = document.createElement('style'); st.id = 'sp-css'; st.textContent = CSS; document.head.appendChild(st); }
+
+  async function rpcMe(fn, args) {
+    const c = typeof getAuthClient === 'function' ? getAuthClient() : null;
+    if (!c) throw new Error('no client');
+    const { data, error } = await c.rpc(fn, args || {});
+    if (error) throw error;
+    return typeof data === 'string' ? JSON.parse(data) : data;
+  }
+
+  // যত বড় ছবিই দিক, ব্রাউজারেই ছোট করে ৫০ KB-এর আশেপাশে আনা হয় (কখনো ১০০ KB-এর বেশি নয়)
+  const PHOTO_TARGET = 50 * 1024, PHOTO_MAX = 100 * 1024;
+  function loadImage(file) {
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); res(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('bad image')); };
+      img.src = url;
+    });
+  }
+  function toBlob(canvas, q) { return new Promise(r => canvas.toBlob(b => r(b), 'image/jpeg', q)); }
+  function blobToDataUrl(b) { return new Promise((r, j) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.onerror = j; fr.readAsDataURL(b); }); }
+  async function shrinkPhoto(file) {
+    const img = await loadImage(file);
+    // মাঝখান থেকে বর্গাকার করে কাটা (প্রোফাইল ছবি গোল দেখায়)
+    const side = Math.min(img.naturalWidth, img.naturalHeight);
+    const sx = (img.naturalWidth - side) / 2, sy = (img.naturalHeight - side) / 2;
+    let size = Math.min(400, side);
+    for (let round = 0; round < 6; round++) {
+      const c = document.createElement('canvas'); c.width = c.height = Math.max(64, Math.round(size));
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, sx, sy, side, side, 0, 0, c.width, c.height);
+      for (const q of [0.85, 0.75, 0.65, 0.55, 0.45]) {
+        const b = await toBlob(c, q);
+        if (b && b.size <= PHOTO_TARGET) return blobToDataUrl(b);
+        if (b && q === 0.45 && b.size <= PHOTO_MAX && size <= 200) return blobToDataUrl(b);
+      }
+      size = size * 0.75;
+    }
+    throw new Error('too big');
+  }
 
   function progressList() {
     const d = done();
@@ -60,6 +113,8 @@
     const tiers = (rw && rw.tiers) || { course: 1000, book: 2000, cash: 5000 };
     const next = [['প্রিমিয়াম কোর্স', tiers.course], ['ইসলামিক বই', tiers.book], ['বড় উপহার', tiers.cash]].find(t => pts < t[1]) || ['বড় উপহার', tiers.cash];
     const pct = Math.min(100, Math.round(pts / next[1] * 100));
+    const srvReady = !!(rw && rw.ready && rw.logged_in);
+    const locked = typeof window.gicLockedPremium === 'function' ? window.gicLockedPremium() : [];
 
     const list = progressList();
     const started = list.filter(x => x.n > 0).sort((a, b) => b.pct - a.pct);
@@ -75,21 +130,48 @@
     const giftReqs = rw && Array.isArray(rw.requests) ? rw.requests : [];
     const statusRows = [];
     if (req && reqMap[req.status]) statusRows.push(`<div class="sp-status"><span class="sp-dot" style="background:${reqMap[req.status][0]}"></span>${esc(reqMap[req.status][1])}</div>`);
-    giftReqs.slice(0, 3).forEach(g => statusRows.push(`<div class="sp-status" style="margin-top:8px"><span class="sp-dot" style="background:${g.status === 'approved' ? '#16a34a' : g.status === 'rejected' ? '#b42318' : '#f59e0b'}"></span>পুরস্কারের আবেদন: ${g.status === 'approved' ? 'অনুমোদিত' : g.status === 'rejected' ? 'বাতিল' : 'যাচাই চলছে'}</div>`));
+    giftReqs.slice(0, 3).forEach(g => statusRows.push(`<div class="sp-status" style="margin-top:8px"><span class="sp-dot" style="background:${g.status === 'approved' ? '#16a34a' : g.status === 'rejected' ? '#b42318' : '#f59e0b'}"></span>${g.gift === 'course' && g.status === 'approved' ? 'পয়েন্ট দিয়ে প্রিমিয়াম কোর্স খোলা হয়েছে' : `পুরস্কারের আবেদন: ${g.status === 'approved' ? 'অনুমোদিত' : g.status === 'rejected' ? 'বাতিল' : 'যাচাই চলছে'}`}</div>`));
 
-    const letter = (s.email || '?').charAt(0).toUpperCase();
+    const myPhoto = (() => { try { const p = localStorage.getItem('gic_student_photo') || ''; return /^data:image\/(jpeg|webp);base64,/.test(p) ? p : ''; } catch (e) { return ''; } })();
+    const letter = (s.name || s.email || '?').charAt(0).toUpperCase();
     const back = document.createElement('div');
     back.className = 'sp-back'; back.id = 'sp-back';
     back.setAttribute('role', 'dialog'); back.setAttribute('aria-modal', 'true'); back.setAttribute('aria-label', 'আমার পাতা');
     back.innerHTML = `<div class="sp-sheet">
       <div class="sp-top">
         <button class="sp-x" type="button" aria-label="বন্ধ করুন">×</button>
-        <div class="sp-id"><div class="sp-av">${esc(letter)}</div><div><b>${esc(s.email)}</b><span>শিক্ষার্থী আইডি: ${esc(s.student_id || '')}</span></div></div>
+        <div class="sp-id"><div class="sp-av" id="sp-av">${myPhoto ? `<img src="${myPhoto}" alt="">` : esc(letter)}</div><div><b id="sp-name-top">${esc(s.name || s.email)}</b><span>শিক্ষার্থী আইডি: ${esc(s.student_id || '')}</span></div></div>
         <div class="sp-pts">
           <div class="sp-pts-row"><span style="font-size:13.5px;color:rgba(255,255,255,.8)">ইলম পয়েন্ট</span><b>${bn(pts)}</b></div>
           <div class="sp-bar"><i style="width:${pct}%"></i></div>
-          <div style="font-size:12.5px;color:rgba(255,255,255,.75);margin-top:8px">${pts >= tiers.cash ? 'সব উপহারের জন্য যোগ্য, মাশাআল্লাহ' : `${esc(next[0])} পেতে আর ${bn(Math.max(0, next[1] - pts))} পয়েন্ট`}</div>
+          <div style="font-size:12.5px;color:rgba(255,255,255,.75);margin-top:8px">${pts >= tiers.course ? 'পয়েন্ট দিয়ে পুরস্কার নিতে পারবেন' : `প্রিমিয়াম কোর্স নিতে আর ${bn(Math.max(0, tiers.course - pts))} পয়েন্ট`}</div>
         </div>
+      </div>
+      <div class="sp-sec sp-f"><h4>পয়েন্ট দিয়ে কী করবেন?</h4>
+        <div class="sp-rd"><b>💎 প্রিমিয়াম কোর্স নিন · ${bn(tiers.course)} পয়েন্ট</b>
+          ${srvReady && pts >= tiers.course && locked.length ? `<small>কোর্স বেছে নিন, সাথে সাথে খুলে যাবে।</small>
+            <select id="sp-rd-course">${locked.map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</select>
+            <button class="sp-btn" type="button" data-redeem="1">${bn(tiers.course)} পয়েন্ট দিয়ে কোর্সটি খুলুন</button>
+            <div class="sp-msg" id="sp-rd-msg" role="status"></div>`
+          : `<small>${!srvReady ? 'পয়েন্টের হিসাব আনা হচ্ছে, একটু পরে আবার খুলুন।' : pts < tiers.course ? `আর ${bn(tiers.course - pts)} পয়েন্ট জমালে নিজেই একটি প্রিমিয়াম কোর্স খুলতে পারবেন।` : 'সব প্রিমিয়াম কোর্স আপনার জন্য খোলা আছে, মাশাআল্লাহ।'}</small>`}
+        </div>
+        <div class="sp-rd"><b>📖 অন্য উপহারের আবেদন</b><small>ইসলামিক বই ${bn(tiers.book)} · নগদ বা বড় উপহার ${bn(tiers.cash)} পয়েন্ট। GIC যাচাই করে জানাবে।</small>
+          <button class="sp-sm" type="button" data-gift="1">আবেদনের পাতা খুলুন</button></div>
+        <div class="sp-rd"><b>🏦 জমিয়ে রাখুন</b><small>কিছু না নিলে পয়েন্ট জমা থাকবে, পরে বড় উপহার নিতে পারবেন।</small></div>
+      </div>
+      <div class="sp-sec sp-f"><h4>আমার নাম ও ছবি</h4>
+        <label for="sp-name">আপনার নাম</label>
+        <input type="text" id="sp-name" maxlength="60" autocomplete="name" placeholder="যেমন: আব্দুল্লাহ" value="${esc(s.name || '')}">
+        <div class="sp-ph">
+          <div class="sp-ph-prev" id="sp-ph-prev">${myPhoto ? `<img src="${myPhoto}" alt="">` : esc(letter)}</div>
+          <div class="sp-ph-btns">
+            <button type="button" class="sp-sm" data-pick="1">ছবি দিন (ইচ্ছা হলে)</button>
+            <button type="button" class="sp-sm rm" data-rmph="1" ${myPhoto ? '' : 'style="display:none"'}>ছবি সরান</button>
+          </div>
+          <input type="file" id="sp-file" accept="image/*" hidden>
+        </div>
+        <button class="sp-btn" type="button" data-save="1">সেভ করুন</button>
+        <div class="sp-msg" id="sp-msg" role="status"></div>
       </div>
       ${last ? `<div class="sp-sec"><h4>যেখানে থেমেছিলেন</h4><div style="color:#334155;font-size:14.5px;margin-bottom:12px">${esc(last.c.title)} · ${bn(last.pct)}% শেষ</div><button class="sp-btn" type="button" data-go="${last.c.id}">পড়া চালিয়ে যান</button></div>` : ''}
       <div class="sp-sec"><h4>আমার কোর্স</h4>${started.length || owned.length ? started.map(row).join('') + owned.map(row).join('') : '<div class="sp-empty">এখনো কোনো কোর্স শুরু করেননি। নিচের তালিকা থেকে একটি কোর্স বেছে পড়া শুরু করুন।</div>'}</div>
@@ -100,7 +182,65 @@
     document.body.appendChild(back);
     document.documentElement.style.overflow = 'hidden';
     const close = () => { back.remove(); document.documentElement.style.overflow = ''; };
-    back.addEventListener('click', e => {
+    let newPhoto = null; // null = বদলায়নি, '' = সরানো, অন্যথায় নতুন ছোট ছবি
+    const msg = (t, ok) => { const m = back.querySelector('#sp-msg'); if (m) { m.textContent = t; m.style.color = ok ? '#15803d' : '#b42318'; } };
+    const showPrev = (p) => {
+      const l = (back.querySelector('#sp-name').value || s.email || '?').trim().charAt(0).toUpperCase();
+      back.querySelector('#sp-ph-prev').innerHTML = p ? `<img src="${p}" alt="">` : esc(l);
+      back.querySelector('[data-rmph]').style.display = p ? '' : 'none';
+    };
+    const fileIn = back.querySelector('#sp-file');
+    fileIn.addEventListener('change', async () => {
+      const f = fileIn.files && fileIn.files[0]; fileIn.value = '';
+      if (!f) return;
+      if (!/^image\//.test(f.type)) return msg('শুধু ছবি দেওয়া যাবে।');
+      msg('ছবি ছোট করা হচ্ছে...', true);
+      try { newPhoto = await shrinkPhoto(f); showPrev(newPhoto); msg('ছবি তৈরি, এখন সেভ করুন।', true); }
+      catch (e) { msg('ছবিটি খোলা যায়নি, অন্য একটি ছবি দিন।'); }
+    });
+    // সার্ভারে রাখা নাম ও ছবি আনা
+    rpcMe('gic_my_profile').then(p => {
+      if (!p || !p.ok || !back.isConnected) return;
+      const inp = back.querySelector('#sp-name');
+      if (inp && !inp.value && p.name) inp.value = p.name;
+      if (newPhoto === null) showPrev(p.photo || '');
+      try { if (p.photo) localStorage.setItem('gic_student_photo', p.photo); else localStorage.removeItem('gic_student_photo'); } catch (e) {}
+    }).catch(() => {});
+    back.addEventListener('click', async e => {
+      if (e.target.closest('[data-pick]')) { fileIn.click(); return; }
+      if (e.target.closest('[data-gift]')) { close(); if (typeof window.gicOpenRewards === 'function') window.gicOpenRewards(); return; }
+      if (e.target.closest('[data-redeem]')) {
+        const sel = back.querySelector('#sp-rd-course'), btn = e.target.closest('[data-redeem]'), out = back.querySelector('#sp-rd-msg');
+        const id = parseInt(sel.value, 10), title = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
+        if (!confirm(`${bn(tiers.course)} পয়েন্ট দিয়ে "${title}" কোর্সটি খুলবেন?`)) return;
+        btn.disabled = true;
+        const r = typeof window.gicRedeemCourse === 'function' ? await window.gicRedeemCourse(id) : { success: false, message: 'পাতাটি আবার খুলুন।' };
+        out.textContent = (r.success ? '✅ ' : '') + (r.message || ''); out.style.color = r.success ? '#15803d' : '#b42318';
+        if (r.success) { btn.style.display = 'none'; setTimeout(() => { close(); if (typeof openCourseViewer === 'function') openCourseViewer(id); }, 1400); }
+        else btn.disabled = false;
+        return;
+      }
+      if (e.target.closest('[data-rmph]')) { newPhoto = ''; showPrev(''); msg('ছবি সরানো হবে, এখন সেভ করুন।', true); return; }
+      if (e.target.closest('[data-save]')) {
+        const name = (back.querySelector('#sp-name').value || '').trim();
+        if (name.length < 2) return msg('আপনার নাম লিখুন।');
+        const btn = e.target.closest('[data-save]'); btn.disabled = true; msg('সেভ হচ্ছে...', true);
+        try {
+          const r = await rpcMe('gic_save_my_profile', { p_name: name, p_photo: newPhoto });
+          if (!r || !r.ok) { msg((r && r.message) || 'সেভ করা যায়নি, আবার চেষ্টা করুন।'); btn.disabled = false; return; }
+          const cur = sess() || {}; cur.name = name; localStorage.setItem('gic_student_session', JSON.stringify(cur));
+          if (typeof studentSession !== 'undefined' && studentSession) studentSession.name = name;
+          if (newPhoto !== null) { if (newPhoto) localStorage.setItem('gic_student_photo', newPhoto); else localStorage.removeItem('gic_student_photo'); }
+          const pic = newPhoto !== null ? newPhoto : (localStorage.getItem('gic_student_photo') || '');
+          back.querySelector('#sp-name-top').textContent = name;
+          back.querySelector('#sp-av').innerHTML = pic ? `<img src="${pic}" alt="">` : esc(name.charAt(0));
+          const av = document.querySelector('.gna-avatar');
+          if (av) { if (pic) { av.style.background = `#0f2744 center/cover no-repeat url('${pic}')`; av.style.color = 'transparent'; } else { av.style.background = ''; av.style.color = ''; av.textContent = name.charAt(0); } }
+          newPhoto = null; msg('সেভ হয়েছে।', true);
+        } catch (err) { msg('সেভ করা যায়নি। আবার লগইন করে চেষ্টা করুন।'); }
+        btn.disabled = false;
+        return;
+      }
       if (e.target === back || e.target.closest('.sp-x')) return close();
       const go = e.target.closest('[data-go],[data-cid]');
       if (go) { const id = parseInt(go.getAttribute('data-go') || go.getAttribute('data-cid'), 10); close(); if (typeof openCourseViewer === 'function') openCourseViewer(id); return; }
@@ -114,6 +254,7 @@
 
   // কোর্স পেজের উপরের লগইন বারে "আমার পাতা" বাটন
   function patchAuthBar() {
+    return; // কোর্স পেজের লাইন সরানো হয়েছে; "আমার পাতা" ডান পাশের অ্যাকাউন্ট বাটনে
     const bar = document.getElementById('student-auth-bar');
     const s = sess();
     if (!bar || !s || !s.email || bar.querySelector('[data-sp]')) return;

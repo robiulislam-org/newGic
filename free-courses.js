@@ -78,6 +78,10 @@ function updateAuthUI() {
   if (!authBar) return;
 
   if (studentSession && studentSession.student_id) {
+    // লগইন থাকলে এই লাইন দেখানো হয় না; ডান পাশের অ্যাকাউন্ট বাটনেই সব আছে
+    authBar.innerHTML = '';
+    authBar.style.display = 'none';
+    return;
     const contactInfo = studentSession.email 
       ? `জিমেইল: ${studentSession.email}` 
       : `নম্বর: ${studentSession.phone || 'নেই'}`;
@@ -92,6 +96,7 @@ function updateAuthUI() {
       <button class="btn" style="background: transparent; border: 2px solid #ef4444; color: #ef4444; font-size: 13px; padding: 10px 20px; font-weight: 700; border-radius: 10px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='#ef4444'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color='#ef4444';" onclick="logoutStudent()">লগআউট</button>
     `;
   } else {
+    authBar.style.display = '';
     authBar.innerHTML = `
       <div class="student-auth-info">
         <div class="student-avatar" style="background:#e2e8f0;color:#64748b;">?</div>
@@ -241,6 +246,15 @@ async function _syncStudentSession(email) {
         email: data.email
       };
       localStorage.setItem('gic_student_session', JSON.stringify(studentSession));
+      // শিক্ষার্থীর সেভ করা নাম ও ছবি (শুধু নিজের)
+      try {
+        getAuthClient().rpc('gic_my_profile').then(({ data }) => {
+          const p = typeof data === 'string' ? JSON.parse(data) : data;
+          if (!p || !p.ok) return;
+          if (p.name) { studentSession.name = p.name; localStorage.setItem('gic_student_session', JSON.stringify(studentSession)); }
+          if (p.photo) localStorage.setItem('gic_student_photo', p.photo); else localStorage.removeItem('gic_student_photo');
+        }, () => {});
+      } catch (e) {}
 
       if (!data.is_new) {
         totalXP = data.xp || 0;
@@ -365,7 +379,7 @@ async function awardReferrer(referrerId) {
 function logoutStudent() {
   studentSession = null;
   localStorage.removeItem('gic_student_session');
-  
+  localStorage.removeItem('gic_student_photo');
   // Reset local student progress state
   totalXP = 0;
   completedChapters = [];
