@@ -1642,6 +1642,14 @@
       <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">শিক্ষার্থী কতটা পড়েছে (সঠিক উত্তরের হার, কোর্স শেষ, কবে থেকে পড়ছে) দেখে সিদ্ধান্ত নিন। প্রয়োজনে WhatsApp-এ কথা বলে যাচাই করুন। প্রিমিয়াম কোর্স পুরস্কার দিতে নিচের "সরাসরি অ্যাক্সেস কোড" ব্যবহার করুন।</p>
       <div id="gf-list"></div>
     </div>
+    <div class="card" style="margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+        <h3 style="margin:0;font-size:16px;">কোর্সের রিভিউ (শিক্ষার্থীদের মন্তব্য)</h3>
+        <select id="cc-filter" class="filter-sel" onchange="CO.loadComments()"><option value="pending">অপেক্ষমাণ</option><option value="approved">প্রকাশিত</option><option value="all">সব</option></select>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">অনুমোদন দিলে কোর্সের পাতায় দেখাবে।</p>
+      <div id="cc-list"></div>
+    </div>
     <div class="card">
       <h3 style="margin:0 0 6px;font-size:16px;">🎁 সরাসরি অ্যাক্সেস কোড দিন</h3>
       <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">উপহার, পুরস্কার বা বিশেষ ক্ষেত্রে টাকা ছাড়াই কোর্স খুলে দিতে।</p>
@@ -1994,6 +2002,10 @@ async function attemptLogin(pwd) {
     }
 
     if (!ok) {
+      try {
+        const { data: lockSec } = await db.rpc('gic_admin_lock_seconds');
+        if (lockSec > 0) { showErr('অনেকবার ভুল পাসওয়ার্ড দেওয়ায় লগইন ' + Math.ceil(lockSec / 60) + ' মিনিটের জন্য বন্ধ আছে। একটু পরে চেষ্টা করুন।'); resetBtn(); clearPwd(); return false; }
+      } catch (e) {}
       showErr('❌ ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।');
       resetBtn(); clearPwd(); return false;
     }

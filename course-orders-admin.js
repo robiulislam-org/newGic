@@ -158,6 +158,29 @@
       }).join('');
     } catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message === notReady ? 'ডাটাবেসে পুরস্কারের সেটআপ এখনো করা হয়নি। gic_rewards_setup.sql ও gic_quiz_keys.sql Run করুন।' : e.message)}</div></div>`; }
   }
+  async function loadComments() {
+    const box = $('cc-list'); if (!box) return;
+    const status = $('cc-filter')?.value || 'pending';
+    box.innerHTML = '<p style="color:var(--text-muted)">লোড হচ্ছে...</p>';
+    try {
+      const list = (await call('admin_course_comments', { p_status: status })) || [];
+      if (!list.length) { box.innerHTML = `<p style="color:var(--text-muted)">${status === 'pending' ? 'কোনো রিভিউ অপেক্ষায় নেই।' : 'কিছু পাওয়া যায়নি।'}</p>`; return; }
+      box.innerHTML = list.map((c) => `<div style="border:1px solid var(--card-border);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:rgba(255,255,255,.02)">
+          <div style="font-weight:700;font-size:14.5px;">${esc(c.name)} · ${'★'.repeat(Math.max(1, Math.min(5, c.rating || 5)))}</div>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">${esc(c.course_title || ('কোর্স ' + c.course_id))} · ${esc(fmt(c.created_at))}${c.student_id ? ' · ' + esc(c.student_id) : ''}</div>
+          <div style="font-size:14px;margin-top:6px;white-space:pre-wrap;">${esc(c.message)}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            ${c.approved ? '<span style="font-size:12.5px;color:var(--text-muted)">প্রকাশিত</span>' : `<button class="btn btn-green" onclick="CO.reviewComment(${c.id}, true)">অনুমোদন</button>`}
+            <button class="btn btn-red" onclick="CO.reviewComment(${c.id}, false)">মুছে দিন</button>
+          </div>
+        </div>`).join('');
+    } catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message)}</div></div>`; }
+  }
+  async function reviewComment(id, approve) {
+    if (!approve && !confirm('রিভিউটি একেবারে মুছে দেবেন?')) return;
+    try { await call('admin_review_course_comment', { p_id: id, p_approve: approve }); await loadComments(); }
+    catch (e) { alert(e.message); }
+  }
   async function reviewGift(id, approve) {
     const note = prompt(approve ? 'শিক্ষার্থীর জন্য নোট (যেমন: কোন পুরস্কার দেওয়া হবে):' : 'বাতিলের কারণ:', approve ? '' : 'যাচাইয়ে সন্তুষ্ট হওয়া যায়নি');
     if (note === null) return;
@@ -328,7 +351,7 @@
       `<button class="btn btn-sm btn-blue" style="margin-top:10px" onclick="CO.toggleStats()">${cstatsAll ? 'শুধু চালু কোর্স' : 'সব কোর্স দেখুন'}</button>`;
   }
 
-  window.CO = { load: () => { loadOrders(); loadSettings().then(loadEmailAccess); loadGifts(); loadStudentReq(); loadStudents().then(loadCourseStats); }, loadStudents, toggleStats() { cstatsAll = !cstatsAll; renderCourseStats(); }, renderStudents, blockStudent, clearProfile, loadStudentReq, reviewStudentReq, giftEmail, loadEmailAccess, revokeEmailAccess, loadOrders, review, grant, saveSettings, refreshBadge, loadGifts, reviewGift, uploadContent };
+  window.CO = { load: () => { loadOrders(); loadSettings().then(loadEmailAccess); loadGifts(); loadComments(); loadStudentReq(); loadStudents().then(loadCourseStats); }, loadStudents, toggleStats() { cstatsAll = !cstatsAll; renderCourseStats(); }, renderStudents, blockStudent, clearProfile, loadStudentReq, reviewStudentReq, giftEmail, loadEmailAccess, revokeEmailAccess, loadOrders, review, grant, saveSettings, refreshBadge, loadGifts, reviewGift, loadComments, reviewComment, uploadContent };
 
   let tries = 0;
   const t = setInterval(() => { tries++; if (pwd() && client()) { clearInterval(t); refreshBadge(); loadStudentReq(); } else if (tries > 120) clearInterval(t); }, 2000);

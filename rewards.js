@@ -207,26 +207,17 @@
         try {
           const course = miniCoursesData.find(c => c.id === currentCourseId);
           const ch = course && course.chapters[index];
-          if (state.logged_in && ch && !ch.locked && ch.quiz) rpc('gic_points_start', { p_course_id: course.id, p_index: index }).catch(() => {});
+          if ((state.logged_in || (typeof studentSession !== 'undefined' && studentSession)) && ch && !ch.locked && ch.quiz) rpc('gic_points_start', { p_course_id: course.id, p_index: index }).catch(() => {});
         } catch (e) {}
         return r;
       };
     }
-    if (typeof checkAnswer === 'function') {
-      const prevCheck = checkAnswer;
-      window.checkAnswer = function (selectedIndex) {
-        const already = (typeof quizAnswered !== 'undefined') && quizAnswered;
-        const res = prevCheck(selectedIndex);
-        if (already || !state.logged_in) return res;
-        const courseId = currentCourseId, index = currentChapterIndex;
-        rpc('gic_points_answer', { p_course_id: courseId, p_index: index, p_answer: selectedIndex }).then(r => {
-          if (!r || !r.logged_in) return;
-          if (r.counted && r.correct) toast(`🌟 +${bn(r.points)} ইলম পয়েন্ট!${r.bonus ? ` কোর্স শেষ — +${bn(r.bonus)} বোনাস! 🎓` : ''}`);
-          else if (r.reason === 'too_fast') toast('⏱️ তাড়াহুড়ো করে উত্তর দেওয়ায় এই পার্টে পয়েন্ট যোগ হয়নি। পরের পার্ট মন দিয়ে পড়ে উত্তর দিন।');
-          if (typeof r.balance === 'number') { state.balance = r.balance; renderPill(); }
-        }).catch(() => {});
-        return res;
-      };
-    }
+    // কুইজের উত্তর free-courses.js সার্ভারে পাঠায়; ফলাফল এখানে এসে পয়েন্টের বার্তা দেখায়
+    window.gicOnPointsResult = function (r) {
+      if (!r || !r.logged_in) return;
+      if (r.counted && r.correct) toast(`🌟 +${bn(r.points)} ইলম পয়েন্ট!${r.bonus ? ` কোর্স শেষ — +${bn(r.bonus)} বোনাস! 🎓` : ''}`);
+      else if (r.reason === 'too_fast') toast('⏱️ তাড়াহুড়ো করে উত্তর দেওয়ায় এই পার্টে পয়েন্ট যোগ হয়নি। পরের পার্ট মন দিয়ে পড়ে উত্তর দিন।');
+      if (typeof r.balance === 'number') { state.balance = r.balance; renderPill(); }
+    };
   });
 })();

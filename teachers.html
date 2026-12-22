@@ -1908,6 +1908,9 @@ function filterAndRenderTeachers() {
 
   // 6. Quran & Arabic Teachers Spotlight Priority (Quran first, then sort_order)
   list.sort((a, b) => {
+    // মহিলা শিক্ষিকারা সবার আগে (শিক্ষকের তথ্যে gender = female)
+    const aF = a.gender === 'female' ? 1 : 0, bF = b.gender === 'female' ? 1 : 0;
+    if (aF !== bF) return bF - aF;
     const aQuran = isTeacherQuran(a) ? 1 : 0;
     const bQuran = isTeacherQuran(b) ? 1 : 0;
     if (aQuran !== bQuran) return bQuran - aQuran;

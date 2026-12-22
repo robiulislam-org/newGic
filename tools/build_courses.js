@@ -56,11 +56,14 @@ for (const c of ctx.courses) {
   publicCourses.push(pub);
 }
 
+// কুইজের সঠিক উত্তর ব্রাউজারে পাঠানো হয় না: সার্ভার (gic_quiz_keys) মিলিয়ে জানায় সঠিক না ভুল
+const noKey = ch => (ch && ch.quiz && 'correct' in ch.quiz) ? Object.assign({}, ch, { quiz: Object.assign({}, ch.quiz, { correct: undefined }) }) : ch;
+const publicOut = publicCourses.map(c => Object.assign({}, c, { chapters: c.chapters.map(noKey) }));
 const header = `/* GIC কোর্স (স্বয়ংক্রিয়ভাবে তৈরি — tools/build_courses.js) — সরাসরি এডিট করবেন না */\n`;
 const js = header +
   `const categoriesData = ${JSON.stringify(ctx.cats, null, 1)};\n` +
   `const GIC_CATALOG = ${JSON.stringify(catalog)};\n` +
-  `const miniCoursesData = ${JSON.stringify(publicCourses)};\n`;
+  `const miniCoursesData = ${JSON.stringify(publicOut)};\n`;
 fs.writeFileSync(path.join(ROOT, 'courses-public.js'), js);
 
 // SQL — কয়েকটা ছোট ফাইলে ভাগ করা (SQL Editor-এ সহজে পেস্ট করার জন্য)

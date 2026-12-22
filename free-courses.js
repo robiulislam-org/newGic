@@ -96,7 +96,10 @@ function updateAuthUI() {
       <button class="btn" style="background: transparent; border: 2px solid #ef4444; color: #ef4444; font-size: 13px; padding: 10px 20px; font-weight: 700; border-radius: 10px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='#ef4444'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color='#ef4444';" onclick="logoutStudent()">লগআউট</button>
     `;
   } else {
-    authBar.style.display = '';
+    // লগইন ছাড়া কোর্সে ক্লিক করলেই লগইন বক্স আসে, তাই এখানে আলাদা লাইন দরকার নেই
+    authBar.innerHTML = '';
+    authBar.style.display = 'none';
+    return;
     authBar.innerHTML = `
       <div class="student-auth-info">
         <div class="student-avatar" style="background:#e2e8f0;color:#64748b;">?</div>
@@ -129,8 +132,8 @@ function openStudentAuth(forCourse) {
   if (desc) desc.innerText = typeof forCourse === 'string' && forCourse
     ? forCourse
     : forCourse
-      ? 'কোর্সটি পড়তে Google দিয়ে লগইন করুন। লগইন হলেই কোর্সটি খুলে যাবে।'
-      : 'আপনার গুগল অ্যাকাউন্ট দিয়ে ১-ক্লিকে লগইন করুন';
+      ? 'কোর্সটি পড়তে Google দিয়ে লগইন করুন। লগইন হলেই কোর্সটি খুলে যাবে, আর আপনি যতদূর পড়েছেন সেটা সেভ থাকবে।'
+      : 'লগইন করুন, আপনি যতদূর পড়েছেন সেটা সেভ থাকবে।';
   modal.classList.add('active');
   const statusEl = document.getElementById('auth-status');
   if (statusEl) statusEl.innerText = '';
@@ -1457,58 +1460,77 @@ function showChapter(index) {
 // ============================================================
 //  QUIZ LOGIC
 // ============================================================
-function checkAnswer(selectedIndex) {
+async function checkAnswer(selectedIndex) {
   if (quizAnswered) return;
   quizAnswered = true;
 
   const course = miniCoursesData.find(c => c.id === currentCourseId);
   const chapter = course.chapters[currentChapterIndex];
-  const correct = chapter.quiz.correct;
+  const courseId = currentCourseId, chapterIndex = currentChapterIndex;
 
   const options = document.querySelectorAll('[id^="quiz-opt-"]');
-  options.forEach((btn, i) => {
-    btn.style.cursor = 'not-allowed';
-    if (i === correct) {
-      btn.style.background = 'rgba(34,197,94,0.25)';
-      btn.style.borderColor = '#22c55e';
-      btn.style.transform = 'scale(1.01)';
-    } else if (i === selectedIndex && i !== correct) {
-      btn.style.background = 'rgba(239,68,68,0.25)';
-      btn.style.borderColor = '#ef4444';
-    }
-  });
+  options.forEach(btn => { btn.style.cursor = 'not-allowed'; });
+  const picked = document.getElementById('quiz-opt-' + selectedIndex);
+  if (picked) { picked.style.borderColor = '#93c5fd'; picked.style.background = 'rgba(147,197,253,0.18)'; }
 
   const feedback = document.getElementById('cv-quiz-feedback');
   feedback.style.display = 'block';
+  feedback.style.background = 'rgba(255,255,255,0.08)';
+  feedback.style.border = '1px solid rgba(255,255,255,0.2)';
+  feedback.innerHTML = '<div style="font-size:14px;color:rgba(255,255,255,0.85);">উত্তর যাচাই হচ্ছে...</div>';
 
-  if (selectedIndex === correct) {
+  // সঠিক উত্তর ব্রাউজারে থাকে না; সার্ভার মিলিয়ে জানায়, আর ইলম পয়েন্টও সেখানেই যোগ হয়
+  let r = null;
+  try {
+    const c = getAuthClient();
+    if (c) { const res = await c.rpc('gic_points_answer', { p_course_id: courseId, p_index: chapterIndex, p_answer: selectedIndex }); r = res && !res.error ? res.data : null; }
+  } catch (e) { r = null; }
+  if (courseId !== currentCourseId || chapterIndex !== currentChapterIndex) return; // অন্য পার্টে চলে গেছেন
+  if (typeof window.gicOnPointsResult === 'function') { try { window.gicOnPointsResult(r); } catch (e) {} }
+
+  const known = r && r.logged_in && typeof r.correct === 'boolean';
+  const ok = known && r.correct;
+  const again = known && r.reason === 'already';
+  const expl = chapter.quiz.explanation || '';
+  if (picked && known) {
+    picked.style.background = ok ? 'rgba(34,197,94,0.25)' : 'rgba(239,68,68,0.25)';
+    picked.style.borderColor = ok ? '#22c55e' : '#ef4444';
+  }
+  if (ok) {
     feedback.style.background = 'rgba(34,197,94,0.15)';
     feedback.style.border = '1px solid rgba(34,197,94,0.4)';
     feedback.innerHTML = `
       <div style="display:flex;align-items:flex-start;gap:12px;">
         <span style="font-size:28px;">🎉</span>
         <div>
-          <div style="font-weight:700;color:#4ade80;margin-bottom:6px;font-size:16px;">অসাধারণ! একদম সঠিক! +10 XP অর্জন করেছেন!</div>
-          <div style="font-size:14px;color:rgba(255,255,255,0.8);line-height:1.8;">${chapter.quiz.explanation}</div>
+          <div style="font-weight:700;color:#4ade80;margin-bottom:6px;font-size:16px;">${again ? 'আপনি এই পার্টে আগেই সঠিক উত্তর দিয়েছিলেন।' : 'অসাধারণ! একদম সঠিক!'}</div>
+          <div style="font-size:14px;color:rgba(255,255,255,0.8);line-height:1.8;">${expl}</div>
         </div>
       </div>
     `;
-    addXP(10);
-    spawnConfetti();
-    showPraiseMessage();
-  } else {
+    if (!again) { addXP(10); spawnConfetti(); showPraiseMessage(); }
+  } else if (known) {
     feedback.style.background = 'rgba(239,68,68,0.15)';
     feedback.style.border = '1px solid rgba(239,68,68,0.4)';
     feedback.innerHTML = `
       <div style="display:flex;align-items:flex-start;gap:12px;">
         <span style="font-size:28px;">💪</span>
         <div>
-          <div style="font-weight:700;color:#fca5a5;margin-bottom:6px;font-size:16px;">চেষ্টা ভালো! আবার পড়ুন — শেখাটাই আসল! +5 XP</div>
-          <div style="font-size:14px;color:rgba(255,255,255,0.8);line-height:1.8;">${chapter.quiz.explanation}</div>
+          <div style="font-weight:700;color:#fca5a5;margin-bottom:6px;font-size:16px;">${again ? 'এই পার্টে আপনার প্রথম উত্তরটি সঠিক ছিল না। প্রতিটি পার্টে প্রথম উত্তরটাই গণ্য হয়।' : 'চেষ্টা ভালো! ব্যাখ্যাটা পড়ে নিন, শেখাটাই আসল।'}</div>
+          <div style="font-size:14px;color:rgba(255,255,255,0.8);line-height:1.8;">${expl}</div>
         </div>
       </div>
     `;
-    addXP(5);
+    if (!again) addXP(5);
+  } else {
+    feedback.style.background = 'rgba(255,255,255,0.08)';
+    feedback.style.border = '1px solid rgba(255,255,255,0.2)';
+    feedback.innerHTML = `
+      <div>
+        <div style="font-weight:700;color:#fff;margin-bottom:6px;font-size:15px;">${r && r.logged_in === false ? 'উত্তর যাচাই করতে আবার লগইন করুন।' : 'উত্তরটি এই মুহূর্তে যাচাই করা গেল না। ব্যাখ্যাটা পড়ে নিন।'}</div>
+        <div style="font-size:14px;color:rgba(255,255,255,0.8);line-height:1.8;">${expl}</div>
+      </div>
+    `;
   }
 
   const key = `${currentCourseId}-${currentChapterIndex}`;
