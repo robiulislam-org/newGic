@@ -1132,7 +1132,9 @@ function renderXPBar() {
 // ============================================================
 function openCourseViewer(courseId) {
   // লগইন ছাড়া কোনো কোর্স খোলা যাবে না (ফ্রি বা পেইড সব)
-  if (!studentSession || !studentSession.student_id) {
+  // অনুমোদিত শিক্ষক নিজের লগইনেই পড়তে পারেন
+  const teacherIn = typeof window.gicTeacherLoggedIn === 'function' && window.gicTeacherLoggedIn();
+  if ((!studentSession || !studentSession.student_id) && !teacherIn) {
     _gicSetPendingCourse(courseId);
     openStudentAuth(true);
     return;
@@ -1481,9 +1483,16 @@ async function checkAnswer(selectedIndex) {
 
   // সঠিক উত্তর ব্রাউজারে থাকে না; সার্ভার মিলিয়ে জানায়, আর ইলম পয়েন্টও সেখানেই যোগ হয়
   let r = null;
+  const tToken = (!studentSession || !studentSession.student_id) && typeof window.gicTeacherToken === 'function' ? window.gicTeacherToken() : null;
   try {
-    const c = getAuthClient();
-    if (c) { const res = await c.rpc('gic_points_answer', { p_course_id: courseId, p_index: chapterIndex, p_answer: selectedIndex }); r = res && !res.error ? res.data : null; }
+    if (tToken) {
+      // শিক্ষক: শুধু সঠিক/ভুল জানা যায়, ইলম পয়েন্ট শিক্ষার্থীদের জন্য
+      const res = await fetch(`${gicSupabaseUrl}/rest/v1/rpc/gic_teacher_quiz_check`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: gicSupabaseKey, Authorization: `Bearer ${gicSupabaseKey}` }, body: JSON.stringify({ p_token: tToken, p_course_id: courseId, p_index: chapterIndex, p_answer: selectedIndex }) });
+      r = res.ok ? await res.json() : null;
+    } else {
+      const c = getAuthClient();
+      if (c) { const res = await c.rpc('gic_points_answer', { p_course_id: courseId, p_index: chapterIndex, p_answer: selectedIndex }); r = res && !res.error ? res.data : null; }
+    }
   } catch (e) { r = null; }
   if (courseId !== currentCourseId || chapterIndex !== currentChapterIndex) return; // অন্য পার্টে চলে গেছেন
   if (typeof window.gicOnPointsResult === 'function') { try { window.gicOnPointsResult(r); } catch (e) {} }

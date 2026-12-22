@@ -78,7 +78,45 @@
 
   function loadCodes() { try { return JSON.parse(localStorage.getItem(CODES_KEY) || '{}'); } catch (e) { return {}; } }
   function saveCode(courseId, code) { try { const c = loadCodes(); c[courseId] = code; localStorage.setItem(CODES_KEY, JSON.stringify(c)); } catch (e) {} }
-  function codeFor(courseId) { const c = loadCodes(); return c[courseId] || c[0] || null; }
+  // ── অনুমোদিত শিক্ষক: লগইন টোকেন দিয়েই সব প্রিমিয়াম কোর্স খোলা (সার্ভার যাচাই করে) ──
+  const T_TOKEN_KEY = 'gic_teacher_token', T_OPEN_KEY = 'gic_teacher_courses';
+  function teacherToken() { try { const t = localStorage.getItem(T_TOKEN_KEY); return /^[0-9a-f]{64}$/.test(t || '') ? t : null; } catch (e) { return null; } }
+  function teacherOpen() { try { return !!teacherToken() && localStorage.getItem(T_OPEN_KEY) === '1'; } catch (e) { return false; } }
+  function setTeacherOpen(v) { try { v ? localStorage.setItem(T_OPEN_KEY, '1') : localStorage.removeItem(T_OPEN_KEY); } catch (e) {} }
+  window.gicTeacherLoggedIn = () => !!teacherToken();
+  window.gicTeacherToken = () => teacherToken();
+  window.gicTeacherCoursesOpen = () => teacherOpen();
+  window.gicSyncTeacherAccess = async function () {
+    const t = teacherToken();
+    if (!t) { setTeacherOpen(false); return false; }
+    try {
+      const r = await rpc('gic_teacher_course_access', { p_token: t });
+      const was = teacherOpen();
+      setTeacherOpen(!!(r && r.open));
+      if (r && r.expired) { try { localStorage.removeItem(T_TOKEN_KEY); localStorage.removeItem('gic_teacher_name'); } catch (e) {} }
+      if (was !== teacherOpen()) {
+        if (typeof renderMiniCourses === 'function') { try { renderMiniCourses(); } catch (e) {} }
+        if (window.gicPaintBundle) window.gicPaintBundle();
+      }
+      paintTeacherNote();
+      return teacherOpen();
+    } catch (e) { return teacherOpen(); }
+  };
+  function paintTeacherNote() {
+    const old = document.getElementById('gic-teacher-open-note');
+    if (!teacherOpen()) { if (old) old.remove(); return; }
+    if (old) return;
+    const grid = document.getElementById('free-courses-grid');
+    if (!grid || !grid.parentNode) return;
+    const d = document.createElement('div');
+    d.id = 'gic-teacher-open-note';
+    d.style.cssText = 'margin:0 0 18px;padding:14px 18px;border-radius:14px;background:#eef5fc;border:1px solid #c9ddf1;color:#0f3d66;font-size:15px;line-height:1.7;';
+    d.innerHTML = '<b style="color:#1a5f9e;">শিক্ষক হিসেবে আপনার জন্য সব কোর্স খোলা।</b> প্রিমিয়াম কোর্সসহ যেকোনো কোর্স প্রতিদিন পড়তে পারবেন।';
+    grid.parentNode.insertBefore(d, grid);
+  }
+  document.addEventListener('DOMContentLoaded', () => { if (teacherToken()) window.gicSyncTeacherAccess(); });
+
+  function codeFor(courseId) { const c = loadCodes(); return c[courseId] || c[0] || (teacherOpen() ? teacherToken() : null); }
 
   // ── দাম ─────────────────────────────────────────────────────────────
   const bundle = catalog.bundle || { id: 0, title: 'সব প্রিমিয়াম কোর্স (বান্ডেল)', price: 5000, offer: 500 };
@@ -91,6 +129,7 @@
   function offerActive() { return info.offer_ends && Date.now() <= new Date(info.offer_ends).getTime(); }
   function priceNow(course) { const m = meta(course); return offerActive() ? m.offer : m.price; }
   function hasAccess(course) { return !isPaid(course) || !!codeFor(course.id); }
+  function ownCode(course) { const c = loadCodes(); return !!(c[course.id] || c[0]); }
   function offerEndText() {
     try { return new Date(info.offer_ends).toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; }
   }
@@ -99,13 +138,13 @@
   // কার্ডের ব্যাজ ও দামের অংশ (free-courses.js ব্যবহার করে)
   window.gicCourseBadge = function (course) {
     if (!isPaid(course)) return { text: '✓ ফ্রি কোর্স', color: '#059669' };
-    if (hasAccess(course)) return { text: '✓ কেনা হয়েছে', color: '#059669' };
+    if (hasAccess(course)) return { text: ownCode(course) ? '✓ কেনা হয়েছে' : '✓ শিক্ষকদের জন্য খোলা', color: '#059669' };
     return { text: '💎 প্রিমিয়াম', color: '#7c3aed' };
   };
   // কার্ডের ছোট দাম/ব্যাজ
   window.gicCoursePriceShort = function (course) {
     if (!isPaid(course)) return { label: 'ফ্রি', cls: 'free' };
-    if (hasAccess(course)) return { label: 'আপনার কোর্স', cls: 'own' };
+    if (hasAccess(course)) return { label: ownCode(course) ? 'আপনার কোর্স' : 'শিক্ষকদের জন্য খোলা', cls: 'own' };
     const m = meta(course); const offer = offerActive();
     return { label: '৳' + bn(priceNow(course)), old: offer ? '৳' + bn(m.price) : '', cls: 'paid' };
   };
@@ -114,7 +153,7 @@
       return `<span style="background:rgba(37,211,102,0.08);color:#1DA851;padding:4px 12px;border-radius:20px;font-size:11.5px;font-weight:700;border:1px solid rgba(37,211,102,0.18);">✓ সম্পূর্ণ ফ্রি · সার্টিফিকেটসহ</span>`;
     }
     if (hasAccess(course)) {
-      return `<span style="background:rgba(37,211,102,0.08);color:#1DA851;padding:4px 12px;border-radius:20px;font-size:11.5px;font-weight:700;">✓ আপনার কোর্স — সব পার্ট খোলা</span>`;
+      return `<span style="background:rgba(37,211,102,0.08);color:#1DA851;padding:4px 12px;border-radius:20px;font-size:11.5px;font-weight:700;">${ownCode(course) ? '✓ আপনার কোর্স — সব পার্ট খোলা' : '✓ শিক্ষকদের জন্য খোলা — সব পার্ট পড়ুন'}</span>`;
     }
     const m = meta(course);
     const offer = offerActive();
@@ -401,7 +440,8 @@
         const data = await rpc('gic_course_chapter', { p_course_id: course.id, p_index: index, p_code: code });
         if (!data) {
           // কোড বাতিল বা ভুল হলে আবার পেওয়াল
-          try { const c = loadCodes(); delete c[course.id]; localStorage.setItem(CODES_KEY, JSON.stringify(c)); } catch (e) {}
+          if (code === teacherToken()) { setTeacherOpen(false); paintTeacherNote(); window.gicSyncTeacherAccess(); }
+          else { try { const c = loadCodes(); delete c[course.id]; localStorage.setItem(CODES_KEY, JSON.stringify(c)); } catch (e) {} }
           if (contentEl) contentEl.innerHTML = paywallHtml(course, index);
           return;
         }

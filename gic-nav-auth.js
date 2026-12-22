@@ -118,7 +118,7 @@
       ['gic_student_session', 'gic_student_photo', 'gic_xp', 'gic_completed', 'gic_streak'].forEach(del);
       try { Object.keys(localStorage).forEach(function (k) { if (/^sb-.*-auth-token/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
     }
-    if (st.teacher) { del('gic_teacher_token'); del('gic_teacher_name'); }
+    if (st.teacher) { del('gic_teacher_token'); del('gic_teacher_name'); del('gic_teacher_courses'); }
     location.reload();
   }
 

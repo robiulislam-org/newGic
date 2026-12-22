@@ -131,6 +131,7 @@
     </div>
 
     <div id="pvBanner"></div>
+    <div id="pvCourses"></div>
     <div id="pvStudents"></div>
 
     <form class="card" onsubmit="submitEdit(event)" id="editForm">
@@ -289,7 +290,7 @@ async function doChangePin(e, first){
 
 async function logout(){
   try{ if (token) await db.rpc('teacher_logout', { p_token: token }); }catch(e){}
-  store(TOKEN_KEY, null); store('gic_teacher_name', null); token = null; profile = null; show('loginView');
+  store(TOKEN_KEY, null); store('gic_teacher_name', null); store('gic_teacher_courses', null); token = null; profile = null; show('loginView');
 }
 
 const lines = v => String(v || '').split('\n').map(s => s.trim()).filter(Boolean);
@@ -346,8 +347,24 @@ async function openProfile(){
     renderBanner(r);
     show('profileView');
     loadStudentRequests();
+    loadCourseAccess();
     if (window.gicTeacherPanel) window.gicTeacherPanel(r, profile);
   }catch(err){ if (err.message !== 'expired'){ show('loginView'); msg('lgMsg', netErr); } }
+}
+
+// ── অনুমোদিত শিক্ষকের জন্য সব প্রিমিয়াম কোর্স খোলা ──
+async function loadCourseAccess(){
+  const box = $('pvCourses'); if (!box) return;
+  box.innerHTML = '';
+  try{
+    const { data } = await db.rpc('gic_teacher_course_access', { p_token: token });
+    const open = !!(data && data.open);
+    store('gic_teacher_courses', open ? '1' : null);
+    if (!open) return;
+    box.innerHTML = '<div class="card"><h2 style="margin-bottom:6px">আপনার জন্য সব কোর্স খোলা</h2>' +
+      '<p class="sub" style="margin-bottom:12px">শিক্ষক হিসেবে প্রিমিয়াম কোর্সসহ GIC-এর সব কোর্স আপনি ফ্রিতে পড়তে পারবেন। প্রতিদিন একটু করে পড়ুন।</p>' +
+      '<a class="btn" href="/free-courses" style="text-decoration:none;margin-top:4px">কোর্স পড়া শুরু করুন</a></div>';
+  }catch(e){}
 }
 
 // ── আমার শিক্ষার্থীর ফ্রি কোর্সের অনুরোধ (শিক্ষক নিশ্চিত করবেন) ──
