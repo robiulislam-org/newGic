@@ -68,7 +68,9 @@
 
   function studentLogin() {
     closeSheet();
-    if (typeof window.openStudentAuth === 'function') {
+    if (typeof window.loginWithGoogle === 'function') {
+      window.loginWithGoogle();
+    } else if (typeof window.openStudentAuth === 'function') {
       if (typeof window.showPage === 'function') { try { window.showPage('free-courses'); } catch (e) {} }
       setTimeout(function () { window.openStudentAuth(); }, 60);
     } else {
@@ -85,7 +87,7 @@
       back.innerHTML = '<div class="gna-sheet">' +
         '<div class="gna-head"><h3 id="gna-title">লগইন করুন</h3><button type="button" class="gna-x" aria-label="বন্ধ করুন">×</button></div>' +
         '<p class="gna-sub">আপনি কে হিসেবে ঢুকতে চান?</p>' +
-        '<a class="gna-opt" href="/teacher-login"><span class="gna-ic">' + IC.teacher + '</span><span><b>শিক্ষক</b><span>WhatsApp নম্বর ও পিন দিয়ে</span></span><span class="gna-arrow" aria-hidden="true">›</span></a>' +
+        '<a class="gna-opt" href="/teacher-login"><span class="gna-ic">' + IC.teacher + '</span><span><b>শিক্ষক</b></span><span class="gna-arrow" aria-hidden="true">›</span></a>' +
         '<button type="button" class="gna-opt" data-gna="student"><span class="gna-ic">' + IC.student + '</span><span><b>শিক্ষার্থী</b><span>Google দিয়ে, কোর্স ও সার্টিফিকেটের জন্য</span></span><span class="gna-arrow" aria-hidden="true">›</span></button>' +
         '<p class="gna-foot">শিক্ষক হতে চান? <a href="/?apply=teacher" data-gna="apply">আবেদন করুন</a></p>' +
         '</div>';
@@ -168,11 +170,24 @@
     }
     // /free-courses?login=1 → open the student login box on the courses page
     if (/[?&]login=1\b/.test(location.search) && !st.student && isIndexCourses()) {
-      setTimeout(function () { if (typeof window.openStudentAuth === 'function') window.openStudentAuth(); }, 400);
+      var afterMsg = '';
+      try { var al = JSON.parse(localStorage.getItem('gic_after_login') || 'null'); afterMsg = (al && al.msg) || ''; } catch (e) {}
+      setTimeout(function () { if (typeof window.openStudentAuth === 'function') window.openStudentAuth(afterMsg || undefined); }, 400);
       try { history.replaceState(null, '', location.pathname); } catch (e) {}
     }
   }
 
   window.gicOpenLoginChooser = openSheet;
+
+  // শিক্ষার্থী লগইন না থাকলে আগে লগইন, তারপর next ঠিকানায় ফিরে আসা (একই সাইটের ভেতরের ঠিকানা)
+  window.gicRequireStudent = function (next, msg) {
+    if (state().student) return true;
+    try {
+      if (next && next.charAt(0) === '/' && next.charAt(1) !== '/') localStorage.setItem('gic_after_login', JSON.stringify({ url: next, t: Date.now(), msg: msg || '' }));
+    } catch (e) {}
+    if (typeof window.openStudentAuth === 'function') window.openStudentAuth(msg || true);
+    else location.href = '/free-courses?login=1';
+    return false;
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

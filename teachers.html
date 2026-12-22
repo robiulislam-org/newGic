@@ -1051,7 +1051,7 @@
 
 <!-- ── PAGE LOADER ── -->
 <div id="page-loader">
-  <div class="loader-logo"><img src="logo.jpg" alt="GIC" style="width:64px;height:64px;border-radius:16px;object-fit:cover;box-shadow:0 8px 24px rgba(0,43,128,0.4);border:2px solid rgba(200,151,42,0.4);"></div>
+  <div class="loader-logo"><img src="logo.jpg" alt="GIC" style="width:64px;height:64px;border-radius:16px;object-fit:cover;box-shadow:0 8px 24px rgba(0,43,128,0.4);border:2px solid rgba(26,95,158,0.4);"></div>
   <div class="loader-text">লোড হচ্ছে...</div>
   <div class="loader-bar"><div class="loader-bar-inner"></div></div>
 </div>
@@ -1569,6 +1569,8 @@
 const SUPA_URL = 'https://abpweawndpnaftkcsdcp.supabase.co';
 const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFicHdlYXduZHBuYWZ0a2NzZGNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk1Njc1ODMsImV4cCI6MjA5NTE0MzU4M30.B3rV8pp0HL9xYBhGDcJGJD3b1unjtNk1ChB_4_OgW9Y';
 const db = supabase.createClient(SUPA_URL, SUPA_KEY);
+// শিক্ষকের WhatsApp নম্বর ছাড়া প্রোফাইলের সব তথ্য (নম্বর শুধু লগইন করা শিক্ষার্থী যোগাযোগের সময় পায়)
+const GIC_TEACHER_PUBLIC_COLS = 'id,name,slug,photo_url,designation,qualifications,bio,experience_years,students_taught,specializations,weekly_schedule,is_active,sort_order,created_at,gender,monthly_fee,hourly_rate,demo_video_url,available_days,is_verified,rating,total_reviews,languages,country,native_language,teacher_type,is_demo,track,teaching_track,teaching_mode,offline_areas,photo_position,photo_zoom,fee_free_until,not_accepting,deleted_at,free_trial_agreed';
 
 // Slot definitions (16 slots: Class starts on the hour, 50 min duration, 10 min break. 7:00 AM to 10:50 PM)
 const SLOTS = [
@@ -2059,7 +2061,7 @@ async function init() {
   // Load all teachers for directory roster (Active only)
   let allTeachers = []; // শুধু ডাটাবেসের যাচাই করা (লাইভ) শিক্ষক
   try {
-    const { data } = await db.from('teachers').select('*').eq('is_active', true).order('sort_order', { ascending: true }).order('created_at', { ascending: true });
+    const { data } = await db.from('teachers').select(GIC_TEACHER_PUBLIC_COLS).eq('is_active', true).order('sort_order', { ascending: true }).order('created_at', { ascending: true });
     if (data && data.length > 0) {
       allTeachers = data.map(dbT => {
         const processed = extractGicMeta(dbT);
@@ -2136,7 +2138,7 @@ async function init() {
   try {
     let foundTeacher = (rawTeachersList || []).find(item => item.slug === slug || String(item.id) === String(slug));
     if (!foundTeacher) {
-      const { data: dbT } = await db.from('teachers').select('*').or(`slug.eq.${slug},id.eq.${slug}`).maybeSingle();
+      const { data: dbT } = await db.from('teachers').select(GIC_TEACHER_PUBLIC_COLS).or(`slug.eq.${slug},id.eq.${slug}`).maybeSingle();
       if (dbT) foundTeacher = dbT;
     }
     if (foundTeacher) {
@@ -2463,6 +2465,17 @@ function renderPage() {
   // Reviews
   renderReviews();
   try { renderProfileV2(t); } catch (e) { console.error(e); document.body.classList.remove('gp-on'); }
+
+  // লগইন শেষে ফিরে এলে সরাসরি এই শিক্ষকের WhatsApp খোলা
+  try {
+    const qs = new URLSearchParams(location.search);
+    if (qs.get('contact') === '1') {
+      qs.delete('contact');
+      history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs.toString() : ''));
+      const st = JSON.parse(localStorage.getItem('gic_student_session') || 'null');
+      if (st && st.email && teacherData) gicOpenTeacherWhatsApp(teacherData, null);
+    }
+  } catch (e) {}
 }
 
 // ── নতুন প্রোফাইল (প্রিমিয়াম, প্রতিটি তথ্য একবার) ──
@@ -2625,13 +2638,36 @@ function gicLogTeacherEvent(type, t) {
 }
 function gicContactTeacher(t) {
   t = t || {};
-  let num = String(t.whatsapp || '').replace(/\D/g, '');
+  const back = '/teachers?id=' + encodeURIComponent(t.slug || t.id || '') + '&contact=1';
+  if (typeof window.gicRequireStudent === 'function' && !window.gicRequireStudent(back, 'শিক্ষকের সাথে যোগাযোগ করতে আগে Google দিয়ে লগইন করুন। লগইনের পর সরাসরি যোগাযোগ করতে পারবেন।')) return;
+  const win = window.open('', '_blank');
+  gicOpenTeacherWhatsApp(t, win);
+}
+// শিক্ষকের নম্বর সার্ভার থেকে আনা হয় (শুধু লগইন করা শিক্ষার্থী পায়), তারপর WhatsApp খোলা
+async function gicOpenTeacherWhatsApp(t, win) {
+  let num = '';
+  try {
+    const key = String((t && (t.slug || t.id)) || '');
+    if (key && db) {
+      const { data } = await db.rpc('gic_teacher_contact', { p_teacher: key });
+      const r = typeof data === 'string' ? JSON.parse(data) : data;
+      if (r && r.ok === false && r.reason === 'login') {
+        try { localStorage.removeItem('gic_student_session'); } catch (e) {}
+        if (win) win.close();
+        location.href = '/free-courses?login=1';
+        return;
+      }
+      num = String((r && r.whatsapp) || '').replace(/\D/g, '');
+    }
+  } catch (e) {}
   if (/^01\d{9}$/.test(num)) num = '88' + num;          // 01XXXXXXXXX → 8801XXXXXXXXX
   else if (/^1\d{9}$/.test(num)) num = '880' + num;
   if (num.length < 10) num = '8801733017521';
   const msg = 'আসসালামু আলাইকুম। Global Islamic Care-এ আপনার প্রোফাইল দেখে যোগাযোগ করছি।';
   gicLogTeacherEvent('teacher_contact', t);
-  window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  const url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+  if (win && !win.closed) { try { win.opener = null; } catch (e) {} win.location.href = url; }
+  else location.href = url;
 }
 
 // শিক্ষকের প্রোফাইল শেয়ার (Facebook/WhatsApp-এ সুন্দর প্রিভিউ কার্ড আসে)
@@ -2737,10 +2773,7 @@ async function submitBooking() {
   // Generate structured message for WhatsApp
   let waMsg = `সালামুআলাইকুম ওস্তাদ/শিক্ষক *${teacherName}*!\nআমি Global Islamic Care প্ল্যাটফর্ম থেকে আপনার সাথে সরাসরি ক্লাসের জন্য যোগাযোগ করছি।\n\n📖 পড়ার কোর্স/বিষয়: ${course}\n📱 আমার WhatsApp নম্বর: ${phone}${name ? `\n👤 নাম: ${name}` : ''}${msg ? `\n💬 বার্তা / পড়ার সময়: ${msg}` : ''}\n\n📌 আমি আপনার কাছে ১-অন-১ ফ্রি ট্রায়াল ক্লাস এবং পড়ার সময়সূচি নিয়ে কথা বলতে আগ্রহী।`;
 
-  const rawWa = t.whatsapp || '8801733017521';
-  const waNumber = rawWa.replace(/\D/g, '') || '8801733017521';
-  const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMsg)}`;
-  window.open(waUrl, '_blank');
+  gicContactTeacher(t);
 
   if (submitBtn) {
     submitBtn.disabled = false;

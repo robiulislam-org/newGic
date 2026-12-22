@@ -5,8 +5,8 @@
 /teachers       /teachers.html       200
 /library        /library.html        200
 /services/:slug /services/:slug.html 200
-/reviews        /index.html?page=reviews 200
-/free-courses   /index.html?page=free-courses 200
+/reviews        / 200
+/free-courses   / 200
 /about          /about.html 200
 /about/         /about.html 200
 /contact        /contact.html 200

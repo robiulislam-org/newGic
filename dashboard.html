@@ -724,7 +724,7 @@
 <!-- ══════════════ LOGIN ══════════════ -->
 <div id="login-wrap">
   <div class="login-box">
-    <img src="logo.jpg" alt="Global Islamic Care" style="width:72px;height:72px;border-radius:20px;object-fit:cover;margin:0 auto 16px;box-shadow:0 8px 30px rgba(0,43,128,0.5);border:2.5px solid rgba(200,151,42,0.45);display:block;">
+    <img src="logo.jpg" alt="Global Islamic Care" style="width:72px;height:72px;border-radius:20px;object-fit:cover;margin:0 auto 16px;box-shadow:0 8px 30px rgba(0,43,128,0.5);border:2.5px solid rgba(26,95,158,0.45);display:block;">
     <h2>গ্লোবাল ইসলামিক কেয়ার</h2>
     <p>অ্যাডমিন ড্যাশবোর্ড — পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
     <form id="login-form">
@@ -747,7 +747,7 @@
 <!-- ══════════════ SIDEBAR ══════════════ -->
 <nav id="sidebar">
   <div class="sidebar-logo" style="display:flex;align-items:center;gap:12px;padding:0 20px 20px;">
-    <img src="logo.jpg" alt="Global Islamic Care" style="width:42px;height:42px;border-radius:12px;object-fit:cover;border:1.5px solid rgba(200,151,42,0.4);box-shadow:0 4px 14px rgba(0,43,128,0.5);flex-shrink:0;">
+    <img src="logo.jpg" alt="Global Islamic Care" style="width:42px;height:42px;border-radius:12px;object-fit:cover;border:1.5px solid rgba(26,95,158,0.4);box-shadow:0 4px 14px rgba(0,43,128,0.5);flex-shrink:0;">
     <div>
       <span style="font-size:15px;font-weight:800;background:linear-gradient(90deg,#fff,var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2;display:block;">Global Islamic Care</span>
       <small style="font-size:11px;color:var(--text-muted);">অ্যাডমিন পোর্টাল</small>
@@ -3347,7 +3347,7 @@ async function preloadTeacherDirectory() {
         } catch(e) {}
       }
       if (!tData) {
-        const { data } = await db.from('teachers').select('*');
+        const { data } = await db.from('teachers').select('id,name,slug,photo_url,designation,qualifications,bio,experience_years,students_taught,specializations,weekly_schedule,is_active,sort_order,created_at,gender,monthly_fee,hourly_rate,demo_video_url,available_days,is_verified,rating,total_reviews,languages,country,native_language,teacher_type,is_demo,track,teaching_track,teaching_mode,offline_areas,photo_position,photo_zoom,fee_free_until,not_accepting,deleted_at,free_trial_agreed');
         if (Array.isArray(data) && data.length > 0) tData = data;
       }
       if (tData) allAdminTeachers = tData;
@@ -3852,7 +3852,7 @@ async function loadTeachersAdmin() {
 
     if (teachersData.length === 0) {
       try {
-        const { data, error } = await db.from('teachers').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: true });
+        const { data, error } = await db.from('teachers').select('id,name,slug,photo_url,designation,qualifications,bio,experience_years,students_taught,specializations,weekly_schedule,is_active,sort_order,created_at,gender,monthly_fee,hourly_rate,demo_video_url,available_days,is_verified,rating,total_reviews,languages,country,native_language,teacher_type,is_demo,track,teaching_track,teaching_mode,offline_areas,photo_position,photo_zoom,fee_free_until,not_accepting,deleted_at,free_trial_agreed').order('sort_order', { ascending: true }).order('created_at', { ascending: true });
         if (!error && Array.isArray(data)) teachersData = data;
       } catch(e) {
         console.warn('Direct teachers fetch error:', e);

@@ -73,11 +73,11 @@
     },
     {
       "source": "/reviews",
-      "destination": "/index.html?page=reviews"
+      "destination": "/"
     },
     {
       "source": "/free-courses",
-      "destination": "/index.html?page=free-courses"
+      "destination": "/"
     },
     {
       "source": "/about",

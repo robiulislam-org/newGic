@@ -45,6 +45,16 @@ function getAuthClient() {
   return _gicAuthClient;
 }
 
+// লগইন করা শিক্ষার্থীর নিজের টোকেন: সার্ভার এখান থেকেই বোঝে কে লগইন করেছে
+async function _gicUserToken() {
+  try {
+    const c = getAuthClient();
+    if (!c) return null;
+    const { data } = await c.auth.getSession();
+    return (data && data.session && data.session.access_token) || null;
+  } catch (e) { return null; }
+}
+
 // Client IP tracker for security and device monitoring
 let clientIP = '';
 async function fetchClientIP() {
@@ -86,23 +96,45 @@ function updateAuthUI() {
       <div class="student-auth-info">
         <div class="student-avatar" style="background:#e2e8f0;color:#64748b;">?</div>
         <div class="student-details">
-          <h4>লগইন করুন, পড়া কোথাও হারাবে না</h4>
-          <p style="color:var(--text-muted);">Google দিয়ে এক চাপে। যেকোনো ফোনে পড়া চালিয়ে যেতে পারবেন।</p>
+          <p style="color:var(--text);font-weight:600;margin:0;">লগইন করুন, আপনি যতদূর পড়েছেন সেটা সেভ থাকবে</p>
         </div>
       </div>
-      <button class="btn btn-blue" onclick="openStudentAuth()">Google দিয়ে লগইন</button>
+      <button class="btn btn-blue" onclick="loginWithGoogle()">Google দিয়ে লগইন</button>
     `;
   }
 }
 
-function openStudentAuth() {
-  document.getElementById('student-auth-modal').classList.add('active');
+// কোর্স খোলার আগে লগইন: কোন কোর্সে ক্লিক করেছিলেন সেটা মনে রাখা হয়, লগইনের পর সেটাই খুলে যায়
+function _gicSetPendingCourse(courseId) {
+  try { localStorage.setItem('gic_pending_course', JSON.stringify({ id: courseId, t: Date.now() })); } catch (e) {}
+}
+function _gicTakePendingCourse() {
+  try {
+    const p = JSON.parse(localStorage.getItem('gic_pending_course') || 'null');
+    localStorage.removeItem('gic_pending_course');
+    if (p && p.id != null && Date.now() - (p.t || 0) < 60 * 60 * 1000) return p.id;
+  } catch (e) {}
+  return null;
+}
+
+function openStudentAuth(forCourse) {
+  const modal = document.getElementById('student-auth-modal');
+  if (!modal) return;
+  const desc = document.getElementById('auth-modal-desc');
+  if (desc) desc.innerText = typeof forCourse === 'string' && forCourse
+    ? forCourse
+    : forCourse
+      ? 'কোর্সটি পড়তে Google দিয়ে লগইন করুন। লগইন হলেই কোর্সটি খুলে যাবে।'
+      : 'আপনার গুগল অ্যাকাউন্ট দিয়ে ১-ক্লিকে লগইন করুন';
+  modal.classList.add('active');
   const statusEl = document.getElementById('auth-status');
   if (statusEl) statusEl.innerText = '';
 }
 
 function closeStudentAuth() {
-  document.getElementById('student-auth-modal').classList.remove('active');
+  const modal = document.getElementById('student-auth-modal');
+  if (modal) modal.classList.remove('active');
+  try { localStorage.removeItem('gic_pending_course'); localStorage.removeItem('gic_after_login'); } catch (e) {}
 }
 
 async function loginWithGoogle() {
@@ -118,7 +150,7 @@ async function loginWithGoogle() {
   const authClient = getAuthClient();
   if (authClient) {
     try {
-      const redirectUrl = window.location.origin + window.location.pathname + window.location.search;
+      const redirectUrl = window.location.origin + '/free-courses';
       const { error } = await authClient.auth.signInWithOAuth({
         provider: 'google',
         options: {
@@ -133,7 +165,7 @@ async function loginWithGoogle() {
     }
   } else {
     // Fallback to direct redirect
-    const redirectUrl = window.location.origin + window.location.pathname + window.location.search;
+    const redirectUrl = window.location.origin + '/free-courses';
     const authUrl = `${gicSupabaseUrl}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectUrl)}`;
     window.location.href = authUrl;
   }
@@ -152,6 +184,11 @@ async function checkOAuthCallback() {
     if (error) throw error;
     if (session && session.user && session.user.email) {
       await _syncStudentSession(session.user.email);
+    } else if (studentSession) {
+      // পুরোনো লগইন: Google লগইন আর চালু নেই, তাই আবার লগইন করতে হবে
+      studentSession = null;
+      localStorage.removeItem('gic_student_session');
+      updateAuthUI();
     }
   } catch (err) {
     console.error('Supabase session fetch error:', err);
@@ -179,12 +216,14 @@ async function _syncStudentSession(email) {
 
   showToast('🔄 গুগল লগইন সম্পন্ন হচ্ছে...');
   try {
+    const userToken = await _gicUserToken();
+    if (!userToken) throw new Error('not signed in');
     const dbResponse = await fetch(`${gicSupabaseUrl}/rest/v1/rpc/login_or_create_student_by_email`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'apikey': gicSupabaseKey,
-        'Authorization': `Bearer ${gicSupabaseKey}`
+        'Authorization': `Bearer ${userToken}`
       },
       body: JSON.stringify({ 
         p_email: email,
@@ -199,8 +238,7 @@ async function _syncStudentSession(email) {
     if (data.status === 'success') {
       studentSession = {
         student_id: data.student_id,
-        email: data.email,
-        phone: data.phone || ''
+        email: data.email
       };
       localStorage.setItem('gic_student_session', JSON.stringify(studentSession));
 
@@ -226,6 +264,23 @@ async function _syncStudentSession(email) {
       updateAuthUI();
       renderMiniCourses();
       
+      // লগইনের আগে যে পাতায় ছিলেন (যেমন শিক্ষকের সাথে যোগাযোগ), সেখানে ফেরত
+      try {
+        const al = JSON.parse(localStorage.getItem('gic_after_login') || 'null');
+        localStorage.removeItem('gic_after_login');
+        if (al && typeof al.url === 'string' && al.url.charAt(0) === '/' && al.url.charAt(1) !== '/' && Date.now() - (al.t || 0) < 60 * 60 * 1000) {
+          location.href = al.url;
+          return;
+        }
+      } catch (e) {}
+
+      const pendingCourse = _gicTakePendingCourse();
+      const authModalEl = document.getElementById('student-auth-modal');
+      if (authModalEl) authModalEl.classList.remove('active');
+      if (pendingCourse != null && typeof openCourseViewer === 'function') {
+        openCourseViewer(pendingCourse);
+      }
+
       if (data.is_new) {
         showIdReminderModal(data.student_id);
       }
@@ -337,12 +392,14 @@ function logoutStudent() {
 async function syncProgressToSupabase() {
   if (!studentSession || !studentSession.student_id) return;
   try {
+    const userToken = await _gicUserToken();
+    if (!userToken) return;
     await fetch(`${gicSupabaseUrl}/rest/v1/rpc/sync_student_progress`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'apikey': gicSupabaseKey,
-        'Authorization': `Bearer ${gicSupabaseKey}`
+        'Authorization': `Bearer ${userToken}`
       },
       body: JSON.stringify({
         p_student_id: studentSession.student_id,
@@ -810,7 +867,7 @@ function renderCommentsList(courseId) {
 
   list.innerHTML = `<div style="text-align:center;padding:20px;color:var(--text-muted);">⏳ মন্তব্য লোড হচ্ছে...</div>`;
 
-  fetch(`${gicSupabaseUrl}/rest/v1/course_comments?course_id=eq.${courseId}&order=created_at.desc&limit=50`, {
+  fetch(`${gicSupabaseUrl}/rest/v1/course_comments?select=id,name,message,rating,created_at&course_id=eq.${courseId}&order=created_at.desc&limit=50`, {
     headers: { 'apikey': gicSupabaseKey, 'Authorization': 'Bearer ' + gicSupabaseKey }
   })
   .then(r => r.json())
@@ -1057,6 +1114,12 @@ function renderXPBar() {
 //  OPEN COURSE VIEWER
 // ============================================================
 function openCourseViewer(courseId) {
+  // লগইন ছাড়া কোনো কোর্স খোলা যাবে না (ফ্রি বা পেইড সব)
+  if (!studentSession || !studentSession.student_id) {
+    _gicSetPendingCourse(courseId);
+    openStudentAuth(true);
+    return;
+  }
   currentCourseId = courseId;
   const course = miniCoursesData.find(c => c.id === courseId);
   if (!course) return;
