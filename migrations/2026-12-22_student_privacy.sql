@@ -4,7 +4,7 @@
 
 -- 1) Login: the student's email now comes from the signed-in Google session on the server,
 --    never from what the browser sends. Phone and NID are no longer returned.
-CREATE OR REPLACE FUNCTION public.login_or_create_student_by_email(p_email text, p_ip text, p_ua text)
+CREATE OR REPLACE FUNCTION public.login_or_create_student_by_email(p_email text, p_ip text DEFAULT ''::text, p_ua text DEFAULT ''::text)
 RETURNS json LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $fn$
 DECLARE
   v_email text := public.gic_auth_email();
