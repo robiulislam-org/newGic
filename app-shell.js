@@ -25,7 +25,7 @@
   ];
 
   var css =
-    'html.gic-app{--gic-tab-h:64px}' +
+    'html.gic-app{--gic-tab-h:70px}' +
     'html.gic-app body{padding-bottom:calc(var(--gic-tab-h) + env(safe-area-inset-bottom))!important;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}' +
     'html.gic-app .wa-float,html.gic-app .mc-floating-cta,html.gic-app #backToTop,html.gic-app #gic-pwa-banner,html.gic-app footer{display:none!important}' +
     'html.gic-app #gic-reward-pill{bottom:calc(var(--gic-tab-h) + 14px + env(safe-area-inset-bottom))!important}' +
@@ -57,8 +57,8 @@
     'html.gic-app{touch-action:manipulation}' +
     'html.gic-app button:not(:disabled):active,html.gic-app a[class]:active,html.gic-app [role=button]:active{transform:scale(.97);filter:brightness(.94)}' +
     // নিচের মেনু: বেছে নেওয়া ট্যাবের আইকনের পেছনে হালকা সোনালি পিল, লেখা একটু বড়
-    '#gic-tabbar button{font-size:12px}' +
-    '#gic-tabbar button svg{box-sizing:content-box;padding:3px 14px;border-radius:99px;transition:background .2s ease}' +
+    '#gic-tabbar button{font-size:13px}' +
+    '#gic-tabbar button svg{width:26px!important;height:26px!important;box-sizing:content-box;padding:3px 14px;border-radius:99px;transition:background .2s ease}' +
     '#gic-tabbar button.on svg{background:rgba(200,151,42,.18)}' +
     // পাতা বদল: একটু দ্রুত আর মসৃণ
     'html.gic-app .page.active{animation-duration:.24s!important}' +
@@ -71,6 +71,23 @@
     '.gic-skel .l2{height:11px;margin:0 12px 8px;width:55%}' +
     '.gic-skel .l3{height:28px;margin:6px 12px 12px;border-radius:99px}' +
     '@keyframes gicShim{from{background-position:200% 0}to{background-position:-200% 0}}' +
+    // অ্যাপে লেখা আর বাটন একটু বড়, যাতে ফোনে আরামে পড়া যায়
+    'html.gic-app body{font-size:17px}' +
+    'html.gic-app #cv-chapter-content{font-size:18px;line-height:1.9}' +
+    'html.gic-app .gc3-t{font-size:17px!important;line-height:1.45}' +
+    'html.gic-app .gc3-m{font-size:14px!important}' +
+    'html.gic-app .gc3-tag{font-size:13px!important}' +
+    'html.gic-app .gc3-pr{font-size:17.5px!important}' +
+    'html.gic-app .gc3-h h3{font-size:21px!important}' +
+    'html.gic-app .gc3-h span{font-size:14px!important}' +
+    'html.gic-app .gc3-step b{font-size:16.5px!important}' +
+    'html.gic-app .gc3-step small{font-size:13px!important}' +
+    'html.gic-app .gc3-step span{font-size:13.5px!important}' +
+    'html.gic-app .gc3-all{font-size:15px!important;padding:8px 4px}' +
+    'html.gic-app .pub-teacher-name{font-size:15.5px!important}' +
+    'html.gic-app input,html.gic-app select,html.gic-app textarea{font-size:16px!important}' +
+    'html.gic-app .btn,html.gic-app .social-btn{min-height:46px;font-size:15px!important}' +
+    'html.gic-app #gic-app-sheet button{font-size:16px}' +
     // যাঁরা ফোনে অ্যানিমেশন কমিয়ে রেখেছেন, তাঁদের জন্য নড়াচড়া বন্ধ
     '@media (prefers-reduced-motion: reduce){html.gic-app *,html.gic-app *::before,html.gic-app *::after{animation:none!important;transition:none!important}' +
     'html.gic-app button:active,html.gic-app a[class]:active,html.gic-app [role=button]:active{transform:none!important}}';

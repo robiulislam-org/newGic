@@ -274,11 +274,42 @@
       const r = await rpc('gic_submit_course_order', { p_course_id: courseId, p_name: v('go-name'), p_phone: v('go-phone'), p_method: v('go-method'), p_trx: v('go-trx') });
       out.style.color = r.success ? '#047857' : '#b91c1c';
       out.textContent = (r.success ? '✅ ' : '') + r.message;
-      if (r.success) { try { localStorage.setItem('gic_last_order', JSON.stringify({ phone: v('go-phone'), trx: v('go-trx') })); } catch (e) {} b.style.display = 'none'; }
+      if (r.success) {
+        try { localStorage.setItem('gic_last_order', JSON.stringify({ phone: v('go-phone'), trx: v('go-trx') })); } catch (e) {}
+        b.style.display = 'none';
+        if (r.auto && r.code) gicUnlockNow(courseId, r.code);
+        else gicWaitForMatch(courseId, v('go-phone'), v('go-trx'));
+      }
     } catch (e) {
       out.style.color = '#b91c1c'; out.textContent = '⚠️ সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন, অথবা WhatsApp-এ জানান।';
     } finally { if (b.style.display !== 'none') { b.disabled = false; b.textContent = 'অর্ডার জমা দিন'; } }
   };
+
+  // পেমেন্টের SMS মিলে গেলে কোড নিজে থেকে বসিয়ে কোর্স খোলা
+  function gicUnlockNow(courseId, code) {
+    window.gicApplyCode(courseId, code).then(function (ok) {
+      if (ok && courseId !== 0 && typeof openCourseViewer === 'function') openCourseViewer(courseId);
+    });
+  }
+  // SMS একটু দেরিতে এলে: ১০ মিনিট পর্যন্ত মাঝে মাঝে দেখে, মিললেই কোর্স খোলে
+  function gicWaitForMatch(courseId, phone, trx) {
+    let n = 0;
+    const tick = async function () {
+      n++;
+      const out = document.getElementById('go-msg');
+      if (!out || !document.body.contains(out) || n > 40) return;
+      try {
+        const r = await rpc('gic_course_order_status', { p_phone: phone, p_trx: trx });
+        if (r && r.found && r.status === 'approved' && r.code) {
+          out.style.color = '#047857'; out.textContent = '✅ পেমেন্ট মিলে গেছে! কোর্স খুলে যাচ্ছে।';
+          gicUnlockNow(r.course_id, r.code); return;
+        }
+        if (r && r.found && r.status === 'rejected') return;
+      } catch (e) {}
+      setTimeout(tick, n < 12 ? 10000 : 20000);
+    };
+    setTimeout(tick, 8000);
+  }
 
   window.gicOpenCode = function (courseId) {
     modal(`<div style="font-weight:800;font-size:19px;color:#0a2a5e;">অ্যাক্সেস কোড দিন</div>
@@ -318,7 +349,7 @@
     try {
       const r = await rpc('gic_course_order_status', { p_phone: document.getElementById('gs-phone').value, p_trx: document.getElementById('gs-trx').value });
       if (!r.found) { out.style.color = '#b91c1c'; out.textContent = 'এই নম্বর ও ট্রানজেকশন আইডিতে কোনো অর্ডার পাওয়া যায়নি।'; return; }
-      if (r.status === 'pending') { out.style.color = '#b45309'; out.textContent = '⏳ আপনার পেমেন্ট মিলিয়ে দেখা হচ্ছে। সাধারণত কয়েক ঘণ্টার মধ্যে অনুমোদন হয়।'; return; }
+      if (r.status === 'pending') { out.style.color = '#b45309'; out.textContent = '⏳ আপনার পেমেন্ট মিলিয়ে দেখা হচ্ছে। পেমেন্টের SMS মিললে কয়েক মিনিটের মধ্যে নিজে থেকেই খুলে যায়, না মিললে আমরা হাতে মিলিয়ে দেখি।'; return; }
       if (r.status === 'rejected') { out.style.color = '#b91c1c'; out.textContent = '❌ অর্ডারটি অনুমোদন হয়নি।' + (r.note ? ' কারণ: ' + r.note : '') + ' প্রয়োজনে WhatsApp-এ যোগাযোগ করুন।'; return; }
       out.style.color = '#047857';
       out.innerHTML = `✅ অনুমোদিত! আপনার কোড: <b style="letter-spacing:1px;">${esc(r.code)}</b><br><button style="${btn}" onclick="gicApplyCode(${r.course_id}, '${esc(r.code)}').then(ok => ok && ${r.course_id} !== 0 && typeof openCourseViewer === 'function' && openCourseViewer(${r.course_id}))">কোর্স খুলুন</button>`;
