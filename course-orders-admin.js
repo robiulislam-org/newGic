@@ -176,6 +176,33 @@
         </div>`).join('');
     } catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message)}</div></div>`; }
   }
+  async function loadFeedback() {
+    const box = $('cf-list'); if (!box) return;
+    const status = $('cf-filter')?.value || 'new';
+    box.innerHTML = '<p style="color:var(--text-muted)">লোড হচ্ছে...</p>';
+    try {
+      const list = (await call('admin_course_feedback', { p_status: status })) || [];
+      if (!list.length) { box.innerHTML = `<p style="color:var(--text-muted)">${status === 'new' ? 'নতুন কোনো মতামত নেই।' : 'কিছু পাওয়া যায়নি।'}</p>`; return; }
+      const bnN = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+      box.innerHTML = list.map((f) => `<div style="border:1px solid var(--card-border);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:rgba(255,255,255,.02)">
+          <div style="font-weight:700;font-size:14.5px;">${f.course_id ? esc(f.course_title || ('কোর্স ' + bnN(f.course_id))) : 'সাধারণ মতামত'}</div>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">${esc(f.teacher_name)} · ${esc(fmt(f.created_at))}${f.status !== 'new' ? ' · ' + (f.status === 'fixed' ? 'ঠিক করা হয়েছে' : 'বাদ দেওয়া') : ''}</div>
+          <div style="font-size:14px;margin-top:6px;white-space:pre-wrap;">${esc(f.note)}</div>
+          ${f.admin_note ? `<div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">নোট: ${esc(f.admin_note)}</div>` : ''}
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            ${f.course_id ? `<a class="btn btn-blue" target="_blank" rel="noopener" href="/?course=${encodeURIComponent(f.course_id)}">কোর্সটি খুলুন</a>` : ''}
+            ${f.status !== 'fixed' ? `<button class="btn btn-green" onclick="CO.reviewFeedback(${f.id}, 'fixed')">ঠিক করেছি</button>` : ''}
+            ${f.status === 'new' ? `<button class="btn btn-red" onclick="CO.reviewFeedback(${f.id}, 'dismissed')">বাদ দিন</button>` : `<button class="btn" onclick="CO.reviewFeedback(${f.id}, 'new')">আবার খুলুন</button>`}
+          </div>
+        </div>`).join('');
+    } catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message)}</div></div>`; }
+  }
+  async function reviewFeedback(id, status) {
+    const note = status === 'new' ? '' : (prompt(status === 'fixed' ? 'কী ঠিক করলেন (ঐচ্ছিক):' : 'কেন বাদ দিলেন (ঐচ্ছিক):', '') ?? null);
+    if (note === null) return;
+    try { await call('admin_review_course_feedback', { p_id: id, p_status: status, p_note: note }); await loadFeedback(); }
+    catch (e) { alert(e.message); }
+  }
   async function reviewComment(id, approve) {
     if (!approve && !confirm('রিভিউটি একেবারে মুছে দেবেন?')) return;
     try { await call('admin_review_course_comment', { p_id: id, p_approve: approve }); await loadComments(); }
@@ -351,7 +378,7 @@
       `<button class="btn btn-sm btn-blue" style="margin-top:10px" onclick="CO.toggleStats()">${cstatsAll ? 'শুধু চালু কোর্স' : 'সব কোর্স দেখুন'}</button>`;
   }
 
-  window.CO = { load: () => { loadOrders(); loadSettings().then(loadEmailAccess); loadGifts(); loadComments(); loadStudentReq(); loadStudents().then(loadCourseStats); }, loadStudents, toggleStats() { cstatsAll = !cstatsAll; renderCourseStats(); }, renderStudents, blockStudent, clearProfile, loadStudentReq, reviewStudentReq, giftEmail, loadEmailAccess, revokeEmailAccess, loadOrders, review, grant, saveSettings, refreshBadge, loadGifts, reviewGift, loadComments, reviewComment, uploadContent };
+  window.CO = { load: () => { loadOrders(); loadSettings().then(loadEmailAccess); loadGifts(); loadComments(); loadFeedback(); loadStudentReq(); loadStudents().then(loadCourseStats); }, loadStudents, toggleStats() { cstatsAll = !cstatsAll; renderCourseStats(); }, renderStudents, blockStudent, clearProfile, loadStudentReq, reviewStudentReq, giftEmail, loadEmailAccess, revokeEmailAccess, loadOrders, review, grant, saveSettings, refreshBadge, loadGifts, reviewGift, loadComments, reviewComment, loadFeedback, reviewFeedback, uploadContent };
 
   let tries = 0;
   const t = setInterval(() => { tries++; if (pwd() && client()) { clearInterval(t); refreshBadge(); loadStudentReq(); } else if (tries > 120) clearInterval(t); }, 2000);

@@ -362,9 +362,31 @@ async function loadCourseAccess(){
     store('gic_teacher_courses', open ? '1' : null);
     if (!open) return;
     box.innerHTML = '<div class="card"><h2 style="margin-bottom:6px">আপনার জন্য সব কোর্স খোলা</h2>' +
-      '<p class="sub" style="margin-bottom:12px">শিক্ষক হিসেবে প্রিমিয়াম কোর্সসহ GIC-এর সব কোর্স আপনি ফ্রিতে পড়তে পারবেন। প্রতিদিন একটু করে পড়ুন।</p>' +
-      '<a class="btn" href="/free-courses" style="text-decoration:none;margin-top:4px">কোর্স পড়া শুরু করুন</a></div>';
+      '<p class="sub" style="margin-bottom:10px">শিক্ষক হিসেবে প্রিমিয়াম কোর্সসহ GIC-এর সব কোর্স আপনি ফ্রিতে পড়তে পারবেন। প্রতিদিন একটু করে পড়ুন।</p>' +
+      '<a class="btn" href="/free-courses" style="text-decoration:none;margin-top:4px">কোর্স পড়া শুরু করুন</a>' +
+      '<div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border,#e2e8f0)">' +
+      '<h3 style="margin:0 0 6px;font-size:17px">আপনার মতামত আমাদের কাছে দামি</h3>' +
+      '<p class="sub" style="margin-bottom:12px">পড়তে গিয়ে কখনো মনে হলে যে কোনো কথা আরও ভালো হতে পারে, বা কোথাও কিছু ঠিক নেই, তাহলে নিচে আপনার পরামর্শটা লিখে পাঠাবেন। লেখার ধরন নিয়ে ভাববেন না, নিজের মতো করে লিখলেই হবে। জাযাকাল্লাহু খাইরান।</p>' +
+      '<label for="fbCourse" style="font-weight:700;font-size:14px">কোন কোর্স নিয়ে</label>' +
+      '<select id="fbCourse" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border:1.5px solid var(--border,#e2e8f0);border-radius:12px;font:inherit;font-size:15px;background:#fff"><option value="0">সাধারণ মতামত (নির্দিষ্ট কোর্স নয়)</option></select>' +
+      '<label for="fbNote" style="font-weight:700;font-size:14px">আপনার পরামর্শ</label>' +
+      '<textarea id="fbNote" rows="4" maxlength="1500" placeholder="যেমন: অমুক পার্টে এই কথাটা আরেকটু পরিষ্কার হলে ভালো হয়" style="display:block;width:100%;margin-top:6px;padding:12px;border:1.5px solid var(--border,#e2e8f0);border-radius:12px;font:inherit;font-size:15px;resize:vertical"></textarea>' +
+      '<button class="btn ghost" type="button" id="fbBtn" onclick="sendCourseFeedback()" style="margin-top:12px">মতামত পাঠান</button>' +
+      '<div class="msg" id="fbMsg"></div></div></div>';
+    fetch('/course-list.json').then(r => r.ok ? r.json() : []).then(list => {
+      const sel = $('fbCourse'); if (!sel || !Array.isArray(list)) return;
+      list.sort((a, b) => String(a[1]).localeCompare(String(b[1]), 'bn')).forEach(([id, t]) => { const o = document.createElement('option'); o.value = id; o.textContent = t; sel.appendChild(o); });
+    }).catch(() => {});
   }catch(e){}
+}
+
+async function sendCourseFeedback(){
+  const btn = $('fbBtn'); btn.disabled = true;
+  try{
+    const { data } = await db.rpc('teacher_course_feedback', { p_token: token, p_course_id: parseInt($('fbCourse').value, 10) || 0, p_note: $('fbNote').value });
+    msg('fbMsg', (data && data.message) || netErr, !!(data && data.success));
+    if (data && data.success) $('fbNote').value = '';
+  }catch(e){ msg('fbMsg', netErr); } finally { btn.disabled = false; }
 }
 
 // ── আমার শিক্ষার্থীর ফ্রি কোর্সের অনুরোধ (শিক্ষক নিশ্চিত করবেন) ──

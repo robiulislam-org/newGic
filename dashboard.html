@@ -1650,6 +1650,14 @@
       <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">অনুমোদন দিলে কোর্সের পাতায় দেখাবে।</p>
       <div id="cc-list"></div>
     </div>
+    <div class="card" style="margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+        <h3 style="margin:0;font-size:16px;">শিক্ষকদের মতামত (কোর্স নিয়ে)</h3>
+        <select id="cf-filter" class="filter-sel" onchange="CO.loadFeedback()"><option value="new">নতুন</option><option value="fixed">ঠিক করা হয়েছে</option><option value="dismissed">বাদ দেওয়া</option><option value="all">সব</option></select>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">শিক্ষকরা নিজের পাতা থেকে কোর্স নিয়ে যে পরামর্শ পাঠান, তা এখানে আসে। কাজ হয়ে গেলে "ঠিক করেছি" চাপুন।</p>
+      <div id="cf-list"></div>
+    </div>
     <div class="card">
       <h3 style="margin:0 0 6px;font-size:16px;">🎁 সরাসরি অ্যাক্সেস কোড দিন</h3>
       <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">উপহার, পুরস্কার বা বিশেষ ক্ষেত্রে টাকা ছাড়াই কোর্স খুলে দিতে।</p>

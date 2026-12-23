@@ -11,4 +11,6 @@ for (const c of ctx.__d) {
   out[c.id] = { t: c.title, g: c.tagline || '', p: c.partsCount || (c.chapters || []).length, d: c.duration || '', paid: m.access === 'paid' ? 1 : 0 };
 }
 fs.writeFileSync(path.join(root, 'api/_og/courses.json'), JSON.stringify(out));
+// শিক্ষকের "মতামত দিন" বক্সের জন্য ছোট তালিকা: শুধু নম্বর আর নাম
+fs.writeFileSync(path.join(root, 'course-list.json'), JSON.stringify(Object.entries(out).map(([id, c]) => [+id, c.t])));
 console.log('courses:', Object.keys(out).length);
