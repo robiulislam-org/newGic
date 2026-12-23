@@ -171,7 +171,7 @@
 
   function skeleton() {
     var card = '<div class="gic-skel"><i class="ph"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i></div>';
-    [].forEach.call(document.querySelectorAll('[id="public-teachers-loading"]'), function (el) {
+    [].forEach.call(document.querySelectorAll('#public-teachers-loading, #public-teachers-loading-page'), function (el) {
       el.setAttribute('aria-label', 'শিক্ষকদের তথ্য লোড হচ্ছে');
       el.innerHTML = '<div class="gic-skel-grid">' + card + card + card + card + '</div>';
       el.style.padding = '4px 0 16px';

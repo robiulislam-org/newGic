@@ -7140,7 +7140,7 @@ footer::before { content:'';position:absolute;top:0;left:50%;transform:translate
 
     <div style="margin-bottom: 48px;" id="public-teachers-section">
 
-      <div id="public-teachers-loading" style="text-align:center;padding:32px;color:var(--text-muted);">
+      <div id="public-teachers-loading-page" style="text-align:center;padding:32px;color:var(--text-muted);">
 
         <div style="font-size:30px;margin-bottom:8px;">⏳</div>
 
@@ -9543,13 +9543,15 @@ async function loadPublicTeachers(force = false) {
 
   const grid = document.getElementById('public-teachers-grid');
 
-  const loading = document.getElementById('public-teachers-loading');
+  // হোম আর শিক্ষক পাতা, দুই জায়গার "লোড হচ্ছে" একসাথে দেখানো/লুকানো
+  const loadEls = document.querySelectorAll('#public-teachers-loading, #public-teachers-loading-page');
+  const setLoading = (v) => loadEls.forEach((el) => { el.style.display = v; });
 
   if (!grid) return;
 
 
 
-  if (loading) loading.style.display = 'block';
+  setLoading('block');
 
 
 
@@ -9591,7 +9593,7 @@ async function loadPublicTeachers(force = false) {
 
 
 
-  if (loading) loading.style.display = 'none';
+  setLoading('none');
 
 
 
