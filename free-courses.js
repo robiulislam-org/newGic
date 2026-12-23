@@ -643,70 +643,109 @@ function renderMiniCourses() {
     return;
   }
 
-  // ── নতুন কম্প্যাক্ট কার্ড (ফোনে হালকা, এক নজরে) ──
-  if (!document.getElementById('gc2-css')) {
-    const st = document.createElement('style'); st.id = 'gc2-css';
+  // ── কোর্স কার্ড: ওপরে কভার ছবি, নিচে নাম, পার্ট, সময়, দাম ──
+  if (!document.getElementById('gc3-css')) {
+    const st = document.createElement('style'); st.id = 'gc3-css';
     st.textContent = `
-      #free-courses-grid.gc2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-      .gc2-card{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #ece6d8;border-radius:16px;padding:12px;cursor:pointer;text-align:left;font:inherit;width:100%;transition:border-color .15s,box-shadow .15s}
-      .gc2-card:hover{border-color:#c8972a;box-shadow:0 8px 24px rgba(15,39,68,.08)}
-      .gc2-ic{width:64px;height:64px;border-radius:14px;flex:0 0 64px;display:flex;align-items:center;justify-content:center;color:#e5b95c}
-      .gc2-b{flex:1;min-width:0}
-      .gc2-t{font-weight:700;color:#0f2744;font-size:15.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-      .gc2-m{font-size:12.5px;color:#6b7689;margin-top:3px}
-      .gc2-p{height:4px;background:#f1ece2;border-radius:99px;margin-top:7px;overflow:hidden}.gc2-p i{display:block;height:100%;background:#16a34a}
-      .gc2-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto}
-      .gc2-pr{font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap}
-      .gc2-pr.free{background:#ecfdf5;color:#047857}.gc2-pr.own{background:#eef2ff;color:#3730a3}.gc2-pr.paid{background:#fff7e6;color:#92400e}
-      .gc2-old{font-size:11px;color:#94a3b8;text-decoration:line-through}
-      .gc2-more{grid-column:1/-1;margin:6px auto 0;background:#fff;border:1.5px solid #0f2744;color:#0f2744;border-radius:12px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer}
-      .gc2-cont{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#0f2744,#1e3d6e);color:#fff;border-radius:16px;padding:14px 16px;cursor:pointer;border:0;font:inherit;text-align:left;width:100%}
-      .gc2-cont b{display:block;font-size:15px}.gc2-cont small{color:rgba(255,255,255,.75);font-size:12.5px}
-      .gc2-cont span.go{background:#e5b95c;color:#0a1628;font-weight:800;border-radius:10px;padding:8px 12px;white-space:nowrap;font-size:13.5px}`;
+      #free-courses-grid.gc3{display:block}
+      .gc3-sec{margin:0 0 30px}
+      .gc3-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
+      .gc3-h h3{margin:0;font-size:20px;font-weight:800;color:#0a2a5e}
+      .gc3-h span{font-size:13px;color:#64748b}
+      .gc3-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+      .gc3-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+      .gc3-row>.gc3-card{scroll-snap-align:start}
+      .gc3-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e3e9f1;border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;padding:0;width:100%;transition:transform .15s,box-shadow .15s,border-color .15s}
+      .gc3-card:hover{transform:translateY(-2px);border-color:#9cc3e8;box-shadow:0 12px 28px rgba(10,42,94,.12)}
+      .gc3-img{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0a2a5e,#1a5f9e);overflow:hidden}
+      .gc3-img img{width:100%;height:100%;object-fit:cover;display:block}
+      .gc3-tag{position:absolute;top:10px;left:10px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:#fff;color:#0a2a5e;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+      .gc3-tag.free{color:#047857}.gc3-tag.own{color:#1a5f9e}
+      .gc3-b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+      .gc3-t{font-weight:700;color:#0f2744;font-size:15.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+      .gc3-m{font-size:12.5px;color:#64748b}
+      .gc3-f{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:4px}
+      .gc3-pr{font-size:16px;font-weight:800;color:#0a2a5e}.gc3-pr.free{color:#047857}.gc3-pr.own{color:#1a5f9e;font-size:14px}
+      .gc3-old{font-size:12.5px;color:#94a3b8;text-decoration:line-through}
+      .gc3-p{height:4px;background:#eef2f7;border-radius:99px;overflow:hidden}.gc3-p i{display:block;height:100%;background:#16a34a}
+      .gc3-more{display:block;margin:16px auto 0;background:#fff;border:1.5px solid #0a2a5e;color:#0a2a5e;border-radius:12px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer}
+      .gc3-cont{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#0a2a5e,#1a5f9e);color:#fff;border-radius:16px;padding:14px 16px;cursor:pointer;border:0;font:inherit;text-align:left;width:100%;margin-bottom:24px}
+      .gc3-cont b{display:block;font-size:15px}.gc3-cont small{color:rgba(255,255,255,.78);font-size:12.5px}
+      .gc3-cont span.go{background:#fff;color:#0a2a5e;font-weight:800;border-radius:10px;padding:8px 12px;white-space:nowrap;font-size:13.5px}
+      @media (max-width:640px){.gc3-row{grid-auto-columns:78%}.gc3-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.gc3-t{font-size:14.5px}.gc3-h h3{font-size:18px}}`;
     document.head.appendChild(st);
   }
-  container.classList.add('gc2');
+  container.classList.remove('gc2');
+  container.classList.add('gc3');
+  container.style.display = 'block';
   const bnN = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-  const icon = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5z"/><path d="M8 7h8M8 11h6"/></svg>';
-  // যেখানে থেমেছিলেন
-  if (activeCategory === 'all' && !searchVal) {
+  const esc3 = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const isPaidC = c => (typeof window.gicIsPaid === 'function') ? window.gicIsPaid(c) : false;
+  const card = (course) => {
+    const completedCount = completedChapters.filter(k => k.startsWith(`${course.id}-`)).length;
+    const progress = Math.round((completedCount / course.chapters.length) * 100);
+    const pr = (typeof gicCoursePriceShort === 'function') ? gicCoursePriceShort(course) : { label: 'ফ্রি', cls: 'free' };
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'gc3-card';
+    el.setAttribute('aria-label', course.title);
+    el.onclick = () => openCourseViewer(course.id);
+    const tag = pr.cls === 'free' ? 'ফ্রি কোর্স' : pr.cls === 'own' ? 'খোলা আছে' : 'প্রিমিয়াম';
+    el.innerHTML = `
+      <div class="gc3-img"><img src="/images/courses/${course.id}.webp" alt="" loading="lazy" decoding="async" width="640" height="360" onerror="this.remove()"><span class="gc3-tag ${pr.cls}">${tag}</span></div>
+      <div class="gc3-b">
+        <div class="gc3-t">${esc3(course.title)}</div>
+        <div class="gc3-m">${bnN(course.chapters.length)} পার্ট · ${esc3(course.duration || '')}${progress === 100 ? ' · শেষ হয়েছে' : progress > 0 ? ' · ' + bnN(progress) + '% পড়েছেন' : ''}</div>
+        ${progress > 0 ? `<div class="gc3-p"><i style="width:${progress}%"></i></div>` : ''}
+        <div class="gc3-f"><span class="gc3-pr ${pr.cls}">${esc3(pr.label)}</span>${pr.old ? `<span class="gc3-old">${esc3(pr.old)}</span>` : ''}</div>
+      </div>`;
+    return el;
+  };
+  const section = (title, note, list, row) => {
+    const sec = document.createElement('section'); sec.className = 'gc3-sec';
+    sec.innerHTML = `<div class="gc3-h"><h3>${title}</h3>${note ? `<span>${note}</span>` : ''}</div>`;
+    const box = document.createElement('div'); box.className = row ? 'gc3-row' : 'gc3-grid';
+    list.forEach(c => box.appendChild(card(c)));
+    sec.appendChild(box);
+    container.appendChild(sec);
+    return sec;
+  };
+
+  const home = activeCategory === 'all' && !searchVal;
+  if (home) {
+    // যেখানে থেমেছিলেন
     const lastId = parseInt(localStorage.getItem('gic_last_read') || '', 10);
     const last = miniCoursesData.find(c => c.id === lastId);
     if (last) {
       const done = completedChapters.filter(k => k.startsWith(`${last.id}-`)).length;
       if (done < last.chapters.length) {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'gc2-cont';
-        b.innerHTML = `<div><small>যেখানে থেমেছিলেন</small><b>${last.title}</b><small>${bnN(done)} / ${bnN(last.chapters.length)} পার্ট শেষ</small></div><span class="go">চালিয়ে যান</span>`;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'gc3-cont';
+        b.innerHTML = `<div><small>যেখানে থেমেছিলেন</small><b>${esc3(last.title)}</b><small>${bnN(done)} / ${bnN(last.chapters.length)} পার্ট শেষ</small></div><span class="go">চালিয়ে যান</span>`;
         b.onclick = () => openCourseViewer(last.id);
         container.appendChild(b);
       }
     }
+    const free = miniCoursesData.filter(c => !isPaidC(c));
+    if (free.length) section('ফ্রি কোর্স', 'সব পার্ট ফ্রি', free, true);
+    // জনপ্রিয়: গত ৯০ দিনে সবচেয়ে বেশি শিক্ষার্থী যেগুলো পড়েছেন (যথেষ্ট তথ্য হলে তবেই দেখায়)
+    const pop = (window.__gicPopular || []).map(id => miniCoursesData.find(c => c.id === id)).filter(Boolean);
+    if (pop.length >= 4) section('জনপ্রিয়', 'সবচেয়ে বেশি পড়া হচ্ছে', pop.slice(0, 8), true);
+    const newest = miniCoursesData.slice().sort((x, y) => y.id - x.id).slice(0, 8);
+    section('নতুন', 'সদ্য যোগ হয়েছে', newest, true);
   }
   const limit = window.__gcLimit || 12;
-  filteredCourses.slice(0, limit).forEach((course) => {
-    const completedCount = completedChapters.filter(k => k.startsWith(`${course.id}-`)).length;
-    const progress = Math.round((completedCount / course.chapters.length) * 100);
-    const pr = (typeof gicCoursePriceShort === 'function') ? gicCoursePriceShort(course) : { label: 'ফ্রি', cls: 'free' };
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'gc2-card';
-    card.setAttribute('aria-label', course.title);
-    card.onclick = () => openCourseViewer(course.id);
-    card.innerHTML = `
-      <div class="gc2-ic" style="background:linear-gradient(135deg,#0a1628,${course.color || '#1e3d6e'})">${icon}</div>
-      <div class="gc2-b">
-        <div class="gc2-t">${course.title}</div>
-        <div class="gc2-m">${bnN(course.chapters.length)} পার্ট · ${course.duration || ''}${progress === 100 ? ' · শেষ হয়েছে' : progress > 0 ? ' · ' + bnN(progress) + '% পড়েছেন' : ''}</div>
-        ${progress > 0 ? `<div class="gc2-p"><i style="width:${progress}%"></i></div>` : ''}
-      </div>
-      <div class="gc2-r"><span class="gc2-pr ${pr.cls}">${pr.label}</span>${pr.old ? `<span class="gc2-old">${pr.old}</span>` : ''}</div>`;
-    container.appendChild(card);
-  });
+  const all = section(home ? 'সব কোর্স' : (activeCategory !== 'all' ? (String(categoriesData[activeCategory] || 'কোর্স').replace(/^[^\u0980-\u09FFA-Za-z]+/, '')) : 'খোঁজার ফল'),
+    bnN(filteredCourses.length) + 'টি কোর্স', filteredCourses.slice(0, limit), false);
   if (filteredCourses.length > limit) {
-    const more = document.createElement('button'); more.type = 'button'; more.className = 'gc2-more';
+    const more = document.createElement('button'); more.type = 'button'; more.className = 'gc3-more';
     more.textContent = `আরও কোর্স দেখুন (${bnN(filteredCourses.length - limit)}টি)`;
     more.onclick = () => { window.__gcLimit = limit + 12; renderMiniCourses(); };
-    container.appendChild(more);
+    all.appendChild(more);
+  }
+  if (!window.__gicPopularAsked) {
+    window.__gicPopularAsked = true;
+    fetch(`${gicSupabaseUrl}/rest/v1/rpc/gic_popular_courses`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: gicSupabaseKey, Authorization: `Bearer ${gicSupabaseKey}` }, body: '{"p_limit":8}' })
+      .then(r => r.ok ? r.json() : []).then(ids => { if (Array.isArray(ids) && ids.length >= 4) { window.__gicPopular = ids; renderMiniCourses(); } }).catch(() => {});
   }
 
   renderXPBar();
@@ -987,6 +1026,17 @@ function getCleanCourseShareUrl(courseId) {
 function openShareModal(courseId) {
   const cId = courseId || currentCourseId;
   const course = miniCoursesData.find(c => c.id === cId);
+  if (!course) return;
+  // নতুন শেয়ার বক্স (Facebook, WhatsApp, Messenger, লিংক কপি)
+  if (window.GICShare) {
+    window.GICShare.open({
+      url: getCleanCourseShareUrl(cId),
+      title: course.title + ' | Global Islamic Care কোর্স',
+      text: course.title + ': সহজ ভাষায় ইসলামিক কোর্স। প্রথম পার্ট ফ্রি পড়ে দেখুন।',
+      heading: 'কোর্সটি শেয়ার করুন'
+    });
+    return;
+  }
   const modal = document.getElementById('share-modal');
   if (!modal) return;
 
@@ -1068,6 +1118,20 @@ function openShareModal(courseId) {
 
   modal.classList.add('active');
 }
+
+// কোর্স শেষ বা কুইজের ফল শেয়ার (ছবিতে নাম বা ব্যক্তিগত তথ্য থাকে না)
+function gicShareResult(courseId, kind) {
+  const course = miniCoursesData.find(c => c.id === courseId);
+  if (!course) return;
+  const base = getCleanCourseShareUrl(courseId);
+  const url = base + (base.includes('?') ? '&' : '?') + 'k=' + (kind === 'done' ? 'done' : 'quiz');
+  const done = kind === 'done';
+  const title = done ? `আমি "${course.title}" কোর্সটি শেষ করেছি, আলহামদুলিল্লাহ` : `"${course.title}" কোর্সের কুইজে আমি সঠিক উত্তর দিয়েছি`;
+  const text = done ? `${title}। আপনিও Global Islamic Care-এ পড়ুন, প্রথম পার্ট ফ্রি।` : `${title}। আপনি পারবেন? প্রথম পার্ট ফ্রি পড়ে দেখুন।`;
+  if (window.GICShare) window.GICShare.open({ url, title, text, heading: done ? 'আপনার সাফল্য শেয়ার করুন' : 'কুইজের ফল শেয়ার করুন' });
+  else window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener');
+}
+window.gicShareResult = gicShareResult;
 
 function closeShareModal() {
   const modal = document.getElementById('share-modal');
@@ -1514,6 +1578,7 @@ async function checkAnswer(selectedIndex) {
         <div>
           <div style="font-weight:700;color:#4ade80;margin-bottom:6px;font-size:16px;">${again ? 'আপনি এই পার্টে আগেই সঠিক উত্তর দিয়েছিলেন।' : 'অসাধারণ! একদম সঠিক!'}</div>
           <div style="font-size:14px;color:rgba(255,255,255,0.8);line-height:1.8;">${expl}</div>
+          <button type="button" onclick="gicShareResult(${courseId}, 'quiz')" style="margin-top:10px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.3);color:#fff;border-radius:10px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;">বন্ধুদের চ্যালেঞ্জ দিন: শেয়ার করুন</button>
         </div>
       </div>
     `;
@@ -1889,6 +1954,7 @@ function completeCourse() {
         </div>
 
         <div style="display:flex;flex-direction:column;gap:10px;">
+          <button onclick="gicShareResult(${course.id}, 'done')" style="background:#1a5f9e;border:0;color:#fff;padding:14px;border-radius:12px;cursor:pointer;font-size:15px;font-family:var(--font-body);font-weight:700;">বন্ধুদের জানান: কোর্স শেষ করার খবর শেয়ার করুন</button>
           <a href="https://wa.me/8801733017521" target="_blank" style="display:block;background:#25D366;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;">💬 ওস্তাদ কাউন্সেলিং ও লাইভ ক্লাস বুকিং</a>
           <button onclick="openCommentModal(${course.id});this.closest('#gic-completion-modal').remove();" style="background:rgba(212,168,67,0.15);border:1px solid rgba(212,168,67,0.3);color:var(--gold-light);padding:12px;border-radius:12px;cursor:pointer;font-size:14px;font-family:var(--font-body);font-weight:700;">⭐ রিভিউ দিন</button>
           <button onclick="this.closest('#gic-completion-modal').remove();closeCourseViewer();" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;padding:12px;border-radius:12px;cursor:pointer;font-size:14px;font-family:var(--font-body);">← সব কোর্সে ফিরে যান</button>
@@ -1911,8 +1977,9 @@ function completeCourse() {
           <h3 id="cert-student-name" style="font-family:var(--font-body); font-size:28px; color:var(--gold); font-weight:800; margin-bottom:14px;">[শিক্ষার্থীর নাম]</h3>
           
           <p style="font-size:13.5px; line-height:1.75; color:var(--text); max-width:550px; margin:0 auto 18px;">
-            সফলভাবে ও নিষ্ঠার সাথে <strong style="color:var(--blue);">Global Islamic Care</strong>-এর <strong id="cert-course-name" style="color:var(--blue-dark); font-size:14.5px;">"[কোর্সের নাম]"</strong> ফ্রি কোর্সটি সম্পন্ন করায় তার ইসলামিক জ্ঞান ও আগ্রহের স্বীকৃতিস্বরূপ এই সনদপত্র অর্পণ করা হলো।
+            সফলভাবে ও নিষ্ঠার সাথে <strong style="color:var(--blue);">Global Islamic Care</strong>-এর <strong id="cert-course-name" style="color:var(--blue-dark); font-size:14.5px;">"[কোর্সের নাম]"</strong> কোর্সটি সম্পন্ন করায় তার ইসলামিক জ্ঞান ও আগ্রহের স্বীকৃতিস্বরূপ এই সনদপত্র অর্পণ করা হলো।
           </p>
+          <p style="font-size:12.5px; color:var(--text-muted); margin:-8px 0 10px;">তত্ত্বাবধানে: <strong style="color:var(--blue-dark);">রবিউল ইসলাম</strong></p>
           
           <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:20px; font-size:12px;">
             <div style="text-align:left;">

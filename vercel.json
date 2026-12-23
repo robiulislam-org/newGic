@@ -28,6 +28,10 @@
       "destination": "/api/share?type=c&id=:id"
     },
     {
+      "source": "/join/:id",
+      "destination": "/api/share?type=j&id=:id"
+    },
+    {
       "source": "/(.*)\\.sql",
       "destination": "/404"
     },
@@ -155,5 +159,14 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/og.mjs": {
+      "maxDuration": 10,
+      "includeFiles": "{api/_og/**,node_modules/harfbuzzjs/dist/**}"
+    },
+    "api/share.js": {
+      "includeFiles": "api/_og/courses.json"
+    }
+  }
 }

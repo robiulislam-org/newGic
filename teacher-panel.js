@@ -131,16 +131,34 @@
         <p class="sub" style="margin:10px 0 0;font-size:13.5px">শুরু থেকে মোট: ${bn(d.views_all)} জন দেখেছেন, ${bn(d.contacts_all)} বার যোগাযোগ। ভালো ছবি আর সম্পূর্ণ প্রোফাইলে বেশি অভিভাবক যোগাযোগ করেন।</p>
       </div>
 
+      ${!deleted ? `<div class="card" id="tp-user-card">
+        <h2 style="margin-top:0">আপনার প্রোফাইল লিংক</h2>
+        <p class="sub" style="margin-bottom:10px">নিজের পছন্দের ইংরেজি ইউজারনেম দিন। এটাই আপনার প্রোফাইলের লিংক হবে, পুরনো লিংকও কাজ করবে।</p>
+        <div style="font-size:15px;margin-bottom:10px;direction:ltr;text-align:left;word-break:break-all"><b>globalislamiccare.com/t/<span id="tp-un-cur">${esc(r.slug || '')}</span></b></div>
+        <label for="tp-un" style="font-weight:700;font-size:14px">নতুন ইউজারনেম</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+          <input id="tp-un" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="30" placeholder="যেমন: hafez-abdur-rahman" value="${esc(r.slug || '')}" style="flex:1;min-width:180px;padding:12px 14px;border:1.5px solid var(--border,#e2e8f0);border-radius:12px;font:inherit;font-size:16px;direction:ltr" oninput="this.value=this.value.toLowerCase().replace(/\s+/g,'-')">
+          <button class="btn" type="button" id="tp-un-btn" style="margin-top:0;width:auto;padding:12px 18px;font-size:15px" onclick="TP.saveUsername()">সেভ করুন</button>
+        </div>
+        <div style="font-size:13px;color:var(--muted,#64748b);margin-top:8px;line-height:1.7">শুধু ইংরেজি ছোট অক্ষর (a-z), সংখ্যা আর হাইফেন (-), ৪ থেকে ৩০ অক্ষর। সপ্তাহে একবারের বেশি বদলানো যায় না।</div>
+        <div class="msg" id="tp-un-msg"></div>
+      </div>` : ''}
+
       ${!deleted && d.is_active ? `<div class="card" style="background:linear-gradient(150deg,#0f2744,#1e3d6e);color:#fff;border:0">
         <h2 style="margin-top:0;color:#fff">আপনার প্রোফাইল শেয়ার করুন</h2>
-        <p style="margin:0 0 12px;color:rgba(255,255,255,.82);font-size:14.5px;line-height:1.7">পরিচিত অভিভাবকদের গ্রুপে বা নিজের Facebook-এ শেয়ার করুন। সম্পূর্ণ প্রোফাইল, বেশি শেয়ার আর অভিভাবকদের আগ্রহ থাকলে শিক্ষক তালিকায় আপনার প্রোফাইল উপরের দিকে আসে।</p>
+        <p style="margin:0 0 12px;color:rgba(255,255,255,.82);font-size:14.5px;line-height:1.7">পরিচিত অভিভাবকদের গ্রুপে বা নিজের Facebook-এ শেয়ার করুন। শেয়ার করলে আপনার ছবি আর নামসহ সুন্দর প্রিভিউ দেখা যায়। সম্পূর্ণ প্রোফাইল, বেশি শেয়ার আর অভিভাবকদের আগ্রহ থাকলে শিক্ষক তালিকায় আপনার প্রোফাইল উপরের দিকে আসে।</p>
         <div style="font-size:14px;color:#e5b95c;font-weight:700;margin-bottom:12px">আপনার লিংক থেকে এসেছেন: ${bn(d.share_visits || 0)} জন</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn" type="button" style="margin-top:0;flex:1;min-width:140px;font-size:15px;padding:12px" onclick="TP.share('wa')">WhatsApp-এ শেয়ার</button>
-          <button class="btn ghost" type="button" style="margin-top:0;flex:1;min-width:140px" onclick="TP.share('fb')">Facebook-এ শেয়ার</button>
+          <button class="btn" type="button" style="margin-top:0;flex:1;min-width:140px;font-size:15px;padding:12px" onclick="TP.share('all')">প্রোফাইল শেয়ার করুন</button>
           <button class="btn ghost" type="button" style="margin-top:0;flex:1;min-width:140px" onclick="TP.share('copy')">লিংক কপি করুন</button>
         </div>
         <div class="msg" id="tp-share-msg"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">অন্য শিক্ষকদের আমন্ত্রণ জানান</h2>
+        <p class="sub" style="margin-bottom:12px">পরিচিত ভালো শিক্ষক থাকলে আপনার আমন্ত্রণ লিংক পাঠান। লিংকে আপনার নাম আর ছবিসহ আমন্ত্রণ দেখা যাবে, আর সেখান থেকে সরাসরি শিক্ষক হওয়ার আবেদন করতে পারবেন।</p>
+        <button class="btn ghost" type="button" style="margin-top:0" onclick="TP.invite()">আমন্ত্রণ লিংক শেয়ার করুন</button>
         <div style="border-top:1px solid rgba(255,255,255,.15);margin-top:14px;padding-top:12px">
           <b style="color:#fff">অভিভাবকের মতামত নিন</b>
           <p style="margin:4px 0 10px;color:rgba(255,255,255,.8);font-size:14px;line-height:1.6">আপনার শিক্ষার্থীর অভিভাবককে একটা লিংক পাঠান। তিনি তারকা দিয়ে মতামত দেবেন, যাচাইয়ের পর প্রোফাইলে দেখাবে। প্রতিটি লিংক একবারই কাজ করে।</p>
@@ -241,11 +259,31 @@
       } catch (e) { msg('tp-rev-msg', netErr); }
     },
     tok() { return token; },
+    invite() {
+      const r = ctx.r, p = ctx.p;
+      const url = 'https://globalislamiccare.com/join/' + encodeURIComponent(r.slug || r.teacher_id);
+      const text = 'আসসালামু আলাইকুম। আমি Global Islamic Care-এ শিক্ষক হিসেবে আছি। আপনিও যাচাইকৃত মুসলিম শিক্ষকদের এই প্ল্যাটফর্মে যোগ দিতে পারেন:';
+      if (window.GICShare) return window.GICShare.open({ url, title: (p.name || '') + ' আপনাকে Global Islamic Care-এ শিক্ষক হিসেবে আমন্ত্রণ জানিয়েছেন', text, heading: 'আমন্ত্রণ লিংক শেয়ার করুন' });
+      window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener');
+    },
+    async saveUsername() {
+      const inp = $('tp-un'), btn = $('tp-un-btn');
+      const v = String(inp.value || '').trim().toLowerCase();
+      if (!/^[a-z0-9-]{4,30}$/.test(v)) return msg('tp-un-msg', 'শুধু ইংরেজি ছোট অক্ষর (a-z), সংখ্যা আর হাইফেন (-) দিয়ে ৪ থেকে ৩০ অক্ষর লিখুন।');
+      btn.disabled = true;
+      try {
+        const r = await rpc('teacher_set_username', { p_token: token, p_username: v });
+        if (!r.success) return msg('tp-un-msg', r.message || 'আবার চেষ্টা করুন।');
+        ctx.r.slug = r.slug; inp.value = r.slug; $('tp-un-cur').textContent = r.slug;
+        msg('tp-un-msg', r.unchanged ? 'এটাই আপনার এখনকার ইউজারনেম।' : 'সেভ হয়েছে। নতুন লিংক: globalislamiccare.com/t/' + r.slug, true);
+      } catch (e) { msg('tp-un-msg', netErr); } finally { btn.disabled = false; }
+    },
     share(kind) {
       const r = ctx.r, p = ctx.p;
       const url = 'https://globalislamiccare.com/t/' + encodeURIComponent(r.slug || r.teacher_id) + '?s=1';
       const text = (p.name || '') + ' — Global Islamic Care-এর যাচাইকৃত শিক্ষক। অনলাইনে বা বাসায় এসে পড়াই। প্রোফাইল দেখুন:';
-      if (kind === 'wa') window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener');
+      if (kind === 'all' && window.GICShare) return window.GICShare.open({ url, title: (p.name || '') + ' | Global Islamic Care-এর যাচাইকৃত শিক্ষক', text, heading: 'প্রোফাইল শেয়ার করুন' });
+      if (kind === 'wa' || kind === 'all') window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener');
       else if (kind === 'fb') window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank', 'noopener');
       else { (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => msg('tp-share-msg', 'লিংক কপি হয়েছে।', true), () => msg('tp-share-msg', url, true)); }
     },

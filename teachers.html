@@ -39,12 +39,14 @@
   <meta property="og:site_name" content="Global Islamic Care">
   <meta property="og:title" id="og-title" content="যাচাইকৃত ইসলামিক শিক্ষক ডিরেক্টরি — কুরআন · হাদিস · তাফসীর · মাসলা-মাসায়েল | GIC">
   <meta property="og:description" id="og-desc" content="যাচাইকৃত আমলদার শিক্ষক ও শিক্ষিকাদের প্রোফাইল দেখুন — যোগ্যতা, বিষয়, অনলাইন ও হোম টিউশন সুবিধা দেখে সরাসরি WhatsApp-এ যোগাযোগ করুন।">
-  <meta property="og:image" id="og-img" content="https://globalislamiccare.com/og-image.jpg">
+  <meta property="og:image" id="og-img" content="https://globalislamiccare.com/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:url" id="og-url" content="https://globalislamiccare.com/teachers">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="যাচাইকৃত মুসলিম শিক্ষক ও শিক্ষিকা ডিরেক্টরি | Global Islamic Care">
   <meta name="twitter:description" content="কুরআন, হাদিস, তাফসীর ও মাসলা-মাসায়েলে বিশেষজ্ঞ আলেম-হাফেজ-মুফতি শিক্ষকদের সাথে ১-অন-১ অনলাইন ইসলামিক শিক্ষা।">
-  <meta name="twitter:image" content="https://globalislamiccare.com/og-image.jpg">
+  <meta name="twitter:image" content="https://globalislamiccare.com/og-default.png">
 
   <!-- Fonts & Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -2141,8 +2143,17 @@ async function init() {
   try {
     let foundTeacher = (rawTeachersList || []).find(item => item.slug === slug || String(item.id) === String(slug));
     if (!foundTeacher) {
-      const { data: dbT } = await db.from('teachers').select(GIC_TEACHER_PUBLIC_COLS).or(`slug.eq.${slug},id.eq.${slug}`).maybeSingle();
+      const safe = String(slug || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+      const q = db.from('teachers').select(GIC_TEACHER_PUBLIC_COLS);
+      const { data: dbT } = safe ? await (/^\d+$/.test(safe) ? q.or(`slug.eq.${safe},id.eq.${safe}`) : q.eq('slug', safe)).maybeSingle() : { data: null };
       if (dbT) foundTeacher = dbT;
+      // শিক্ষক ইউজারনেম বদলালে পুরনো লিংক নতুন প্রোফাইলে নিয়ে যাও
+      if (!foundTeacher && safe) {
+        try {
+          const { data: moved } = await db.rpc('gic_teacher_slug_redirect', { p_slug: safe });
+          if (moved && moved !== safe) { location.replace('/teachers?id=' + encodeURIComponent(moved) + location.hash); return; }
+        } catch (e) {}
+      }
     }
     if (foundTeacher) {
       foundTeacher = extractGicMeta(foundTeacher);
@@ -2214,7 +2225,7 @@ function renderPage() {
   document.getElementById('og-title').setAttribute('content', title);
   document.getElementById('og-desc').setAttribute('content', desc);
   document.getElementById('og-url').setAttribute('content', url);
-  if (t.photo_url) document.getElementById('og-img').setAttribute('content', t.photo_url);
+  if (t.slug) document.getElementById('og-img').setAttribute('content', 'https://globalislamiccare.com/api/og?type=t&id=' + encodeURIComponent(t.slug));
 
   // Structured data (JSON-LD)
   const ld = {
@@ -2678,6 +2689,7 @@ async function gicShareTeacher() {
   const t = teacherData || {};
   const url = 'https://globalislamiccare.com/t/' + encodeURIComponent(t.slug || t.id || '');
   const text = (t.name || 'ইসলামিক শিক্ষক') + ' — Global Islamic Care-এর যাচাইকৃত শিক্ষক';
+  if (window.GICShare) return window.GICShare.open({ url, title: text, text: text + '। প্রোফাইল দেখুন:', heading: 'প্রোফাইল শেয়ার করুন' });
   if (navigator.share) { try { await navigator.share({ title: text, text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener');
 }
@@ -3006,6 +3018,7 @@ init();
 <script src="inline_edit.js"></script>
 <script src="cookie-consent.js" defer></script>
 
+<script src="/gic-share.js" defer></script>
 <script src="/gic-nav-auth.js" defer></script>
 </body>
 </html>

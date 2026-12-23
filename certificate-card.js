@@ -50,6 +50,8 @@
     lines.slice(0, 3).forEach((l, i) => x.fillText(l, W / 2, y + 190 + i * 64));
     const id = window.__gicCertId || (document.getElementById('cert-id') || {}).innerText || '';
     const by = H - 150;
+    x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '500 28px "Hind Siliguri", sans-serif';
+    x.fillText('তত্ত্বাবধানে: রবিউল ইসলাম', W / 2, by - 100);
     x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '500 30px "Hind Siliguri", sans-serif';
     x.fillText(new Date().toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' }), W / 2, by - 50);
     x.fillStyle = '#e5b95c'; x.font = '600 28px sans-serif';

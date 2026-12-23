@@ -1,0 +1,10 @@
+{
+  "name": "global-islamic-care",
+  "private": true,
+  "description": "Global Islamic Care website. Static pages plus small Vercel functions in /api.",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "harfbuzzjs": "1.6.4"
+  }
+}

@@ -3,3 +3,4 @@ supa_run/
 
 # মূল কোর্সের ফাইল (পেইড লেখা) — গিটহাবে রাখা হয় না
 courses-data.js
+node_modules/

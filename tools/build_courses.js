@@ -31,11 +31,12 @@ if (fs.existsSync(V2)) for (const f of fs.readdirSync(V2).filter(f => /^course-\
 const FREE = [1, 2, 3, 4, 5, 24, 45, 54];
 // সরিয়ে রাখা (মোছা নয়): ডুপ্লিকেট এবং বিশেষজ্ঞ যাচাই ছাড়া বিক্রি ঝুঁকিপূর্ণ স্বাস্থ্য/আর্থিক পরামর্শ
 const HIDDEN = [22, 30, 33, 39, 41, 42, 53, 60, 61, 63, 70, 72, 73, 79, 81];
-const OFFER_PRICE = 200;          // ৫ পার্টের কোর্স
-const OFFER_PRICE_BIG = 300;      // ৫ পার্টের বেশি
-const BUNDLE = { id: 0, title: 'সব প্রিমিয়াম কোর্স (বান্ডেল)', price: 5000, offer: 500 };
+const OFFER_PRICE = 49;           // ৫ পার্টের কোর্স (শিক্ষার্থীরা যেন সহজে কিনতে পারে)
+const OFFER_PRICE_BIG = 49;       // ৫ পার্টের বেশি
+const BUNDLE = { id: 0, title: 'সব প্রিমিয়াম কোর্স (বান্ডেল)', price: 500, offer: 500 };
 const OFFER_ENDS = '2027-01-17T23:59:59+06:00';
-const regularPrice = c => (c.chapters.length > 5 ? 1800 : 1500);
+// আসল দাম আর অফারের দাম একই: কোনো বানানো "আগের দাম" দেখানো হয় না
+const regularPrice = c => (c.chapters.length > 5 ? OFFER_PRICE_BIG : OFFER_PRICE);
 
 const catalog = { offerEnds: OFFER_ENDS, courses: {}, bundle: BUNDLE };
 const publicCourses = [];
