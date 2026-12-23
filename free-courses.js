@@ -1879,8 +1879,18 @@ function downloadCertificateAsImage() {
   canvas.height = 1130;
   const ctx = canvas.getContext('2d');
 
+  // বিশেষ প্রিমিয়াম কোর্সের জন্য সোনালি সনদ
+  let isPremium = false;
+  try { isPremium = !!(typeof GIC_CATALOG !== 'undefined' && GIC_CATALOG.courses[currentCourseId] && GIC_CATALOG.courses[currentCourseId].premium); } catch (e) {}
+
   // Background
-  ctx.fillStyle = '#ffffff';
+  if (isPremium) {
+    const bg = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    bg.addColorStop(0, '#fffaf0'); bg.addColorStop(0.5, '#fdf3d7'); bg.addColorStop(1, '#fbe7b5');
+    ctx.fillStyle = bg;
+  } else {
+    ctx.fillStyle = '#ffffff';
+  }
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   // Outer Double Gold Border
@@ -1917,7 +1927,7 @@ function downloadCertificateAsImage() {
   // Title
   ctx.fillStyle = '#0a1628';
   ctx.font = 'bold 46px "Noto Serif Bengali", sans-serif';
-  ctx.fillText('কোর্স সম্পূর্ণ করার সনদ', canvas.width / 2, 275);
+  ctx.fillText(isPremium ? 'বিশেষ প্রিমিয়াম কোর্স সম্পূর্ণ করার সনদ' : 'কোর্স সম্পূর্ণ করার সনদ', canvas.width / 2, 275);
 
   // Gold Line
   ctx.strokeStyle = '#c8972a';
@@ -1940,7 +1950,7 @@ function downloadCertificateAsImage() {
   // Appreciation Message
   ctx.fillStyle = '#1e293b';
   ctx.font = '24px "Noto Serif Bengali", sans-serif';
-  ctx.fillText(`সফলভাবে ও নিষ্ঠার সাথে Global Islamic Care-এর ${courseName} ফ্রি কোর্সটি`, canvas.width / 2, 550);
+  ctx.fillText(`সফলভাবে ও নিষ্ঠার সাথে Global Islamic Care-এর ${courseName} কোর্সটি`, canvas.width / 2, 550);
   ctx.fillText('সম্পন্ন করায় তার ইসলামিক জ্ঞান ও আগ্রহের স্বীকৃতিস্বরূপ এই সনদপত্র অর্পণ করা হলো।', canvas.width / 2, 600);
 
   // Approved Badge Seal
@@ -2707,3 +2717,30 @@ function playTeacherAudio(teacherName, audioUrl, btnElem) {
   });
 }
 
+
+// ── বিশেষ প্রিমিয়াম: ওয়ার্কবুকের পাতা প্রিন্ট বা PDF হিসেবে সেভ ──
+document.addEventListener('click', (e) => {
+  const btn = e.target && e.target.closest ? e.target.closest('.ls-wb-print') : null;
+  if (!btn) return;
+  const box = btn.closest('.ls-wb'); if (!box) return;
+  const clone = box.cloneNode(true);
+  clone.querySelectorAll('.ls-wb-print').forEach(b => b.remove());
+  let course = '';
+  try { const c = miniCoursesData.find(x => x.id === currentCourseId); course = c ? c.title : ''; } catch (err) {}
+  const esc = v => String(v).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const doc = `<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><title>ওয়ার্কবুক</title><style>
+    body{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;color:#1f2937;margin:28px;line-height:1.6}
+    .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #a87409;padding-bottom:8px;margin-bottom:14px}
+    .top b{color:#a87409;font-size:18px}.top span{font-size:12px;color:#6b7280}
+    .ls-wb-h b{font-size:17px}.ls-wb-lines{padding-left:1.3em}.ls-wb-lines li{margin:16px 0}
+    .ls-wb-lines i{display:block;border-bottom:1px solid #9ca3af;height:30px}
+    .foot{margin-top:24px;font-size:12px;color:#6b7280;border-top:1px dashed #d1d5db;padding-top:8px}
+  </style></head><body><div class="top"><b>Global Islamic Care</b><span>${esc(course)}</span></div>${clone.innerHTML}
+  <div class="foot">নাম: ______________________ &nbsp; তারিখ: ______________</div></body></html>`;
+  const fr = document.createElement('iframe');
+  fr.setAttribute('aria-hidden', 'true');
+  fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+  document.body.appendChild(fr);
+  const d = fr.contentWindow.document; d.open(); d.write(doc); d.close();
+  setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (err) {} setTimeout(() => fr.remove(), 60000); }, 300);
+});

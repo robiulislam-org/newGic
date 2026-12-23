@@ -32,3 +32,20 @@
 .gic-chapter-body .ls-more{border:1px dashed #b9c7d8;border-radius:14px;padding:.4em .95em .7em;margin:1.1em 0;background:transparent}
 .gic-chapter-body .ls-more>b{display:block;font-size:.85em;color:#2f7fd1;margin:.5em 0 0}
 .gic-chapter-body .ls-more h4{margin-top:.8em}
+/* বিশেষ প্রিমিয়াম: নিজেকে যাচাই আর ওয়ার্কবুক */
+.gic-chapter-body .ls-practice{border:1.5px solid #c8972a;border-radius:14px;padding:.55em .95em .7em;margin:1.1em 0}
+.gic-chapter-body .ls-practice>b{display:block;font-size:.85em;color:#b07d12;margin:.3em 0 .4em}
+.gic-chapter-body .ls-practice details{border-top:1px dashed rgba(200,151,42,.45);padding:.45em 0}
+.gic-chapter-body .ls-practice summary{cursor:pointer;font-weight:700;list-style:none}
+.gic-chapter-body .ls-practice summary::-webkit-details-marker{display:none}
+.gic-chapter-body .ls-practice summary::before{content:'প্রশ্ন: '}
+.gic-chapter-body .ls-practice summary::after{content:' (উত্তর দেখুন)';font-weight:400;font-size:.82em;opacity:.7}
+.gic-chapter-body .ls-practice details[open] summary::after{content:''}
+.gic-chapter-body .ls-practice details p{margin:.35em 0 0}
+.gic-chapter-body .ls-wb{border:2px solid #a87409;border-radius:16px;padding:.7em .95em .9em;margin:1.1em 0}
+.gic-chapter-body .ls-wb-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gic-chapter-body .ls-wb-h b{color:#b07d12}
+.gic-chapter-body .ls-wb-print{background:#a87409;color:#fff;border:0;border-radius:10px;padding:7px 12px;font:inherit;font-size:.82em;font-weight:700;cursor:pointer}
+.gic-chapter-body .ls-wb-lines{margin:.6em 0 0;padding-left:1.3em}
+.gic-chapter-body .ls-wb-lines li{margin:.55em 0}
+.gic-chapter-body .ls-wb-lines i{display:block;border-bottom:1px solid rgba(120,120,120,.45);height:1.7em}
