@@ -12,3 +12,12 @@
 .gic-chapter-body .ls-fig{margin:.9em 0;text-align:center}
 .gic-chapter-body .ls-fig svg{width:100%;max-width:400px;height:auto}
 .gic-chapter-body .ls-fig figcaption{font-size:.82em;color:#6b7280}
+/* ২০২৬-১২ রাউন্ড: মনে রাখার লাইন, তথ্যসূত্র, সারাংশ, ৭ দিনের অভ্যাস */
+.gic-chapter-body .ls-key{border-left:4px solid #1a5f9e;background:#eef5fc;border-radius:0 12px 12px 0;padding:.7em .9em;margin:1em 0;font-weight:700;color:#0f2744}
+.gic-chapter-body .ls-refs{font-size:.8em;color:#6b7280;border-top:1px dashed #d6d3cc;margin-top:1.2em;padding-top:.6em;line-height:1.7}
+.gic-chapter-body .ls-refs b{color:#4b5563}
+.gic-chapter-body .ls-sum{background:#f4f8fd;border:1px solid #cfe0f2;border-radius:16px;padding:.9em 1em;margin:1.2em 0}
+.gic-chapter-body .ls-sum h4{margin-top:0}
+.gic-chapter-body .ls-check{list-style:none;padding:0;margin:.5em 0;display:grid;gap:6px}
+.gic-chapter-body .ls-check li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;background:#fff;border:1px solid #e5e1d8;border-radius:10px;padding:.5em .7em}
+.gic-chapter-body .ls-check li b{color:#1a5f9e}

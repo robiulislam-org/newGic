@@ -22,6 +22,11 @@
   .sp-pts{margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(200,151,42,.35);border-radius:16px;padding:14px 16px}
   .sp-pts-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
   .sp-pts-row b{font-size:26px;color:#e4b94a}
+  .sp-pct-l{font-size:12.5px;color:rgba(255,255,255,.8);margin-top:6px;text-align:right}
+  .sp-use>summary{cursor:pointer;list-style:none;font-weight:800;color:#0f2744;font-size:15.5px;display:flex;justify-content:space-between;align-items:center}
+  .sp-use>summary::-webkit-details-marker{display:none}
+  .sp-use>summary::after{content:'+';font-size:20px;color:#1a5f9e;line-height:1}
+  .sp-use[open]>summary::after{content:'−'}
   .sp-bar{height:8px;background:rgba(255,255,255,.12);border-radius:99px;margin-top:10px;overflow:hidden}
   .sp-bar i{display:block;height:100%;background:linear-gradient(90deg,#c8972a,#f0d27a);border-radius:99px}
   .sp-sec{background:#fff;margin:14px 14px 0;border-radius:18px;padding:16px;border:1px solid #ece6d8}
@@ -50,6 +55,13 @@
   .sp-sm.rm{border-color:#e2e8f0;color:#b42318}
   .sp-msg{font-size:13.5px;margin-top:10px;min-height:18px}
   .sp-out{display:block;margin:16px auto 0;background:none;border:0;color:#b42318;font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit;padding:10px}
+  .sp-rv{padding:12px 0;border-bottom:1px solid #f1ece2}.sp-rv:last-child{border-bottom:0}.sp-rv b{display:block;color:#0f172a;font-size:14.5px}.sp-rv small{display:block;color:#475569;font-size:13px;margin:3px 0 8px;line-height:1.6}
+  .sp-rq{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-top:10px}.sp-rq p{margin:0 0 10px;color:#0f172a;font-weight:700;font-size:15px;line-height:1.6}
+  .sp-rq button.op{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 12px;border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;font:inherit;font-size:14.5px;color:#0f172a;cursor:pointer}
+  .sp-rq button.op.ok{border-color:#16a34a;background:#f0fdf4}.sp-rq button.op.no{border-color:#dc2626;background:#fef2f2}
+  .sp-rq .ex{font-size:13.5px;color:#334155;line-height:1.6;margin-top:8px}
+  .gic-rv-note{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#eef6ff;border:1px solid #bfdbfe;color:#0f2744;border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.5}
+  .gic-rv-note button{flex:0 0 auto;background:#0f2744;color:#fff;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
   `;
 
   function addCss() { if (document.getElementById('sp-css')) return; const st = document.createElement('style'); st.id = 'sp-css'; st.textContent = CSS; document.head.appendChild(st); }
@@ -61,6 +73,80 @@
     if (error) throw error;
     return typeof data === 'string' ? JSON.parse(data) : data;
   }
+
+
+  // ── ৭ দিন পরের রিভিশন কুইজ (সময় গোনা হয় সার্ভারে; কোনো মেসেজ পাঠানো হয় না) ──
+  const bnDate = iso => { try { const d = new Date(iso); return bn(d.getDate()) + ' ' + ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'][d.getMonth()]; } catch (e) { return ''; } };
+  let revCache = null;
+  async function loadRevisions(force) {
+    if (revCache && !force) return revCache;
+    const r = await rpcMe('gic_my_revisions');
+    revCache = r && r.logged_in && Array.isArray(r.items) ? r.items : [];
+    return revCache;
+  }
+  const courseById = id => courses().find(c => c.id === id);
+  function revQuestion(item, idx) {
+    const srv = item.questions && item.questions[String(idx)];
+    const c = courseById(item.course_id);
+    const loc = c && c.chapters && c.chapters[idx] && c.chapters[idx].quiz;
+    const q = srv || loc;
+    if (!q || !q.question || !Array.isArray(q.options)) return null;
+    return { question: q.question, options: q.options, explanation: (loc && loc.explanation) || '' };
+  }
+  function revRow(it) {
+    const c = courseById(it.course_id); if (!c) return '';
+    const total = it.parts.length, ans = it.answered || 0;
+    if (!it.open) return `<div class="sp-rv"><b>${esc(c.title)}</b><small>কোর্স শেষ হয়েছে, মাশাআল্লাহ। রিভিশন কুইজ খুলবে ${bnDate(it.opens_at)}।</small></div>`;
+    if (ans >= total) return `<div class="sp-rv"><b>${esc(c.title)}</b><small>রিভিশন শেষ: ${bn(total)}টি প্রশ্নের ${bn(it.right_count || 0)}টি সঠিক।</small></div>`;
+    return `<div class="sp-rv" data-rvc="${c.id}"><b>${esc(c.title)}</b><small>আপনার শেষ করা এই কোর্সের ${bn(total)}টি প্রশ্ন${ans ? `, ${bn(ans)}টি দেওয়া হয়েছে` : ''}। মনে আছে কি না, একবার দেখে নিন।</small><button class="sp-sm" type="button" data-rvgo="${c.id}">${ans ? 'রিভিশন চালিয়ে যান' : 'রিভিশন দিন'}</button><div class="sp-rq-box"></div></div>`;
+  }
+  async function renderRevisions(back, force) {
+    const box = back.querySelector('#sp-rev'); if (!box) return;
+    let items = [];
+    try { items = await loadRevisions(force); } catch (e) { items = []; }
+    const rows = items.map(revRow).filter(Boolean);
+    if (!back.isConnected) return;
+    box.style.display = rows.length ? '' : 'none';
+    box.innerHTML = rows.length ? `<h4>রিভিশন কুইজ</h4>${rows.join('')}` : '';
+  }
+  function runRevision(back, cid) {
+    const it = (revCache || []).find(x => x.course_id === cid); if (!it) return;
+    const row = back.querySelector(`[data-rvc="${cid}"]`); if (!row) return;
+    const qbox = row.querySelector('.sp-rq-box'); const startBtn = row.querySelector('[data-rvgo]');
+    if (startBtn) startBtn.style.display = 'none';
+    const answeredSet = new Set(Array.isArray(it.done_parts) ? it.done_parts : []);
+    let last = null, skipped = 0;
+    const left = () => it.parts.filter(i => !answeredSet.has(i));
+    const show = () => {
+      const pending = left();
+      if (!pending.length || (last && last.answered + skipped >= last.total)) {
+        const r = last ? last.right_count : it.right_count, t = it.parts.length;
+        qbox.innerHTML = `<div class="sp-rq"><p>রিভিশন শেষ: ${bn(t)}টির ${bn(r || 0)}টি সঠিক।</p><div class="ex">${r >= t ? 'আলহামদুলিল্লাহ, পুরোটাই মনে আছে।' : 'যেগুলো ভুল হয়েছে, সেই পার্টগুলো আরেকবার পড়ে নিলে কথাগুলো মনে গেঁথে যাবে।'}</div></div>`;
+        revCache = null; return;
+      }
+      const idx = pending[0], q = revQuestion(it, idx);
+      if (!q) { answeredSet.add(idx); skipped++; return show(); }
+      qbox.innerHTML = `<div class="sp-rq"><p>${esc(q.question)}</p>${q.options.map((o, i) => `<button type="button" class="op" data-op="${i}">${esc(o)}</button>`).join('')}<div class="ex" role="status"></div></div>`;
+      qbox.querySelectorAll('.op').forEach(b => b.addEventListener('click', async () => {
+        qbox.querySelectorAll('.op').forEach(x => x.disabled = true);
+        const ex = qbox.querySelector('.ex');
+        let r;
+        try { r = await rpcMe('gic_revision_answer', { p_course_id: cid, p_index: idx, p_answer: parseInt(b.dataset.op, 10) }); } catch (e) { r = null; }
+        if (!r || !r.ok) { ex.textContent = (r && r.message) || 'উত্তর পাঠানো যায়নি, একটু পরে আবার চেষ্টা করুন।'; qbox.querySelectorAll('.op').forEach(x => x.disabled = false); return; }
+        last = r; answeredSet.add(idx);
+        const right = qbox.querySelector(`[data-op="${r.right_answer}"]`); if (right) right.classList.add('ok');
+        if (!r.correct) b.classList.add('no');
+        const expl = r.explanation || q.explanation;
+        ex.innerHTML = `${r.correct ? '✅ সঠিক।' : '❌ সঠিক উত্তরটি সবুজ করে দেখানো হলো।'}${expl ? ' ' + esc(expl) : ''}`;
+        const nx = document.createElement('button'); nx.type = 'button'; nx.className = 'sp-sm'; nx.style.marginTop = '10px';
+        nx.textContent = r.answered >= r.total ? 'ফলাফল দেখুন' : 'পরের প্রশ্ন';
+        nx.addEventListener('click', show); ex.after(nx);
+      }));
+    };
+    // আগে দেওয়া প্রশ্নগুলো বাদ দিয়ে শুরু
+    show();
+  }
+  window.gicMyRevisions = loadRevisions;
 
   // যত বড় ছবিই দিক, ব্রাউজারেই ছোট করে ৫০ KB-এর আশেপাশে আনা হয় (কখনো ১০০ KB-এর বেশি নয়)
   const PHOTO_TARGET = 50 * 1024, PHOTO_MAX = 100 * 1024;
@@ -110,9 +196,9 @@
     addCss();
     const rw = typeof window.gicRewardsState === 'function' ? window.gicRewardsState() : null;
     const pts = rw && rw.ready ? (rw.balance || 0) : (typeof totalXP !== 'undefined' ? totalXP : 0);
-    const tiers = (rw && rw.tiers) || { course: 1000, book: 2000, cash: 5000 };
-    const next = [['প্রিমিয়াম কোর্স', tiers.course], ['ইসলামিক বই', tiers.book], ['বড় উপহার', tiers.cash]].find(t => pts < t[1]) || ['বড় উপহার', tiers.cash];
-    const pct = Math.min(100, Math.round(pts / next[1] * 100));
+    const tiers = Object.assign({ course: 500, gift: 1000 }, rw && rw.tiers);
+    const goal = pts < tiers.course ? tiers.course : tiers.gift;
+    const pct = Math.min(100, Math.round(pts / goal * 100));
     const srvReady = !!(rw && rw.ready && rw.logged_in);
     const locked = typeof window.gicLockedPremium === 'function' ? window.gicLockedPremium() : [];
 
@@ -130,7 +216,7 @@
     const giftReqs = rw && Array.isArray(rw.requests) ? rw.requests : [];
     const statusRows = [];
     if (req && reqMap[req.status]) statusRows.push(`<div class="sp-status"><span class="sp-dot" style="background:${reqMap[req.status][0]}"></span>${esc(reqMap[req.status][1])}</div>`);
-    giftReqs.slice(0, 3).forEach(g => statusRows.push(`<div class="sp-status" style="margin-top:8px"><span class="sp-dot" style="background:${g.status === 'approved' ? '#16a34a' : g.status === 'rejected' ? '#b42318' : '#f59e0b'}"></span>${g.gift === 'course' && g.status === 'approved' ? 'পয়েন্ট দিয়ে প্রিমিয়াম কোর্স খোলা হয়েছে' : `পুরস্কারের আবেদন: ${g.status === 'approved' ? 'অনুমোদিত' : g.status === 'rejected' ? 'বাতিল' : 'যাচাই চলছে'}`}</div>`));
+    giftReqs.slice(0, 3).forEach(g => statusRows.push(`<div class="sp-status" style="margin-top:8px"><span class="sp-dot" style="background:${g.status === 'approved' ? '#16a34a' : g.status === 'rejected' ? '#b42318' : '#f59e0b'}"></span>${g.gift === 'course' && g.status === 'approved' ? 'পয়েন্ট দিয়ে প্রিমিয়াম কোর্স খোলা হয়েছে' : `উপহারের আবেদন: ${g.status === 'approved' ? 'অনুমোদিত' : g.status === 'rejected' ? 'বাতিল, পয়েন্ট ফেরত দেওয়া হয়েছে' : 'যাচাই চলছে'}`}</div>`));
 
     const myPhoto = (() => { try { const p = localStorage.getItem('gic_student_photo') || ''; return /^data:image\/(jpeg|webp);base64,/.test(p) ? p : ''; } catch (e) { return ''; } })();
     const letter = (s.name || s.email || '?').charAt(0).toUpperCase();
@@ -144,21 +230,20 @@
         <div class="sp-pts">
           <div class="sp-pts-row"><span style="font-size:13.5px;color:rgba(255,255,255,.8)">ইলম পয়েন্ট</span><b>${bn(pts)}</b></div>
           <div class="sp-bar"><i style="width:${pct}%"></i></div>
-          <div style="font-size:12.5px;color:rgba(255,255,255,.75);margin-top:8px">${pts >= tiers.course ? 'পয়েন্ট দিয়ে পুরস্কার নিতে পারবেন' : `প্রিমিয়াম কোর্স নিতে আর ${bn(Math.max(0, tiers.course - pts))} পয়েন্ট`}</div>
+          <div class="sp-pct-l">${bn(pct)}%</div>
         </div>
       </div>
-      <div class="sp-sec sp-f"><h4>পয়েন্ট দিয়ে কী করবেন?</h4>
-        <div class="sp-rd"><b>💎 প্রিমিয়াম কোর্স নিন · ${bn(tiers.course)} পয়েন্ট</b>
-          ${srvReady && pts >= tiers.course && locked.length ? `<small>কোর্স বেছে নিন, সাথে সাথে খুলে যাবে।</small>
+      <details class="sp-sec sp-use"><summary>পয়েন্ট দিয়ে কী করবেন?</summary>
+        <div class="sp-rd"><b>${bn(tiers.course)} পয়েন্ট হলে কোর্স নিতে পারবেন</b>
+          ${srvReady && pts >= tiers.course && locked.length ? `<small>যেকোনো একটি প্রিমিয়াম কোর্স বেছে নিন, সাথে সাথে খুলে যাবে।</small>
             <select id="sp-rd-course">${locked.map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</select>
             <button class="sp-btn" type="button" data-redeem="1">${bn(tiers.course)} পয়েন্ট দিয়ে কোর্সটি খুলুন</button>
             <div class="sp-msg" id="sp-rd-msg" role="status"></div>`
-          : `<small>${!srvReady ? 'পয়েন্টের হিসাব আনা হচ্ছে, একটু পরে আবার খুলুন।' : pts < tiers.course ? `আর ${bn(tiers.course - pts)} পয়েন্ট জমালে নিজেই একটি প্রিমিয়াম কোর্স খুলতে পারবেন।` : 'সব প্রিমিয়াম কোর্স আপনার জন্য খোলা আছে, মাশাআল্লাহ।'}</small>`}
+          : `<small>${!srvReady ? 'পয়েন্টের হিসাব আনা হচ্ছে, একটু পরে আবার খুলুন।' : pts < tiers.course ? 'যেকোনো একটি প্রিমিয়াম কোর্স নিজেই বেছে নিয়ে খুলতে পারবেন, কোনো আবেদন লাগবে না।' : 'সব প্রিমিয়াম কোর্স আপনার জন্য খোলা আছে, মাশাআল্লাহ।'}</small>`}
         </div>
-        <div class="sp-rd"><b>📖 অন্য উপহারের আবেদন</b><small>ইসলামিক বই ${bn(tiers.book)} · নগদ বা বড় উপহার ${bn(tiers.cash)} পয়েন্ট। GIC যাচাই করে জানাবে।</small>
-          <button class="sp-sm" type="button" data-gift="1">আবেদনের পাতা খুলুন</button></div>
-        <div class="sp-rd"><b>🏦 জমিয়ে রাখুন</b><small>কিছু না নিলে পয়েন্ট জমা থাকবে, পরে বড় উপহার নিতে পারবেন।</small></div>
-      </div>
+        <div class="sp-rd"><b>${bn(tiers.gift)} পয়েন্ট হলে উপহারের আবেদন করতে পারবেন</b><small>Global Islamic Care-এর কাছে অন্য কোনো উপহারের জন্য আবেদন করতে পারবেন। আপনার পড়াশোনা দেখে কোন উপহার দেওয়া হবে, তা GIC ঠিক করবে। আবেদন বাতিল হলে পয়েন্ট ফেরত আসবে।</small>
+          ${srvReady && pts >= tiers.gift ? '<button class="sp-sm" type="button" data-gift="1">উপহারের আবেদন করুন</button>' : ''}</div>
+      </details>
       <div class="sp-sec sp-f"><h4>আমার নাম ও ছবি</h4>
         <label for="sp-name">আপনার নাম</label>
         <input type="text" id="sp-name" maxlength="60" autocomplete="name" placeholder="যেমন: আব্দুল্লাহ" value="${esc(s.name || '')}">
@@ -175,6 +260,7 @@
       </div>
       ${last ? `<div class="sp-sec"><h4>যেখানে থেমেছিলেন</h4><div style="color:#334155;font-size:14.5px;margin-bottom:12px">${esc(last.c.title)} · ${bn(last.pct)}% শেষ</div><button class="sp-btn" type="button" data-go="${last.c.id}">পড়া চালিয়ে যান</button></div>` : ''}
       <div class="sp-sec"><h4>আমার কোর্স</h4>${started.length || owned.length ? started.map(row).join('') + owned.map(row).join('') : '<div class="sp-empty">এখনো কোনো কোর্স শুরু করেননি। নিচের তালিকা থেকে একটি কোর্স বেছে পড়া শুরু করুন।</div>'}</div>
+      <div class="sp-sec" id="sp-rev" style="display:none"></div>
       <div class="sp-sec"><h4>সার্টিফিকেট</h4>${finished.length ? finished.map(x => `<div class="sp-c" data-cid="${x.c.id}"><div class="sp-c-t"><b>${esc(x.c.title)}</b><small>কোর্স শেষ, সার্টিফিকেট নিতে কোর্সের শেষ পার্টে যান</small></div><div class="sp-pct" style="color:#16a34a">✓</div></div>`).join('') : '<div class="sp-empty">কোনো কোর্স পুরো শেষ করলে এখানে সার্টিফিকেট আসবে।</div>'}</div>
       ${statusRows.length ? `<div class="sp-sec"><h4>আবেদনের অবস্থা</h4>${statusRows.join('')}</div>` : ''}
       <button class="sp-out" type="button" data-out="1">লগআউট</button>
@@ -198,6 +284,7 @@
       try { newPhoto = await shrinkPhoto(f); showPrev(newPhoto); msg('ছবি তৈরি, এখন সেভ করুন।', true); }
       catch (e) { msg('ছবিটি খোলা যায়নি, অন্য একটি ছবি দিন।'); }
     });
+    renderRevisions(back, true);
     // সার্ভারে রাখা নাম ও ছবি আনা
     rpcMe('gic_my_profile').then(p => {
       if (!p || !p.ok || !back.isConnected) return;
@@ -208,6 +295,8 @@
     }).catch(() => {});
     back.addEventListener('click', async e => {
       if (e.target.closest('[data-pick]')) { fileIn.click(); return; }
+      if (e.target.closest('[data-rvgo]')) { runRevision(back, parseInt(e.target.closest('[data-rvgo]').getAttribute('data-rvgo'), 10)); return; }
+      if (e.target.closest('.sp-rq-box,#sp-rev')) return;
       if (e.target.closest('[data-gift]')) { close(); if (typeof window.gicOpenRewards === 'function') window.gicOpenRewards(); return; }
       if (e.target.closest('[data-redeem]')) {
         const sel = back.querySelector('#sp-rd-course'), btn = e.target.closest('[data-redeem]'), out = back.querySelector('#sp-rd-msg');
@@ -270,8 +359,24 @@
     const orig = window.updateAuthUI;
     window.updateAuthUI = function () { const r = orig.apply(this, arguments); try { patchAuthBar(); } catch (e) {} return r; };
   }
+  // কোর্স পাতার উপরে ছোট একটি নোট, যখন কোনো রিভিশন খোলা আছে
+  async function revisionNote() {
+    const s = sess(); if (!s || !s.email) return;
+    let items = [];
+    try { items = await loadRevisions(true); } catch (e) { return; }
+    const due = items.filter(x => x.open && (x.answered || 0) < x.parts.length && courseById(x.course_id));
+    const grid = document.getElementById('free-courses-grid');
+    const old = document.getElementById('gic-rv-note'); if (old) old.remove();
+    if (!due.length || !grid || !grid.parentNode) return;
+    addCss();
+    const n = document.createElement('div'); n.id = 'gic-rv-note'; n.className = 'gic-rv-note';
+    n.innerHTML = `<span>📝 ${due.length > 1 ? bn(due.length) + 'টি কোর্সের' : `"${esc(courseById(due[0].course_id).title)}" কোর্সের`} রিভিশন কুইজ তৈরি। মনে আছে কি না, একবার দেখে নিন।</span><button type="button">রিভিশন দিন</button>`;
+    n.querySelector('button').addEventListener('click', () => { open(); setTimeout(() => { const el = document.getElementById('sp-rev'); if (el) el.scrollIntoView({ block: 'start' }); }, 600); });
+    grid.parentNode.insertBefore(n, grid);
+  }
   function boot() {
     patchAuthBar();
+    setTimeout(revisionNote, 1500);
     if (/[?&]me=1\b/.test(location.search)) {
       setTimeout(() => { if (typeof showPage === 'function') try { showPage('free-courses'); } catch (e) {} open(); }, 500);
       try { history.replaceState(null, '', location.pathname); } catch (e) {}

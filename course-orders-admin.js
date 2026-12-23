@@ -131,7 +131,7 @@
   }
 
   // ── পুরস্কারের আবেদন ───────────────────────────────────────────────
-  const giftName = { book: '📖 ইসলামিক বই', course: '💎 প্রিমিয়াম কোর্স', cash: '💰 নগদ উপহার' };
+  const giftName = { book: '📖 ইসলামিক বই', course: '💎 প্রিমিয়াম কোর্স', cash: '💰 নগদ উপহার', gift: '🎁 উপহারের আবেদন (১০০০ পয়েন্ট)' };
   let gifts = [];
   async function loadGifts() {
     const box = $('gf-list'); if (!box) return;
@@ -148,7 +148,7 @@
           <div style="font-size:13px;margin-top:4px;">📱 ${esc(g.phone)} · ✉️ ${esc(g.email)}</div>
           <div style="font-size:13px;margin-top:4px;">📊 মোট অর্জিত: <b>${esc(g.earned)}</b> · সঠিক উত্তর ${esc(g.correct_answers)}/${esc(total)} (${acc}%) · শেষ করা কোর্স ${esc(g.courses_done)} · প্রথম পড়া: ${esc(fmt(g.first_activity))}</div>
           ${g.note ? `<div style="font-size:13px;margin-top:4px;">💬 ${esc(g.note)}</div>` : ''}
-          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">আবেদন: ${esc(fmt(g.created_at))}${g.status !== 'pending' ? ' · ' + (g.status === 'approved' ? '✅ অনুমোদিত' : '❌ বাতিল') : ''}${g.admin_note ? ' · ' + esc(g.admin_note) : ''}</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">আবেদন: ${esc(fmt(g.created_at))}${g.status !== 'pending' ? ' · ' + (g.status === 'approved' ? '✅ অনুমোদিত' : '❌ বাতিল, পয়েন্ট ফেরত গেছে') : ''}${g.admin_note ? ' · ' + esc(g.admin_note) : ''}</div>
           ${g.status === 'pending' ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
             <button class="btn btn-green" onclick="CO.reviewGift(${g.id}, true)">✅ অনুমোদন</button>
             <button class="btn btn-red" onclick="CO.reviewGift(${g.id}, false)">❌ বাতিল</button>
@@ -209,7 +209,7 @@
     catch (e) { alert(e.message); }
   }
   async function reviewGift(id, approve) {
-    const note = prompt(approve ? 'শিক্ষার্থীর জন্য নোট (যেমন: কোন পুরস্কার দেওয়া হবে):' : 'বাতিলের কারণ:', approve ? '' : 'যাচাইয়ে সন্তুষ্ট হওয়া যায়নি');
+    const note = prompt(approve ? 'শিক্ষার্থীর জন্য নোট (যেমন: কোন উপহার দেওয়া হবে):' : 'বাতিলের কারণ (বাতিল করলে শিক্ষার্থীর পয়েন্ট ফেরত যাবে):', approve ? '' : 'যাচাইয়ে সন্তুষ্ট হওয়া যায়নি');
     if (note === null) return;
     try { const r = await call('admin_review_gift', { p_id: id, p_approve: approve, p_note: note }); if (!r.success) alert(r.message); await loadGifts(); }
     catch (e) { alert(e.message); }
