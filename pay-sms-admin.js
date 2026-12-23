@@ -108,7 +108,33 @@
     btn.textContent = 'কপি হয়েছে'; setTimeout(() => { btn.textContent = 'কপি'; }, 1500);
   }
 
-  window.PS = { load, newToken, copy, loadDay, tick };
+  // ── বিক্রির সারসংক্ষেপ: অর্ডার ট্যাবের একেবারে উপরে ──
+  async function loadSales() {
+    let box = $('ss-card');
+    if (!box) {
+      const ordersCard = $('co-orders') && $('co-orders').closest('.card'); if (!ordersCard) return;
+      box = document.createElement('div'); box.className = 'card'; box.id = 'ss-card'; box.style.marginBottom = '18px';
+      ordersCard.parentNode.insertBefore(box, ordersCard);
+    }
+    try {
+      const { data: d, error } = await client().rpc('admin_sales_summary', { pass_code: pwd() });
+      if (error) throw new Error(error.message);
+      const tile = (big, small, sub) => `<div style="background:rgba(255,255,255,.03);border:1px solid var(--card-border);border-radius:14px;padding:12px 14px"><div style="font-size:26px;font-weight:900;color:#fff;line-height:1.15">${big}</div><div style="font-size:13px;color:var(--text-muted)">${small}</div>${sub ? `<div style="font-size:12.5px;color:#22c55e;margin-top:3px">${sub}</div>` : ''}</div>`;
+      const top = (d.top || []);
+      box.innerHTML = `<h3 style="margin:0 0 4px;font-size:16px;">💰 বিক্রির হিসাব</h3>
+        <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px;">শুধু অনুমোদিত অর্ডার গোনা হয়েছে। এখন যাচাইয়ের অপেক্ষায় ${bn(d.pending)}টি।</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+          ${tile(bn(d.today_orders) + 'টি', 'আজ বিক্রি', '৳' + bn(Math.round(d.today_revenue)))}
+          ${tile(bn(d.d7_orders) + 'টি', 'গত ৭ দিনে', '৳' + bn(Math.round(d.d7_revenue)))}
+          ${tile(bn(d.orders) + 'টি', 'মোট বিক্রি', '৳' + bn(Math.round(d.revenue)))}
+          ${tile(bn(d.buyers) + ' জন', 'মোট ক্রেতা (আলাদা নম্বর)', d.auto_orders ? bn(d.auto_orders) + 'টি নিজে থেকে খুলেছে' : '')}
+        </div>
+        <h4 style="margin:14px 0 6px;font-size:14px;">সবচেয়ে বেশি বিক্রি</h4>
+        ${top.length ? top.map((t, i) => `<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--card-border);font-size:13.5px"><span>${bn(i + 1)}. ${esc(t.title)}</span><span style="white-space:nowrap">${bn(t.n)}টি · ৳${bn(Math.round(t.revenue))}</span></div>`).join('') : '<div style="color:var(--text-muted);font-size:13px">এখনো কোনো বিক্রি নেই।</div>'}`;
+    } catch (e) { box.innerHTML = '<div style="font-size:13px;color:var(--text-muted)">বিক্রির হিসাব আনা যায়নি: ' + esc(e.message) + '</div>'; }
+  }
+
+  window.PS = { load, newToken, copy, loadDay, tick, loadSales };
   let tries = 0;
-  const t = setInterval(() => { tries++; if (pwd() && client() && $('co-set-msg')) { clearInterval(t); load(); } else if (tries > 120) clearInterval(t); }, 2000);
+  const t = setInterval(() => { tries++; if (pwd() && client() && $('co-set-msg')) { clearInterval(t); load(); loadSales(); } else if (tries > 120) clearInterval(t); }, 2000);
 })();

@@ -102,3 +102,30 @@ begin
 end $$;
 revoke all on function public.admin_pay_auto_list(text, date) from public;
 grant execute on function public.admin_pay_auto_list(text, date) to anon, authenticated;
+
+-- অ্যাডমিন: বিক্রির সারসংক্ষেপ (শুধু অনুমোদিত অর্ডার)
+create or replace function public.admin_sales_summary(pass_code text)
+returns json language plpgsql security definer set search_path to 'public' as $$
+declare v_today timestamptz := ((now() at time zone 'Asia/Dhaka')::date)::timestamp at time zone 'Asia/Dhaka';
+begin
+  if not public.get_admin_auth(pass_code) then raise exception 'Unauthorized'; end if;
+  return (select json_build_object(
+    'orders',        count(*),
+    'revenue',       coalesce(sum(amount), 0),
+    'buyers',        count(distinct phone),
+    'today_orders',  count(*) filter (where coalesce(reviewed_at, created_at) >= v_today),
+    'today_revenue', coalesce(sum(amount) filter (where coalesce(reviewed_at, created_at) >= v_today), 0),
+    'd7_orders',     count(*) filter (where coalesce(reviewed_at, created_at) >= v_today - interval '6 days'),
+    'd7_revenue',    coalesce(sum(amount) filter (where coalesce(reviewed_at, created_at) >= v_today - interval '6 days'), 0),
+    'auto_orders',   count(*) filter (where admin_note like 'নিজে থেকে যাচাই%'),
+    'pending',       (select count(*) from gic_course_orders where status = 'pending'),
+    'top', coalesce((select json_agg(t) from (
+        select o.course_id, coalesce(c.title, case when o.course_id = 0 then 'সব কোর্সের বান্ডেল' else 'কোর্স ' || o.course_id end) title,
+               count(*) n, coalesce(sum(o.amount), 0) revenue
+          from gic_course_orders o left join gic_course_catalog c on c.course_id = o.course_id
+         where o.status = 'approved'
+         group by o.course_id, c.title order by count(*) desc, sum(o.amount) desc limit 5) t), '[]'::json)
+  ) from gic_course_orders where status = 'approved');
+end $$;
+revoke all on function public.admin_sales_summary(text) from public;
+grant execute on function public.admin_sales_summary(text) to anon, authenticated;
