@@ -1,5 +1,5 @@
--- শিক্ষকদের "ভুল জানান" (২৩ ডিসেম্বর ২০২৬)
--- অনুমোদিত শিক্ষক কোর্সের কোনো পার্টে ভুল বা সমস্যা পেলে জানাতে পারেন; শুধু অ্যাডমিন ড্যাশবোর্ডে দেখা যায়।
+-- শিক্ষকদের "মতামত দিন" (২৩ ডিসেম্বর ২০২৬)
+-- অনুমোদিত শিক্ষক নিজের পাতা থেকে কোনো কোর্স নিয়ে পরামর্শ দেন (course_id 0 = সাধারণ মতামত); শুধু অ্যাডমিন ড্যাশবোর্ডে দেখা যায়।
 CREATE TABLE IF NOT EXISTS public.gic_course_feedback (
   id            bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   teacher_id    bigint NOT NULL REFERENCES public.teachers(id) ON DELETE CASCADE,
