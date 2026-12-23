@@ -41,8 +41,8 @@
     '#gic-tabbar button.on::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 4px 4px;background:#c8972a}' +
     '#gic-tabbar button:active{transform:scale(.94)}' +
     '#gic-splash{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;' +
-    'background:radial-gradient(circle at 50% 40%,#13305a,#0a1628 70%);color:#fff;transition:opacity .45s ease}' +
-    '#gic-splash img{width:96px;height:96px;border-radius:24px;box-shadow:0 12px 40px rgba(0,0,0,.35);animation:gicPop .6s ease-out}' +
+    'background:radial-gradient(circle at 50% 40%,#13305a,#0a1628 70%);color:#fff;transition:opacity .28s ease}' +
+    '#gic-splash img{width:96px;height:96px;border-radius:24px;box-shadow:0 12px 40px rgba(0,0,0,.35);animation:gicPop .35s ease-out}' +
     "#gic-splash b{font-size:20px;letter-spacing:.3px;font-family:'Noto Serif Bengali',sans-serif}" +
     '#gic-splash span{font-size:13px;color:#e4b94a}' +
     '@keyframes gicPop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}' +
@@ -52,7 +52,28 @@
     '@keyframes gicUp{from{transform:translateY(100%)}to{transform:none}}' +
     '#gic-app-sheet h4{margin:0 0 12px;font-size:17px;color:#0f2744}' +
     '#gic-app-sheet button{display:block;width:100%;text-align:left;border:1px solid #e3e9f1;background:#f8fafc;border-radius:14px;padding:14px;margin:0 0 10px;font:inherit;font-weight:700;color:#0f2744;cursor:pointer}' +
-    '#gic-app-sheet button small{display:block;font-weight:400;color:#64748b;font-size:12.5px;margin-top:2px}';
+    '#gic-app-sheet button small{display:block;font-weight:400;color:#64748b;font-size:12.5px;margin-top:2px}' +
+    // চাপ দিলে সাথে সাথে সাড়া: একটু ছোট হয়ে আবার আগের মাপে ফেরে
+    'html.gic-app{touch-action:manipulation}' +
+    'html.gic-app button:not(:disabled):active,html.gic-app a[class]:active,html.gic-app [role=button]:active{transform:scale(.97);filter:brightness(.94)}' +
+    // নিচের মেনু: বেছে নেওয়া ট্যাবের আইকনের পেছনে হালকা সোনালি পিল, লেখা একটু বড়
+    '#gic-tabbar button{font-size:12px}' +
+    '#gic-tabbar button svg{box-sizing:content-box;padding:3px 14px;border-radius:99px;transition:background .2s ease}' +
+    '#gic-tabbar button.on svg{background:rgba(200,151,42,.18)}' +
+    // পাতা বদল: একটু দ্রুত আর মসৃণ
+    'html.gic-app .page.active{animation-duration:.24s!important}' +
+    // লোড হওয়ার সময় ফাঁকা সাদা জায়গার বদলে ধূসর কার্ড
+    '.gic-skel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;text-align:left}' +
+    '.gic-skel{border-radius:18px;background:#fff;border:1px solid #e8edf3;overflow:hidden}' +
+    '.gic-skel i{display:block;background:linear-gradient(90deg,#edf1f6 25%,#f7f9fb 50%,#edf1f6 75%);background-size:200% 100%;animation:gicShim 1.2s linear infinite;border-radius:8px}' +
+    '.gic-skel .ph{height:120px;border-radius:0}' +
+    '.gic-skel .l1{height:14px;margin:12px 12px 8px;width:75%}' +
+    '.gic-skel .l2{height:11px;margin:0 12px 8px;width:55%}' +
+    '.gic-skel .l3{height:28px;margin:6px 12px 12px;border-radius:99px}' +
+    '@keyframes gicShim{from{background-position:200% 0}to{background-position:-200% 0}}' +
+    // যাঁরা ফোনে অ্যানিমেশন কমিয়ে রেখেছেন, তাঁদের জন্য নড়াচড়া বন্ধ
+    '@media (prefers-reduced-motion: reduce){html.gic-app *,html.gic-app *::before,html.gic-app *::after{animation:none!important;transition:none!important}' +
+    'html.gic-app button:active,html.gic-app a[class]:active,html.gic-app [role=button]:active{transform:none!important}}';
 
   function addCss() { var s = document.createElement('style'); s.id = 'gic-app-css'; s.textContent = css; document.head.appendChild(s); }
 
@@ -61,7 +82,7 @@
     var d = document.createElement('div'); d.id = 'gic-splash'; d.setAttribute('aria-hidden', 'true');
     d.innerHTML = '<img src="/icons/icon-192.png" alt=""><b>Global Islamic Care</b><span>শেখা শুরু হোক বিসমিল্লাহ বলে</span>';
     document.body.appendChild(d);
-    setTimeout(function () { d.style.opacity = '0'; setTimeout(function () { d.remove(); }, 500); }, 900);
+    setTimeout(function () { d.style.opacity = '0'; setTimeout(function () { d.remove(); }, 300); }, 480);
   }
 
   function svg(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON[k] + '"/></svg>'; }
@@ -131,6 +152,19 @@
     [].forEach.call(document.querySelectorAll('.page'), function (p) { obs.observe(p, { attributes: true, attributeFilter: ['class'] }); });
   }
 
-  function boot() { addCss(); splash(); tabbar(); }
+  function skeleton() {
+    var card = '<div class="gic-skel"><i class="ph"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i></div>';
+    [].forEach.call(document.querySelectorAll('[id="public-teachers-loading"]'), function (el) {
+      el.setAttribute('aria-label', 'শিক্ষকদের তথ্য লোড হচ্ছে');
+      el.innerHTML = '<div class="gic-skel-grid">' + card + card + card + card + '</div>';
+      el.style.padding = '4px 0 16px';
+    });
+  }
+  function preconnect() {
+    var l = document.createElement('link'); l.rel = 'preconnect'; l.href = 'https://abpweawndpnaftkcsdcp.supabase.co'; l.crossOrigin = '';
+    document.head.appendChild(l);
+  }
+
+  function boot() { addCss(); preconnect(); splash(); skeleton(); tabbar(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

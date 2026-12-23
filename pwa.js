@@ -36,6 +36,12 @@
     return isIOS() && /safari/i.test(ua) && !/crios|fxios|edgios|fbav|fban|instagram|line\//i.test(ua);
   }
 
+  // অ্যাপ হিসেবে খোলা হলে দিনে একবার জানায় (?app=1 দিয়ে দেখানো টেস্ট মোড গোনা হয় না)
+  if (isStandalone()) {
+    var seen = null; try { seen = localStorage.getItem('gic_app_open_day'); } catch (e) {}
+    if (seen !== dhakaDay()) window.addEventListener('load', function () { setTimeout(function () { if (window.__gicAppOpenSent) return; window.__gicAppOpenSent = 1; appPing('open'); }, 2500); });
+  }
+
   if (isStandalone()) return;
 
   var deferredPrompt = null;
@@ -116,6 +122,42 @@
     })();
   }
 
+  // ── কতজন অ্যাপ হিসেবে ইনস্টল করেছেন/খুলছেন — শুধু বেনামি ডিভাইস আইডি, আর কিছু না ──
+  function appDevice() {
+    try {
+      var id = localStorage.getItem('gic_app_dev');
+      if (!id || !/^d_[a-z0-9]{12,32}$/.test(id)) {
+        var r = '';
+        if (window.crypto && crypto.getRandomValues) {
+          var a = new Uint8Array(12); crypto.getRandomValues(a);
+          for (var i = 0; i < a.length; i++) r += (a[i] % 36).toString(36);
+        } else { r = (Math.random().toString(36) + Math.random().toString(36)).replace(/[^a-z0-9]/g, '').slice(0, 16); }
+        id = 'd_' + r;
+        localStorage.setItem('gic_app_dev', id);
+      }
+      return id;
+    } catch (e) { return null; }
+  }
+  function appPlatform() {
+    var ua = navigator.userAgent || '';
+    if (/Android/i.test(ua)) return 'android';
+    if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+    if (/Windows|Macintosh|Linux|CrOS/i.test(ua)) return 'desktop';
+    return 'other';
+  }
+  function dhakaDay() { return new Date(Date.now() + 6 * 3600e3).toISOString().slice(0, 10); }
+  function appPing(ev) {
+    var dev = appDevice(); if (!dev) return;
+    import('/gic-config.js').then(function (cfg) {
+      return fetch(cfg.supabaseUrl + '/rest/v1/rpc/gic_app_ping', {
+        method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/json', apikey: cfg.supabaseAnonKey, Authorization: 'Bearer ' + cfg.supabaseAnonKey },
+        body: JSON.stringify({ p_device: dev, p_event: ev, p_platform: appPlatform() })
+      });
+    }).then(function (r) {
+      if (r && r.ok && ev === 'open') { try { localStorage.setItem('gic_app_open_day', dhakaDay()); } catch (e) {} }
+    }).catch(function () {});
+  }
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferredPrompt = e;
@@ -124,6 +166,7 @@
   });
 
   window.addEventListener('appinstalled', function () {
+    appPing('install');
     deferredPrompt = null;
     removeBanner();
     hideForAWhile();
