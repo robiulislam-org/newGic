@@ -21,3 +21,11 @@
 .gic-chapter-body .ls-check{list-style:none;padding:0;margin:.5em 0;display:grid;gap:6px}
 .gic-chapter-body .ls-check li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;background:#fff;border:1px solid #e5e1d8;border-radius:10px;padding:.5em .7em}
 .gic-chapter-body .ls-check li b{color:#1a5f9e}
+/* ২০২৬-১২: পার্টের শুরুতে চেনা দৃশ্য, কোর্সের শেষে পরের ধাপ (দুই মোডেই পড়া যায়) */
+.gic-chapter-body .ls-story{background:#fff7ed;border-left:4px solid #c8972a;border-radius:0 14px 14px 0;padding:.75em .95em;margin:0 0 1em;color:#3b2a14}
+.gic-chapter-body .ls-story b{display:block;font-size:.8em;color:#a8780f;margin-bottom:.2em}
+.gic-chapter-body .ls-story p{margin:0;color:#3b2a14;line-height:1.75}
+.gic-chapter-body .ls-next{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:.75em .95em;margin:1.2em 0 .4em;color:#064e3b}
+.gic-chapter-body .ls-next b{display:block;font-size:.85em;color:#047857;margin-bottom:.2em}
+.gic-chapter-body .ls-next p{margin:0;color:#064e3b}
+.gic-chapter-body .ls-next a{color:#047857;font-weight:700;text-decoration:underline}
