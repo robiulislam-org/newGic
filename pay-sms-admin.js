@@ -29,6 +29,12 @@
       <div id="ps-status" style="font-size:13.5px;margin-bottom:10px;">—</div>
       <button class="btn btn-gold" onclick="PS.newToken()">🔑 নতুন সংযোগ-টোকেন বানান</button>
       <div id="ps-setup" style="display:none;margin-top:12px;"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 8px;">
+        <h4 style="margin:0;font-size:14px;">নিজে থেকে খোলা অর্ডার, দিন অনুযায়ী</h4>
+        <input type="date" id="ps-day" onchange="PS.loadDay()" style="padding:6px 10px;border-radius:8px;border:1px solid var(--card-border);background:#0b1424;color:var(--text);">
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin:0 0 6px;">bKash/Nagad অ্যাপের লেনদেনের সাথে মিলিয়ে টিক দিন। টিক শুধু এই কম্পিউটারে মনে থাকে।</p>
+      <div id="ps-day-list" style="font-size:13px;margin-bottom:6px;"></div>
       <h4 style="margin:16px 0 8px;font-size:14px;">শেষ ৩০টি টাকা আসার SMS</h4>
       <div id="ps-list" style="font-size:13px;"></div>`;
     after.parentNode.insertBefore(c, after.nextSibling);
@@ -48,7 +54,27 @@
         ${rows.map((r) => `<tr style="border-top:1px solid var(--card-border)"><td style="padding:6px">${esc(fmt(r.received_at))}</td><td>${esc(M[r.method] || r.method)}</td><td style="font-family:monospace">${esc(r.trx_id)}</td><td>৳${bn(Math.round(r.amount))}</td><td>${r.used_order ? '✅ অর্ডার #' + bn(r.used_order) + ' খুলেছে' : '<span style="color:#f59e0b">কোনো অর্ডার এখনো মেলেনি</span>'}</td></tr>`).join('')}
       </table></div>` : '<span style="color:var(--text-muted)">এখনো কিছু আসেনি।</span>';
     } catch (e) { $('ps-status').textContent = 'তথ্য আনা যায়নি: ' + e.message; }
+    loadDay();
   }
+
+  const dhakaToday = () => new Date(Date.now() + 6 * 3600e3).toISOString().slice(0, 10);
+  const ticks = () => { try { return JSON.parse(localStorage.getItem('gic_ps_ticks') || '{}'); } catch (e) { return {}; } };
+  async function loadDay() {
+    const inp = $('ps-day'); if (!inp) return;
+    if (!inp.value) inp.value = dhakaToday();
+    const box = $('ps-day-list');
+    try {
+      const { data, error } = await client().rpc('admin_pay_auto_list', { pass_code: pwd(), p_day: inp.value });
+      if (error) throw new Error(error.message);
+      const rows = (data && data.rows) || [], tk = ticks();
+      const sum = rows.reduce((a, r) => a + Number(r.amount || 0), 0);
+      box.innerHTML = rows.length ? `<div style="margin-bottom:6px;color:var(--text)">${bn(rows.length)}টি অর্ডার · মোট ৳${bn(Math.round(sum))}</div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;">
+        <tr style="color:var(--text-muted);text-align:left"><th style="padding:6px">মিলেছে?</th><th>সময়</th><th>মাধ্যম</th><th>TrxID</th><th>টাকা</th><th>কোর্স</th></tr>
+        ${rows.map((r) => `<tr style="border-top:1px solid var(--card-border)"><td style="padding:6px"><input type="checkbox" ${tk[r.trx_id] ? 'checked' : ''} onchange="PS.tick('${esc(r.trx_id)}', this.checked)" style="width:18px;height:18px"></td><td>${esc(fmt(r.used_at))}</td><td>${esc(M[r.method] || r.method)}</td><td style="font-family:monospace">${esc(r.trx_id)}</td><td>৳${bn(Math.round(r.amount))}</td><td>${esc(r.course_id === 0 ? 'সব কোর্সের বান্ডেল' : (r.course_title || ('কোর্স ' + r.course_id)))}</td></tr>`).join('')}
+      </table></div>` : '<span style="color:var(--text-muted)">এই দিনে নিজে থেকে কোনো অর্ডার খোলেনি।</span>';
+    } catch (e) { box.textContent = 'তথ্য আনা যায়নি: ' + e.message; }
+  }
+  function tick(trx, on) { const t = ticks(); if (on) t[trx] = 1; else delete t[trx]; try { localStorage.setItem('gic_ps_ticks', JSON.stringify(t)); } catch (e) {} }
 
   async function newToken() {
     if (!confirm('নতুন টোকেন বানালে আগের টোকেন সাথে সাথে বাতিল হবে, ফোনের অ্যাপে নতুনটা বসাতে হবে। চালিয়ে যাবেন?')) return;
@@ -82,7 +108,7 @@
     btn.textContent = 'কপি হয়েছে'; setTimeout(() => { btn.textContent = 'কপি'; }, 1500);
   }
 
-  window.PS = { load, newToken, copy };
+  window.PS = { load, newToken, copy, loadDay, tick };
   let tries = 0;
   const t = setInterval(() => { tries++; if (pwd() && client() && $('co-set-msg')) { clearInterval(t); load(); } else if (tries > 120) clearInterval(t); }, 2000);
 })();
