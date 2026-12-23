@@ -19,11 +19,22 @@ if (fs.existsSync(PRIV)) for (const f of fs.readdirSync(PRIV).filter(f => f.ends
 const ctx = {};
 new Function('ctx', src + '\nctx.cats = categoriesData; ctx.courses = miniCoursesData;')(ctx);
 // নতুন লেখা (v2): courses-v2/course-<id>.json থাকলে সেই কোর্সের পাঠগুলো বদলে দেয় (মূল লেখা courses-data.js-এ অপরিবর্তিত থাকে)
-const V2 = path.join(ROOT, 'courses-v2');
-if (fs.existsSync(V2)) for (const f of fs.readdirSync(V2).filter(f => /^course-\d+\.json$/.test(f))) {
+// ফ্রি কোর্সের নতুন লেখা courses-v2/-এ (গিটহাবে থাকে); পেইড কোর্সের নতুন লেখা private/courses-v2/-এ (গিটহাবে থাকে না)
+const V2_DIRS = [path.join(ROOT, 'courses-v2'), path.join(ROOT, 'private', 'courses-v2')].filter(d => fs.existsSync(d));
+for (const [V2, f] of V2_DIRS.flatMap(d => fs.readdirSync(d).filter(f => /^course-\d+\.json$/.test(f)).map(f => [d, f]))) {
   const v = JSON.parse(fs.readFileSync(path.join(V2, f), 'utf8'));
   const c = ctx.courses.find(x => x.id === v.id);
   if (c && Array.isArray(v.chapters) && v.chapters.length) { c.chapters = v.chapters; c.v2 = true; console.log('v2 applied: course', v.id); }
+  else if (!c && Array.isArray(v.chapters) && v.chapters.length) {
+    // মূল ফাইলে নেই, শুধু সাইটে আছে (যেমন ১০৬-১০৮): আগের courses-public.js থেকে নাম-বিবরণ নিয়ে নতুন লেখা বসানো
+    const prevPath = path.join(ROOT, 'courses-public.js');
+    if (fs.existsSync(prevPath)) {
+      const prev = {};
+      new Function('ctx', fs.readFileSync(prevPath, 'utf8') + '\nctx.courses = miniCoursesData;')(prev);
+      const pc = prev.courses.find(x => x.id === v.id);
+      if (pc) { ctx.courses.push(Object.assign({}, pc, { chapters: v.chapters, v2: true })); console.log('v2 applied (site-only course): course', v.id); }
+    }
+  }
 }
 
 // ── নীতিমালা ────────────────────────────────────────────────
@@ -58,6 +69,28 @@ for (const c of ctx.courses) {
     })
   });
   publicCourses.push(pub);
+}
+
+// মূল ফাইলে নেই কিন্তু সাইটে আছে এমন কোর্স (যেমন ১০৬-১০৮, যাদের পেইড লেখা শুধু ডাটাবেসে):
+// আগের courses-public.js থেকে যেমন ছিল তেমন রেখে দেওয়া হয়, যেন বিল্ডে হারিয়ে না যায়
+{
+  const prevPath = path.join(ROOT, 'courses-public.js');
+  if (fs.existsSync(prevPath)) {
+    const prev = {};
+    new Function('ctx', fs.readFileSync(prevPath, 'utf8') + '\nctx.courses = miniCoursesData; ctx.cat = GIC_CATALOG; ctx.cats = categoriesData;')(prev);
+    for (const k in prev.cats) if (!(k in ctx.cats)) ctx.cats[k] = prev.cats[k];
+    const have = new Set(publicCourses.map(c => c.id));
+    for (const c of prev.courses) {
+      if (have.has(c.id) || HIDDEN.includes(c.id)) continue;
+      publicCourses.push(c);
+      catalog.courses[c.id] = prev.cat.courses[c.id];
+      console.log('kept from previous courses-public.js: course', c.id);
+    }
+    // ক্রম আগের মতোই থাকে
+    const pos = new Map(prev.courses.map((c, i) => [c.id, i]));
+    const at = c => pos.has(c.id) ? pos.get(c.id) : 1e6 + publicCourses.indexOf(c);
+    publicCourses.sort((a, b) => at(a) - at(b));
+  }
 }
 
 // কুইজের সঠিক উত্তর ব্রাউজারে পাঠানো হয় না: সার্ভার (gic_quiz_keys) মিলিয়ে জানায় সঠিক না ভুল
@@ -100,7 +133,7 @@ console.log('quiz keys:', keyRows.length);
 
 // কোর্সের দামের তালিকা (লেখা নয়) — gic_courses_setup.sql এর শেষে যোগ হয়
 const priceRows = Object.entries(catalog.courses).filter(([, v]) => v.access === 'paid')
-  .map(([id, v]) => `(${id}, ${q(ctx.courses.find(c => c.id === +id).title)}, ${v.price}, ${v.offer})`)
+  .map(([id, v]) => `(${id}, ${q((ctx.courses.find(c => c.id === +id) || publicCourses.find(c => c.id === +id)).title)}, ${v.price}, ${v.offer})`)
   .concat([`(${BUNDLE.id}, ${q(BUNDLE.title)}, ${BUNDLE.price}, ${BUNDLE.offer})`]).join(',\n  ');
 const setupPath = path.join(ROOT, 'gic_courses_setup.sql');
 let setup = fs.readFileSync(setupPath, 'utf8');
