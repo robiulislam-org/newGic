@@ -29,7 +29,7 @@
     'html.gic-app body{padding-bottom:calc(var(--gic-tab-h) + env(safe-area-inset-bottom))!important;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}' +
     'html.gic-app .wa-float,html.gic-app .mc-floating-cta,html.gic-app #backToTop,html.gic-app #gic-pwa-banner,html.gic-app footer{display:none!important}' +
     'html.gic-app #gic-reward-pill{bottom:calc(var(--gic-tab-h) + 14px + env(safe-area-inset-bottom))!important}' +
-    'html.gic-app #mainNav{position:sticky;top:0;padding-top:env(safe-area-inset-top);box-shadow:0 1px 0 rgba(15,39,68,.08)}' +
+    'html.gic-app #mainNav{box-shadow:0 1px 0 rgba(15,39,68,.08)}' +
     '#gic-tabbar{position:fixed;left:0;right:0;top:auto!important;bottom:0;z-index:9995;display:grid;grid-template-columns:repeat(5,1fr);' +
     'height:calc(var(--gic-tab-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);' +
     'background:rgba(255,255,255,.97);border-top:1px solid #e3e9f1;box-shadow:0 -6px 20px rgba(10,22,40,.06);' +
