@@ -41,7 +41,16 @@ for (const [V2, f] of V2_DIRS.flatMap(d => fs.readdirSync(d).filter(f => /^cours
 // ফ্রি: নামাজ ও কুরআন শিক্ষার মৌলিক কোর্স
 const FREE = [1, 2, 3, 4, 5, 24, 45, 54];
 // সরিয়ে রাখা (মোছা নয়): ডুপ্লিকেট এবং বিশেষজ্ঞ যাচাই ছাড়া বিক্রি ঝুঁকিপূর্ণ স্বাস্থ্য/আর্থিক পরামর্শ
-const HIDDEN = [22, 30, 33, 39, 41, 42, 53, 60, 61, 63, 70, 72, 73, 79, 81];
+const HIDDEN = [22, 30, 33, 39, 41, 42, 53, 60, 61, 63, 70, 72, 73, 81];
+// অন্য কোর্সে মিলিয়ে দেওয়া (Dec 2026, তাঁর সিদ্ধান্তে): পুরোনো কোর্স তালিকায় থাকে না, পুরোনো লিংক নতুন কোর্সে যায়।
+// লেখা মোছা হয় না: মূল ফাইল আর ডেটাবেসে আগের মতোই থাকে, তাই চাইলে ফিরিয়ে আনা যায়।
+const MOVED = { 22: 15, 53: 25, 50: 106, 66: 97, 105: 7, 11: 7, 64: 108, 60: 79, 39: 30, 58: 98, 78: 12, 56: 67 };
+// বাদ দেওয়া (তালিকা থেকে সরানো, লেখা রাখা আছে)
+const REMOVED = [72];
+for (const id of [...Object.keys(MOVED).map(Number), ...REMOVED]) if (!HIDDEN.includes(id)) HIDDEN.push(id);
+// বিশেষ প্রিমিয়াম: ওয়ার্কবুক, বাস্তব গল্প, বেশি অনুশীলন আর সোনালি সনদসহ
+const PREMIUM = [109, 79, 106, 108];
+const PREMIUM_PRICE = 99;
 const OFFER_PRICE = 49;           // ৫ পার্টের কোর্স (শিক্ষার্থীরা যেন সহজে কিনতে পারে)
 const OFFER_PRICE_BIG = 49;       // ৫ পার্টের বেশি
 const BUNDLE = { id: 0, title: 'সব প্রিমিয়াম কোর্স (বান্ডেল)', price: 500, offer: 500 };
@@ -49,7 +58,7 @@ const OFFER_ENDS = '2027-01-17T23:59:59+06:00';
 // আসল দাম আর অফারের দাম একই: কোনো বানানো "আগের দাম" দেখানো হয় না
 const regularPrice = c => (c.chapters.length > 5 ? OFFER_PRICE_BIG : OFFER_PRICE);
 
-const catalog = { offerEnds: OFFER_ENDS, courses: {}, bundle: BUNDLE };
+const catalog = { offerEnds: OFFER_ENDS, courses: {}, bundle: BUNDLE, moved: MOVED };
 const publicCourses = [];
 const paidRows = [];
 
@@ -60,7 +69,9 @@ for (const c of ctx.courses) {
     publicCourses.push(c);
     continue;
   }
-  catalog.courses[c.id] = { access: 'paid', price: regularPrice(c), offer: c.chapters.length > 5 ? OFFER_PRICE_BIG : OFFER_PRICE };
+  catalog.courses[c.id] = PREMIUM.includes(c.id)
+    ? { access: 'paid', price: PREMIUM_PRICE, offer: PREMIUM_PRICE, premium: true }
+    : { access: 'paid', price: regularPrice(c), offer: c.chapters.length > 5 ? OFFER_PRICE_BIG : OFFER_PRICE };
   const pub = Object.assign({}, c, {
     chapters: c.chapters.map((ch, i) => {
       if (i === 0) return ch; // প্রথম পার্ট ফ্রি প্রিভিউ

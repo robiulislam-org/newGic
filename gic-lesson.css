@@ -29,3 +29,6 @@
 .gic-chapter-body .ls-next b{display:block;font-size:.85em;color:#047857;margin-bottom:.2em}
 .gic-chapter-body .ls-next p{margin:0;color:#064e3b}
 .gic-chapter-body .ls-next a{color:#047857;font-weight:700;text-decoration:underline}
+.gic-chapter-body .ls-more{border:1px dashed #b9c7d8;border-radius:14px;padding:.4em .95em .7em;margin:1.1em 0;background:transparent}
+.gic-chapter-body .ls-more>b{display:block;font-size:.85em;color:#2f7fd1;margin:.5em 0 0}
+.gic-chapter-body .ls-more h4{margin-top:.8em}

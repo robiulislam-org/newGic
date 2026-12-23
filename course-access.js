@@ -148,9 +148,9 @@
   // কার্ডের ছোট দাম/ব্যাজ
   window.gicCoursePriceShort = function (course) {
     if (!isPaid(course)) return { label: 'ফ্রি', cls: 'free' };
-    if (hasAccess(course)) return { label: ownCode(course) ? 'আপনার কোর্স' : 'শিক্ষকদের জন্য খোলা', cls: 'own' };
+    if (hasAccess(course)) return { label: ownCode(course) ? 'আপনার কোর্স' : 'শিক্ষকদের জন্য খোলা', cls: 'own', premium: !!meta(course).premium };
     const m = meta(course); const offer = discounted(course);
-    return { label: '৳' + bn(priceNow(course)), old: offer ? '৳' + bn(m.price) : '', cls: 'paid' };
+    return { label: '৳' + bn(priceNow(course)), old: offer ? '৳' + bn(m.price) : '', cls: 'paid', premium: !!m.premium };
   };
   window.gicCoursePriceHtml = function (course) {
     if (!isPaid(course)) {
