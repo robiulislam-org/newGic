@@ -30,7 +30,7 @@
     'html.gic-app .wa-float,html.gic-app .mc-floating-cta,html.gic-app #backToTop,html.gic-app #gic-pwa-banner,html.gic-app footer{display:none!important}' +
     'html.gic-app #gic-reward-pill{bottom:calc(var(--gic-tab-h) + 14px + env(safe-area-inset-bottom))!important}' +
     'html.gic-app #mainNav{position:sticky;top:0;padding-top:env(safe-area-inset-top);box-shadow:0 1px 0 rgba(15,39,68,.08)}' +
-    '#gic-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:9995;display:grid;grid-template-columns:repeat(5,1fr);' +
+    '#gic-tabbar{position:fixed;left:0;right:0;top:auto!important;bottom:0;z-index:9995;display:grid;grid-template-columns:repeat(5,1fr);' +
     'height:calc(var(--gic-tab-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);' +
     'background:rgba(255,255,255,.97);border-top:1px solid #e3e9f1;box-shadow:0 -6px 20px rgba(10,22,40,.06);' +
     "font-family:'Noto Serif Bengali','Hind Siliguri',-apple-system,sans-serif;backdrop-filter:saturate(1.4) blur(10px)}" +
@@ -117,7 +117,7 @@
 
   function tabbar() {
     if (document.getElementById('gic-tabbar')) return;
-    var nav = document.createElement('nav'); nav.id = 'gic-tabbar'; nav.setAttribute('aria-label', 'প্রধান মেনু');
+    var nav = document.createElement('div'); nav.id = 'gic-tabbar'; nav.setAttribute('role', 'navigation'); nav.setAttribute('aria-label', 'প্রধান মেনু');
     TABS.forEach(function (t) {
       var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-k', t.k);
       b.innerHTML = svg(t.k) + '<span>' + t.t + '</span>';
