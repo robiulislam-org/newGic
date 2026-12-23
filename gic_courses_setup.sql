@@ -377,6 +377,7 @@ INSERT INTO public.gic_course_catalog (course_id, title, regular_price, offer_pr
   (106, 'ফ্রিল্যান্সিং ও হালাল আয়: শূন্য থেকে প্রথম কাজ', 49, 49),
   (107, 'এআই দিয়ে কাজ সহজ করুন — বুদ্ধিমত্তার সাথে, সততার সাথে', 49, 49),
   (108, 'ইসলামী পারিবারিক জীবন ও সন্তান প্রতিপালন', 49, 49),
+  (109, 'সঠিক প্রশ্ন করার আদব', 49, 49),
   (0, 'সব প্রিমিয়াম কোর্স (বান্ডেল)', 500, 500)
 ON CONFLICT (course_id) DO UPDATE SET title = EXCLUDED.title, regular_price = EXCLUDED.regular_price, offer_price = EXCLUDED.offer_price;
 -- @@PRICES_END@@
