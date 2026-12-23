@@ -109,7 +109,10 @@
 
   // বাটন, চিপ আর ইনপুট: আঙুলে আরামে চাপার মাপ
   var FIXED =
-    'html.gic-big :is(.btn,.social-btn,.ga-btn,.btn-google,.pfilter-btn-main,.pfilter-btn-ghost,#cv-btn-prev,#cv-btn-next,.btn-retry-quiz,.btn-next-ayah,.sp-btn,.sp-out,#sf-btn,#go-btn,#gc-btn,#gr-btn,#gf-btn,.gna-opt,.gna-item,.faq-q,.mc-floating-cta,.gc3-more,.gc3-back){min-height:50px;box-sizing:border-box;align-items:center}' +
+    'html.gic-big :is(.btn,.social-btn,.ga-btn,.btn-google,.pfilter-btn-main,.pfilter-btn-ghost,.btn-retry-quiz,.btn-next-ayah,.sp-btn,.sp-out,.gna-opt,.gna-item,.faq-q,.mc-floating-cta,.gc3-more,.gc3-back){min-height:50px;box-sizing:border-box;align-items:center}' +
+    'html.gic-big :is(#cv-btn-prev,#cv-btn-next,#sf-btn,#go-btn,#gc-btn,#gr-btn,#gf-btn){min-height:50px;box-sizing:border-box;align-items:center}' +
+    // উপরের মেনুর ছোট বাটন (যেমন "শিক্ষক হোন") পাশের বাটনের সমান থাকে
+    'html.gic-big .btn.btn-sm{min-height:0}' +
     'html.gic-big .quiz-opt-btn{min-height:54px;padding-top:14px!important;padding-bottom:14px!important;line-height:1.5}' +
     'html.gic-big :is(.category-tab-btn,.sugg-chip,.sugg-chip-sm,.pfilter-pill,.toggle-pill,.ga-chip,.pub-chip,.sp-sm,.cv-back-btn,.gc3-all){min-height:44px;box-sizing:border-box}' +
     'html.gic-big :is(.pfilter-x,.gna-x,.sp-x){min-width:44px;min-height:44px}' +
