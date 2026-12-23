@@ -1,5 +1,5 @@
 // প্রতিটি কোর্সের কভার ছবি বানায়: images/courses/<id>.webp (৬৪০×৩৬০)
-// মানুষ বা প্রাণীর ছবি নেই; নীল রঙের ইসলামিক জ্যামিতিক নকশা, মিহরাবের আকার আর বিষয়ের চিহ্ন।
+// মানুষ বা প্রাণীর ছবি নেই; বিষয় অনুযায়ী রঙের ইসলামিক জ্যামিতিক নকশা, মিহরাবের আকার আর বিষয়ের চিহ্ন।
 // চালাতে: node tools/build_course_covers.mjs  (তারপর python3 দিয়ে webp করা হয়)
 import fs from 'fs';
 import vm from 'vm';
@@ -13,10 +13,16 @@ vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(root + 'courses-public.js', 'utf8') + ';this.__d=miniCoursesData;this.__k=categoriesData;', ctx);
 
 const W = 640, H = 360;
+// বিষয় অনুযায়ী রং: [গাঢ়, হালকা, নিচের দাগ, লেবেলের লেখা]
 const PAL = {
-  pillars: ['#0a2a5e', '#1a5f9e'], health: ['#053f4f', '#0e7490'], communication: ['#172f7a', '#3557c8'],
-  money: ['#0b3550', '#14708f'], mindset: ['#25256e', '#4646c8'], sales: ['#0a3d63', '#0b78b8'],
-  history: ['#1b2741', '#35506f'], skills: ['#0d3561', '#2160c4']
+  pillars: ['#0b4d2c', '#15803d', '#6ee7a0', '#dcfce7'],
+  money: ['#5c3d06', '#a87409', '#fcd34d', '#fef3c7'],
+  communication: ['#7a1d47', '#c2416f', '#f9a8d4', '#fce7f3'],
+  health: ['#04535a', '#0f9488', '#5eead4', '#ccfbf1'],
+  mindset: ['#3b1f78', '#7044d1', '#c4b5fd', '#ede9fe'],
+  sales: ['#7a2e0b', '#c75a12', '#fdba74', '#ffedd5'],
+  history: ['#4a2a16', '#8a5a2b', '#e7c39a', '#f5e6d3'],
+  skills: ['#0d3561', '#2160c4', '#7cc4ff', '#dbeafe']
 };
 const ICON = {
   pillars: 'M3 21h18M5 21v-6.5a7 7 0 0 1 14 0V21M12 3.5v4M10.5 21v-3.5a1.5 1.5 0 0 1 3 0V21M2 21V11M2 11l0-2M22 21V11M22 11l0-2',
@@ -44,7 +50,7 @@ function pattern(seed) {
   return `<g fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.1">${s}</g>`;
 }
 function cover(c, catName) {
-  const [a, b] = PAL[c.category] || PAL.pillars;
+  const [a, b, bar, lab] = PAL[c.category] || PAL.pillars;
   const ang = (c.id * 37) % 60;
   const icon = ICON[c.category] || ICON.pillars;
   // মিহরাব (খিলান) আকৃতির ফ্রেম, ডান দিকে
@@ -64,8 +70,8 @@ ${pattern(c.id)}
 <g transform="translate(${ax + aw / 2 - 42} ${ay + ah / 2 - 30}) scale(3.5)" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${icon}"/></g>
 ${textBlock(t.lines, 36, y0, t.size, 700, '#ffffff', 1.3)}
 <rect x="36" y="${H - 62}" width="${lw.toFixed(1)}" height="32" rx="16" fill="#ffffff" fill-opacity="0.16"/>
-<g fill="#dbeafe" transform="translate(49 ${H - 40})">${shapeLine(label, 17, 600).d}</g>
-<rect y="${H - 6}" width="${W}" height="6" fill="#7cc4ff" opacity="0.85"/>
+<g fill="${lab}" transform="translate(49 ${H - 40})">${shapeLine(label, 17, 600).d}</g>
+<rect y="${H - 6}" width="${W}" height="6" fill="${bar}" opacity="0.85"/>
 </svg>`;
 }
 
