@@ -49,3 +49,69 @@
 .gic-chapter-body .ls-wb-lines{margin:.6em 0 0;padding-left:1.3em}
 .gic-chapter-body .ls-wb-lines li{margin:.55em 0}
 .gic-chapter-body .ls-wb-lines i{display:block;border-bottom:1px solid rgba(120,120,120,.45);height:1.7em}
+/* কোর্স পাতার উপরের ছোট বাটন: লেখা ছোট/বড়, দিন/রাত, শেয়ার (শুধু আইকন) */
+.cv-tool{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(26,95,158,.22);background:#fff;color:#0f2744;cursor:pointer;padding:0;line-height:1;font-family:inherit;transition:background .2s,color .2s,border-color .2s,transform .15s;box-shadow:0 1px 3px rgba(10,42,94,.08)}
+.cv-tool:hover{border-color:#1a5f9e;color:#1a5f9e}
+.cv-tool:active{transform:scale(.94)}
+.cv-tool:focus-visible{outline:3px solid #e5b95c;outline-offset:2px}
+.cv-tool.cv-theme{color:#3b4f9a}
+html.gic-big .cv-tool{width:48px;height:48px}
+
+/* ===== রাতের মোড: সব লেখা স্পষ্ট ===== */
+#page-course-viewer.cv-dark{background:#0a1628!important;color:#e6edf5}
+#page-course-viewer.cv-dark .cv-container{background:#0a1628}
+#page-course-viewer.cv-dark :is(.cv-main-content,.cv-chapter-list,#cv-engagement-bar){--text:#e6edf5;--text-muted:#aebfd2;--dark:#f1f5f9;--blue-dark:#a9d0f7;--cream:#132840;--white:#0f2137;--border:rgba(148,178,214,.24)}
+#page-course-viewer.cv-dark .cv-sidebar{background:#0c1c30;border-color:#1e3552}
+#page-course-viewer.cv-dark .cv-main-content{background:#0f2137;border-color:#1e3552;box-shadow:none;color:#e6edf5}
+#page-course-viewer.cv-dark .cv-chapter-title{color:#fff;border-color:#24456b}
+#page-course-viewer.cv-dark #cv-engagement-bar{background:#0c1c30!important;border-color:#1e3552!important}
+#page-course-viewer.cv-dark .cv-chapter-btn:hover{background:#13263f}
+#page-course-viewer.cv-dark .cv-chapter-btn.active{background:#1a3352}
+#page-course-viewer.cv-dark .cv-ch-title{color:#dbe6f2}
+#page-course-viewer.cv-dark .cv-ch-num{background:rgba(125,184,238,.16);color:#9cc9f5}
+#page-course-viewer.cv-dark .cv-chapter-btn.active .cv-ch-num{background:#3b82c4;color:#fff}
+#page-course-viewer.cv-dark .cv-tool{background:#13263f;border-color:#2c4c74;color:#e6edf5;box-shadow:none}
+#page-course-viewer.cv-dark .cv-tool:hover{border-color:#e5b95c;color:#f3d27a}
+#page-course-viewer.cv-dark .cv-tool.cv-theme{color:#f3d27a}
+#page-course-viewer.cv-dark .btn-outline{color:#e6edf5!important;border-color:#3a5c86!important}
+#page-course-viewer.cv-dark .social-btn{background:#162a45;border-color:#2a456c;color:#fff}
+#page-course-viewer.cv-dark :is(p,li,td,th,dd,dt,summary,label,figcaption){color:inherit}
+#page-course-viewer.cv-dark .gic-chapter-body{color:#e6edf5}
+#page-course-viewer.cv-dark .gic-chapter-body :is(h1,h2,h3,h5,h6){color:#fff}
+#page-course-viewer.cv-dark .gic-chapter-body a{color:#9cc9f5}
+#page-course-viewer.cv-dark .gic-chapter-body :is(strong,b){color:inherit}
+#page-course-viewer.cv-dark .gic-chapter-body blockquote{background:rgba(255,255,255,.05);border-left-color:#e5b95c;color:#e6edf5}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-ar,#page-course-viewer.cv-dark .gic-chapter-body h4{color:#f3d27a}
+#page-course-viewer.cv-dark .gic-chapter-body :is(.ls-q,.ls-steps li){background:#162a45}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-steps li::before{background:#e5b95c;color:#0a1628}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-task{background:#13263f;border-color:#c8972a}
+#page-course-viewer.cv-dark .gic-chapter-body :is(.ls-task b,.ls-practice>b,.ls-wb-h b){color:#f3d27a}
+#page-course-viewer.cv-dark .gic-chapter-body :is(.ls-s,.ls-src,.ls-fig figcaption,.ls-refs){color:#aebfd2}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-refs{border-top-color:#2c4c74}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-refs b{color:#d6e2ee}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-fig svg{background:#f7f4ee;border-radius:12px}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-key{background:rgba(96,165,250,.13);border-left-color:#60a5fa;color:#e0ecff}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-sum{background:#10243c;border-color:#24456b}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-check li{background:#12263f;border-color:#24456b}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-check li b{color:#9cc9f5}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-story{background:rgba(200,151,42,.13);border-left-color:#e5b95c;color:#f6ead2}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-story p{color:#f6ead2}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-story b{color:#f3d27a}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-next{background:rgba(16,185,129,.12);border-color:rgba(110,231,183,.35);color:#d1fae5}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-next p{color:#d1fae5}
+#page-course-viewer.cv-dark .gic-chapter-body :is(.ls-next b,.ls-next a){color:#6ee7b7}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-more{border-color:#3a5c86}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-more>b{color:#9cc9f5}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-practice details{border-top-color:rgba(229,185,92,.35)}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-wb{border-color:#c8972a}
+#page-course-viewer.cv-dark .gic-chapter-body .ls-wb-lines i{border-bottom-color:rgba(200,215,232,.4)}
+/* পুরোনো ধরনের পাঠ আর কেনার বাক্সে লেখা রং সরাসরি বসানো থাকে: হালকা পেছন গাঢ় হয়, গাঢ় লেখা হালকা হয় (সনদ বাদে) */
+#page-course-viewer.cv-dark :not(#gic-certificate-view,#gic-certificate-view *):is([style*="background:#f"],[style*="background: #f"],[style*="background:#e"],[style*="background: #e"],[style*="background-color:#f"],[style*="background:white"],[style*="background:#F"]):not([style*="gradient"]){background:#13263f!important;border-color:#24456b!important}
+#page-course-viewer.cv-dark :not(#gic-certificate-view,#gic-certificate-view *):is([style*="color:#0"],[style*="color: #0"],[style*="color:#1"],[style*="color: #1"],[style*="color:#2"],[style*="color:#3"],[style*="color: #3"],[style*="color:#4"],[style*="color: #4"],[style*="color:#5"],[style*="color:#6"],[style*="color: #6"],[style*="color:#7"],[style*="color:#000"],[style*="color:black"],[style*="color:#a1"],[style*="color:#b4"],[style*="color:#b9"],[style*="color:#78"]):not([style*="gradient"]):not([style*="background:var(--gold"]):not([style*="background:#c8"]):not([style*="background:#e5"]):not([style*="background:#f3"]):not([style*="background:#fde"]){color:#e6edf5!important}
+#page-course-viewer.cv-dark :not(#gic-certificate-view,#gic-certificate-view *):is([style*="color:#7c3aed"],[style*="color:#a78bfa"]){color:#c4b5fd!important}
+#page-course-viewer.cv-dark :not(#gic-certificate-view,#gic-certificate-view *)[style*="color:#0891b2"]{color:#67e8f9!important}
+#page-course-viewer.cv-dark :not(#gic-certificate-view,#gic-certificate-view *):is([style*="color:#059669"],[style*="color:#14532d"],[style*="color:#166534"],[style*="color:#15803d"]){color:#86efac!important}
+#page-course-viewer.cv-dark :not(#gic-certificate-view,#gic-certificate-view *):is([style*="color:#d97706"],[style*="color:#b45309"],[style*="color:#a16207"],[style*="color:#78350f"]){color:#fcd34d!important}
+#page-course-viewer.cv-dark :not(#gic-certificate-view,#gic-certificate-view *):is([style*="color:#b91c1c"],[style*="color:#ef4444"],[style*="color:#dc2626"]){color:#fca5a5!important}
+#page-course-viewer.cv-dark :not(#gic-certificate-view,#gic-certificate-view *):is([style*="color:#1a5f9e"],[style*="color:#0a2a5e"],[style*="color:#0f3d66"],[style*="color:#2f7fd1"]):not([style*="gradient"]):not([style*="background:#c8"]){color:#9cc9f5!important}
+#page-course-viewer.cv-dark #gic-certificate-view{--text:#1C2B3A;--text-muted:#5A7A9A;--blue-dark:#0D3D6B;--dark:#0A1628;background:#fff!important;color:#0a1628!important}

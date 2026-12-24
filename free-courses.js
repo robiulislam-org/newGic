@@ -20,7 +20,7 @@ let referralCount = parseInt(localStorage.getItem('gic_referrals') || '0');
 
 // Premium Reader Settings
 let viewerFontSize = 100; // in percentage (e.g. 100%)
-let viewerDarkMode = false;
+let viewerDarkMode = (function () { try { return localStorage.getItem('gic_cv_dark') === '1'; } catch (e) { return false; } })();
 let chapterTimerInterval = null;
 let secondsRead = 0;
 let audioPlaying = false;
@@ -1117,9 +1117,10 @@ function openShareModal(courseId) {
   if (window.GICShare) {
     window.GICShare.open({
       url: getCleanCourseShareUrl(cId),
-      title: course.title + ' | Global Islamic Care কোর্স',
-      text: course.title + ': সহজ ভাষায় ইসলামিক কোর্স। প্রথম পার্ট ফ্রি পড়ে দেখুন।',
-      heading: 'কোর্সটি শেয়ার করুন'
+      title: course.title,
+      text: course.title + ' | Global Islamic Care কোর্স। সহজ ভাষায় ছোট ছোট পাঠ, প্রতিটি পার্টে কুইজ, শেষে সার্টিফিকেট। প্রথম পার্ট ফ্রি পড়ে দেখুন।',
+      heading: 'কোর্সটি শেয়ার করুন',
+      image: 'https://globalislamiccare.com/api/og?type=c&id=' + cId
     });
     return;
   }
@@ -1307,6 +1308,7 @@ function openCourseViewer(courseId) {
   showChapter(currentChapterIndex);
   updateStreakCount();
   renderCourseEngagementBar(courseId);
+  applyViewerTheme();
 }
 
 function closeCourseViewer() {
@@ -1384,51 +1386,31 @@ function changeFontSize(amount) {
   showToast(`📖 ফন্ট সাইজ ${viewerFontSize}% করা হয়েছে!`);
 }
 
+// রাতের মোড: পুরো কোর্স পাতায় একটা ক্লাস বসে, রং ঠিক হয় gic-lesson.css-এ (সব লেখা স্পষ্ট থাকে)
+const CV_ICON_MOON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.6 14.9A8.6 8.6 0 0 1 9.1 3.4a.8.8 0 0 0-1-1A10.2 10.2 0 1 0 21.6 15.9a.8.8 0 0 0-1-1z"/></svg>';
+const CV_ICON_SUN = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></g></svg>';
+function cvThemeBtnHtml() {
+  const label = viewerDarkMode ? 'দিনের মোড চালু করুন' : 'রাতের মোড চালু করুন';
+  return `<button type="button" onclick="toggleViewerDarkMode()" id="btn-viewer-dark" class="cv-tool cv-theme" aria-pressed="${viewerDarkMode ? 'true' : 'false'}" aria-label="${label}" title="${label}">${viewerDarkMode ? CV_ICON_SUN : CV_ICON_MOON}</button>`;
+}
+function applyViewerTheme() {
+  const viewer = document.getElementById('page-course-viewer');
+  if (viewer) {
+    viewer.classList.toggle('cv-dark', viewerDarkMode);
+    viewer.style.background = '';
+    viewer.style.color = '';
+  }
+  const old = document.getElementById('dark-mode-viewer-overrides');
+  if (old) old.remove();
+  const btn = document.getElementById('btn-viewer-dark');
+  if (btn) btn.outerHTML = cvThemeBtnHtml();
+}
 function toggleViewerDarkMode() {
   viewerDarkMode = !viewerDarkMode;
-  const viewer = document.getElementById('page-course-viewer');
+  try { localStorage.setItem('gic_cv_dark', viewerDarkMode ? '1' : '0'); } catch (e) {}
+  applyViewerTheme();
   const btn = document.getElementById('btn-viewer-dark');
-  if (viewer) {
-    if (viewerDarkMode) {
-      viewer.style.background = '#091526';
-      viewer.style.color = '#e2e8f0';
-      btn.innerHTML = '☀️ লাইট মোড';
-      btn.classList.add('liked');
-      
-      const overridesExist = document.getElementById('dark-mode-viewer-overrides');
-      if (!overridesExist) {
-        const styles = document.createElement('style');
-        styles.id = 'dark-mode-viewer-overrides';
-        styles.textContent = `
-          #page-course-viewer .cv-sidebar { background:#0c1c30 !important; border-right-color:#1e3552 !important; color:#fff !important; }
-          #page-course-viewer .cv-main-content { background:#0d1e33 !important; border-color:#1e3552 !important; box-shadow:none !important; }
-          #page-course-viewer .cv-chapter-title { color:#fff !important; }
-          #page-course-viewer .cv-course-title { color:#fff !important; }
-          #page-course-viewer .gic-chapter-body { color:#e2e8f0 !important; }
-          #page-course-viewer .social-btn { background:#162a45 !important; border-color:#2a456c !important; color:#fff !important; }
-          #page-course-viewer .cv-chapter-btn { color:#cbd5e1 !important; border-bottom-color:#1e3552 !important; }
-          #page-course-viewer .cv-chapter-btn:hover { background:#162a45 !important; }
-          #page-course-viewer .cv-chapter-btn.active { background:#1e3552 !important; color:#fff !important; }
-          #page-course-viewer blockquote { background:rgba(255,255,255,0.05) !important; border-left-color:var(--gold) !important; color:#e2e8f0 !important; }
-          #page-course-viewer blockquote p { color:#e2e8f0 !important; }
-          #page-course-viewer .ls-q, #page-course-viewer .ls-steps li { background:#162a45 !important; }
-          #page-course-viewer .ls-task { background:#13263f !important; }
-          #page-course-viewer .ls-steps li::before { background:#c8972a !important; color:#0a1628 !important; }
-          #page-course-viewer .ls-ar, #page-course-viewer .gic-chapter-body h4 { color:#e5b95c !important; }
-          #page-course-viewer .ls-s, #page-course-viewer .ls-src, #page-course-viewer .ls-fig figcaption { color:#9fb0c4 !important; }
-          #page-course-viewer .ls-fig svg { background:#f7f4ee; border-radius:12px; }
-        `;
-        document.head.appendChild(styles);
-      }
-    } else {
-      viewer.style.background = 'var(--cream)';
-      viewer.style.color = 'var(--text)';
-      btn.innerHTML = '🌙 ডার্ক মোড';
-      btn.classList.remove('liked');
-      const el = document.getElementById('dark-mode-viewer-overrides');
-      if (el) el.remove();
-    }
-  }
+  if (btn) btn.focus();
 }
 
 function toggleAudioMockup() {
@@ -1488,11 +1470,10 @@ function showChapter(index) {
     <!-- Premium Reader Settings Toolbar -->
     <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(26,95,158,0.04); padding:10px 18px; border-radius:12px; margin-bottom:20px; flex-wrap:wrap; gap:10px; border:1px solid var(--border);">
       <div style="display:flex; align-items:center; gap:8px;">
-        <button onclick="changeFontSize(10)" class="social-btn" style="padding:6px 12px; font-weight:700; font-size:12px; cursor:pointer;" title="ফন্ট বড় করুন">🔍 A+</button>
-        <button onclick="changeFontSize(-10)" class="social-btn" style="padding:6px 12px; font-weight:700; font-size:12px; cursor:pointer;" title="ফন্ট ছোট করুন">🔍 A-</button>
-        <button onclick="toggleViewerDarkMode()" id="btn-viewer-dark" class="social-btn ${viewerDarkMode ? 'liked' : ''}" style="padding:6px 12px; font-size:12px; cursor:pointer;" title="ডার্ক মোড টগল">
-          ${viewerDarkMode ? '☀️ লাইট মোড' : '🌙 ডার্ক মোড'}
-        </button>
+        <button type="button" onclick="changeFontSize(-10)" class="cv-tool" aria-label="লেখা ছোট করুন" title="লেখা ছোট করুন"><span aria-hidden="true" style="font-size:15px;font-weight:800;">A−</span></button>
+        <button type="button" onclick="changeFontSize(10)" class="cv-tool" aria-label="লেখা বড় করুন" title="লেখা বড় করুন"><span aria-hidden="true" style="font-size:19px;font-weight:800;">A+</span></button>
+        ${cvThemeBtnHtml()}
+        <button type="button" onclick="openShareModal(currentCourseId)" class="cv-tool" aria-label="কোর্সটি শেয়ার করুন" title="কোর্সটি শেয়ার করুন"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></g></svg></button>
       </div>
       <div style="display:flex; align-items:center; gap:8px;">
         <span id="cv-reading-timer" style="font-size:12.5px; font-weight:700; color:var(--text-muted); display:flex; align-items:center; gap:4px;">⏱️ পড়ার সময়: ০ সেকেন্ড</span>
