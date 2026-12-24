@@ -179,7 +179,7 @@ export function siteCard() {
   s += textBlock(t.lines, 64, 250, t.size, 700, '#ffffff', 1.3);
   const y = 250 + t.lines.length * t.size * 1.3;
   s += textBlock(['কুরআন · হাদিস · তাফসীর · মাসলা-মাসায়েল'], 64, y, 32, 500, '#dbeafe', 1);
-  s += textBlock(['অনলাইনে ও বাসায় · ফ্রি ইসলামিক কোর্স'], 64, y + 52, 28, 500, '#93c5fd', 1);
+  s += textBlock(['অনলাইনে ও বাসায় · ইসলামিক কোর্স'], 64, y + 52, 28, 500, '#93c5fd', 1);
   return frame(s + domain(''));
 }
 

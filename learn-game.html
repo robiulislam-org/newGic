@@ -85,7 +85,7 @@
     const b = best(key, score);
     G.innerHTML = `<div class="end"><div style="color:var(--muted)">আপনার স্কোর</div><b>${bn(score)} / ${bn(total)}</b><p style="margin-top:6px;font-size:15px">${esc(msg)}</p><p class="src">আপনার সেরা: ${bn(b)}</p>
       <div class="btns"><button class="b1" id="again" type="button">আবার খেলুন</button><button class="b2" id="share" type="button">শেয়ার করুন</button></div>
-      <p style="margin-top:14px;font-size:14px">আরও শিখতে চান? <a href="/free-courses" style="color:var(--navy);font-weight:700">ফ্রি কোর্স দেখুন</a></p></div>`;
+      <p style="margin-top:14px;font-size:14px">আরও শিখতে চান? <a href="/free-courses" style="color:var(--navy);font-weight:700">কোর্স দেখুন</a></p></div>`;
     $('again').onclick = again;
     $('share').onclick = async () => { const text = `Global Islamic Care-এর "${$('title').textContent}" খেলায় আমি ${bn(score)}/${bn(total)} পেয়েছি। আপনিও খেলুন: ${location.origin}/learn-game?g=${key}`; if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; } } window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'); };
   }

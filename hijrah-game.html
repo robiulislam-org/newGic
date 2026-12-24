@@ -173,7 +173,7 @@
       <p style="margin-top:6px">${bn(stars)} / ${bn(STOPS.length)} সঠিক · সেরা ${bn(best)}</p><p style="margin-top:8px;color:var(--muted)">${esc(msg)}</p>
       <p class="src" style="text-align:left">এই হিজরত থেকেই ইসলামি হিজরি সনের গণনা শুরু হয়।</p>
       <div class="row2"><button class="b1" id="again" type="button">আবার খেলো</button><button class="b2" id="share" type="button">শেয়ার করো</button></div>
-      <div class="row2"><a class="b2" href="/game-zone">আরও খেলা</a><a class="b2" href="/free-courses">ফ্রি কোর্স</a></div></div>`;
+      <div class="row2"><a class="b2" href="/game-zone">আরও খেলা</a><a class="b2" href="/free-courses">কোর্স</a></div></div>`;
     $('ov').classList.add('show');
     $('again').onclick = () => { $('ov').classList.remove('show'); pos = 0; next = 0; stars = 0; paused = false; hud(); };
     $('share').onclick = async () => { const text = `"ইতিহাসের পথে: মক্কা থেকে মদিনা" খেলায় আমি ${bn(stars)}/${bn(STOPS.length)} সঠিক উত্তর দিয়েছি। তুমিও খেলো: ${location.origin}/hijrah-game`; if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; } } window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'); };

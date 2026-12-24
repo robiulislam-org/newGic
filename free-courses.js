@@ -736,7 +736,7 @@ function renderMiniCourses() {
     el.className = 'gc3-card';
     el.setAttribute('aria-label', course.title);
     el.onclick = () => openCourseViewer(course.id);
-    const tag = pr.cls === 'free' ? 'ফ্রি কোর্স' : pr.cls === 'own' ? 'খোলা আছে' : (pr.premium ? 'বিশেষ প্রিমিয়াম' : 'প্রিমিয়াম');
+    const tag = pr.cls === 'free' ? 'ফ্রি' : pr.cls === 'own' ? 'খোলা আছে' : (pr.premium ? 'বিশেষ প্রিমিয়াম' : 'প্রিমিয়াম');
     el.innerHTML = `
       <div class="gc3-img"><img src="/images/courses/${course.id}.webp" alt="" loading="lazy" decoding="async" width="640" height="360" onerror="this.remove()"><span class="gc3-tag ${pr.cls}${pr.premium && pr.cls === 'paid' ? ' gold' : ''}">${tag}</span></div>
       <div class="gc3-b">
@@ -1826,7 +1826,7 @@ function generateDynamicCertificate() {
   const certId = 'GIC-CERT-' + (course ? course.id : '00') + '-' + Math.floor(Math.random() * 900000 + 100000);
   
   document.getElementById('cert-student-name').innerText = name;
-  document.getElementById('cert-course-name').innerText = `"${course ? course.title : 'ফ্রি কোর্স'}"`;
+  document.getElementById('cert-course-name').innerText = `"${course ? course.title : 'কোর্স'}"`;
   document.getElementById('cert-date').innerText = dateStr;
   document.getElementById('cert-id').innerText = certId;
   
@@ -1852,7 +1852,7 @@ function generateDynamicCertificate() {
       id: certId,
       name: name,
       courseId: course ? course.id : currentCourseId,
-      courseTitle: course ? course.title : 'ফ্রি কোর্স',
+      courseTitle: course ? course.title : 'কোর্স',
       date: dateStr,
       timestamp: Date.now()
     });
@@ -1863,7 +1863,7 @@ function generateDynamicCertificate() {
     window.trackGicEvent('certificate_generate', 'free-courses', {
       student_name: name,
       course_id: course ? course.id : currentCourseId,
-      course_title: course ? course.title : 'ফ্রি কোর্স',
+      course_title: course ? course.title : 'কোর্স',
       cert_id: certId
     });
   }
