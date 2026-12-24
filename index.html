@@ -4870,6 +4870,32 @@ footer {
 .pub-teacher-avatar { display: none; }
 
 .pub-teacher-card-banner { display: none; }
+/* ── শিক্ষক কার্ড ২০২৬-১২: কিছু একটার উপর আরেকটা চাপে না, নাম পুরো দেখায়, ফোনে এক সারিতে এক শিক্ষক ── */
+.pub-teacher-name { display:flex; align-items:center; justify-content:center; gap:6px; white-space:normal; overflow:visible; text-overflow:clip; font-size:15px; line-height:1.35; }
+.pub-teacher-name .ptn-t { overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.tc-vcheck { display:inline-flex; flex-shrink:0; width:18px; height:18px; }
+.tc-demo-pill { flex-shrink:0; font-size:11px; font-weight:800; color:#b91c1c; background:#fee2e2; border-radius:20px; padding:1px 8px; }
+.pub-teacher-desig { white-space:normal; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; font-size:12.5px; line-height:1.5; margin-bottom:10px; }
+.tc-subject-chips { gap:6px; margin-bottom:10px; }
+.tc-subject-chip { max-width:100%; font-size:11.5px; padding:4px 10px; border-radius:20px; }
+.tc-meta-mode, .tc-area-pill { font-size:11.5px; padding:3px 10px; border-radius:20px; }
+.pub-teacher-photo-wrap::after { height:28%; background:linear-gradient(to top, rgba(10,24,50,.35) 0%, transparent 100%); }
+@media (max-width: 640px) {
+  .pub-teachers-grid-wrapper { grid-template-columns: 1fr !important; gap: 14px !important; }
+  .pub-teacher-card { display:grid; grid-template-columns: 108px minmax(0,1fr); grid-template-rows: auto auto; text-align:left; border-radius:18px; padding:14px; column-gap:14px; row-gap:12px; }
+  .pub-teacher-card:hover { transform:none; }
+  .pub-teacher-photo-wrap { grid-row:1; grid-column:1; width:108px; height:108px; padding-bottom:0; border-radius:14px; }
+  .pub-teacher-photo-wrap::after { display:none; }
+  .pub-teacher-card .tc-avatar-icon { font-size:44px; }
+  .pub-tc-body { grid-row:1; grid-column:2; align-items:flex-start; padding:0; min-width:0; }
+  .pub-teacher-name { justify-content:flex-start; text-align:left; font-size:16.5px; margin-bottom:3px; }
+  .pub-teacher-desig { text-align:left; font-size:13.5px; margin-bottom:9px; }
+  .tc-subject-chips, .tc-mode-row { justify-content:flex-start; margin-bottom:7px; }
+  .tc-subject-chip, .tc-meta-mode, .tc-area-pill { font-size:12.5px; }
+  .pub-teacher-card > div:last-child { grid-row:2; grid-column:1 / -1; padding:0 !important; }
+  .tc-cta-btn { font-size:15px !important; padding:13px 16px !important; border-radius:12px; }
+}
+
 
 
 
@@ -10157,16 +10183,12 @@ function renderPublicTeacherCards(data) {
 
     // Blue verified badge with checkmark (only if verified or demo)
 
+    // যাচাইকৃত চিহ্ন: নামের পাশে ছোট নীল টিক (ছবির উপরে কিছু চাপানো থাকে না)
     let verifyBadgeNew = '';
-
     if (isDemo) {
-
-      verifyBadgeNew = `<div class="tc-verify-badge demo" title="এটি একটি নমুনা প্রোফাইল">🧪 Demo</div>`;
-
+      verifyBadgeNew = `<span class="tc-demo-pill" title="এটি একটি নমুনা প্রোফাইল">নমুনা</span>`;
     } else if (t.is_verified !== false) {
-
-      verifyBadgeNew = `<div class="tc-verify-badge verified" title="GIC কর্তৃক যাচাইকৃত">✓ Verified</div>`;
-
+      verifyBadgeNew = `<span class="tc-vcheck" role="img" aria-label="যাচাইকৃত" title="GIC কর্তৃক যাচাইকৃত"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#1d9bf0" d="M12 1.6l2.6 1.9 3.2-.2 1 3 2.6 1.9-1 3 1 3-2.6 1.9-1 3-3.2-.2L12 22.4l-2.6-1.9-3.2.2-1-3L2.6 15.8l1-3-1-3 2.6-1.9 1-3 3.2.2z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7.8 12.3l2.7 2.7 5.7-5.8"/></svg></span>`;
     }
 
 
@@ -10181,17 +10203,13 @@ function renderPublicTeacherCards(data) {
 
           ${photoHtml}
 
-          ${trackPill}
-
-          ${verifyBadgeNew}
-
         </div>
 
         <!-- Compact card body -->
 
         <div class="pub-tc-body">
 
-          <h3 class="pub-teacher-name" title="${t.name}">${t.name}</h3>
+          <h3 class="pub-teacher-name" title="${t.name}"><span class="ptn-t">${t.name}</span>${verifyBadgeNew}</h3>
 
           <div class="pub-teacher-desig" title="${t.designation || ''}">${t.designation || (isQuranTeacher ? 'কোরআন শিক্ষক' : 'জেনারেল শিক্ষক')}</div>
 
