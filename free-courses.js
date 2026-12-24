@@ -1309,6 +1309,32 @@ function openCourseViewer(courseId) {
   updateStreakCount();
   renderCourseEngagementBar(courseId);
   applyViewerTheme();
+  renderCourseRating(courseId);
+}
+
+// কোর্সের নামের নিচে তারকা আর রিভিউ সংখ্যা (বড় কোর্স সাইটের মতো)। কোনো রিভিউ না থাকলে কিছুই দেখায় না।
+function renderCourseRating(courseId) {
+  const old = document.getElementById('cv-rating');
+  if (old) old.remove();
+  const title = document.getElementById('cv-course-title');
+  if (!title) return;
+  fetch(`${gicSupabaseUrl}/rest/v1/course_comments?select=rating&course_id=eq.${encodeURIComponent(courseId)}&limit=1000`, {
+    headers: { 'apikey': gicSupabaseKey, 'Authorization': 'Bearer ' + gicSupabaseKey }
+  })
+    .then(r => r.ok ? r.json() : [])
+    .then(rows => {
+      if (!Array.isArray(rows) || rows.length === 0 || currentCourseId !== courseId) return;
+      const avg = rows.reduce((a, x) => a + (Number(x.rating) || 5), 0) / rows.length;
+      const bn = n => String(n).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+      const b = document.createElement('button');
+      b.type = 'button'; b.id = 'cv-rating';
+      b.setAttribute('aria-label', `গড় রেটিং ${bn(avg.toFixed(1))}, ${bn(rows.length)}টি রিভিউ। রিভিউগুলো দেখুন`);
+      b.style.cssText = 'display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:none;border:0;padding:4px 0;color:#fde68a;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:0';
+      b.innerHTML = `<span aria-hidden="true" style="color:#f5c542;letter-spacing:1px;">★</span> ${bn(avg.toFixed(1))} <span style="opacity:.8;font-weight:600;text-decoration:underline;text-underline-offset:3px;">${bn(rows.length)}টি রিভিউ</span>`;
+      b.onclick = () => openCommentModal(courseId);
+      title.insertAdjacentElement('afterend', b);
+    })
+    .catch(() => {});
 }
 
 function closeCourseViewer() {
@@ -1334,7 +1360,6 @@ function renderCourseEngagementBar(courseId) {
   bar.style.cssText = `background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:70px;z-index:100;`;
   bar.innerHTML = `
     <span style="font-size:13px;font-weight:700;color:var(--text-muted);flex:1;">${course.title}</span>
-    ${commentCount > 0 ? `<button class="social-btn" onclick="openCommentModal(${courseId})" style="font-size:13px;">রিভিউ (${commentCount})</button>` : ''}
   `;
 
   const viewerEl = document.getElementById('page-course-viewer');
