@@ -19,7 +19,7 @@ let courseComments = JSON.parse(localStorage.getItem('gic_comments') || '{}');
 let referralCount = parseInt(localStorage.getItem('gic_referrals') || '0');
 
 // Premium Reader Settings
-let viewerFontSize = 100; // in percentage (e.g. 100%)
+let viewerFontSize = (function () { try { const v = parseInt(localStorage.getItem('gic_cv_font'), 10); return v >= 70 && v <= 180 ? v : 100; } catch (e) { return 100; } })(); // in percentage (e.g. 100%), মনে থাকে
 let viewerDarkMode = (function () { try { return localStorage.getItem('gic_cv_dark') === '1'; } catch (e) { return false; } })();
 let chapterTimerInterval = null;
 let secondsRead = 0;
@@ -1383,6 +1383,7 @@ function changeFontSize(amount) {
   viewerFontSize = Math.max(70, Math.min(180, viewerFontSize + amount));
   const el = document.querySelector('.gic-chapter-body');
   if (el) el.style.fontSize = `${viewerFontSize}%`;
+  try { localStorage.setItem('gic_cv_font', String(viewerFontSize)); } catch (e) {}
   showToast(`📖 ফন্ট সাইজ ${viewerFontSize}% করা হয়েছে!`);
 }
 
@@ -2158,11 +2159,11 @@ function escapeHtml(text) {
       0% { transform:scale(1); opacity:0.7; }
       100% { transform:scale(1.5); opacity:0; }
     }
-    .gic-chapter-body p { margin-bottom:16px; line-height:1.95; font-size:15px; }
+    .gic-chapter-body p { margin-bottom:16px; line-height:1.95; font-size:1em; }
     .gic-chapter-body ul, .gic-chapter-body ol { padding-left:20px; margin-bottom:16px; }
-    .gic-chapter-body li { margin-bottom:10px; line-height:1.85; font-size:14px; }
+    .gic-chapter-body li { margin-bottom:10px; line-height:1.85; font-size:.96em; }
     .gic-chapter-body blockquote { margin:20px 0; }
-    .gic-chapter-body h4 { font-size:16px; margin:20px 0 10px; }
+    .gic-chapter-body h4 { font-size:1.1em; margin:20px 0 10px; }
     #cv-btn-next:not([disabled]):hover {
       transform: translateY(-2px);
       box-shadow: 0 8px 24px rgba(212,168,67,0.3);

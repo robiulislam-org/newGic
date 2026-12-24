@@ -182,6 +182,52 @@
     document.head.appendChild(l);
   }
 
-  function boot() { addCss(); preconnect(); splash(); skeleton(); tabbar(); }
+
+  // নতুন আপডেট: অ্যাপ পেছনে থেকে ফিরে এলে সাইট বদলেছে কিনা দেখে।
+  // বদলালে কোর্স পড়া বা লেখা চলাকালীন নয়, অন্য সময় নিজে নতুন সংস্করণ খোলে; পড়ার মাঝে থাকলে ছোট একটা বোতাম দেখায়।
+  var FILES = ['/', '/app-text.js', '/free-courses.js', '/gic-lesson.css'];
+  var base = null, lastCheck = 0;
+  function tags() {
+    return Promise.all(FILES.map(function (u) {
+      return fetch(u, { method: 'HEAD', cache: 'no-store', credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? (r.headers.get('etag') || '') : ''; })
+        .catch(function () { return ''; });
+    })).then(function (a) { return a.some(function (x) { return !x; }) ? null : a.join('|'); });
+  }
+  function busy() {
+    var v = document.getElementById('page-course-viewer');
+    var a = document.activeElement;
+    return (v && v.classList.contains('active')) || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) ||
+      !!document.querySelector('.gics-back,#gic-completion-modal,#gic-app-sheet');
+  }
+  function updateBar() {
+    if (document.getElementById('gic-update-bar')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'gic-update-bar';
+    b.textContent = 'নতুন আপডেট এসেছে · চাপ দিয়ে খুলুন';
+    b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--gic-tab-h,70px) + 14px + env(safe-area-inset-bottom));z-index:99997;border:0;border-radius:30px;background:#0f2744;color:#fff;font:inherit;font-size:15px;font-weight:700;padding:12px 20px;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap';
+    b.onclick = function () { location.reload(); };
+    document.body.appendChild(b);
+  }
+  function check() {
+    if (!window.fetch || Date.now() - lastCheck < 60000) return;
+    lastCheck = Date.now();
+    tags().then(function (t) {
+      if (!t) return;
+      if (base === null) { base = t; return; }
+      if (t === base) return;
+      var recent = 0; try { recent = +sessionStorage.getItem('gic_upd_at') || 0; } catch (e) {}
+      if (busy() || Date.now() - recent < 30 * 60000) { base = t; updateBar(); return; }
+      try { sessionStorage.setItem('gic_upd_at', String(Date.now())); } catch (e) {}
+      location.reload();
+    });
+  }
+  function watchUpdates() {
+    setTimeout(function () { lastCheck = 0; check(); }, 3000);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
+    window.addEventListener('focus', check);
+  }
+
+  function boot() { addCss(); preconnect(); splash(); skeleton(); tabbar(); watchUpdates(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
