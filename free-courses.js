@@ -1335,9 +1335,6 @@ function renderCourseEngagementBar(courseId) {
   bar.innerHTML = `
     <span style="font-size:13px;font-weight:700;color:var(--text-muted);flex:1;">${course.title}</span>
     ${commentCount > 0 ? `<button class="social-btn" onclick="openCommentModal(${courseId})" style="font-size:13px;">রিভিউ (${commentCount})</button>` : ''}
-    <button class="social-btn share-btn" onclick="openShareModal(${courseId})" style="font-size:13px;">
-      📤 শেয়ার করুন
-    </button>
   `;
 
   const viewerEl = document.getElementById('page-course-viewer');
