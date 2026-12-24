@@ -36,6 +36,31 @@
     return isIOS() && /safari/i.test(ua) && !/crios|fxios|edgios|fbav|fban|instagram|line\//i.test(ua);
   }
 
+  // ফোনে Chrome-এর "ডেস্কটপ সাইট" চালু থাকলে পুরো পাতা কম্পিউটারের মাপে ছোট হয়ে যায়।
+  // তখন একবার সহজ ভাষায় বলে দেয় কীভাবে বন্ধ করবেন (✕ চাপলে ৩ দিন আর দেখায় না)।
+  function desktopModeOnPhone() {
+    var ua = navigator.userAgent || '';
+    if (/Mobile|Android|iPhone|iPad|iPod/i.test(ua)) return false;
+    var sw = Math.min(screen.width || 0, screen.height || 0);
+    return (navigator.maxTouchPoints || 0) > 0 && sw > 0 && sw <= 600 && window.innerWidth >= sw * 1.6;
+  }
+  function desktopHint() {
+    try { if (Number(localStorage.getItem('gic_dm_hint_until') || 0) > Date.now()) return; } catch (e) {}
+    if (!desktopModeOnPhone() || document.getElementById('gic-dm-hint')) return;
+    var d = document.createElement('div');
+    d.id = 'gic-dm-hint'; d.setAttribute('role', 'alert');
+    d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:100002;background:#0f2744;color:#fff;padding:22px 26px;font-family:inherit;font-size:34px;line-height:1.55;box-shadow:0 10px 30px rgba(0,0,0,.35)';
+    d.innerHTML = '<b style="display:block;color:#f3d27a;font-size:38px;margin-bottom:6px">লেখা খুব ছোট দেখাচ্ছে?</b>' +
+      'আপনার ফোনে Chrome-এর "ডেস্কটপ সাইট" চালু আছে। বন্ধ করতে: Chrome খুলে ⋮ মেনু → সেটিংস → সাইট সেটিংস → ডেস্কটপ সাইট → বন্ধ করুন। তারপর অ্যাপটি আবার খুলুন।' +
+      '<button type="button" aria-label="বন্ধ করুন" style="display:block;margin:16px 0 0 auto;border:0;border-radius:40px;background:#c8972a;color:#0a1628;font:inherit;font-size:32px;font-weight:800;padding:14px 34px;cursor:pointer">ঠিক আছে</button>';
+    d.querySelector('button').onclick = function () {
+      try { localStorage.setItem('gic_dm_hint_until', String(Date.now() + 3 * 864e5)); } catch (e) {}
+      d.parentNode && d.parentNode.removeChild(d);
+    };
+    document.body.appendChild(d);
+  }
+  window.addEventListener('load', function () { setTimeout(desktopHint, 800); });
+
   // অ্যাপ হিসেবে খোলা হলে দিনে একবার জানায় (?app=1 দিয়ে দেখানো টেস্ট মোড গোনা হয় না)
   if (isStandalone()) {
     var seen = null; try { seen = localStorage.getItem('gic_app_open_day'); } catch (e) {}
