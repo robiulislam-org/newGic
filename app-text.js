@@ -1,6 +1,6 @@
 /* Global Islamic Care — অ্যাপে বড় লেখা আর বড় বাটন
- * শুধু অ্যাপ হিসেবে খোলা হলে চালু হয় (হোম স্ক্রিনের আইকন থেকে, বা পরীক্ষার জন্য ?app=1)।
- * সাধারণ ব্রাউজারে কিছুই বদলায় না।
+ * অ্যাপ হিসেবে খোলা হলে (হোম স্ক্রিনের আইকন থেকে, বা পরীক্ষার জন্য ?app=1) আর ফোনের ব্রাউজারে চালু হয়।
+ * কম্পিউটারের ব্রাউজারে কিছুই বদলায় না।
  * কাজ: সাইটের প্রতিটি লেখার মাপ এক ধাপ বড় করে (ছোট লেখা অন্তত ১৪px),
  * আর বাটন, চিপ ও ইনপুট আঙুলে চাপার মতো বড় করে। রং আর নকশা আগের মতোই থাকে।
  */
@@ -8,7 +8,10 @@
   'use strict';
   var force = /[?&]app=1\b/.test(location.search);
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-  if (!standalone && !force) return;
+  // ফোনের ব্রাউজারে খুললেও (অ্যাপ ইনস্টল না করেও) একই বড় লেখা আর বাটন
+  var phone = /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent || '') ||
+    (window.matchMedia && window.matchMedia('(pointer: coarse) and (max-width: 820px)').matches);
+  if (!standalone && !force && !phone) return;
   var root = document.documentElement;
   if (root.classList.contains('gic-big')) return;
   root.classList.add('gic-big');
