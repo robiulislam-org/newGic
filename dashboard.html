@@ -6491,7 +6491,7 @@ function gicNotifyApproved(appId, slug, teacherId) {
     if (!app) return;
     let wa = String(app.whatsapp_number || app.phone || '').replace(/\D/g, '');
     if (/^01\d{9}$/.test(wa)) wa = '88' + wa;
-    let msg = `আসসালামু আলাইকুম ${app.name},\n\nআলহামদুলিল্লাহ, যাচাই শেষে Global Islamic Care-এ আপনার শিক্ষক প্রোফাইল এখন লাইভ।\n\nআপনার প্রোফাইল: https://globalislamiccare.com/t/${slug}\n\nশিগগির আপনার নিজের শিক্ষক পাতার লগইন পিন পাঠানো হবে।\n\nমনে রাখবেন: প্রত্যেক নতুন শিক্ষার্থীর প্রথম ক্লাস ফ্রি। প্রথম ৩ মাস কোনো ফি নেই, এরপর মাসে ১০০ টাকা মেইনটেইন ফি।\n\nজাযাকাল্লাহু খাইরান।\nGlobal Islamic Care`;
+    let msg = `আসসালামু আলাইকুম ${app.name},\n\nআলহামদুলিল্লাহ, যাচাই শেষে Global Islamic Care-এ আপনার শিক্ষক প্রোফাইল এখন লাইভ।\n\nআপনার প্রোফাইল: https://globalislamiccare.com/t/${slug}\n\nশিগগির আপনার নিজের শিক্ষক পাতার লগইন পিন পাঠানো হবে।\n\nমনে রাখবেন: প্রত্যেক নতুন শিক্ষার্থীর প্রথম ক্লাস ফ্রি। যোগ দেওয়ার মাসের বাকি দিনগুলো আর পরের পুরো ৩ মাস কোনো ফি নেই, এরপর মাসে ১০০ টাকা মেইনটেইন ফি।\n\nজাযাকাল্লাহু খাইরান।\nGlobal Islamic Care`;
     // লগইন পিন তৈরি করে একটাই বার্তায় সব তথ্য (লগইন, পিন, প্রোফাইল লিংক, ছোট নির্দেশনা)
     const phone = String(app.whatsapp_number || app.phone || '').trim();
     if (teacherId && phone && window.TL && TL.welcomeText && confirm(`${app.name}-এর জন্য এখনই লগইন পিন তৈরি করে একটাই বার্তায় সব তথ্য (লগইন, পিন, প্রোফাইল লিংক ও নির্দেশনা) পাঠাবেন?`)) {

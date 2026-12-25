@@ -35,10 +35,11 @@ Global Islamic Care ওয়েবসাইটে আপনার লগইন 
 Global Islamic Care`;
   // প্রোফাইল ফির লাইন। প্রত্যেক শিক্ষকের নিজের তারিখ নিজে থেকে বসে:
   // {যোগদান} = যেদিন যোগ দিয়েছেন, {ফ্রি শেষ} = শেষ ফ্রি দিন, {ফি শুরু} = যেদিন থেকে মাসে ১০০ টাকা।
-  // শিক্ষকের নিজের পাতার একই নিয়ম: fee_free_until, না থাকলে যোগদানের ৩ মাস পর।
+  // শিক্ষকের নিজের পাতার একই নিয়ম: fee_free_until, না থাকলে যোগদানের মাসের বাকি দিন + পুরো ৩ মাস ফ্রি
+  // (যোগদানের মাসের ৪ মাস পরের ১ তারিখ থেকে ফি, বাংলাদেশ সময়)।
   const FEE_LINE_DATED = 'ওয়েবসাইটে আপনার প্রোফাইল রাখার ক্ষেত্রে: আপনি যোগ দিয়েছেন {যোগদান}। {ফ্রি শেষ} পর্যন্ত সম্পূর্ণ ফ্রি, {ফি শুরু} থেকে মাসে ১০০ টাকা মেইনটেইন ফি।';
   // তারিখ জানা না গেলে (খুব কম হবে) এই লাইন যাবে
-  const FEE_LINE_PLAIN = 'ওয়েবসাইটে আপনার প্রোফাইল রাখার ক্ষেত্রে: যোগ দেওয়ার পর প্রথম ৩ মাস সম্পূর্ণ ফ্রি, এরপর মাসে ১০০ টাকা মেইনটেইন ফি।';
+  const FEE_LINE_PLAIN = 'ওয়েবসাইটে আপনার প্রোফাইল রাখার ক্ষেত্রে: যে মাসে যোগ দিয়েছেন সেই মাসের বাকি দিনগুলো ফ্রি, তারপর পুরো ৩ মাস ফ্রি। এরপর মাসে ১০০ টাকা মেইনটেইন ফি।';
   const FIELD_LABELS = {
     name: 'নাম', designation: 'পদবি', photo_url: 'ছবি', bio: 'নিজের সম্পর্কে', qualifications: 'যোগ্যতা',
     specializations: 'যা পড়ান', languages: 'ভাষা', monthly_fee: 'মাসিক ফি', hourly_rate: 'ঘণ্টা প্রতি ফি',
@@ -149,13 +150,11 @@ Global Islamic Care`;
     const d = new Date(ts); if (isNaN(d)) return null;
     return ymdParts(d.toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' }));
   }
-  // ডাটাবেসের (created_at + interval '3 months')::date, UTC-তে
-  function plus3Months(ts) {
-    const d = new Date(ts); if (isNaN(d)) return null;
-    let y = d.getUTCFullYear(), m = d.getUTCMonth() + 3, day = d.getUTCDate();
-    y += Math.floor(m / 12); m = m % 12;
-    const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-    return [y, m + 1, Math.min(day, last)];
+  // ফ্রি সময় শেষে প্রথম ফির দিন: যোগদানের মাসের ৪ মাস পরের ১ তারিখ (বাংলাদেশ সময়)
+  function firstPaidParts(ts) {
+    const j = dhakaParts(ts); if (!j) return null;
+    let y = j[0], m = j[1] + 4; if (m > 12) { y += 1; m -= 12; }
+    return [y, m, 1];
   }
   function feeDates(t) {
     const info = feeInfo[t.id] || {};
@@ -163,7 +162,7 @@ Global Islamic Care`;
     if (!created && !t.isNew) return null;
     if (!created) created = new Date().toISOString();
     const joined = dhakaParts(created);
-    const free = ymdParts(info.fee_free_until || t.fee_free_until) || plus3Months(created);
+    const free = ymdParts(info.fee_free_until || t.fee_free_until) || firstPaidParts(created);
     if (!joined || !free) return null;
     const prev = new Date(Date.UTC(free[0], free[1] - 1, free[2]) - 86400000);
     return {

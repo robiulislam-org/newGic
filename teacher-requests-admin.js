@@ -4,6 +4,14 @@
 // "শিক্ষক লগইন ও এডিট" ট্যাবের উপরে কার্ড যোগ করে।
 // ══════════════════════════════════════════════════════════════════════
 (function () {
+  // ফ্রি সময়ের নিয়ম: যে মাসে যোগ দিয়েছেন সেই মাসের বাকি দিন + পুরো ৩ মাস ফ্রি,
+  // যোগদানের মাসের ৪ মাস পরের ১ তারিখ থেকে ফি (বাংলাদেশ সময়)। ডাটাবেসের teacher_dashboard-এর একই নিয়ম।
+  function firstPaidDay(ts) {
+    const p = new Date(ts).toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' }).split('-').map(Number);
+    let y = p[0], m = p[1] + 4; if (m > 12) { y += 1; m -= 12; }
+    return new Date(y + '-' + String(m).padStart(2, '0') + '-01');
+  }
+
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pwd = () => { try { return authPwd; } catch (e) { return null; } };
@@ -72,7 +80,7 @@
       const active = feeData.teachers.filter((t) => t.is_active && !t.deleted_at);
       // কার কত মাস বাকি
       const dueRows = active.map((t) => {
-        const start = t.fee_free_until ? new Date(t.fee_free_until) : new Date(new Date(t.created_at).getTime() + 91 * 86400000);
+        const start = t.fee_free_until ? new Date(t.fee_free_until) : firstPaidDay(t.created_at);
         const months = [];
         for (let x = new Date(start.getFullYear(), start.getMonth(), 1); x <= now; x = new Date(x.getFullYear(), x.getMonth() + 1, 1)) months.push(ymd(x));
         const paid = feeData.fees.filter((f) => f.teacher_id === t.id && f.status !== 'rejected').map((f) => String(f.month).slice(0, 7));
