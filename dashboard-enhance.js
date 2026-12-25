@@ -131,7 +131,7 @@ function buildSmartInsights(stats) {
   // 5. New Gmail logins
   if (logins > 0) {
     insights.push({ icon: '📧', cls: 'green',
-      title: `আজ ${logins}জন নতুন Gmail দিয়ে লগইন করেছে`,
+      title: `আজ লগইন করা ${logins}জন সাইটে এসেছেন`,
       desc: 'Visitor Log-এ গিয়ে তাদের সম্পূর্ণ activity দেখুন।' });
   }
 

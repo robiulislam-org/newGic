@@ -53,19 +53,15 @@ function getOrCreateVisitorId() {
 
 // ─── GET STUDENT / TEACHER EMAIL ─────────────────────────────────────────
 function getStudentEmail() {
+  // শুধু এখন লগইন করা শিক্ষার্থী বা শিক্ষকের ইমেইল। লগআউটের পর বা একই ফোনে অন্য কেউ দেখলে
+  // আগের ইমেইল যেন ভুল করে জুড়ে না যায়, তাই পুরোনো "মনে রাখা" ইমেইল আর ব্যবহার হয় না।
   try {
-    const t = JSON.parse(localStorage.getItem("gic_teacher_session") || "null");
-    if (t && t.email) {
-      localStorage.setItem("gic_known_email", t.email);
-      return t.email;
-    }
     const s = JSON.parse(localStorage.getItem("gic_student_session") || "null");
-    if (s && s.email) {
-      localStorage.setItem("gic_known_email", s.email);
-      return s.email;
-    }
-    return localStorage.getItem("gic_known_email") || "";
-  } catch (e) { return ""; }
+    if (s && s.email) return s.email;
+    const t = JSON.parse(localStorage.getItem("gic_teacher_session") || "null");
+    if (t && t.email) return t.email;
+  } catch (e) {}
+  return "";
 }
 
 // ─── DEVICE INFO ───────────────────────────────────────────────────────────────
