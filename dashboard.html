@@ -6497,7 +6497,7 @@ function gicNotifyApproved(appId, slug, teacherId) {
     if (teacherId && phone && window.TL && TL.welcomeText && confirm(`${app.name}-এর জন্য এখনই লগইন পিন তৈরি করে একটাই বার্তায় সব তথ্য (লগইন, পিন, প্রোফাইল লিংক ও নির্দেশনা) পাঠাবেন?`)) {
       try {
         const { data: r, error } = await db.rpc('admin_set_teacher_pin', { pass_code: authPwd, p_teacher_id: teacherId, p_phone: phone });
-        if (!error && r && r.success) msg = TL.welcomeText({ name: app.name, slug }, { phone: r.phone, pin: r.pin });
+        if (!error && r && r.success) msg = TL.welcomeText({ name: app.name, slug, id: teacherId, isNew: true }, { phone: r.phone, pin: r.pin });
         else alert('পিন তৈরি হয়নি: ' + ((r && r.message) || (error && error.message) || '') + '\n"শিক্ষক লগইন ও এডিট" থেকে পরে পিন দিতে পারবেন।');
       } catch (e) { alert('পিন তৈরি হয়নি। "শিক্ষক লগইন ও এডিট" থেকে পরে দিতে পারবেন।'); }
     }

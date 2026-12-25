@@ -16,7 +16,7 @@ Global Islamic Care ওয়েবসাইটে আপনার লগইন 
 
 প্রথমবার ঢুকে নিজের নতুন পিন সেট করুন। পিনটা কাউকে জানাবেন না।
 
-ওয়েবসাইটে আপনার প্রোফাইল রাখার ক্ষেত্রে: প্রথম ৩ মাস সম্পূর্ণ ফ্রি, এরপর মাসে ১০০ টাকা মেইনটেইন ফি।
+{প্রোফাইল ফি}
 
 শিক্ষার্থী পড়ানোর ক্ষেত্রে: নতুন শিক্ষার্থীর শুধু প্রথম ক্লাসটা ফ্রি, এরপর থেকে আপনার ঠিক করা ফি শিক্ষার্থী আপনাকে দেবে।
 
@@ -33,6 +33,12 @@ Global Islamic Care ওয়েবসাইটে আপনার লগইন 
 জাযাকাল্লাহু খাইরান।
 রবিউল ইসলাম
 Global Islamic Care`;
+  // প্রোফাইল ফির লাইন। প্রত্যেক শিক্ষকের নিজের তারিখ নিজে থেকে বসে:
+  // {যোগদান} = যেদিন যোগ দিয়েছেন, {ফ্রি শেষ} = শেষ ফ্রি দিন, {ফি শুরু} = যেদিন থেকে মাসে ১০০ টাকা।
+  // শিক্ষকের নিজের পাতার একই নিয়ম: fee_free_until, না থাকলে যোগদানের ৩ মাস পর।
+  const FEE_LINE_DATED = 'ওয়েবসাইটে আপনার প্রোফাইল রাখার ক্ষেত্রে: আপনি যোগ দিয়েছেন {যোগদান}। {ফ্রি শেষ} পর্যন্ত সম্পূর্ণ ফ্রি, {ফি শুরু} থেকে মাসে ১০০ টাকা মেইনটেইন ফি।';
+  // তারিখ জানা না গেলে (খুব কম হবে) এই লাইন যাবে
+  const FEE_LINE_PLAIN = 'ওয়েবসাইটে আপনার প্রোফাইল রাখার ক্ষেত্রে: যোগ দেওয়ার পর প্রথম ৩ মাস সম্পূর্ণ ফ্রি, এরপর মাসে ১০০ টাকা মেইনটেইন ফি।';
   const FIELD_LABELS = {
     name: 'নাম', designation: 'পদবি', photo_url: 'ছবি', bio: 'নিজের সম্পর্কে', qualifications: 'যোগ্যতা',
     specializations: 'যা পড়ান', languages: 'ভাষা', monthly_fee: 'মাসিক ফি', hourly_rate: 'ঘণ্টা প্রতি ফি',
@@ -40,6 +46,7 @@ Global Islamic Care`;
   };
   let teachers = [];
   let pinShown = {};
+  let feeInfo = {};
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -83,7 +90,15 @@ Global Islamic Care`;
     const box = $('tl-logins');
     box.innerHTML = '<p style="color:var(--text-muted)">লোড হচ্ছে...</p>';
     try {
-      teachers = (await call('admin_teacher_logins')) || [];
+      const [list, fees] = await Promise.all([
+        call('admin_teacher_logins'),
+        call('admin_teacher_fees').catch(() => null)
+      ]);
+      teachers = list || [];
+      if (fees && Array.isArray(fees.teachers)) {
+        feeInfo = {};
+        fees.teachers.forEach((x) => { feeInfo[x.id] = { created_at: x.created_at, fee_free_until: x.fee_free_until }; });
+      }
       renderLogins();
     } catch (e) {
       box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message)}</div></div>`;
@@ -125,9 +140,47 @@ Global Islamic Care`;
     }).join('');
   }
 
+  // ── তারিখ (বাংলায়) ──
+  const BN_MON = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+  const bnNum = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+  const bnDate = (y, m, d) => `${bnNum(d)} ${BN_MON[m - 1]} ${bnNum(y)}`;
+  const ymdParts = (str) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(str || '')); return m ? [+m[1], +m[2], +m[3]] : null; };
+  function dhakaParts(ts) {
+    const d = new Date(ts); if (isNaN(d)) return null;
+    return ymdParts(d.toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' }));
+  }
+  // ডাটাবেসের (created_at + interval '3 months')::date, UTC-তে
+  function plus3Months(ts) {
+    const d = new Date(ts); if (isNaN(d)) return null;
+    let y = d.getUTCFullYear(), m = d.getUTCMonth() + 3, day = d.getUTCDate();
+    y += Math.floor(m / 12); m = m % 12;
+    const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return [y, m + 1, Math.min(day, last)];
+  }
+  function feeDates(t) {
+    const info = feeInfo[t.id] || {};
+    let created = info.created_at || t.created_at || null;
+    if (!created && !t.isNew) return null;
+    if (!created) created = new Date().toISOString();
+    const joined = dhakaParts(created);
+    const free = ymdParts(info.fee_free_until || t.fee_free_until) || plus3Months(created);
+    if (!joined || !free) return null;
+    const prev = new Date(Date.UTC(free[0], free[1] - 1, free[2]) - 86400000);
+    return {
+      joined: bnDate(joined[0], joined[1], joined[2]),
+      lastFree: bnDate(prev.getUTCFullYear(), prev.getUTCMonth() + 1, prev.getUTCDate()),
+      feeStart: bnDate(free[0], free[1], free[2])
+    };
+  }
+
   function waText(t, pin) {
     const prof = t.slug ? `https://www.globalislamiccare.com/t/${t.slug}` : 'https://www.globalislamiccare.com/teachers';
+    const fd = feeDates(t);
+    const feeLine = fd
+      ? FEE_LINE_DATED.replace(/\{যোগদান\}/g, fd.joined).replace(/\{ফ্রি শেষ\}/g, fd.lastFree).replace(/\{ফি শুরু\}/g, fd.feeStart)
+      : FEE_LINE_PLAIN;
     return WELCOME_TEMPLATE
+      .replace(/\{প্রোফাইল ফি\}/g, feeLine)
       .replace(/\{নাম\}/g, t.name || '')
       .replace(/\{মোবাইল\}/g, pin.phone || '')
       .replace(/\{পিন\}/g, pin.pin || '')
