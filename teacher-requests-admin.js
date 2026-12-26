@@ -168,7 +168,7 @@
     const tab = $('tab-teachers'); if (!tab || $('tr-cert')) return;
     const anchor = $('tr-int') ? $('tr-int').closest('.card') : tab.querySelector('.page-hdr');
     const w = document.createElement('div');
-    w.innerHTML = card('tr-cert', 'শিক্ষকের সনদ', 'কোন সনদ শিক্ষকের প্রোফাইলে অভিভাবকরা দেখবেন, তা এখান থেকে ঠিক করুন। অপরিষ্কার হলে "দেখাবেন না" রাখুন। সনদ মুছে যায় না, শুধু লুকানো থাকে।');
+    w.innerHTML = card('tr-cert', 'শিক্ষকের সনদ', 'কোন সনদ শিক্ষকের প্রোফাইলে অভিভাবকরা দেখবেন, তা এখান থেকে ঠিক করুন। অপরিষ্কার হলে "দেখাবেন না" রাখুন। সনদ মুছে যায় না, শুধু লুকানো থাকে। শিক্ষক নিজে "দেখাতে রাজি নই" বেছে নিলে কোনো সনদই প্রোফাইলে দেখাবে না।');
     anchor.parentNode.insertBefore(w, anchor.nextSibling);
     try { certTeachers = ((await call('admin_teacher_fees')) || {}).teachers || []; } catch (e) {}
     $('tr-cert').innerHTML = `<select id="tr-cert-t" class="filter-sel" style="min-width:240px" onchange="TR.loadCerts()"><option value="">শিক্ষক বেছে নিন</option>${certTeachers.filter((t) => !t.deleted_at).map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select><div id="tr-cert-list" style="margin-top:12px"></div>`;
@@ -182,8 +182,10 @@
       if (!list.length) { box.innerHTML = '<p style="color:var(--text-muted);font-size:13px">এই শিক্ষকের কোনো সনদের ছবি নেই।</p>'; return; }
       box.innerHTML = '<div style="display:flex;gap:14px;flex-wrap:wrap">' + list.map((c) => `<div style="width:150px;text-align:center">
           <a href="${esc(c.image)}" target="_blank"><img src="${esc(c.image)}" alt="" style="width:150px;height:190px;object-fit:cover;border-radius:8px;border:1.5px solid ${c.visible ? '#10b981' : 'var(--card-border)'}"></a>
-          <div style="font-size:12px;margin:6px 0;color:${c.visible ? '#10b981' : 'var(--text-muted)'}">${c.visible ? 'প্রোফাইলে দেখাচ্ছে' : 'দেখানো হচ্ছে না'}</div>
-          <button class="btn btn-sm ${c.visible ? 'btn-red' : 'btn-green'}" onclick="TR.setCert(${c.id}, ${!c.visible})">${c.visible ? 'দেখাবেন না' : 'প্রোফাইলে দেখান'}</button>
+          ${c.status === 'pending' ? `<div style="font-size:12px;margin:6px 0;color:#f59e0b">⏳ অনুমোদনের অপেক্ষায় ("শিক্ষক লগইন ও এডিট" ট্যাবে)</div>`
+            : c.status === 'rejected' ? `<div style="font-size:12px;margin:6px 0;color:var(--red)">বাতিল করা</div>`
+            : `<div style="font-size:12px;margin:6px 0;color:${c.visible ? '#10b981' : 'var(--text-muted)'}">${c.visible ? 'প্রোফাইলে দেখান চালু' : 'দেখানো হচ্ছে না'}</div>
+          <button class="btn btn-sm ${c.visible ? 'btn-red' : 'btn-green'}" onclick="TR.setCert(${c.id}, ${!c.visible})">${c.visible ? 'দেখাবেন না' : 'প্রোফাইলে দেখান'}</button>`}
         </div>`).join('') + '</div>';
     } catch (e) { box.innerHTML = `<div class="alert-box warn"><div class="alert-desc">${esc(e.message)}</div></div>`; }
   }
