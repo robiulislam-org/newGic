@@ -1465,6 +1465,17 @@ function copyArabicText(text) {
   });
 }
 
+function loadChapterFile(courseId, index, chapter) {
+  document.querySelectorAll('.cv-chapter-btn').forEach((b, i) => b.classList.toggle('active', i === index));
+  document.getElementById('cv-chapter-title').innerText = chapter.title;
+  const box = document.getElementById('cv-chapter-content');
+  const here = () => currentCourseId === courseId && currentChapterIndex === index;
+  box.innerHTML = '<div style="text-align:center;padding:50px 0;color:var(--text-muted);">পার্টটি খুলছে...</div>';
+  fetch(chapter.src).then(r => { if (!r.ok) throw new Error('load'); return r.json(); })
+    .then(d => { Object.assign(chapter, { content: d.content, funFact: d.funFact || '' }); if (here()) showChapter(index); })
+    .catch(() => { if (here()) box.innerHTML = '<div style="text-align:center;padding:50px 0;color:var(--text-muted);">পার্টটি খোলা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।<br><button type="button" class="btn btn-primary" style="margin-top:14px;" onclick="showChapter(' + index + ')">আবার চেষ্টা</button></div>'; });
+}
+
 function showChapter(index) {
   const course = miniCoursesData.find(c => c.id === currentCourseId);
   if (!course || index < 0 || index >= course.chapters.length) return;
@@ -1473,6 +1484,8 @@ function showChapter(index) {
   currentChapterIndex = index;
   quizAnswered = false;
   const chapter = course.chapters[index];
+  // বড় ফ্রি কোর্স: পার্টের লেখা আলাদা ফাইলে থাকে, পার্ট খুললে তবেই নামে (সাইট হালকা থাকে)
+  if (chapter.src && !chapter.content) { loadChapterFile(currentCourseId, index, chapter); return; }
 
   document.querySelectorAll('.cv-chapter-btn').forEach((btn, i) => {
     btn.classList.toggle('active', i === index);
@@ -1486,7 +1499,7 @@ function showChapter(index) {
   const titleEl = document.getElementById('cv-chapter-title');
   titleEl.innerText = chapter.title;
 
-  const wordCount = chapter.content.replace(/<[^>]+>/g, '').split(/\s+/).length;
+  const wordCount = chapter.content.replace(/<(style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).length;
   const readTime = Math.max(1, Math.ceil(wordCount / 150));
 
   contentEl.innerHTML = `

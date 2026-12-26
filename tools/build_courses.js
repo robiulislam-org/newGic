@@ -24,7 +24,7 @@ const V2_DIRS = [path.join(ROOT, 'courses-v2'), path.join(ROOT, 'private', 'cour
 for (const [V2, f] of V2_DIRS.flatMap(d => fs.readdirSync(d).filter(f => /^course-\d+\.json$/.test(f)).map(f => [d, f]))) {
   const v = JSON.parse(fs.readFileSync(path.join(V2, f), 'utf8'));
   const c = ctx.courses.find(x => x.id === v.id);
-  if (c && Array.isArray(v.chapters) && v.chapters.length) { c.chapters = v.chapters; c.v2 = true; console.log('v2 applied: course', v.id); }
+  if (c && Array.isArray(v.chapters) && v.chapters.length) { c.chapters = v.chapters; c.v2 = true; if (v.meta) Object.assign(c, v.meta); if (v.split) c.split = true; console.log('v2 applied: course', v.id); }
   else if (!c && Array.isArray(v.chapters) && v.chapters.length) {
     // মূল ফাইলে নেই, শুধু সাইটে আছে (যেমন ১০৬-১০৮): আগের courses-public.js থেকে নাম-বিবরণ নিয়ে নতুন লেখা বসানো
     const prevPath = path.join(ROOT, 'courses-public.js');
@@ -66,7 +66,18 @@ for (const c of ctx.courses) {
   if (HIDDEN.includes(c.id)) continue;
   if (FREE.includes(c.id)) {
     catalog.courses[c.id] = { access: 'free' };
-    publicCourses.push(c);
+    if (c.split) {
+      // বড় ফ্রি কোর্স (v2 ফাইলে split: true): প্রতি পার্টের লেখা course-parts/<id>/<n>.json-এ, পার্ট খুললে নামে
+      const dir = path.join(ROOT, 'course-parts', String(c.id));
+      fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+      const { split, ...meta } = c;
+      publicCourses.push(Object.assign(meta, { chapters: c.chapters.map((ch, i) => {
+        const body = JSON.stringify({ funFact: ch.funFact || '', content: ch.content });
+        fs.writeFileSync(path.join(dir, (i + 1) + '.json'), body);
+        const v = require('crypto').createHash('md5').update(body).digest('hex').slice(0, 8);
+        return { title: ch.title, teaser: ch.teaser || '', funFact: '', content: '', quiz: ch.quiz, src: `/course-parts/${c.id}/${i + 1}.json?v=${v}` };
+      }) }));
+    } else publicCourses.push(c);
     continue;
   }
   catalog.courses[c.id] = PREMIUM.includes(c.id)
