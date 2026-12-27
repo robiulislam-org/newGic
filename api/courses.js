@@ -132,6 +132,17 @@ function cardHtml(d, c, tag) {
   return `<a class="cd" href="${esc(urlOf(c))}"><img src="/images/courses/${c.id}.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><div><b>${esc(c.title)}</b><span>${esc(c.tagline || '')}</span><small class="${p.free ? 'f' : ''}">${bn(partsOf(c))} পার্ট · ${p.label}</small></div></a>`;
 }
 
+function ownLine(t) {
+  t = String(t || '').replace(/\s+/g, ' ').trim();
+  if (/^(পরের|শেষ) (পার্টে|পর্বে)\s*[—:-]/.test(t)) return '';
+  t = t.replace(/(^|[।?!"])\s*পরের পাতা[^।?!"]*[।?!]/g, '$1').replace(/, কাল।$/, '।');
+  // উদ্ধৃতির ভেতরের বাক্য ভাঙা হয় না
+  const parts = t.match(/(?:"[^"]*"|[^।?!"])+(?:[।?!]+"?|$)/g) || [];
+  const line = parts.map(x => x.trim()).filter(x => x &&
+    !/(পরের|আগামী|শেষ|এই|এবারের) (পর্ব|পার্ট)|পরের (পাতা|ঘড়ি)|পর্ব আসছে|পাতাটা এরপর|^এবার (আসছে|নতুন)/.test(x)).join(' ');
+  return line.split(' ').length > 2 ? line : '';
+}
+
 function coursePage(d, c) {
   const p = price(d, c), n = partsOf(c), s = d.seo[c.id] || {}, url = urlOf(c);
   const cat = catName(d, c.category), catUrl = '/courses#' + c.category;
@@ -143,8 +154,9 @@ function coursePage(d, c) {
   const same = d.list.filter(x => x.category === c.category && x.id !== c.id);
   const at = d.list.filter(x => x.category === c.category).findIndex(x => x.id === c.id);
   const rel = same.slice(at).concat(same.slice(0, at)).slice(0, 6);
-  // পরের পার্টের কৌতূহল জাগানো লাইন; "পরের পার্টে — শিরোনাম" ধরনের লাইন নামেরই পুনরাবৃত্তি, তাই বাদ
-  const teaser = (ch, i) => { const t = String(ch.teaser || '').trim(); return i === n - 1 || /^(পরের|শেষ) (পার্টে|পর্বে)\s*[—:-]/.test(t) ? '' : t; };
+  // teaser লেখা থাকে আগের পার্টের শেষে, কিন্তু বলে পরের পার্টের কথা। তাই i নম্বর পার্টের নিচে বসে আগের পার্টের teaser,
+  // আর "পরের পর্বে…" ধরনের বাক্য বাদ যায় (নিজের পার্টের নিচে সেটা মানায় না)।
+  const teaser = i => i ? ownLine(c.chapters[i - 1].teaser) : '';
   const ld = [{
     '@type': 'Course', '@id': SITE + url + '#course', name: c.title, description: clip(`${c.tagline || c.title} ${facts}`, 300), url: SITE + url,
     ...(s.en ? { alternateName: s.en } : {}), image: `${SITE}/images/courses/${c.id}.webp`, inLanguage: 'bn', provider: ORG, isAccessibleForFree: p.free,
@@ -158,7 +170,7 @@ function coursePage(d, c) {
 <ul class="ch"><li class="${p.free ? 'f' : ''}">${p.free ? 'পুরো কোর্স ফ্রি' : p.label}</li><li>${bn(n)} পার্ট</li>${c.duration ? `<li>${esc(c.duration)}</li>` : ''}<li>বাংলায়</li></ul>
 <a class="bt" href="${start}">${p.free ? 'ফ্রি কোর্স শুরু করুন' : 'প্রথম পার্ট ফ্রি পড়ুন'}</a><p class="nt">পড়তে Google অ্যাকাউন্ট দিয়ে লগইন করতে হয়। লগইন ফ্রি।</p></div>
 <div><img src="/images/courses/${c.id}.webp" alt="${esc(c.title)} কোর্সের কভার" width="640" height="360" fetchpriority="high"></div></div>
-<section><h2>এই কোর্সে যা যা আছে</h2><ol class="pt">${c.chapters.map((ch, i) => { const t = teaser(ch, i); return `<li><i>${bn(i + 1)}</i><div><h3>${esc(partName(ch.title))}</h3>${t ? `<p>${esc(t)}</p>` : ''}</div></li>`; }).join('')}</ol></section>
+<section><h2>এই কোর্সে যা যা আছে</h2><ol class="pt">${c.chapters.map((ch, i) => { const t = teaser(i); return `<li><i>${bn(i + 1)}</i><div><h3>${esc(partName(ch.title))}</h3>${t ? `<p>${esc(t)}</p>` : ''}</div></li>`; }).join('')}</ol></section>
 ${ex.length ? `<section><h2>প্রথম পার্ট থেকে একটু</h2><blockquote>${ex.map(t => `<p>${esc(t)}</p>`).join('')}</blockquote><p style="margin:14px 0 0"><a class="bt" href="${start}">বাকিটা পড়ুন</a></p></section>` : ''}
 <section class="qa"><h2>জেনে রাখুন</h2>
 <h3>কোর্সটা কি ফ্রি?</h3><p>${p.free ? 'হ্যাঁ, সব পার্ট ফ্রি। শুধু Google অ্যাকাউন্ট দিয়ে লগইন করতে হয়।' : `প্রথম পার্ট ফ্রি। পুরো কোর্সের দাম ${p.label}, একবারই দিতে হয়, বিকাশ বা নগদে।`}</p>
@@ -224,4 +236,4 @@ module.exports = (req, res) => {
   }
   return send(res, 200, 'text/html', coursePage(d, c), 86400);
 };
-module.exports._test = { load, urlOf, excerpt, coursePage, hubPage, sitemap };
+module.exports._test = { load, urlOf, excerpt, coursePage, hubPage, sitemap, ownLine };
