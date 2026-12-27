@@ -51,6 +51,11 @@ function excerpt(c) {
   if (/class="gv/.test(h)) return [];
   h = h.replace(/<(style|svg|script|details)[\s\S]*?<\/\1>/g, ' ').replace(/<span class="ls-(?:src|s)">[\s\S]*?<\/span>/g, ' ');
   const out = []; let words = 0;
+  // শুধু শুরুর টানা অনুচ্ছেদ: মাঝের আয়াত বা তালিকা বাদ দিয়ে পরের লেখা তুললে কথার সূত্র কেটে যায়
+  const p = [...h.matchAll(/<p(?:\s[^>]*)?>[\s\S]*?<\/p>/g)];
+  let end = 0; const lead = [];
+  for (const m of p) { if (lead.length && h.slice(end, m.index).trim()) break; lead.push(m[0]); end = m.index + m[0].length; }
+  h = lead.join('');
   for (const m of h.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/g)) {
     const t = decode(m[1].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').replace(/ ([।,;:?!])/g, '$1').trim();
     if (t.split(' ').length < 6) continue;
