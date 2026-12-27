@@ -2660,11 +2660,14 @@ function gicContactTeacher(t) {
 }
 // শিক্ষকের নম্বর সার্ভার থেকে আনা হয় (শুধু লগইন করা শিক্ষার্থী পায়), তারপর WhatsApp খোলা
 async function gicOpenTeacherWhatsApp(t, win) {
-  let num = '';
+  let num = '', logged = false;   // logged: ক্লিকটা সার্ভারেই ইমেইলসহ লেখা হয়ে গেছে
   try {
     const key = String((t && (t.slug || t.id)) || '');
     if (key && db) {
-      const { data } = await db.rpc('gic_teacher_contact', { p_teacher: key });
+      let vid = null; try { vid = localStorage.getItem('gic_visitor_id'); } catch (e) {}
+      let { data, error } = await db.rpc('gic_teacher_contact_click', { p_teacher: key, p_visitor: vid });
+      if (error) ({ data } = await db.rpc('gic_teacher_contact', { p_teacher: key }));
+      else logged = true;
       const r = typeof data === 'string' ? JSON.parse(data) : data;
       if (r && r.ok === false && r.reason === 'login') {
         try { localStorage.removeItem('gic_student_session'); } catch (e) {}
@@ -2679,7 +2682,7 @@ async function gicOpenTeacherWhatsApp(t, win) {
   else if (/^1\d{9}$/.test(num)) num = '880' + num;
   if (num.length < 10) num = '8801733017521';
   const msg = 'আসসালামু আলাইকুম। Global Islamic Care-এ আপনার প্রোফাইল দেখে যোগাযোগ করছি।';
-  gicLogTeacherEvent('teacher_contact', t);
+  if (!logged) gicLogTeacherEvent('teacher_contact', t);
   const url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
   if (win && !win.closed) { try { win.opener = null; } catch (e) {} win.location.href = url; }
   else location.href = url;
