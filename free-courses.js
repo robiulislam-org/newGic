@@ -687,16 +687,17 @@ function renderMiniCourses() {
       .gc3-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
       .gc3-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
       .gc3-row>.gc3-card{scroll-snap-align:start}
-      .gc3-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e3e9f1;border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;padding:0;width:100%;transition:transform .15s,box-shadow .15s,border-color .15s}
+      .gc3-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e3e9f1;border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;text-decoration:none;color:inherit;font:inherit;padding:0;width:100%;transition:transform .15s,box-shadow .15s,border-color .15s}
       .gc3-card:hover{transform:translateY(-2px);border-color:#9cc3e8;box-shadow:0 12px 28px rgba(10,42,94,.12)}
       .gc3-img{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0a2a5e,#1a5f9e);overflow:hidden}
       .gc3-img img{width:100%;height:100%;object-fit:cover;display:block}
       .gc3-tag{position:absolute;top:10px;left:10px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:#fff;color:#0a2a5e;box-shadow:0 2px 8px rgba(0,0,0,.12)}
       .gc3-tag.free{color:#047857}.gc3-tag.own{color:#1a5f9e}
       .gc3-b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-      .gc3-t{font-weight:700;color:#0f2744;font-size:15.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
-      .gc3-m{font-size:12.5px;color:#64748b}
-      .gc3-f{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:4px}
+      .gc3-t{font-weight:700;color:#0f2744;font-size:15.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .gc3-l{font-size:13.5px;line-height:1.55;color:#475569;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+      .gc3-m{font-size:12.5px;color:#64748b;margin-top:auto}
+      .gc3-f{display:flex;align-items:baseline;gap:8px;padding-top:4px}
       .gc3-pr{font-size:16px;font-weight:800;color:#0a2a5e}.gc3-pr.free{color:#047857}.gc3-pr.own{color:#1a5f9e;font-size:14px}
       .gc3-old{font-size:12.5px;color:#94a3b8;text-decoration:line-through}
       .gc3-p{height:4px;background:#eef2f7;border-radius:99px;overflow:hidden}.gc3-p i{display:block;height:100%;background:#16a34a}
@@ -731,16 +732,17 @@ function renderMiniCourses() {
     const completedCount = completedChapters.filter(k => k.startsWith(`${course.id}-`)).length;
     const progress = Math.round((completedCount / course.chapters.length) * 100);
     const pr = (typeof gicCoursePriceShort === 'function') ? gicCoursePriceShort(course) : { label: 'ফ্রি', cls: 'free' };
-    const el = document.createElement('button');
-    el.type = 'button';
+    // আসল লিংক: চাপ দিলে আগের মতোই কোর্স খোলে, আর গুগল (বা নতুন ট্যাব) কোর্সের খোলা পাতা পায়
+    const el = document.createElement('a');
     el.className = 'gc3-card';
-    el.setAttribute('aria-label', course.title);
-    el.onclick = () => openCourseViewer(course.id);
+    el.href = '/courses/' + (course.slug ? course.slug + '-' : '') + course.id;
+    el.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); openCourseViewer(course.id); };
     const tag = pr.cls === 'free' ? 'ফ্রি' : pr.cls === 'own' ? 'খোলা আছে' : (pr.premium ? 'বিশেষ প্রিমিয়াম' : 'প্রিমিয়াম');
     el.innerHTML = `
       <div class="gc3-img"><img src="/images/courses/${course.id}.webp" alt="" loading="lazy" decoding="async" width="640" height="360" onerror="this.remove()"><span class="gc3-tag ${pr.cls}${pr.premium && pr.cls === 'paid' ? ' gold' : ''}">${tag}</span></div>
       <div class="gc3-b">
         <div class="gc3-t">${esc3(course.title)}</div>
+        ${course.tagline ? `<div class="gc3-l">${esc3(course.tagline)}</div>` : ''}
         <div class="gc3-m">${bnN(course.chapters.length)} পার্ট · ${esc3(course.duration || '')}${progress === 100 ? ' · শেষ হয়েছে' : progress > 0 ? ' · ' + bnN(progress) + '% পড়েছেন' : ''}</div>
         ${progress > 0 ? `<div class="gc3-p"><i style="width:${progress}%"></i></div>` : ''}
         <div class="gc3-f"><span class="gc3-pr ${pr.cls}">${esc3(pr.label)}</span>${pr.old ? `<span class="gc3-old">${esc3(pr.old)}</span>` : ''}</div>

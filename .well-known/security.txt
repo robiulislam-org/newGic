@@ -1,6 +1,6 @@
 Contact: mailto:contact@globalislamiccare.com
-Contact: https://globalislamiccare.com/
+Contact: https://www.globalislamiccare.com/
 Expires: 2027-09-07T00:00:00.000Z
-Encryption: https://globalislamiccare.com/
+Encryption: https://www.globalislamiccare.com/
 Preferred-Languages: bn, en, ar
-Canonical: https://globalislamiccare.com/.well-known/security.txt
+Canonical: https://www.globalislamiccare.com/.well-known/security.txt

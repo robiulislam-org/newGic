@@ -76,6 +76,7 @@
     'html.gic-app #cv-chapter-content{font-size:18px;line-height:1.9}' +
     'html.gic-app .gc3-t{font-size:17px!important;line-height:1.45}' +
     'html.gic-app .gc3-m{font-size:14px!important}' +
+    'html.gic-app .gc3-l{font-size:15.5px!important}' +
     'html.gic-app .gc3-tag{font-size:13px!important}' +
     'html.gic-app .gc3-pr{font-size:17.5px!important}' +
     'html.gic-app .gc3-h h3{font-size:21px!important}' +

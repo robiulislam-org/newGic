@@ -12,7 +12,7 @@ Teaching Modes Supported:
 
 GIC operates on a transparent, direct-contact model: students and parents browse verified teacher profiles and connect directly via WhatsApp. There is no middleman, no student commission, and no hidden enrollment charges. Teachers join free; after receiving 3 students through GIC (senior teacher) they pay a flat 100 BDT monthly platform fee.
 
-Website: https://globalislamiccare.com
+Website: https://www.globalislamiccare.com
 Phone: +8801733017521
 WhatsApp: +8801733017521
 Language: Bengali (বাংলা), English, Arabic, Urdu
@@ -35,6 +35,9 @@ Language: Bengali (বাংলা), English, Arabic, Urdu
 - **উচ্চ মাধ্যমিক (HSC & College - Class 11-12):** Science, Commerce, and Arts subjects.
 - **নারী শিক্ষার্থীদের জন্য নারী শিক্ষিকা (Female Tutors for Female Students):** Dedicated verified Muslim female teachers available for female students and small children for both online and offline home tuition.
 
+### 3. Self-paced Online Courses in Bengali (বাংলা অনলাইন কোর্স)
+Text-and-visual courses made of short lessons with quizzes and a certificate. Eight are completely free: purification (taharah), learning to pray, rulings of prayer, the meaning of prayer, dhikr after prayer, voluntary prayers, Quran recitation and tajweed. The others (Islamic life, family, money, health, communication, career, history) have a free first lesson. Full list with a page for every course: https://www.globalislamiccare.com/courses
+
 ## Teaching Formats
 1. **Online Live 1-on-1 Classes:** Anywhere worldwide via Google Meet / Zoom.
 2. **Offline Home Tuition (বাসায় গিয়ে সরাসরি হোম টিউশন):** Physical home tutoring within teacher-specified coverage areas across Bangladesh.
@@ -53,23 +56,23 @@ Every teacher on GIC:
 - Communicates directly with parents/students via WhatsApp with zero intermediary fees.
 
 ## Digital Islamic Library
-Links to free, legitimate Quran and Hadith reading sources (Quran.com, Sunnah.com) and a list of recommended Quran-learning books: https://globalislamiccare.com/library
+Links to free, legitimate Quran and Hadith reading sources (Quran.com, Sunnah.com) and a list of recommended Quran-learning books: https://www.globalislamiccare.com/library
 
 ## Key Pages
-- Homepage: https://globalislamiccare.com/
-- Teacher Directory: https://globalislamiccare.com/teachers.html
-- Teacher & Student Management Dashboard: https://globalislamiccare.com/dashboard
-- Digital Library: https://globalislamiccare.com/library.html
-- Quran Recitation: https://globalislamiccare.com/services/quran-shikkha.html
-- Hifz: https://globalislamiccare.com/services/hefz.html
-- Nazera: https://globalislamiccare.com/services/nazera.html
-- Tafseer: https://globalislamiccare.com/services/tafseer.html
-- Arabic Language: https://globalislamiccare.com/services/arabic-language.html
-- Masla Masayel: https://globalislamiccare.com/services/masla-masayel.html
-- Duas: https://globalislamiccare.com/services/dua-shikkha.html
+- Homepage: https://www.globalislamiccare.com/
+- Teacher Directory: https://www.globalislamiccare.com/teachers
+- All Online Courses (Bengali): https://www.globalislamiccare.com/courses
+- Digital Library: https://www.globalislamiccare.com/library
+- Quran Recitation: https://www.globalislamiccare.com/services/quran-shikkha
+- Hifz: https://www.globalislamiccare.com/services/hefz
+- Nazera: https://www.globalislamiccare.com/services/nazera
+- Tafseer: https://www.globalislamiccare.com/services/tafseer
+- Arabic Language: https://www.globalislamiccare.com/services/arabic-language
+- Masla Masayel: https://www.globalislamiccare.com/services/masla-masayel
+- Duas: https://www.globalislamiccare.com/services/dua-shikkha
 
 ## Social Media & Contact
-- Website: https://globalislamiccare.com
+- Website: https://www.globalislamiccare.com
 - Phone / WhatsApp: +8801733017521
 - Email: contact@globalislamiccare.com
 - Facebook: https://web.facebook.com/globalislamiccare1

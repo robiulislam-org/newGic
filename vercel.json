@@ -32,6 +32,18 @@
       "destination": "/api/share?type=j&id=:id"
     },
     {
+      "source": "/courses",
+      "destination": "/api/courses"
+    },
+    {
+      "source": "/courses/:slug",
+      "destination": "/api/courses?slug=:slug"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/courses?type=sitemap"
+    },
+    {
       "source": "/(.*)\\.sql",
       "destination": "/404"
     },
@@ -134,6 +146,15 @@
   ],
   "headers": [
     {
+      "source": "/(dashboard|teacher-login|review)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/sw.js",
       "headers": [
         {
@@ -164,6 +185,9 @@
     "api/og.mjs": {
       "maxDuration": 10,
       "includeFiles": "{api/_og/**,node_modules/harfbuzzjs/dist/**}"
+    },
+    "api/courses.js": {
+      "includeFiles": "{courses-public.js,course-seo.json,course-parts/*/1.json}"
     },
     "api/share.js": {
       "includeFiles": "api/_og/courses.json"

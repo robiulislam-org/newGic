@@ -24,7 +24,7 @@ const V2_DIRS = [path.join(ROOT, 'courses-v2'), path.join(ROOT, 'private', 'cour
 for (const [V2, f] of V2_DIRS.flatMap(d => fs.readdirSync(d).filter(f => /^course-\d+\.json$/.test(f)).map(f => [d, f]))) {
   const v = JSON.parse(fs.readFileSync(path.join(V2, f), 'utf8'));
   const c = ctx.courses.find(x => x.id === v.id);
-  if (c && Array.isArray(v.chapters) && v.chapters.length) { c.chapters = v.chapters; c.v2 = true; if (v.meta) Object.assign(c, v.meta); if (v.split) c.split = true; console.log('v2 applied: course', v.id); }
+  if (c && Array.isArray(v.chapters) && v.chapters.length) { c.chapters = v.chapters; c.v2 = true; if (v.meta) Object.assign(c, v.meta); if (v.meta && v.meta.tagline) c.__ownLine = true; if (v.split) c.split = true; console.log('v2 applied: course', v.id); }
   else if (!c && Array.isArray(v.chapters) && v.chapters.length) {
     // মূল ফাইলে নেই, শুধু সাইটে আছে (যেমন ১০৬-১০৮): আগের courses-public.js থেকে নাম-বিবরণ নিয়ে নতুন লেখা বসানো
     const prevPath = path.join(ROOT, 'courses-public.js');
@@ -36,6 +36,10 @@ for (const [V2, f] of V2_DIRS.flatMap(d => fs.readdirSync(d).filter(f => /^cours
     }
   }
 }
+
+// কোর্সের পরিচয় লাইন আর খোলা পাতার ঠিকানা (/courses/<slug>-<id>): course-seo.json থেকে।
+// v2 ফাইলের meta.tagline দেওয়া থাকলে সেটাই থাকে।
+require('./course_seo.js').apply(ctx.courses);
 
 // ── নীতিমালা ────────────────────────────────────────────────
 // ফ্রি: নামাজ ও কুরআন শিক্ষার মৌলিক কোর্স

@@ -8,7 +8,7 @@ vm.runInContext(fs.readFileSync(path.join(root, 'courses-public.js'), 'utf8') + 
 const out = {};
 for (const c of ctx.__d) {
   const m = (ctx.__c.courses || {})[c.id] || {};
-  out[c.id] = { t: c.title, g: c.tagline || '', p: c.partsCount || (c.chapters || []).length, d: c.duration || '', paid: m.access === 'paid' ? 1 : 0 };
+  out[c.id] = { t: c.title, g: c.tagline || '', p: c.partsCount || (c.chapters || []).length, d: c.duration || '', paid: m.access === 'paid' ? 1 : 0, s: c.slug || '' };
 }
 fs.writeFileSync(path.join(root, 'api/_og/courses.json'), JSON.stringify(out));
 // শিক্ষকের "মতামত দিন" বক্সের জন্য ছোট তালিকা: শুধু নম্বর আর নাম

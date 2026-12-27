@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ঘোড়দৌড় টাইপিং গেম — ইংরেজি টাইপিং শিখুন | Global Islamic Care</title>
 <meta name="description" content="খেলতে খেলতে ইংরেজি টাইপিং শিখুন। সঠিক টাইপ করলে ঘোড়া ছোটে। লেখাগুলো কুরআন ও সহিহ হাদিসের ইংরেজি অর্থ, সূত্রসহ। ফ্রি, ফোনেও চলে।">
-<link rel="canonical" href="https://globalislamiccare.com/typing-game">
+<link rel="canonical" href="https://www.globalislamiccare.com/typing-game">
 <link rel="icon" type="image/jpeg" href="/logo.jpg">
 <meta property="og:title" content="ঘোড়দৌড় টাইপিং গেম | Global Islamic Care">
 <meta property="og:description" content="খেলতে খেলতে ইংরেজি টাইপিং শিখুন — কুরআন ও হাদিসের সুন্দর কথা টাইপ করে।">
-<meta property="og:image" content="https://globalislamiccare.com/og-default.png">
+<meta property="og:image" content="https://www.globalislamiccare.com/og-default.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -275,7 +275,7 @@
   $('again').onclick = () => { pick(); reset(); countdown(); };
   $('snd').onclick = () => { sound = !sound; $('snd').textContent = 'শব্দ: ' + (sound ? 'চালু' : 'বন্ধ'); $('snd').setAttribute('aria-pressed', sound); };
   $('share').onclick = async () => {
-    const text = `ঘোড়দৌড় টাইপিং গেমে আমার গতি ${$('rw').textContent} শব্দ/মিনিট, নির্ভুলতা ${$('ra').textContent}। আপনিও চেষ্টা করুন: https://globalislamiccare.com/typing-game`;
+    const text = `ঘোড়দৌড় টাইপিং গেমে আমার গতি ${$('rw').textContent} শব্দ/মিনিট, নির্ভুলতা ${$('ra').textContent}। আপনিও চেষ্টা করুন: https://www.globalislamiccare.com/typing-game`;
     if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
     window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
   };

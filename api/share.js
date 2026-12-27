@@ -6,7 +6,7 @@
 // কোনো ইমেইল, ফোন বা ব্যক্তিগত তথ্য এখানে নেই।
 const SUPA_URL = 'https://abpweawndpnaftkcsdcp.supabase.co';
 const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFicHdlYXduZHBuYWZ0a2NzZGNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk1Njc1ODMsImV4cCI6MjA5NTE0MzU4M30.B3rV8pp0HL9xYBhGDcJGJD3b1unjtNk1ChB_4_OgW9Y';
-const SITE = 'https://globalislamiccare.com';
+const SITE = 'https://www.globalislamiccare.com';
 const DEFAULT_IMG = SITE + '/og-default.png';
 const H = { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY };
 let COURSES = {};
@@ -19,7 +19,7 @@ const cleanSlug = v => String(v || '').toLowerCase().replace(/[^a-z0-9-]/g, '').
 // ছোট সংস্করণ চিহ্ন: তথ্য বদলালে প্রিভিউ ছবিও নতুন হয়
 const ver = s => { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.codePointAt(0)) >>> 0; return h.toString(36); };
 
-function page({ title, desc, img, url, to }) {
+function page({ title, desc, img, url, to, canon }) {
   return `<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
@@ -38,7 +38,7 @@ function page({ title, desc, img, url, to }) {
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${esc(img)}">
-<link rel="canonical" href="${esc(to)}">
+<link rel="canonical" href="${esc(canon || to)}">
 <meta http-equiv="refresh" content="0;url=${esc(to)}">
 <script>location.replace(${JSON.stringify(to)});</script>
 </head><body style="font-family:sans-serif;text-align:center;padding:40px"><a href="${esc(to)}">${esc(title)}</a></body></html>`;
@@ -108,8 +108,9 @@ module.exports = async (req, res) => {
         : k === 'quiz' ? `"${name}" কোর্সের কুইজে আমি সঠিক উত্তর দিয়েছি। আপনি পারবেন?`
         : `${name} | Global Islamic Care কোর্স`;
       const desc = (c && c.g && !k) ? short(c.g, 150) : 'সহজ ভাষায় ছোট ছোট পাঠ, প্রতিটি পার্টে কুইজ, শেষে সার্টিফিকেট। প্রথম পার্ট ফ্রি পড়ে দেখুন।';
-      const img = c ? `${SITE}/api/og?type=c&id=${id}${k ? '&k=' + k : ''}&v=${ver(name)}` : DEFAULT_IMG;
-      return html(res, page({ title, desc, img, url: `${SITE}/c/${id}${k ? '?k=' + k : ''}`, to }));
+      const img = c ? `${SITE}/api/og?type=c&id=${id}${k ? '&k=' + k : ''}&v=${ver([name, c.g, c.p].join('|'))}` : DEFAULT_IMG;
+      return html(res, page({ title, desc, img, url: `${SITE}/c/${id}${k ? '?k=' + k : ''}`, to,
+        canon: c ? `${SITE}/courses/${c.s ? c.s + '-' : ''}${id}` : `${SITE}/courses` }));
     }
   } catch (e) {}
   redirect(res, '/');

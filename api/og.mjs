@@ -8,7 +8,7 @@ import { teacherCard, courseCard, inviteCard, siteCard, toPng } from './_og/rend
 
 const SUPA_URL = 'https://abpweawndpnaftkcsdcp.supabase.co';
 const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFicHdlYXduZHBuYWZ0a2NzZGNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk1Njc1ODMsImV4cCI6MjA5NTE0MzU4M30.B3rV8pp0HL9xYBhGDcJGJD3b1unjtNk1ChB_4_OgW9Y';
-const SITE = 'https://globalislamiccare.com';
+const SITE = 'https://www.globalislamiccare.com';
 const COURSES = JSON.parse(fs.readFileSync(new URL('./_og/courses.json', import.meta.url), 'utf8'));
 const H = { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY };
 const MAX_PHOTO = 4 * 1024 * 1024;
