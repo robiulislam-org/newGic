@@ -32,7 +32,7 @@ for (const [V2, f] of V2_DIRS.flatMap(d => fs.readdirSync(d).filter(f => /^cours
       const prev = {};
       new Function('ctx', fs.readFileSync(prevPath, 'utf8') + '\nctx.courses = miniCoursesData;')(prev);
       const pc = prev.courses.find(x => x.id === v.id);
-      if (pc) { ctx.courses.push(Object.assign({}, pc, { chapters: v.chapters, v2: true })); console.log('v2 applied (site-only course): course', v.id); }
+      if (pc) { ctx.courses.push(Object.assign({}, pc, v.meta || {}, { chapters: v.chapters, v2: true }, v.meta && v.meta.tagline ? { __ownLine: true } : {})); console.log('v2 applied (site-only course): course', v.id); }
     }
   }
 }
