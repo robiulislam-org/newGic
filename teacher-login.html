@@ -262,7 +262,7 @@ async function explainAccount(phone){
       h = card('আপনার আবেদন যাচাই চলছে', (d ? 'আবেদনের তারিখ: ' + esc(d) + '।<br>' : '') + 'যাচাই শেষ হলে প্রোফাইল লাইভ হবে আর লগইনের পিন আপনার WhatsApp-এ পাঠানো হবে, ইনশাআল্লাহ। সাধারণত কয়েক দিন লাগে।', '<div style="height:10px"></div>');
     }
     else if (st === 'rejected') h = card('আবেদনটি এবার অনুমোদন পায়নি', 'তথ্য বা কাগজপত্র সম্পূর্ণ না থাকলে এমন হতে পারে। চাইলে সঠিক তথ্য দিয়ে আবার আবেদন করতে পারেন।', b1.replace('শিক্ষক হিসেবে আবেদন করুন', 'আবার আবেদন করুন') + '<div style="height:10px"></div>');
-    else if (st === 'no_pin') h = card('আপনার লগইন এখনো চালু হয়নি', 'আপনি আমাদের যাচাইকৃত শিক্ষক। লগইনের পিন শিগগির আপনার WhatsApp-এ পাঠানো হবে। দেরি হলে নিচের WhatsApp লিংকে জানান।', '<div style="height:10px"></div>');
+    else if (st === 'no_pin') h = card('আপনার লগইন এখনো চালু হয়নি', 'আপনার আবেদন অনুমোদিত হয়েছে। লগইনের পিন শিগগির আপনার WhatsApp-এ পাঠানো হবে। দেরি হলে নিচের WhatsApp লিংকে জানান।', '<div style="height:10px"></div>');
     else return false;
     box.className = 'msg'; box.style.display = 'block'; box.style.padding = '0'; box.innerHTML = h;
     return true;
@@ -479,5 +479,6 @@ async function submitEdit(e){
 <script src="/gic-share.js" defer></script>
 <script src="/teacher-panel.js"></script>
 <script src="/teacher-certificates.js"></script>
+<script src="/teacher-verify.js"></script>
 </body>
 </html>

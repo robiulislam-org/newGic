@@ -31,6 +31,7 @@
   <script src="teacher-clicks-admin.js" defer></script>
 <script src="doc-viewer-admin.js" defer></script>
 <script src="teacher-cert-review-admin.js" defer></script>
+<script src="teacher-verify-admin.js" defer></script>
   <script src="app-installs-admin.js" defer></script>
   <style>
     :root {
@@ -1127,7 +1128,7 @@
         </div>
         <div id="tc-app-detail-content" style="max-height:70vh;overflow-y:auto;padding-right:8px;"></div>
         <div id="tc-app-approve-form" style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.08);">
-          <div style="font-size:13px;font-weight:600;color:var(--text-muted);margin-bottom:10px;">✅ অনুমোদন ও লাইভ করার সেটিংস:</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text-muted);margin-bottom:10px;">✅ অনুমোদনের সেটিংস:</div>
           <div style="display:grid;grid-template-columns:1fr 140px 100px;gap:10px;margin-bottom:12px;">
             <div>
               <label style="display:block;font-size:11px;color:var(--text-muted);margin-bottom:3px;">URL স্লাগ *</label>
@@ -1146,6 +1147,10 @@
             </div>
           </div>
           <div style="font-size:11px;color:var(--text-muted);margin-bottom:14px;">💡 ক্রম নম্বর দিয়ে ওয়েবসাইটে শিক্ষকের সাজানোর অবস্থান নির্ধারণ করুন (ছোট সংখ্যা = সবার উপরে থাকবে)</div>
+          <label id="tc-app-verify-wrap" style="display:flex;gap:10px;align-items:flex-start;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);border-radius:10px;padding:12px 14px;margin-bottom:12px;cursor:pointer;">
+            <input type="checkbox" id="tc-app-verify" style="width:20px;height:20px;accent-color:#10b981;cursor:pointer;margin:2px 0 0;flex:none;">
+            <span style="font-size:13px;font-weight:700;color:#fff;line-height:1.6;">ভেরিফাইড: কাগজ দেখেছি, শিক্ষার্থীরা এখনই প্রোফাইল দেখুক<span id="tc-app-verify-hint" style="display:block;font-size:11.5px;font-weight:500;color:var(--text-muted);"></span></span>
+          </label>
           <div id="tc-app-action-btns" style="display:flex;gap:10px;flex-wrap:wrap;"></div>
           <div id="tc-app-form-err" style="color:var(--red);font-size:13px;margin-top:10px;display:none;"></div>
         </div>
@@ -1383,9 +1388,9 @@
                 <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;">
                   <div>
                     <strong style="font-size:12.5px;color:#fff;display:block;">৮. ভেরিফাইড ব্যাজ (Verified Badge)</strong>
-                    <span style="font-size:11px;color:#94a3b8;">টিক দিলে কার্ডের কোনায় নীল ✓ Verified দেখাবে</span>
+                    <span id="tm-verified-hint" style="font-size:11px;color:#94a3b8;">টিক দিলে তবেই শিক্ষার্থীরা প্রোফাইল দেখবে</span>
                   </div>
-                  <input type="checkbox" id="tm-is-verified" checked onchange="updateTeacherCardPreview();" style="width:20px;height:20px;accent-color:#1e6fff;cursor:pointer;">
+                  <input type="checkbox" id="tm-is-verified" onchange="updateTeacherCardPreview();" style="width:20px;height:20px;accent-color:#1e6fff;cursor:pointer;">
                 </div>
               </div>
 
@@ -4144,7 +4149,7 @@ async function loadTeachersAdmin() {
 
     // Update Stats
     const totalTeachers = allAdminTeachers.length;
-    const activeTeachers = allAdminTeachers.filter(t => t.is_active !== false).length;
+    const activeTeachers = allAdminTeachers.filter(t => t.is_active !== false && tcVerifiedNow(t)).length;
     const totalBookings = allAdminBookings.length;
     const pendingBookings = allAdminBookings.filter(b => b.status === 'pending').length;
     const totalReviews = allAdminTeacherReviews.length;
@@ -4284,10 +4289,11 @@ function filterAdminTeachers() {
   const seniorCount = allAdminTeachers.filter(t => t.teacher_type !== 'fresher').length;
   const fresherCount = allAdminTeachers.filter(t => t.teacher_type === 'fresher').length;
   const hiddenCount = allAdminTeachers.filter(t => t.is_active === false).length;
+  const unverifiedCount = allAdminTeachers.filter(t => !tcVerifiedNow(t)).length;
 
   const countLbl = document.getElementById('tc-count-lbl');
   if (countLbl) {
-    countLbl.innerHTML = `মোট <strong>${list.length}</strong> জন <span style="font-size:11px;opacity:0.85;">(⭐ সিনিয়র: ${seniorCount} | 🌱 ফ্রেশার: ${fresherCount} | 🔒 লুকানো: ${hiddenCount})</span>`;
+    countLbl.innerHTML = `মোট <strong>${list.length}</strong> জন <span style="font-size:11px;opacity:0.85;">(⭐ সিনিয়র: ${seniorCount} | 🌱 ফ্রেশার: ${fresherCount} | 🔒 লুকানো: ${hiddenCount} | যাচাই বাকি: ${unverifiedCount})</span>`;
   }
 
   if (!list || list.length === 0) {
@@ -4410,7 +4416,7 @@ function renderAdminTeachersGrid(list) {
           <div>
             <div style="display:flex;align-items:center;gap:6px;">
               <h3 style="font-size:16px;font-weight:700;color:#fff;margin-bottom:2px;">${t.name}</h3>
-              ${t.is_verified !== false ? '<span style="font-size:12px;" title="ভেরিফাইড শিক্ষক">✅</span>' : ''}
+              ${tcVerifiedNow(t) ? '<span style="font-size:12px;" title="ভেরিফাইড শিক্ষক">✅</span>' : ''}
             </div>
             <div style="font-size:12px;color:var(--text-muted);">${t.designation || 'কোরআন শিক্ষক'}</div>
             <div style="font-size:11px;color:var(--teal);margin-top:2px;font-family:monospace;">/${t.slug}</div>
@@ -4423,6 +4429,8 @@ function renderAdminTeachersGrid(list) {
           </button>
         </div>
       </div>
+
+      ${tcVerifiedNow(t) ? '' : `<button type="button" onclick="if(window.TVA)TVA.open('${safeIdStr}')" style="display:block;width:100%;text-align:left;margin-top:10px;background:rgba(244,63,94,0.12);color:#fda4af;border:1px solid rgba(244,63,94,0.35);border-radius:10px;padding:9px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.6;">শিক্ষার্থীরা এই প্রোফাইল দেখছে না: ${!window.TVA || TVA.idOk(t.id) === null ? 'যাচাই বাকি' : TVA.idOk(t.id) ? 'আইডি জমা আছে, আপনার ভেরিফাইড টিক বাকি' : 'আইডি কার্ড জমা নেই'}। কাগজ দেখুন ➔</button>`}
 
       <!-- Track & Mode Badge Row -->
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 6px 0;">
@@ -4587,6 +4595,20 @@ async function moveTeacherDown(id) {
     console.error('Move down error:', e);
     filterAdminTeachers();
   }
+}
+
+// এডিট বাক্সের ভেরিফাইড টিক: আইডি কার্ড জমা না থাকলে বন্ধ (ডাটাবেসও আটকায়)
+// প্রোফাইল এখন শিক্ষার্থীরা দেখছে? ভেরিফাইড, আর আইডির শেষ তারিখ (থাকলে) পার হয়নি
+function tcVerifiedNow(t) {
+  return !!t && t.is_verified === true && !(t.id_due_on && String(t.id_due_on).slice(0, 10) < new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' }));
+}
+function tmSetVerified(teacher) {
+  const box = document.getElementById('tm-is-verified'), hint = document.getElementById('tm-verified-hint');
+  const on = tcVerifiedNow(teacher);
+  const can = teacher && window.TVA ? TVA.canVerify(teacher.id) : false;
+  box.checked = on;
+  box.disabled = !on && can !== true;
+  if (hint) hint.textContent = box.disabled ? 'আইডি কার্ড জমা হলে টিক দেওয়া যাবে। ততক্ষণ প্রোফাইল শিক্ষার্থীরা দেখবে না, শিক্ষক লগইন করতে পারবেন।' : 'টিক দিলে তবেই শিক্ষার্থীরা প্রোফাইল দেখবে';
 }
 
 async function quickUpdateTeacherType(id, newType) {
@@ -4872,7 +4894,7 @@ function openAddTeacherModal() {
   document.getElementById('tm-native-language').value = 'বাংলা';
   document.getElementById('tm-languages').value = 'বাংলা';
   document.getElementById('tm-rating').value = '5.0';
-  document.getElementById('tm-is-verified').checked = true;
+  tmSetVerified(null);
   document.getElementById('tm-photo-url').value = '';
   document.getElementById('tm-experience').value = '5';
   document.getElementById('tm-students').value = '200';
@@ -4961,7 +4983,7 @@ function openEditTeacherModal(id) {
   document.getElementById('tm-native-language').value = teacher.native_language || 'বাংলা';
   document.getElementById('tm-languages').value = (langs && langs.length > 0) ? langs.join(', ') : 'বাংলা';
   document.getElementById('tm-rating').value = teacher.rating || 5.0;
-  document.getElementById('tm-is-verified').checked = (teacher.is_verified !== false);
+  tmSetVerified(teacher);
   document.getElementById('tm-photo-url').value = teacher.photo_url || '';
   document.getElementById('tm-experience').value = teacher.experience_years || 0;
   document.getElementById('tm-students').value = teacher.students_taught || 0;
@@ -6290,6 +6312,17 @@ function openAppDetailModal(appId) {
   const sortInp = document.getElementById('tc-app-sort-inp');
   if (sortInp) sortInp.value = '0';
 
+  // ভেরিফাইড টিক: শুধু অপেক্ষমাণ আবেদনে, আর পুরো আইডি জমা থাকলে
+  {
+    const vWrap = document.getElementById('tc-app-verify-wrap'), vBox = document.getElementById('tc-app-verify'), vHint = document.getElementById('tc-app-verify-hint');
+    const idOk = !!((app.nid_front_url && app.nid_back_url) || app.passport_url);
+    const certN = Array.isArray(app.certificate_urls) ? app.certificate_urls.length : 0;
+    vWrap.style.display = app.status === 'pending' ? 'flex' : 'none';
+    vBox.checked = false; vBox.disabled = !idOk; vWrap.style.opacity = idOk ? '1' : '.65';
+    vHint.textContent = !idOk ? 'পুরো আইডি কার্ড জমা নেই, তাই এখন টিক দেওয়া যাবে না। অনুমোদন দিলে শিক্ষক লগইন করে আইডি দেবেন, তারপর আপনি টিক দেবেন।'
+      : (certN ? '' : 'সনদ জমা নেই, তবু চাইলে টিক দিতে পারেন। ') + 'টিক না দিলে শিক্ষক লগইন করতে পারবেন, কিন্তু প্রোফাইল শিক্ষার্থীরা দেখবে না।';
+  }
+
   // Action buttons based on status
   const actionBtns = document.getElementById('tc-app-action-btns');
   const approveForm = document.getElementById('tc-app-approve-form');
@@ -6297,7 +6330,7 @@ function openAppDetailModal(appId) {
     if (app.status === 'pending') {
       approveForm.style.display = 'block';
       actionBtns.innerHTML = `
-        <button onclick="submitApproveApp('${_tcEsc(app.id)}')" class="btn btn-green" style="flex:1;padding:11px;">✅ অনুমোদন করুন ও ওয়েবসাইটে যুক্ত করুন</button>
+        <button onclick="submitApproveApp('${_tcEsc(app.id)}')" class="btn btn-green" style="flex:1;padding:11px;">✅ অনুমোদন করুন</button>
         <button onclick="submitRejectApp('${_tcEsc(app.id)}')" class="btn btn-red" style="padding:11px 18px;">❌ প্রত্যাখ্যান</button>
         <button onclick="confirmDeleteApp('${_tcEsc(app.id)}')" class="btn" style="padding:11px;background:rgba(255,255,255,0.06);color:var(--text-muted);border:1px solid rgba(255,255,255,0.12);">🗑️</button>
       `;
@@ -6426,7 +6459,7 @@ async function _approveTeacherAppCore(appId, slug, sortOrder, teacherType) {
       gender: app.gender || 'male',
       monthly_fee: app.monthly_fee || 'আলোচনা সাপেক্ষে',
       demo_video_url: app.demo_video_url || '',
-      is_verified: true,
+      is_verified: false,
       teacher_type: teacherType || app.teacher_type || 'fresher',
       track: trackVal,
       teaching_track: trackVal,
@@ -6488,19 +6521,19 @@ ${metaTag}`.trim(),
 }
 
 // অনুমোদনের পর শিক্ষককে WhatsApp-এ অভিনন্দন (আপনি শুধু "পাঠান" চাপবেন)
-function gicNotifyApproved(appId, slug, teacherId) {
+function gicNotifyApproved(appId, slug, teacherId, live) {
   return (async function () {
     const app = (allAdminApplications || []).find(a => String(a.id) === String(appId));
     if (!app) return;
     let wa = String(app.whatsapp_number || app.phone || '').replace(/\D/g, '');
     if (/^01\d{9}$/.test(wa)) wa = '88' + wa;
-    let msg = `আসসালামু আলাইকুম ${app.name},\n\nআলহামদুলিল্লাহ, যাচাই শেষে Global Islamic Care-এ আপনার শিক্ষক প্রোফাইল এখন লাইভ।\n\nআপনার প্রোফাইল: https://globalislamiccare.com/t/${slug}\n\nশিগগির আপনার নিজের শিক্ষক পাতার লগইন পিন পাঠানো হবে।\n\nমনে রাখবেন: প্রত্যেক নতুন শিক্ষার্থীর প্রথম ক্লাস ফ্রি। যোগ দেওয়ার মাসের বাকি দিনগুলো আর পরের পুরো ৩ মাস কোনো ফি নেই, এরপর মাসে ১০০ টাকা মেইনটেইন ফি।\n\nজাযাকাল্লাহু খাইরান।\nGlobal Islamic Care`;
+    let msg = `আসসালামু আলাইকুম ${app.name},\n\nআলহামদুলিল্লাহ, ${live ? `যাচাই শেষে Global Islamic Care-এ আপনার শিক্ষক প্রোফাইল এখন লাইভ।\n\nআপনার প্রোফাইল: https://globalislamiccare.com/t/${slug}` : `Global Islamic Care-এ আপনার শিক্ষক আবেদন অনুমোদিত হয়েছে। আপনার প্রোফাইল এখনো শিক্ষার্থীরা দেখছে না। লগইন করে নিজের পাতার উপরে পরিচয়পত্র (NID-এর দুই পাশ বা পাসপোর্ট) আর থাকলে সনদের ছবি দিন। আমরা দেখে যাচাই করলেই প্রোফাইল চালু হবে, ইনশাআল্লাহ।`}\n\nশিগগির আপনার নিজের শিক্ষক পাতার লগইন পিন পাঠানো হবে।\n\nমনে রাখবেন: প্রত্যেক নতুন শিক্ষার্থীর প্রথম ক্লাস ফ্রি। যোগ দেওয়ার মাসের বাকি দিনগুলো আর পরের পুরো ৩ মাস কোনো ফি নেই, এরপর মাসে ১০০ টাকা মেইনটেইন ফি।\n\nজাযাকাল্লাহু খাইরান।\nGlobal Islamic Care`;
     // লগইন পিন তৈরি করে একটাই বার্তায় সব তথ্য (লগইন, পিন, প্রোফাইল লিংক, ছোট নির্দেশনা)
     const phone = String(app.whatsapp_number || app.phone || '').trim();
     if (teacherId && phone && window.TL && TL.welcomeText && confirm(`${app.name}-এর জন্য এখনই লগইন পিন তৈরি করে একটাই বার্তায় সব তথ্য (লগইন, পিন, প্রোফাইল লিংক ও নির্দেশনা) পাঠাবেন?`)) {
       try {
         const { data: r, error } = await db.rpc('admin_set_teacher_pin', { pass_code: authPwd, p_teacher_id: teacherId, p_phone: phone });
-        if (!error && r && r.success) msg = TL.welcomeText({ name: app.name, slug, id: teacherId, isNew: true }, { phone: r.phone, pin: r.pin });
+        if (!error && r && r.success) msg = TL.welcomeText({ name: app.name, slug, id: teacherId, isNew: true, is_verified: !!live }, { phone: r.phone, pin: r.pin });
         else alert('পিন তৈরি হয়নি: ' + ((r && r.message) || (error && error.message) || '') + '\n"শিক্ষক লগইন ও এডিট" থেকে পরে পিন দিতে পারবেন।');
       } catch (e) { alert('পিন তৈরি হয়নি। "শিক্ষক লগইন ও এডিট" থেকে পরে দিতে পারবেন।'); }
     }
@@ -6509,10 +6542,17 @@ function gicNotifyApproved(appId, slug, teacherId) {
     }
     const email = String(app.email || '').trim();
     if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && confirm(`${app.name}-কে আপনার Gmail থেকেও মেইল পাঠাবেন? (${email})`)) {
-      const subject = 'Global Islamic Care — আপনার শিক্ষক প্রোফাইল এখন লাইভ';
+      const subject = live ? 'Global Islamic Care — আপনার শিক্ষক প্রোফাইল এখন লাইভ' : 'Global Islamic Care — আপনার শিক্ষক আবেদন অনুমোদিত হয়েছে';
       const gu = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(email) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(msg); if (!window.open(gu, '_blank')) prompt('এই লিংকটি খুলে মেইল পাঠান:', gu);
     }
   })();
+}
+
+// অনুমোদনের পর টিকের মান বসানো। ফেরত: প্রোফাইল এখন শিক্ষার্থীরা দেখছে কি না
+async function _applyVerifiedTick(teacherId, on) {
+  if (!teacherId || !window.TVA) return false;
+  try { await TVA.afterApprove(teacherId, on); return !!on; }
+  catch (e) { if (on) alert('অনুমোদন হয়েছে, কিন্তু ভেরিফাইড টিক বসেনি: ' + e.message + '\n"শিক্ষক তালিকা"র উপরে "যাচাই" অংশ থেকে আবার টিক দিন।'); return false; }
 }
 
 async function submitApproveApp(appId) {
@@ -6520,6 +6560,8 @@ async function submitApproveApp(appId) {
   const sortOrder = parseInt(document.getElementById('tc-app-sort-inp')?.value || '0') || 0;
   const teacherType = document.getElementById('tc-app-type-inp')?.value || 'fresher';
   const errEl = document.getElementById('tc-app-form-err');
+  const vBox = document.getElementById('tc-app-verify');
+  const wantVerified = !!(vBox && vBox.checked && !vBox.disabled);
 
   if (!slug) slug = 'teacher-' + appId;
   slug = slug.toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || ('teacher-' + appId);
@@ -6533,8 +6575,9 @@ async function submitApproveApp(appId) {
     if (result && result.success && result.teacher_id) { try { const show = Array.from(document.querySelectorAll('.tc-cert-show:checked')).map(x => parseInt(x.value, 10)); await db.rpc('admin_attach_application_certificates', { pass_code: authPwd, p_application_id: parseInt(appId, 10), p_teacher_id: result.teacher_id, p_show: show }); } catch (e) { console.warn('certificate attach', e); } }
 
     if (result && result.success) {
-      toast(`✅ শিক্ষক সফলভাবে অনুমোদিত! ওয়েবসাইটে প্রোফাইল যুক্ত হয়েছে।`, 'ok');
-      try { gicNotifyApproved(appId, slug, result.teacher_id); } catch (e) {}
+      const live = await _applyVerifiedTick(result.teacher_id, wantVerified);
+      toast(live ? `✅ অনুমোদিত ও ভেরিফাইড। শিক্ষার্থীরা প্রোফাইল দেখছে।` : `✅ অনুমোদিত। শিক্ষক লগইন করতে পারবেন, ভেরিফাইড টিক দিলে প্রোফাইল দেখাবে।`, 'ok');
+      try { gicNotifyApproved(appId, slug, result.teacher_id, live); } catch (e) {}
       closeAppDetailModal();
       await loadTeacherApplications();
       await loadTeachersAdmin();
@@ -6556,7 +6599,7 @@ async function submitApproveApp(appId) {
       toast('❌ সমস্যা: ' + err.message, 'err');
     }
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = '✅ অনুমোদন করুন ও ওয়েবসাইটে যুক্ত করুন'; }
+    if (btn) { btn.disabled = false; btn.textContent = '✅ অনুমোদন করুন'; }
   }
 }
 
@@ -6590,8 +6633,9 @@ async function quickApproveApp(appId, suggestedSlug) {
     if (result && result.success && result.teacher_id) { try { await db.rpc('admin_attach_application_certificates', { pass_code: authPwd, p_application_id: parseInt(appId, 10), p_teacher_id: result.teacher_id, p_show: [] }); } catch (e) {} }
 
     if (result && result.success) {
-      toast(`✅ শিক্ষক অনুমোদিত! ওয়েবসাইটে প্রোফাইল যুক্ত হয়েছে।`, 'ok');
-      try { gicNotifyApproved(appId, cleanSlug, result.teacher_id); } catch (e) {}
+      await _applyVerifiedTick(result.teacher_id, false);
+      toast(`✅ অনুমোদিত। শিক্ষক লগইন করতে পারবেন, ভেরিফাইড টিক দিলে প্রোফাইল দেখাবে।`, 'ok');
+      try { gicNotifyApproved(appId, cleanSlug, result.teacher_id, false); } catch (e) {}
       await loadTeacherApplications();
       await loadTeachersAdmin();
     } else {
@@ -6668,7 +6712,9 @@ async function quickRejectApp(appId) {
 }
 
 async function confirmDeleteApp(appId) {
-  if (!confirm('এই আবেদনটি স্থায়ীভাবে মুছে ফেলবেন?')) return;
+  const delApp = (allAdminApplications || []).find(a => String(a.id) === String(appId));
+  const delTeacher = delApp && (allAdminTeachers || []).find(t => String(t.id) === String(delApp.approved_teacher_id));
+  if (!confirm('এই আবেদনটি স্থায়ীভাবে মুছে ফেলবেন?' + (delApp && delApp.status === 'approved' ? '\n\nসাবধান: এই আবেদনে জমা থাকা আইডি কার্ডের ছবিও মুছে যাবে।' + (delTeacher && delTeacher.joined_before_id_rule === false ? ' আইডি না থাকলে এই শিক্ষকের প্রোফাইল শিক্ষার্থীদের থেকে লুকিয়ে যাবে।' : '') : ''))) return;
   try {
     const targetAppId = !isNaN(Number(appId)) ? Number(appId) : appId;
     let ok = false;
@@ -6720,6 +6766,7 @@ function gdMenu(open) { document.body.classList.toggle('gd-menu-open', !!open); 
 document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#sidebar .nav-item') && window.innerWidth <= 900) gdMenu(false); });
 const GD_TODO = [
   ['app-badge-sidebar', 'নতুন শিক্ষক আবেদন', 'যাচাই করে অনুমোদন দিন', "openTeacherApplicationsTab()"],
+  ['tv-badge', 'শিক্ষকের আইডি জমা, যাচাই বাকি', 'কাগজ দেখে ভেরিফাইড টিক দিন', "switchTab('teachers'); switchTeacherSubTab('list');"],
   ['co-badge', 'কোর্স অর্ডার', 'পেমেন্ট মিলিয়ে কোড দিন', "switchTab('courseorders')"],
   ['sr-badge', 'GIC শিক্ষার্থীর ফ্রি কোর্সের আবেদন', 'শিক্ষক নিশ্চিত করলে অনুমোদন দিন', "switchTab('courseorders')"],
   ['tl-badge', 'শিক্ষকের প্রোফাইল এডিট', 'দেখে অনুমোদন দিন', "switchTab('teacherlogins')"],

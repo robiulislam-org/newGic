@@ -144,14 +144,14 @@
       if (!r || !r.success) { say('tcMsg', (r && r.message) || 'জমা হয়নি। আবার চেষ্টা করুন।'); b.disabled = false; return; }
       pickData = null; el('tcTitle').value = ''; el('tcPreview').style.display = 'none';
       say('tcMsg', 'জমা হয়েছে। অ্যাডমিন দেখে অনুমোদন দিলে জানতে পারবেন।', true);
-      await load();
+      await load(); if (window.TVERIFY) window.TVERIFY.refresh();
     } catch (e) { say('tcMsg', '⚠️ জমা হয়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।'); b.disabled = false; }
     finally { b.textContent = label; }
   }
 
   async function remove(id) {
     if (!confirm('এই সনদটা সরিয়ে দেবেন?')) return;
-    try { const r = await rpc('teacher_remove_certificate', { p_token: token, p_id: id }); if (!r || !r.success) return alert((r && r.message) || 'সরানো যায়নি।'); await load(); }
+    try { const r = await rpc('teacher_remove_certificate', { p_token: token, p_id: id }); if (!r || !r.success) return alert((r && r.message) || 'সরানো যায়নি।'); await load(); if (window.TVERIFY) window.TVERIFY.refresh(); }
     catch (e) { alert('⚠️ সরানো যায়নি। আবার চেষ্টা করুন।'); }
   }
 

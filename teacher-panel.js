@@ -71,7 +71,8 @@
     const joined = new Date(d.joined_at);
     const days = Math.max(0, Math.floor((Date.now() - joined.getTime()) / 86400000));
     const deleted = !!d.deleted_at;
-    const status = deleted ? ['মুছে ফেলার অপেক্ষায়', '#b91c1c', '#fef2f2'] : d.is_active ? ['ওয়েবসাইটে লাইভ', '#047857', '#ecfdf5'] : ['ওয়েবসাইটে লুকানো', '#92400e', '#fffbeb'];
+    const shown = d.is_active && d.is_verified !== false;   // শিক্ষার্থীরা প্রোফাইল দেখছে কি না
+    const status = deleted ? ['মুছে ফেলার অপেক্ষায়', '#b91c1c', '#fef2f2'] : d.is_active && !shown ? ['শিক্ষার্থীরা এখনো দেখছে না', '#92400e', '#fffbeb'] : d.is_active ? ['ওয়েবসাইটে লাইভ', '#047857', '#ecfdf5'] : ['ওয়েবসাইটে লুকানো', '#92400e', '#fffbeb'];
     const photo = p.photo_url && String(p.photo_url).trim() ? `<img class="tp-ph" src="${esc(p.photo_url)}" alt="">` : `<div class="tp-ph">${esc((p.name || 'শ').charAt(0))}</div>`;
 
     // ── ফি-র মাসগুলো ──
@@ -110,7 +111,7 @@
           ${comp.missing.length ? `<div class="tp-tips">${comp.missing.slice(0, 4).map(m => `<span class="tp-tip">${esc(m[0])} দিলে +${bn(m[1])}%</span>`).join('')}</div>` : '<div style="font-size:13.5px;color:var(--green)">মাশাআল্লাহ, প্রোফাইল পুরো সম্পূর্ণ।</div>'}
         </div>
         <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:14px">
-          <a href="/teachers?id=${encodeURIComponent(r.slug || r.teacher_id)}" target="_blank" rel="noopener" style="font-weight:600;font-size:15px">ওয়েবসাইটে আমার প্রোফাইল ↗</a>
+          ${shown ? `<a href="/teachers?id=${encodeURIComponent(r.slug || r.teacher_id)}" target="_blank" rel="noopener" style="font-weight:600;font-size:15px">ওয়েবসাইটে আমার প্রোফাইল ↗</a>` : ''}
           <a href="/policy#teacher-code" target="_blank" rel="noopener" style="font-weight:600;font-size:15px">শিক্ষকের আচরণবিধি ↗</a>
         </div>
       </div>
@@ -144,7 +145,7 @@
         <div class="msg" id="tp-un-msg"></div>
       </div>` : ''}
 
-      ${!deleted && d.is_active ? `<div class="card" style="background:linear-gradient(150deg,#0f2744,#1e3d6e);color:#fff;border:0">
+      ${!deleted && shown ? `<div class="card" style="background:linear-gradient(150deg,#0f2744,#1e3d6e);color:#fff;border:0">
         <h2 style="margin-top:0;color:#fff">আপনার প্রোফাইল শেয়ার করুন</h2>
         <p style="margin:0 0 12px;color:rgba(255,255,255,.82);font-size:14.5px;line-height:1.7">পরিচিত অভিভাবকদের গ্রুপে বা নিজের Facebook-এ শেয়ার করুন। শেয়ার করলে আপনার ছবি আর নামসহ সুন্দর প্রিভিউ দেখা যায়। সম্পূর্ণ প্রোফাইল, বেশি শেয়ার আর অভিভাবকদের আগ্রহ থাকলে শিক্ষক তালিকায় আপনার প্রোফাইল উপরের দিকে আসে।</p>
         <div style="font-size:14px;color:#e5b95c;font-weight:700;margin-bottom:12px">আপনার লিংক থেকে এসেছেন: ${bn(d.share_visits || 0)} জন</div>

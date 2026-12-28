@@ -33,6 +33,7 @@ Global Islamic Care ওয়েবসাইটে আপনার লগইন 
 জাযাকাল্লাহু খাইরান।
 রবিউল ইসলাম
 Global Islamic Care`;
+  const UNVERIFIED_LINE = 'আপনার প্রোফাইল এখনো শিক্ষার্থীরা দেখছে না। লগইন করে নিজের পাতার উপরেই পরিচয়পত্র (NID-এর দুই পাশ বা পাসপোর্ট) দেওয়ার জায়গা পাবেন, থাকলে সনদও দিন। আমরা দেখে যাচাই করলেই প্রোফাইল চালু হবে, ইনশাআল্লাহ।';
   // প্রোফাইল ফির লাইন। প্রত্যেক শিক্ষকের নিজের তারিখ নিজে থেকে বসে:
   // {যোগদান} = যেদিন যোগ দিয়েছেন, {ফ্রি শেষ} = শেষ ফ্রি দিন, {ফি শুরু} = যেদিন থেকে মাসে ১০০ টাকা।
   // শিক্ষকের নিজের পাতার একই নিয়ম: fee_free_until, না থাকলে যোগদানের মাসের বাকি দিন + পুরো ৩ মাস ফ্রি
@@ -121,7 +122,7 @@ Global Islamic Care`;
         <div style="border:1px solid var(--card-border);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:rgba(255,255,255,.02)">
           <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
             <div>
-              <div style="font-weight:700;font-size:15px">${esc(t.name)} ${t.is_active === false ? '<span style="font-size:11px;color:var(--orange)">(লুকানো)</span>' : ''}</div>
+              <div style="font-weight:700;font-size:15px">${esc(t.name)} ${t.is_active === false ? '<span style="font-size:11px;color:var(--orange)">(লুকানো)</span>' : ''} ${t.is_verified === false ? '<span style="font-size:11px;color:#fb7185">(যাচাই বাকি, শিক্ষার্থীরা দেখছে না)</span>' : ''}</div>
               <div style="font-size:12px;margin-top:2px">${status}${t.pending_edits > 0 ? ' · <span style="color:#f59e0b;font-weight:700">⏳ অনুমোদনের অপেক্ষায় এডিট আছে</span>' : ''}</div>
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -178,7 +179,11 @@ Global Islamic Care`;
     const feeLine = fd
       ? FEE_LINE_DATED.replace(/\{যোগদান\}/g, fd.joined).replace(/\{ফ্রি শেষ\}/g, fd.lastFree).replace(/\{ফি শুরু\}/g, fd.feeStart)
       : FEE_LINE_PLAIN;
-    return WELCOME_TEMPLATE
+    // যাচাই না হওয়া শিক্ষক: প্রোফাইল লিংকের বদলে কী দিতে হবে (লিংক তখনো খোলে না)
+    const tpl = t.is_verified === false
+      ? WELCOME_TEMPLATE.replace('আপনার প্রোফাইল: {প্রোফাইল}', UNVERIFIED_LINE)
+      : WELCOME_TEMPLATE;
+    return tpl
       .replace(/\{প্রোফাইল ফি\}/g, feeLine)
       .replace(/\{নাম\}/g, t.name || '')
       .replace(/\{মোবাইল\}/g, pin.phone || '')
