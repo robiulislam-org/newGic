@@ -115,3 +115,5 @@ html.gic-big .cv-tool{width:48px;height:48px}
 #page-course-viewer.cv-dark :not(#gic-certificate-view,#gic-certificate-view *):is([style*="color:#b91c1c"],[style*="color:#ef4444"],[style*="color:#dc2626"]){color:#fca5a5!important}
 #page-course-viewer.cv-dark :not(#gic-certificate-view,#gic-certificate-view *):is([style*="color:#1a5f9e"],[style*="color:#0a2a5e"],[style*="color:#0f3d66"],[style*="color:#2f7fd1"]):not([style*="gradient"]):not([style*="background:#c8"]){color:#9cc9f5!important}
 #page-course-viewer.cv-dark #gic-certificate-view{--text:#1C2B3A;--text-muted:#5A7A9A;--blue-dark:#0D3D6B;--dark:#0A1628;background:#fff!important;color:#0a1628!important}
+#page-course-viewer.cv-dark .gic-chapter-body .gvk .hkl label{color:#17263a}
+#page-course-viewer.cv-dark .gic-chapter-body .gvz .pl h4{color:#0d3d6b}
