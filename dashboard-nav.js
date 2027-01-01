@@ -66,6 +66,7 @@
       ['payment', 'পেমেন্ট ও অফার', 'বিকাশ আর নগদ নম্বর, অফারের শেষ দিন।', 'courseorders', { cards: ['co-set-msg'], load: call('CO', 'loadSettings') }],
       ['sms', 'SMS যাচাই', 'টাকা আসার SMS মিলিয়ে কোর্স নিজে থেকে খোলা।', 'courseorders', { cards: ['ps-card'], load: call('PS', 'load') }],
       ['upload', 'কোর্স আপলোড', 'কোর্সের লেখার ফাইল এখানে দিন।', 'courseorders', { cards: ['co-content-file'] }],
+      ['backup', 'ব্যাকআপ', 'সব তথ্য এক ফাইলে আপনার কম্পিউটারে নামান।', 'teacherlogins', { cards: ['bk-card'], load: () => (window.GBK ? window.GBK.mount() : 0) }],
       ['password', 'পাসওয়ার্ড', 'ড্যাশবোর্ডে ঢোকার পাসওয়ার্ড বদলান।', 'teacherlogins', { cards: ['ap-old'] }]
     ] }
   ];

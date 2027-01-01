@@ -31,7 +31,10 @@ if (require.main === module) {
   const ctx = {};
   new Function('ctx', js + '\nctx.c = miniCoursesData;')(ctx);
   if (js.slice(0, at) + `const miniCoursesData = ${JSON.stringify(ctx.c)};\n` !== js) { console.error('ফাইলের গঠন মিলছে না, কিছু বদলানো হয়নি'); process.exit(1); }
+  const sp = require('./split_first.js');
+  sp.join(ctx.c);
   const n = apply(ctx.c);
+  sp.split(ctx.c);
   fs.writeFileSync(f, js.slice(0, at) + `const miniCoursesData = ${JSON.stringify(ctx.c)};\n`);
   console.log('প্রথম পার্ট সাজানো হলো:', n);
 }

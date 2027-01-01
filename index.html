@@ -22,11 +22,6 @@
 
   </script>
 
-  <!-- Google AdSense -->
-
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
-
-       crossorigin="anonymous"></script>
 
 <meta charset="UTF-8">
 
@@ -9585,6 +9580,15 @@ async function loadPublicTeachers(force = false) {
 
 
 
+  // পয়েন্ট একসাথে আনা হয়; না এলে বা ৩ সেকেন্ডের বেশি লাগলে আগের ক্রমেই দেখায়
+  const rankP = window.gicRank ? Promise.resolve() : Promise.race([
+    fetch(`${gicReviewsSupaUrl}/rest/v1/rpc/gic_teacher_rank`, { method: 'POST', body: '{}',
+      headers: { 'apikey': gicReviewsSupaKey, 'Authorization': 'Bearer ' + gicReviewsSupaKey, 'Content-Type': 'application/json' } })
+      .then(r => r.ok ? r.json() : null)
+      .then(rk => { if (Array.isArray(rk)) { window.gicRank = {}; rk.forEach(r => { window.gicRank[r.id] = r.score; }); } }, () => {}),
+    new Promise(r => setTimeout(r, 3000))
+  ]);
+
   let data = [];
 
   try {
@@ -9623,6 +9627,7 @@ async function loadPublicTeachers(force = false) {
 
 
 
+  await rankP;
   setLoading('none');
 
 
@@ -9951,6 +9956,9 @@ function filterAndRenderPublicTeachers() {
 
     if (!aQuran && bQuran) return 1;
 
+    // শিক্ষক পাতার মতোই: গত ৬০ দিনের পয়েন্ট (যোগাযোগ, শেয়ার, দেখা, রিভিউ) বেশি হলে আগে
+    const ra = (window.gicRank || {})[a.id] || 0, rb = (window.gicRank || {})[b.id] || 0;
+    if (ra !== rb) return rb - ra;
     return (a.sort_order || 0) - (b.sort_order || 0);
 
   });

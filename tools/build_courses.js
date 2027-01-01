@@ -123,6 +123,8 @@ for (const c of ctx.courses) {
 
 // কুইজের সঠিক উত্তর ব্রাউজারে পাঠানো হয় না: সার্ভার (gic_quiz_keys) মিলিয়ে জানায় সঠিক না ভুল
 const noKey = ch => (ch && ch.quiz && 'correct' in ch.quiz) ? Object.assign({}, ch, { quiz: Object.assign({}, ch.quiz, { correct: undefined }) }) : ch;
+// প্রথম পার্টের লেখা আলাদা ফাইলে: হোম পেজ হালকা থাকে
+require('./split_first.js').split(publicCourses);
 const publicOut = publicCourses.map(c => Object.assign({}, c, { chapters: c.chapters.map(noKey) }));
 const header = `/* GIC কোর্স (স্বয়ংক্রিয়ভাবে তৈরি — tools/build_courses.js) — সরাসরি এডিট করবেন না */\n`;
 const js = header +

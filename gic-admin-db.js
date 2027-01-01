@@ -80,7 +80,7 @@
     'admin_email_access_list', 'admin_gift_requests', 'admin_list_teacher_edits', 'admin_pay_auto_list', 'admin_pay_sms_list', 'admin_pending_teacher_certificates',
     'admin_sales_summary', 'admin_student_requests', 'admin_students_v2', 'admin_teacher_certificates', 'admin_teacher_contact_clicks', 'admin_teacher_contacts',
     'admin_teacher_fees', 'admin_teacher_interest', 'admin_teacher_logins', 'admin_teacher_papers', 'admin_teacher_requests', 'admin_teacher_reviews',
-    'admin_teacher_verifications', 'admin_traffic']);
+    'admin_teacher_verifications', 'admin_traffic', 'admin_backup']);
   const isRead = (fn, a) => READS.has(fn) || (fn === 'gic_admin_db' && a && a.p_op === 'select');
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // বারবার চেষ্টা করলে ঠিক হতে পারে এমন সমস্যা (ভুল পাসওয়ার্ড বা ফাংশন না থাকা নয়)
