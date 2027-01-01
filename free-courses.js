@@ -301,6 +301,9 @@ async function _syncStudentSession(email) {
       if (authModalEl) authModalEl.classList.remove('active');
       if (pendingCourse != null && typeof openCourseViewer === 'function') {
         openCourseViewer(pendingCourse);
+      } else if (typeof window.gicOpenStudentProfile === 'function') {
+        // কোনো কোর্স বাছেননি, শুধু লগইন করেছেন: সোজা নিজের পাতা
+        window.gicOpenStudentProfile();
       }
 
       if (data.is_new) {
@@ -354,7 +357,7 @@ async function _checkLegacyHashCallback() {
 
 function showIdReminderModal(studentId) {
   const m = document.createElement('div');
-  m.style.cssText = `position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:30000;display:flex;align-items:center;justify-content:center;padding:24px;`;
+  m.style.cssText = `position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:100003;display:flex;align-items:center;justify-content:center;padding:24px;`;
   m.innerHTML = `
     <div style="background:linear-gradient(135deg,#0a1628,#1a3a6e);border-radius:20px;padding:40px;max-width:420px;width:100%;text-align:center;border:2px solid rgba(212,168,67,0.4);">
       <div style="font-size:52px;margin-bottom:16px;">🎉</div>

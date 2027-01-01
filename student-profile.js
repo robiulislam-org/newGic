@@ -8,58 +8,96 @@
   const done = () => (typeof completedChapters !== 'undefined' && Array.isArray(completedChapters)) ? completedChapters : [];
   const courses = () => (typeof miniCoursesData !== 'undefined' && Array.isArray(miniCoursesData)) ? miniCoursesData : [];
 
+  // সাজ শিক্ষকের পাতার মতোই (teacher-page.css): গাঢ় নীল, সাদা, আর সোনালি নুকতা
   const CSS = `
-  .sp-rd{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin-top:10px}.sp-rd b{display:block;color:#0f172a;font-size:14.5px}.sp-rd small{display:block;color:#475569;font-size:13px;margin-top:4px;line-height:1.6}.sp-rd select{width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font:inherit;margin:8px 0}.sp-rd .sp-sm{margin-top:8px}
-  .sp-back{position:fixed;inset:0;background:rgba(10,22,40,.6);z-index:100001;display:flex;align-items:flex-end;justify-content:center}
-  .sp-sheet{background:#f7f4ee;width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;font-family:inherit;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
-  @media(min-width:640px){.sp-back{align-items:center}.sp-sheet{border-radius:22px}}
-  .sp-top{background:linear-gradient(150deg,#0a1628,#0f2a4a);color:#fff;padding:22px 20px 26px;position:relative}
-  .sp-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}
-  .sp-id{display:flex;gap:14px;align-items:center}
-  .sp-av{width:58px;height:58px;border-radius:50%;background:#0f2744;border:2px solid #c8972a;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;flex:0 0 58px}
-  .sp-id b{display:block;font-size:17px;word-break:break-all}
-  .sp-id span{font-size:13px;color:rgba(255,255,255,.7)}
-  .sp-pts{margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(200,151,42,.35);border-radius:16px;padding:14px 16px}
-  .sp-pts-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-  .sp-pts-row b{font-size:26px;color:#e4b94a}
-  .sp-pct-l{font-size:12.5px;color:rgba(255,255,255,.8);margin-top:6px;text-align:right}
-  .sp-use>summary{cursor:pointer;list-style:none;font-weight:800;color:#0f2744;font-size:15.5px;display:flex;justify-content:space-between;align-items:center}
-  .sp-use>summary::-webkit-details-marker{display:none}
-  .sp-use>summary::after{content:'+';font-size:20px;color:#1a5f9e;line-height:1}
-  .sp-use[open]>summary::after{content:'−'}
-  .sp-bar{height:8px;background:rgba(255,255,255,.12);border-radius:99px;margin-top:10px;overflow:hidden}
-  .sp-bar i{display:block;height:100%;background:linear-gradient(90deg,#c8972a,#f0d27a);border-radius:99px}
-  .sp-sec{background:#fff;margin:14px 14px 0;border-radius:18px;padding:16px;border:1px solid #ece6d8}
-  .sp-sec h4{margin:0 0 10px;color:#0f2744;font-size:15.5px}
-  .sp-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:14px;border:0;background:linear-gradient(135deg,#c8972a,#e5b95c);color:#0a1628;font-weight:800;font-size:15.5px;cursor:pointer;font-family:inherit}
-  .sp-c{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #f1ece2;cursor:pointer}
-  .sp-c:last-child{border-bottom:0}
+  .sp-page{--deep:#0a1f5c;--blue:#123fb4;--soft:#e9effc;--gold:#c8972a;--line:#dbe2ef;--text:#16213d;--muted:#55617d;--green:#047857;--serif:'Noto Serif Bengali','Hind Siliguri',serif;
+    position:fixed;inset:0;z-index:100001;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#f3f5fa;color:var(--text);font-family:'Noto Serif Bengali','Hind Siliguri',system-ui,sans-serif;font-size:16px;line-height:1.65;text-align:left}
+  .sp-page *{box-sizing:border-box}
+  .sp-page h1,.sp-page h2,.sp-page h3,.sp-page p{margin:0;padding:0;border:0;background:none}
+  .sp-page h2{font-family:var(--serif);color:var(--deep);font-size:20px;line-height:1.45;font-weight:700;margin-bottom:6px}
+  .sp-page :focus-visible{outline:3px solid #f0c75e;outline-offset:2px}
+  .sp-page svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .sp-page [hidden]{display:none!important}
+  .sp-top{background:radial-gradient(130% 110% at 10% 0%,rgba(31,107,242,.95) 0%,rgba(31,107,242,.55) 28%,rgba(31,107,242,.18) 52%,rgba(31,107,242,0) 78%),linear-gradient(155deg,#0c3bb8 0%,#0a2a86 52%,#071a55 100%);color:#fff}
+  .sp-top-in{max-width:1040px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .sp-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;line-height:1.25}
+  .sp-brand img{width:38px;height:38px;border-radius:10px;border:1.5px solid rgba(255,255,255,.55)}
+  .sp-x{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+  .sp-hero{max-width:1040px;margin:0 auto;padding:12px 18px 26px}
+  .sp-id{display:flex;gap:16px;align-items:center}
+  .sp-id>div:last-child{min-width:0}
+  .sp-av{width:88px;height:88px;border-radius:50%;flex:none;border:3px solid #fff;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:34px;overflow:hidden}
+  .sp-av img,.sp-ph-prev img{width:100%;height:100%;object-fit:cover;display:block}
+  .sp-hi{font-size:14.5px;color:#d5e0ff;line-height:1.4}
+  .sp-hero h1{color:#fff;font-family:var(--serif);font-size:23px;line-height:1.4;font-weight:700;overflow-wrap:anywhere}
+  .sp-sid{font-size:14px;color:#d5e0ff;margin-top:2px}
+  .sp-hero .sp-btn{margin-top:18px;background:#fff;border-color:#fff;color:var(--deep)}
+  .sp-wrap{max-width:1040px;margin:0 auto;padding:16px 14px calc(104px + env(safe-area-inset-bottom))}
+  .sp-tabs{position:fixed;left:0;right:0;bottom:0;z-index:2;display:flex;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .sp-tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;border-radius:10px;font:inherit;font-size:13px;font-weight:600;line-height:1.3;color:var(--muted);padding:7px 2px;min-height:56px;cursor:pointer;position:relative}
+  .sp-tabs button[aria-selected=true]{color:var(--blue);background:var(--soft)}
+  .sp-tabs .dot::after{content:"";position:absolute;top:7px;left:calc(50% + 11px);width:9px;height:9px;background:var(--gold);border-radius:2px;transform:rotate(45deg)}
+  .sp-sec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 18px;margin-bottom:14px}
+  .sp-sub{color:var(--muted);font-size:15px}
+  .sp-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;padding:12px 18px;border:1.5px solid var(--blue);border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-size:16.5px;font-weight:700;line-height:1.35;cursor:pointer;margin-top:16px}
+  .sp-btn:disabled,.sp-sm:disabled{opacity:.55;cursor:default}
+  .sp-sm{min-height:44px;background:#fff;border:1.5px solid #b9c6e2;color:var(--blue);border-radius:10px;padding:8px 16px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+  .sp-sm.rm{color:#b3261e;border-color:#e3a6a1}
+  .sp-now{display:grid;gap:14px}
+  .sp-now>*{min-width:0}
+  .sp-cover{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--soft)}
+  .sp-now b{display:block;font-family:var(--serif);font-size:18px;line-height:1.5;color:var(--deep)}
+  .sp-bar{height:10px;border-radius:99px;background:#e3e8f3;overflow:hidden;margin-top:12px}
+  .sp-bar i{display:block;height:100%;background:var(--gold);border-radius:99px}
+  .sp-barl{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);margin-top:6px}
+  .sp-stats{display:flex;margin:10px -4px 0}
+  .sp-stats div{flex:1;padding:0 10px;border-left:1px solid var(--line);min-width:0}
+  .sp-stats div:first-child{border-left:0}
+  .sp-stats b{display:block;font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--blue)}
+  .sp-stats span{display:block;font-size:14px;line-height:1.45;color:var(--muted)}
+  .sp-c{display:flex;gap:14px;align-items:center;width:100%;min-height:64px;padding:12px 0;border:0;border-bottom:1px solid #e9edf6;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+  .sp-c:last-child{border-bottom:0;padding-bottom:0}
+  .sp-c img{width:96px;height:54px;object-fit:cover;border-radius:8px;flex:none;background:var(--soft)}
   .sp-c-t{flex:1;min-width:0}
-  .sp-c-t b{display:block;color:#0f2744;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .sp-c-t small{color:#6b7689;font-size:12.5px}
-  .sp-mini{height:6px;background:#f1ece2;border-radius:99px;margin-top:6px;overflow:hidden}
-  .sp-mini i{display:block;height:100%;background:#16a34a;border-radius:99px}
-  .sp-pct{font-weight:800;color:#0f2744;font-size:14px;min-width:44px;text-align:right}
-  .sp-empty{color:#6b7689;font-size:14px;line-height:1.6}
-  .sp-status{display:flex;gap:10px;align-items:center;font-size:14px;color:#334155;line-height:1.5}
-  .sp-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
-  .sp-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-  .sp-av{overflow:hidden}
-  .sp-f label{display:block;font-size:13.5px;color:#334155;font-weight:700;margin:0 0 6px}
-  .sp-f input[type=text]{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #e2e8f0;border-radius:12px;font:inherit;font-size:15px}
-  .sp-ph{display:flex;gap:12px;align-items:center;margin:14px 0}
-  .sp-ph-prev{width:64px;height:64px;border-radius:50%;background:#e2e8f0;flex:0 0 64px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:24px;font-weight:800}
-  .sp-ph-prev img{width:100%;height:100%;object-fit:cover}
+  .sp-c-t b{display:block;color:var(--text);font-size:15.5px;line-height:1.45}
+  .sp-c-t small{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+  .sp-mini{height:6px;background:#e3e8f3;border-radius:99px;margin-top:7px;overflow:hidden}
+  .sp-mini i{display:block;height:100%;background:var(--gold);border-radius:99px}
+  .sp-pill{flex:none;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--blue);white-space:nowrap}
+  .sp-pill.ok{background:#e8f8f1;color:var(--green)}.sp-pill.wait{background:#fff6e0;color:#8a4b08}.sp-pill.no{background:#fdf0ef;color:#b3261e}
+  .sp-st{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #e9edf6;font-size:15px}
+  .sp-st:last-child{border-bottom:0;padding-bottom:0}
+  .sp-pt{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .sp-pt b{font-family:var(--serif);font-size:34px;line-height:1.2;color:var(--blue)}
+  .sp-dots{display:flex;justify-content:space-between;padding:14px 4px 12px}
+  .sp-dots i{width:17px;height:17px;transform:rotate(45deg);border-radius:3px;background:#e3e8f3}
+  .sp-dots i.on{background:var(--gold)}.sp-dots i.half{background:linear-gradient(135deg,var(--gold) 50%,#e3e8f3 50%)}
+  .sp-ul{list-style:none;margin:10px 0 0;padding:0}
+  .sp-ul li{position:relative;padding:0 0 10px 26px;font-size:15.5px;line-height:1.6}
+  .sp-ul li::before{content:"";position:absolute;left:3px;top:8px;width:10px;height:10px;background:var(--gold);transform:rotate(45deg);border-radius:2px}
+  .sp-f label,.sp-sec label{display:block;font-weight:600;margin:14px 0 6px;font-size:15px}
+  .sp-page input[type=text],.sp-page select{width:100%;padding:13px 14px;border:1.5px solid #c9d3e6;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--text)}
+  .sp-page input[type=text]:focus,.sp-page select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(18,63,180,.14)}
+  .sp-ph{display:flex;gap:16px;align-items:center;margin-top:12px}
+  .sp-ph-prev{width:88px;height:88px;border-radius:50%;background:var(--soft);border:2px solid #b9c6e2;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--blue);font-family:var(--serif);font-size:32px;font-weight:700}
   .sp-ph-btns{display:flex;flex-wrap:wrap;gap:8px}
-  .sp-sm{background:#fff;border:1.5px solid #0f2744;color:#0f2744;border-radius:10px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
-  .sp-sm.rm{border-color:#e2e8f0;color:#b42318}
-  .sp-msg{font-size:13.5px;margin-top:10px;min-height:18px}
-  .sp-out{display:block;margin:16px auto 0;background:none;border:0;color:#b42318;font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit;padding:10px}
-  .sp-rv{padding:12px 0;border-bottom:1px solid #f1ece2}.sp-rv:last-child{border-bottom:0}.sp-rv b{display:block;color:#0f172a;font-size:14.5px}.sp-rv small{display:block;color:#475569;font-size:13px;margin:3px 0 8px;line-height:1.6}
-  .sp-rq{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-top:10px}.sp-rq p{margin:0 0 10px;color:#0f172a;font-weight:700;font-size:15px;line-height:1.6}
-  .sp-rq button.op{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 12px;border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;font:inherit;font-size:14.5px;color:#0f172a;cursor:pointer}
+  .sp-msg{font-size:15px;margin-top:10px}.sp-msg:empty{display:none}
+  .sp-out{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;background:#fff;border:1.5px solid #e3a6a1;border-radius:10px;color:#b3261e;font:inherit;font-weight:700;font-size:15.5px;cursor:pointer}
+  .sp-rv{padding:12px 0;border-bottom:1px solid #e9edf6}.sp-rv:last-child{border-bottom:0;padding-bottom:0}.sp-rv b{display:block;font-size:15.5px}.sp-rv small{display:block;color:var(--muted);font-size:14.5px;margin:3px 0 10px;line-height:1.6}
+  .sp-rq{background:#f3f5fa;border-radius:12px;padding:14px;margin-top:10px}.sp-rq p{margin:0 0 10px!important;font-weight:700;font-size:16px;line-height:1.6}
+  .sp-rq button.op{display:block;width:100%;min-height:48px;text-align:left;margin:8px 0;padding:11px 14px;border-radius:10px;border:1.5px solid #c9d3e6;background:#fff;font:inherit;font-size:15.5px;color:var(--text);cursor:pointer}
   .sp-rq button.op.ok{border-color:#16a34a;background:#f0fdf4}.sp-rq button.op.no{border-color:#dc2626;background:#fef2f2}
-  .sp-rq .ex{font-size:13.5px;color:#334155;line-height:1.6;margin-top:8px}
+  .sp-rq .ex{font-size:14.5px;color:#3c4763;line-height:1.65;margin-top:8px}
+  @media(min-width:640px){.sp-now{grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:center}}
+  @media(min-width:900px){
+    .sp-top-in{padding:16px 24px}.sp-hero{padding:14px 24px 34px;display:flex;align-items:center;justify-content:space-between;gap:40px}
+    .sp-av{width:112px;height:112px;font-size:44px}.sp-hero h1{font-size:30px}.sp-hero .sp-btn{width:250px;margin:0;flex:none}
+    .sp-wrap{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;padding:26px 24px 60px;align-items:start}
+    .sp-tabs{position:sticky;top:20px;flex-direction:column;border:0;background:none;padding:0;gap:4px}
+    .sp-tabs button{flex:none;flex-direction:row;gap:12px;font-size:16px;padding:10px 14px;min-height:50px}
+    .sp-tabs .dot::after{left:auto;right:14px;top:20px}.sp-sec{padding:24px}
+    .sp-btn{width:auto;min-width:240px}.sp-out{width:240px}
+  }
   .gic-rv-note{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#eef6ff;border:1px solid #bfdbfe;color:#0f2744;border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.5}
   .gic-rv-note button{flex:0 0 auto;background:#0f2744;color:#fff;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
   `;
@@ -107,7 +145,7 @@
     const rows = items.map(revRow).filter(Boolean);
     if (!back.isConnected) return;
     box.style.display = rows.length ? '' : 'none';
-    box.innerHTML = rows.length ? `<h4>রিভিশন কুইজ</h4>${rows.join('')}` : '';
+    box.innerHTML = rows.length ? `<h2>রিভিশন কুইজ</h2>${rows.join('')}` : '';
   }
   function runRevision(back, cid) {
     const it = (revCache || []).find(x => x.course_id === cid); if (!it) return;
@@ -194,13 +232,35 @@
     const s = sess();
     if (!s || !s.email) { if (typeof openStudentAuth === 'function') openStudentAuth(); return; }
     addCss();
-    const rw = typeof window.gicRewardsState === 'function' ? window.gicRewardsState() : null;
-    const pts = rw && rw.ready ? (rw.balance || 0) : (typeof totalXP !== 'undefined' ? totalXP : 0);
-    const tiers = Object.assign({ course: 500, gift: 1000 }, rw && rw.tiers);
-    const goal = pts < tiers.course ? tiers.course : tiers.gift;
-    const pct = Math.min(100, Math.round(pts / goal * 100));
-    const srvReady = !!(rw && rw.ready && rw.logged_in);
-    const locked = typeof window.gicLockedPremium === 'function' ? window.gicLockedPremium() : [];
+    // পয়েন্টের হিসাব সার্ভার থেকে আসে; পরে এলে শুধু পয়েন্টের অংশটা নতুন করে বসে
+    let rw, pts, tiers, goal, pct, srvReady, locked;
+    const readPoints = () => {
+      rw = typeof window.gicRewardsState === 'function' ? window.gicRewardsState() : null;
+      srvReady = !!(rw && rw.ready && rw.logged_in);
+      pts = rw && rw.ready ? (rw.balance || 0) : (typeof totalXP !== 'undefined' ? totalXP : 0);
+      tiers = Object.assign({ course: 500, gift: 1000 }, rw && rw.tiers);
+      goal = pts < tiers.course ? tiers.course : tiers.gift;
+      pct = Math.min(100, Math.round(pts / goal * 100));
+      locked = typeof window.gicLockedPremium === 'function' ? window.gicLockedPremium() : [];
+    };
+    readPoints();
+    const pointsHtml = () => {
+      const full = Math.floor(pct / 10), half = pct % 10 >= 5;
+      const dots = Array.from({ length: 10 }, (_, i) => `<i class="${i < full ? 'on' : i === full && half ? 'half' : ''}"></i>`).join('');
+      return `<div class="sp-sec"><div class="sp-pt"><h2>ইলম পয়েন্ট</h2><b data-sppts>${bn(pts)}</b></div>
+            <div class="sp-dots" role="img" aria-label="${bn(goal)} পয়েন্টের ${bn(pct)} শতাংশ হয়েছে">${dots}</div>
+            <p class="sp-sub">${pts < goal ? `আর ${bn(goal - pts)} পয়েন্ট হলে ${goal === tiers.course ? 'একটা প্রিমিয়াম কোর্স খুলতে পারবেন' : 'উপহারের আবেদন করতে পারবেন'}।` : 'মাশাআল্লাহ, উপহারের আবেদন করার মতো পয়েন্ট হয়েছে।'}</p></div>
+          <div class="sp-sec"><h2>প্রিমিয়াম কোর্স নিন: ${bn(tiers.course)} পয়েন্ট</h2>
+            ${srvReady && pts >= tiers.course && locked.length ? `<label for="sp-rd-course">কোন কোর্সটি খুলবেন?</label>
+              <select id="sp-rd-course">${locked.map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</select>
+              <button class="sp-btn" type="button" data-redeem="1">${bn(tiers.course)} পয়েন্ট দিয়ে খুলুন</button>
+              <div class="sp-msg" id="sp-rd-msg" role="status"></div>`
+            : `<p class="sp-sub">${!srvReady ? 'পয়েন্টের হিসাব আনা হচ্ছে, একটু পরে আবার খুলুন।' : pts < tiers.course ? 'নিজের পছন্দের কোর্স বেছে নেবেন, সাথে সাথে খুলে যাবে।' : 'সব প্রিমিয়াম কোর্স আপনার জন্য খোলা আছে, মাশাআল্লাহ।'}</p>`}</div>
+          <div class="sp-sec"><h2>উপহারের আবেদন: ${bn(tiers.gift)} পয়েন্ট</h2><p class="sp-sub">আপনার পড়াশোনা দেখে কোন উপহার দেওয়া হবে, তা GIC ঠিক করবে। আবেদন বাতিল হলে পয়েন্ট ফেরত আসবে।</p>
+            ${srvReady && pts >= tiers.gift ? '<button class="sp-btn" type="button" data-gift="1">উপহারের আবেদন করুন</button>' : ''}</div>
+          <div class="sp-sec"><h2>পয়েন্ট কীভাবে বাড়ে</h2><ul class="sp-ul"><li>পার্ট মন দিয়ে পড়ে কুইজে প্রথমবারেই সঠিক উত্তর দিলে ১০ পয়েন্ট</li><li>পুরো কোর্স শেষ করলে আরও ৫০ পয়েন্ট</li></ul>
+            <button class="sp-sm" type="button" data-gift="1">সেরা ১০ আর সব নিয়ম দেখুন</button></div>`;
+    };
 
     const list = progressList();
     const started = list.filter(x => x.n > 0).sort((a, b) => b.pct - a.pct);
@@ -209,65 +269,137 @@
     const lastId = parseInt(localStorage.getItem('gic_last_read') || '', 10);
     const last = list.find(x => x.c.id === lastId && x.pct < 100) || started.find(x => x.pct < 100);
 
-    const row = x => `<div class="sp-c" data-cid="${x.c.id}"><div class="sp-c-t"><b>${esc(x.c.title)}</b><small>${bn(x.n)} / ${bn(x.total)} পার্ট${x.pct >= 100 ? ' · শেষ' : ''}</small><div class="sp-mini"><i style="width:${x.pct}%"></i></div></div><div class="sp-pct">${bn(x.pct)}%</div></div>`;
+    const cover = c => `/images/courses/${c.id}.webp`;
+    const short = t => String(t || '').replace(/^পার্ট\s+\S+\s+[—-]\s+/, '');
+    const row = (x, pill) => `<button type="button" class="sp-c" data-cid="${x.c.id}"><img src="${cover(x.c)}" alt="" loading="lazy" width="96" height="54" onerror="this.remove()"><span class="sp-c-t"><b>${esc(x.c.title)}</b><small>${x.n ? `${bn(x.total)} পার্টের ${bn(Math.min(x.n, x.total))}টি পড়েছেন` : `${bn(x.total)} পার্ট`}</small>${x.n && x.pct < 100 ? `<span class="sp-mini" style="display:block"><i style="width:${x.pct}%"></i></span>` : ''}</span>${pill || ''}</button>`;
 
     const req = typeof window.gicMyRequest === 'function' ? window.gicMyRequest() : null;
-    const reqMap = { pending: ['#f59e0b', 'GIC শিক্ষার্থী হিসেবে ফ্রি কোর্সের আবেদন: শিক্ষকের যাচাইয়ের অপেক্ষায়'], teacher_ok: ['#f59e0b', 'GIC শিক্ষার্থী আবেদন: শিক্ষক নিশ্চিত করেছেন, অনুমোদন বাকি'], approved: ['#16a34a', 'GIC শিক্ষার্থী আবেদন: অনুমোদিত, সব প্রিমিয়াম কোর্স খোলা'], rejected: ['#b42318', 'GIC শিক্ষার্থী আবেদন: মেলেনি'], teacher_no: ['#b42318', 'GIC শিক্ষার্থী আবেদন: শিক্ষক নিশ্চিত করেননি'] };
-    const giftReqs = rw && Array.isArray(rw.requests) ? rw.requests : [];
+    const reqMap = { pending: ['wait', 'শিক্ষক যাচাই করছেন'], teacher_ok: ['wait', 'অনুমোদন বাকি'], approved: ['ok', 'অনুমোদিত'], rejected: ['no', 'মেলেনি'], teacher_no: ['no', 'শিক্ষক নিশ্চিত করেননি'] };
     const statusRows = [];
-    if (req && reqMap[req.status]) statusRows.push(`<div class="sp-status"><span class="sp-dot" style="background:${reqMap[req.status][0]}"></span>${esc(reqMap[req.status][1])}</div>`);
-    giftReqs.slice(0, 3).forEach(g => statusRows.push(`<div class="sp-status" style="margin-top:8px"><span class="sp-dot" style="background:${g.status === 'approved' ? '#16a34a' : g.status === 'rejected' ? '#b42318' : '#f59e0b'}"></span>${g.gift === 'course' && g.status === 'approved' ? 'পয়েন্ট দিয়ে প্রিমিয়াম কোর্স খোলা হয়েছে' : `উপহারের আবেদন: ${g.status === 'approved' ? 'অনুমোদিত' : g.status === 'rejected' ? 'বাতিল, পয়েন্ট ফেরত দেওয়া হয়েছে' : 'যাচাই চলছে'}`}</div>`));
+    const st = (t, c, p) => statusRows.push(`<div class="sp-st"><span>${t}</span><span class="sp-pill ${c}">${p}</span></div>`);
+    if (req && reqMap[req.status]) st('GIC শিক্ষার্থী হিসেবে ফ্রি কোর্স', reqMap[req.status][0], reqMap[req.status][1]);
+    (rw && Array.isArray(rw.requests) ? rw.requests : []).slice(0, 3).forEach(g => {
+      if (g.gift === 'course' && g.status === 'approved') st('পয়েন্ট দিয়ে প্রিমিয়াম কোর্স', 'ok', 'খোলা হয়েছে');
+      else st('উপহারের আবেদন', g.status === 'approved' ? 'ok' : g.status === 'rejected' ? 'no' : 'wait', g.status === 'approved' ? 'অনুমোদিত' : g.status === 'rejected' ? 'বাতিল, পয়েন্ট ফেরত' : 'যাচাই চলছে');
+    });
+
+    // এরপর কী পড়বেন: জীবনের ধাপের ক্রমে প্রথম তিনটা, যা খোলা আছে কিন্তু শুরু হয়নি
+    const order = typeof GIC_PATH !== 'undefined' ? GIC_PATH.flatMap(p => p.ids) : [];
+    const canRead = c => typeof window.gicIsPaid !== 'function' || !window.gicIsPaid(c) || window.gicHasAccess(c);
+    const first = started.length ? [] : [24, 1, 45];
+    const next = first.concat(order).filter((id, i, all) => all.indexOf(id) === i).map(id => list.find(x => x.c.id === id)).filter(x => x && x.n === 0 && canRead(x.c)).slice(0, 3);
+
+    const parts = list.reduce((t, x) => t + Math.min(x.n, x.total), 0);
+    const running = started.filter(x => x.pct < 100);
 
     const myPhoto = (() => { try { const p = localStorage.getItem('gic_student_photo') || ''; return /^data:image\/(jpeg|webp);base64,/.test(p) ? p : ''; } catch (e) { return ''; } })();
     const letter = (s.name || s.email || '?').charAt(0).toUpperCase();
+    const tab = (id, name, path, on) => `<button type="button" role="tab" data-sptab="${id}" id="spt-${id}" aria-controls="spp-${id}" aria-selected="${!!on}"><svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg><span>${name}</span></button>`;
     const back = document.createElement('div');
-    back.className = 'sp-back'; back.id = 'sp-back';
+    back.className = 'sp-page'; back.id = 'sp-back';
     back.setAttribute('role', 'dialog'); back.setAttribute('aria-modal', 'true'); back.setAttribute('aria-label', 'আমার পাতা');
-    back.innerHTML = `<div class="sp-sheet">
-      <div class="sp-top">
-        <button class="sp-x" type="button" aria-label="বন্ধ করুন">×</button>
-        <div class="sp-id"><div class="sp-av" id="sp-av">${myPhoto ? `<img src="${myPhoto}" alt="">` : esc(letter)}</div><div><b id="sp-name-top">${esc(s.name || s.email)}</b><span>শিক্ষার্থী আইডি: ${esc(s.student_id || '')}</span></div></div>
-        <div class="sp-pts">
-          <div class="sp-pts-row"><span style="font-size:13.5px;color:rgba(255,255,255,.8)">ইলম পয়েন্ট</span><b>${bn(pts)}</b></div>
-          <div class="sp-bar"><i style="width:${pct}%"></i></div>
-          <div class="sp-pct-l">${bn(pct)}%</div>
+    back.innerHTML = `
+      <header class="sp-top">
+        <div class="sp-top-in"><div class="sp-brand"><img src="/icons/icon-192.png" alt="" width="38" height="38"><span>Global Islamic Care</span></div>
+          <button class="sp-x" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M6 6l12 12M18 6L6 18"/></svg>বন্ধ করুন</button></div>
+        <div class="sp-hero">
+          <div class="sp-id"><div class="sp-av" id="sp-av">${myPhoto ? `<img src="${myPhoto}" alt="">` : esc(letter)}</div><div>
+            <div class="sp-hi">আসসালামু আলাইকুম</div><h1 id="sp-name-top">${esc(s.name || 'প্রিয় শিক্ষার্থী')}</h1>
+            ${s.student_id ? `<div class="sp-sid">শিক্ষার্থী আইডি: ${esc(s.student_id)}</div>` : ''}</div></div>
+          ${last ? `<button class="sp-btn" type="button" data-go="${last.c.id}">পড়া চালিয়ে যান</button>` : '<button class="sp-btn" type="button" data-browse="1">সব কোর্স দেখুন</button>'}
         </div>
-      </div>
-      <details class="sp-sec sp-use"><summary>পয়েন্ট দিয়ে কী করবেন?</summary>
-        <div class="sp-rd"><b>${bn(tiers.course)} পয়েন্ট হলে কোর্স নিতে পারবেন</b>
-          ${srvReady && pts >= tiers.course && locked.length ? `<small>যেকোনো একটি প্রিমিয়াম কোর্স বেছে নিন, সাথে সাথে খুলে যাবে।</small>
-            <select id="sp-rd-course">${locked.map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join('')}</select>
-            <button class="sp-btn" type="button" data-redeem="1">${bn(tiers.course)} পয়েন্ট দিয়ে কোর্সটি খুলুন</button>
-            <div class="sp-msg" id="sp-rd-msg" role="status"></div>`
-          : `<small>${!srvReady ? 'পয়েন্টের হিসাব আনা হচ্ছে, একটু পরে আবার খুলুন।' : pts < tiers.course ? 'যেকোনো একটি প্রিমিয়াম কোর্স নিজেই বেছে নিয়ে খুলতে পারবেন, কোনো আবেদন লাগবে না।' : 'সব প্রিমিয়াম কোর্স আপনার জন্য খোলা আছে, মাশাআল্লাহ।'}</small>`}
+      </header>
+      <div class="sp-wrap">
+        <div class="sp-tabs" role="tablist" aria-label="আমার পাতা">
+          ${tab('home', 'আমার পড়া', '<path d="M12 6.5C10 5 7 4.500 3.500 4.800v13.700c3.500-.3 6.500.2 8.500 1.700 2-1.500 5-2 8.500-1.700V4.800C17 4.500 14 5 12 6.500zM12 6.500v13.700"/>', true)}
+          ${tab('courses', 'কোর্স', '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>')}
+          ${tab('points', 'পয়েন্ট', '<path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/>')}
+          ${tab('me', 'প্রোফাইল', '<circle cx="12" cy="8" r="4"/><path d="M4 20.500c1.200-4 4.300-6 8-6s6.800 2 8 6"/>')}
         </div>
-        <div class="sp-rd"><b>${bn(tiers.gift)} পয়েন্ট হলে উপহারের আবেদন করতে পারবেন</b><small>Global Islamic Care-এর কাছে অন্য কোনো উপহারের জন্য আবেদন করতে পারবেন। আপনার পড়াশোনা দেখে কোন উপহার দেওয়া হবে, তা GIC ঠিক করবে। আবেদন বাতিল হলে পয়েন্ট ফেরত আসবে।</small>
-          ${srvReady && pts >= tiers.gift ? '<button class="sp-sm" type="button" data-gift="1">উপহারের আবেদন করুন</button>' : ''}</div>
-      </details>
-      <div class="sp-sec sp-f"><h4>আমার নাম ও ছবি</h4>
-        <label for="sp-name">আপনার নাম</label>
-        <input type="text" id="sp-name" maxlength="60" autocomplete="name" placeholder="যেমন: আব্দুল্লাহ" value="${esc(s.name || '')}">
-        <div class="sp-ph">
-          <div class="sp-ph-prev" id="sp-ph-prev">${myPhoto ? `<img src="${myPhoto}" alt="">` : esc(letter)}</div>
-          <div class="sp-ph-btns">
-            <button type="button" class="sp-sm" data-pick="1">ছবি দিন (ইচ্ছা হলে)</button>
-            <button type="button" class="sp-sm rm" data-rmph="1" ${myPhoto ? '' : 'style="display:none"'}>ছবি সরান</button>
+        <main>
+        <section id="spp-home" role="tabpanel" aria-labelledby="spt-home">
+          ${last ? `<div class="sp-sec"><div class="sp-now"><img class="sp-cover" src="${cover(last.c)}" alt="" width="640" height="360" onerror="this.remove()"><div>
+            <p class="sp-sub">যেখানে থেমেছিলেন</p><b>${esc(last.c.title)}</b>
+            <div class="sp-bar" role="img" aria-label="${bn(last.pct)} শতাংশ শেষ"><i style="width:${last.pct}%"></i></div>
+            <div class="sp-barl"><span>${bn(last.total)} পার্টের ${bn(last.n)}টি শেষ</span><span>${bn(last.pct)}%</span></div>
+          </div></div></div>` : ''}
+          <div class="sp-sec"><h2>এ পর্যন্ত আপনার পড়া</h2><div class="sp-stats">
+            <div><b>${bn(parts)}</b><span>পার্ট পড়েছেন</span></div>
+            <div><b>${bn(finished.length)}</b><span>কোর্স শেষ করেছেন</span></div>
+            <div><b data-sppts>${bn(pts)}</b><span>ইলম পয়েন্ট</span></div></div></div>
+          <div class="sp-sec" id="sp-rev" style="display:none"></div>
+          ${next.length ? `<div class="sp-sec"><h2>${started.length ? 'এরপর পড়তে পারেন' : 'এখান থেকে শুরু করুন'}</h2>${next.map(x => row(x, `<span class="sp-pill ok">${typeof window.gicIsPaid === 'function' && window.gicIsPaid(x.c) ? 'খোলা আছে' : 'ফ্রি'}</span>`)).join('')}</div>` : ''}
+          ${statusRows.length ? `<div class="sp-sec"><h2>আবেদনের অবস্থা</h2>${statusRows.join('')}</div>` : ''}
+        </section>
+        <section id="spp-courses" role="tabpanel" aria-labelledby="spt-courses" hidden>
+          ${running.length ? `<div class="sp-sec"><h2>পড়া চলছে</h2>${running.map(x => row(x, `<span class="sp-pill">${bn(x.pct)}%</span>`)).join('')}</div>` : ''}
+          ${owned.length ? `<div class="sp-sec"><h2>খোলা আছে, এখনো শুরু করেননি</h2>${owned.map(x => row(x)).join('')}</div>` : ''}
+          <div class="sp-sec"><h2>শেষ করা কোর্স ও সার্টিফিকেট</h2>${finished.length ? `<p class="sp-sub">সার্টিফিকেট নিতে কোর্সটি খুলে শেষ পার্টে যান।</p>${finished.map(x => row(x, '<span class="sp-pill ok">শেষ</span>')).join('')}` : '<p class="sp-sub">একটা কোর্স পুরো শেষ করলে সেটা এখানে আসবে, সাথে সার্টিফিকেট পাবেন।</p>'}</div>
+          <button class="sp-btn" type="button" data-browse="1" style="margin-top:0">সব কোর্স দেখুন</button>
+        </section>
+        <section id="spp-points" role="tabpanel" aria-labelledby="spt-points" hidden>
+          ${pointsHtml()}
+        </section>
+        <section id="spp-me" role="tabpanel" aria-labelledby="spt-me" hidden>
+          <div class="sp-sec sp-f"><h2>আমার নাম ও ছবি</h2>
+            <div class="sp-ph">
+              <div class="sp-ph-prev" id="sp-ph-prev">${myPhoto ? `<img src="${myPhoto}" alt="">` : esc(letter)}</div>
+              <div class="sp-ph-btns">
+                <button type="button" class="sp-sm" data-pick="1">ছবি দিন</button>
+                <button type="button" class="sp-sm rm" data-rmph="1" ${myPhoto ? '' : 'style="display:none"'}>ছবি সরান</button>
+              </div>
+              <input type="file" id="sp-file" accept="image/*" hidden>
+            </div>
+            <label for="sp-name">আপনার নাম</label>
+            <input type="text" id="sp-name" maxlength="60" autocomplete="name" placeholder="যেমন: আব্দুল্লাহ" value="${esc(s.name || '')}">
+            <p class="sp-sub" style="margin-top:8px;font-size:14px">ছবি না দিলেও চলবে।</p>
+            <button class="sp-btn" type="button" data-save="1">সেভ করুন</button>
+            <div class="sp-msg" id="sp-msg" role="status"></div>
           </div>
-          <input type="file" id="sp-file" accept="image/*" hidden>
-        </div>
-        <button class="sp-btn" type="button" data-save="1">সেভ করুন</button>
-        <div class="sp-msg" id="sp-msg" role="status"></div>
-      </div>
-      ${last ? `<div class="sp-sec"><h4>যেখানে থেমেছিলেন</h4><div style="color:#334155;font-size:14.5px;margin-bottom:12px">${esc(last.c.title)} · ${bn(last.pct)}% শেষ</div><button class="sp-btn" type="button" data-go="${last.c.id}">পড়া চালিয়ে যান</button></div>` : ''}
-      <div class="sp-sec"><h4>আমার কোর্স</h4>${started.length || owned.length ? started.map(row).join('') + owned.map(row).join('') : '<div class="sp-empty">এখনো কোনো কোর্স শুরু করেননি। নিচের তালিকা থেকে একটি কোর্স বেছে পড়া শুরু করুন।</div>'}</div>
-      <div class="sp-sec" id="sp-rev" style="display:none"></div>
-      <div class="sp-sec"><h4>সার্টিফিকেট</h4>${finished.length ? finished.map(x => `<div class="sp-c" data-cid="${x.c.id}"><div class="sp-c-t"><b>${esc(x.c.title)}</b><small>কোর্স শেষ, সার্টিফিকেট নিতে কোর্সের শেষ পার্টে যান</small></div><div class="sp-pct" style="color:#16a34a">✓</div></div>`).join('') : '<div class="sp-empty">কোনো কোর্স পুরো শেষ করলে এখানে সার্টিফিকেট আসবে।</div>'}</div>
-      ${statusRows.length ? `<div class="sp-sec"><h4>আবেদনের অবস্থা</h4>${statusRows.join('')}</div>` : ''}
-      <button class="sp-out" type="button" data-out="1">লগআউট</button>
-    </div>`;
+          <div class="sp-sec"><h2>অ্যাকাউন্ট</h2>
+            <div class="sp-st"><span>ইমেইল</span><span style="overflow-wrap:anywhere;text-align:right">${esc(s.email)}</span></div>
+            ${s.student_id ? `<div class="sp-st"><span>শিক্ষার্থী আইডি</span><span>${esc(s.student_id)}</span></div>` : ''}</div>
+          <button class="sp-out" type="button" data-out="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>লগআউট</button>
+        </section>
+        </main>
+      </div>`;
+    const opener = document.activeElement;
     document.body.appendChild(back);
     document.documentElement.style.overflow = 'hidden';
-    const close = () => { back.remove(); document.documentElement.style.overflow = ''; };
+    const goTab = id => {
+      back.querySelectorAll('[data-sptab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.sptab === id)));
+      ['home', 'courses', 'points', 'me'].forEach(k => { back.querySelector('#spp-' + k).hidden = k !== id; });
+      const w = back.querySelector('.sp-wrap'); if (back.scrollTop > w.offsetTop) back.scrollTop = w.offsetTop;
+    };
+    if (!srvReady) {
+      let n = 0;
+      const t = setInterval(() => {
+        if (!back.isConnected || ++n > 20) return clearInterval(t);
+        readPoints(); if (!srvReady) return;
+        clearInterval(t);
+        back.querySelector('#spp-points').innerHTML = pointsHtml();
+        back.querySelectorAll('[data-sppts]').forEach(x => { x.textContent = bn(pts); });
+      }, 500);
+    }
+    // ফোনের Back বোতাম চাপলে সাইট থেকে বের না হয়ে এই পাতাটা বন্ধ হয়
+    let pushed = false;
+    try { history.pushState(Object.assign({}, history.state, { gicMe: 1 }), ''); pushed = true; } catch (e) {}
+    const onPop = e => { e.stopImmediatePropagation(); pushed = false; close(); };
+    window.addEventListener('popstate', onPop, true);
+    const onKey = e => { if (e.key === 'Escape') close(true); };
+    document.addEventListener('keydown', onKey);
+    // stay = true: আগের পাতাতেই ফেরা; না হলে অন্য পাতায় যাওয়া হচ্ছে
+    const close = stay => {
+      if (!back.isConnected) return;
+      window.removeEventListener('popstate', onPop, true); document.removeEventListener('keydown', onKey);
+      back.remove(); document.documentElement.style.overflow = '';
+      if (pushed) {
+        pushed = false;
+        if (stay) { window.addEventListener('popstate', e => e.stopImmediatePropagation(), { capture: true, once: true }); history.back(); }
+        else { const h = Object.assign({}, history.state); delete h.gicMe; try { history.replaceState(h, ''); } catch (e) {} }
+      }
+      if (stay !== false && opener && opener.isConnected && opener.focus) try { opener.focus(); } catch (e) {}
+    };
     let newPhoto = null; // null = বদলায়নি, '' = সরানো, অন্যথায় নতুন ছোট ছবি
     const msg = (t, ok) => { const m = back.querySelector('#sp-msg'); if (m) { m.textContent = t; m.style.color = ok ? '#15803d' : '#b42318'; } };
     const showPrev = (p) => {
@@ -290,6 +422,8 @@
       if (!p || !p.ok || !back.isConnected) return;
       const inp = back.querySelector('#sp-name');
       if (inp && !inp.value && p.name) inp.value = p.name;
+      if (p.name) back.querySelector('#sp-name-top').textContent = p.name;
+      if (p.photo || p.name) back.querySelector('#sp-av').innerHTML = p.photo ? `<img src="${esc(p.photo)}" alt="">` : esc(p.name.charAt(0));
       if (newPhoto === null) showPrev(p.photo || '');
       try { if (p.photo) localStorage.setItem('gic_student_photo', p.photo); else localStorage.removeItem('gic_student_photo'); } catch (e) {}
     }).catch(() => {});
@@ -330,12 +464,13 @@
         btn.disabled = false;
         return;
       }
-      if (e.target === back || e.target.closest('.sp-x')) return close();
+      const tb = e.target.closest('[data-sptab]'); if (tb) return goTab(tb.dataset.sptab);
+      if (e.target.closest('[data-browse]')) { close(); if (typeof showPage === 'function') showPage('free-courses'); return; }
+      if (e.target.closest('.sp-x')) return close(true);
       const go = e.target.closest('[data-go],[data-cid]');
       if (go) { const id = parseInt(go.getAttribute('data-go') || go.getAttribute('data-cid'), 10); close(); if (typeof openCourseViewer === 'function') openCourseViewer(id); return; }
       if (e.target.closest('[data-out]')) { close(); if (typeof logoutStudent === 'function') logoutStudent(); location.reload(); }
     });
-    document.addEventListener('keydown', function esc_(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc_); } });
     back.querySelector('.sp-x').focus();
   }
 
