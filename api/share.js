@@ -50,7 +50,7 @@ async function getJson(url, opts) {
   catch (e) { return null; } finally { clearTimeout(t); }
 }
 async function findTeacher(slug) {
-  const rows = await getJson(`${SUPA_URL}/rest/v1/teachers?select=id,name,designation,photo_url,bio,slug&is_active=eq.true&slug=eq.${encodeURIComponent(slug)}&limit=1`);
+  const rows = await getJson(`${SUPA_URL}/rest/v1/teachers?select=id,name,designation,photo_url,bio,slug&is_active=eq.true&${/^\d{1,9}$/.test(slug) ? `or=(slug.eq.${slug},id.eq.${slug})` : 'slug=eq.' + encodeURIComponent(slug)}&limit=1`);
   return rows && rows[0] ? rows[0] : null;
 }
 // পুরনো ইউজারনেম হলে নতুনটা
@@ -69,7 +69,8 @@ function html(res, body, fresh) {
 }
 
 module.exports = async (req, res) => {
-  const q = req.query || {};
+  const q = Object.assign({}, req.query || {});
+  if (Array.isArray(q.id)) q.id = q.id[0];   // /teachers?id=... থেকে এলে id দুইবার আসতে পারে
   const ua = req.headers['user-agent'] || '';
   const ref = typeof q.ref === 'string' ? q.ref.replace(/[^\w-]/g, '').slice(0, 40) : '';
   try {

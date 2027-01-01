@@ -2,6 +2,25 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/teachers",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "(?<tid>[A-Za-z0-9-]+)"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Ff]acebookexternalhit|[Ff]acebot|WhatsApp|[Tt]witterbot|[Tt]elegram[Bb]ot|LinkedInBot|Slackbot|Discordbot|SkypeUriPreview|Viber|Pinterest|redditbot|Embedly).*"
+        }
+      ],
+      "destination": "/t/:tid",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/tools",
