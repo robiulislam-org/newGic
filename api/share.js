@@ -85,7 +85,7 @@ module.exports = async (req, res) => {
       }
       const v = ver([t.name, t.designation, t.photo_url, 'photo2'].join('|'));
       if (q.type === 't') {
-        const to = `${SITE}/teachers?id=${encodeURIComponent(t.slug)}`;
+        const to = `${SITE}/teachers/${encodeURIComponent(t.slug)}`;
         // শিক্ষকের নিজের শেয়ার লিংক থেকে আসা মানুষ গোনা (ক্রলার বাদ)
         // একই ফোন থেকে দিনে একবারই গোনা হয়; জমা (cache) রাখা হয় না, নইলে মাঝের ভিজিট বাদ পড়ে
         const mine = q.s === '1', seen = new RegExp('(?:^|;\\s*)gts_' + t.id + '=1').test(req.headers.cookie || '');

@@ -83,6 +83,10 @@
       "destination": "/dashboard.html"
     },
     {
+      "source": "/teachers/:slug",
+      "destination": "/api/teacher?slug=:slug"
+    },
+    {
       "source": "/teachers",
       "destination": "/teachers.html"
     },
@@ -210,6 +214,10 @@
     },
     "api/share.js": {
       "includeFiles": "api/_og/courses.json"
+    },
+    "api/teacher.js": {
+      "maxDuration": 10,
+      "includeFiles": "teachers.html"
     }
   }
 }

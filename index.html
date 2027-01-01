@@ -10121,7 +10121,7 @@ function renderPublicTeacherCards(data) {
 
 
 
-    const profileUrl = `/teachers?id=${t.slug || t.id}`;
+    const profileUrl = `/teachers/${t.slug || t.id}`;
 
 
 
@@ -14222,7 +14222,7 @@ let activeHomeTeacher = null;
 
 
 function openTeacherLeadModalFromHome(slugOrId) {
-  const contactUrl = '/teachers?id=' + encodeURIComponent(slugOrId) + '&contact=1';
+  const contactUrl = '/teachers/' + encodeURIComponent(slugOrId) + '?contact=1';
   if (typeof window.gicRequireStudent === 'function' && !window.gicRequireStudent(contactUrl, 'শিক্ষকের সাথে যোগাযোগ করতে আগে Google দিয়ে লগইন করুন। লগইনের পর সরাসরি যোগাযোগ করতে পারবেন।')) return;
   location.href = contactUrl;
   return;

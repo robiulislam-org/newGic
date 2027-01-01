@@ -51,7 +51,7 @@
         ${p.designation ? `<div class="hero-des">${esc(p.designation)}</div>` : ''}
       </div></div>
       ${d ? `<div class="hero-meta"><span class="chip" style="--c:${status[1]}">${status[0]}</span>${d.not_accepting && !deleted ? '<span class="chip" style="--c:#123fb4">এখন নতুন শিক্ষার্থী নিচ্ছেন না</span>' : ''}<span>${esc(dateBn(d.joined_at).replace(/,/g, ''))} থেকে আমাদের সাথে, ${bn(days)} দিন</span></div>` : ''}
-      ${shown ? `<div class="hero-btns"><a class="btn" href="/teachers?id=${encodeURIComponent(r.slug || r.teacher_id)}" target="_blank" rel="noopener">আমার প্রোফাইল দেখুন</a><button class="btn line" type="button" onclick="goTab('home','tp-user-card')">শেয়ার করুন</button></div>` : ''}`;
+      ${shown ? `<div class="hero-btns"><a class="btn" href="/teachers/${encodeURIComponent(r.slug || r.teacher_id)}" target="_blank" rel="noopener">আমার প্রোফাইল দেখুন</a><button class="btn line" type="button" onclick="goTab('home','tp-user-card')">শেয়ার করুন</button></div>` : ''}`;
   }
 
   function render() {

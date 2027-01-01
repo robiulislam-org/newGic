@@ -1966,7 +1966,7 @@ function renderTeacherDirectory(list) {
 
   container.innerHTML = list.map(t => {
     const key = esc(t.slug || t.id);
-    const href = `/teachers?id=${encodeURIComponent(t.slug || t.id)}`;
+    const href = `/teachers/${encodeURIComponent(t.slug || t.id)}`;
     const name = esc(t.name);
     const words = String(t.name || '').replace(/[,:.]/g, ' ').trim().split(/\s+/);
     const initial = esc((words[words.length - 1] || 'G').charAt(0));
@@ -2034,7 +2034,8 @@ async function deleteTeacherCard(idOrSlug) {
 // ── INIT ──
 async function init() {
   const params = new URLSearchParams(window.location.search);
-  const slug = params.get('id');
+  // /teachers/<username> (নতুন ঠিকানা) বা /teachers?id=<username> (পুরনো, এখনো চলে)
+  const slug = params.get('id') || (location.pathname.match(/^\/teachers\/([a-z0-9-]+)\/?$/i) || [])[1] || null;
 
   // Dynamic back button logic
   const backBtn = document.getElementById('all-teachers-link');
@@ -2152,7 +2153,7 @@ async function init() {
       if (!foundTeacher && safe) {
         try {
           const { data: moved } = await db.rpc('gic_teacher_slug_redirect', { p_slug: safe });
-          if (moved && moved !== safe) { location.replace('/teachers?id=' + encodeURIComponent(moved) + location.hash); return; }
+          if (moved && moved !== safe) { location.replace('/teachers/' + encodeURIComponent(moved) + location.hash); return; }
         } catch (e) {}
       }
     }
@@ -2202,10 +2203,13 @@ async function init() {
 
 function showNotFound() {
   document.getElementById('page-loader').classList.add('hidden');
+  if (document.getElementById('gic-ssr')) return;   // নেট সমস্যা হলে সার্ভার থেকে আসা লেখাটাই থাকুক
   document.getElementById('not-found').style.display = 'flex';
 }
 
 function hideLoader() {
+  const ssr = document.getElementById('gic-ssr');
+  if (ssr) ssr.remove();
   document.getElementById('page-loader').classList.add('hidden');
   document.getElementById('teacher-content').style.display = 'block';
 }
@@ -2214,9 +2218,9 @@ function renderPage() {
   const t = teacherData;
 
   // Update meta / SEO
-  const title = `${t.name} | শিক্ষক প্রোফাইল | GIC — Global Islamic Care`;
+  const title = `${t.name} — ${t.designation || 'ইসলামিক শিক্ষক'} | Global Islamic Care`;
   const desc  = t.bio ? t.bio.substring(0, 155) : `${t.name} — ${t.designation}। GIC-তে অনলাইনে কোরআন শিখুন।`;
-  const url   = `https://www.globalislamiccare.com/teachers?id=${t.slug}`;
+  const url   = `https://www.globalislamiccare.com/teachers/${t.slug}`;
 
   document.getElementById('pg-title').textContent   = title;
   document.title = title;
@@ -2235,7 +2239,7 @@ function renderPage() {
     "name": t.name,
     "jobTitle": t.designation || "কোরআন শিক্ষক",
     "description": desc,
-    "image": t.photo_url || "",
+    "image": 'https://www.globalislamiccare.com/api/og?type=t&id=' + encodeURIComponent(t.slug || ''),
     "url": url,
     "worksFor": {
       "@type": "EducationalOrganization",
@@ -2245,7 +2249,8 @@ function renderPage() {
     "knowsAbout": t.specializations || [],
     "hasCredential": (t.qualifications || []).map(q => ({ "@type": "EducationalOccupationalCredential", "name": q }))
   };
-  document.getElementById('structured-data').textContent = JSON.stringify(ld);
+  // সার্ভার থেকে আসা পাতায় (/teachers/<username>) পূর্ণ তথ্য আগে থেকেই থাকে
+  if (!document.getElementById('gic-ssr')) document.getElementById('structured-data').textContent = JSON.stringify(ld);
 
   // Hero
   const avgRating = reviewsData.length > 0
@@ -2653,7 +2658,7 @@ function gicLogTeacherEvent(type, t) {
 }
 function gicContactTeacher(t) {
   t = t || {};
-  const back = '/teachers?id=' + encodeURIComponent(t.slug || t.id || '') + '&contact=1';
+  const back = '/teachers/' + encodeURIComponent(t.slug || t.id || '') + '?contact=1';
   if (typeof window.gicRequireStudent === 'function' && !window.gicRequireStudent(back, 'শিক্ষকের সাথে যোগাযোগ করতে আগে Google দিয়ে লগইন করুন। লগইনের পর সরাসরি যোগাযোগ করতে পারবেন।')) return;
   const win = window.open('', '_blank');
   gicOpenTeacherWhatsApp(t, win);

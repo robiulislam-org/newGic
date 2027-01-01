@@ -201,12 +201,23 @@ ${groups.map(([k, l]) => `<div class="cs" id="${esc(k)}"><h2>${esc(k === 'other'
 
 const PAGES = ['/', '/courses', '/teachers', '/library', '/about', '/contact', '/policy', '/tools', '/game-zone', '/ai-zone', '/learn-game', '/hijrah-game', '/typing-game', '/cv-maker', '/teacher-tools',
   '/services/quran-shikkha', '/services/hefz', '/services/nazera', '/services/tafseer', '/services/arabic-language', '/services/masla-masayel', '/services/dua-shikkha'];
-function sitemap(d) {
+// লাইভ ও যাচাইকৃত শিক্ষকদের ঠিকানা; না এলে null (তখন তালিকা বেশিক্ষণ জমা রাখা হয় না)
+async function teacherSlugs() {
+  const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFicHdlYXduZHBuYWZ0a2NzZGNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk1Njc1ODMsImV4cCI6MjA5NTE0MzU4M30.B3rV8pp0HL9xYBhGDcJGJD3b1unjtNk1ChB_4_OgW9Y';
+  const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 5000);
+  try {
+    const r = await fetch('https://abpweawndpnaftkcsdcp.supabase.co/rest/v1/teachers?select=slug&is_active=eq.true&order=id.asc&limit=40000', { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY }, signal: ac.signal });
+    if (!r.ok) return null;
+    return (await r.json()).map(x => x.slug).filter(s => /^[a-z0-9-]+$/.test(s || ''));
+  } catch (e) { return null; } finally { clearTimeout(t); }
+}
+function sitemap(d, teachers) {
   const u = (loc, img) => `<url><loc>${esc(SITE + loc)}</loc>${img ? `<image:image><image:loc>${esc(SITE + img)}</image:loc></image:image>` : ''}</url>`;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${PAGES.map(p => u(p)).join('\n')}
 ${d.list.map(c => u(urlOf(c), `/images/courses/${c.id}.webp`)).join('\n')}
+${(teachers || []).map(s => u('/teachers/' + s)).join('\n')}
 </urlset>
 `;
 }
@@ -219,10 +230,10 @@ function send(res, code, type, body, age) {
   res.end(body);
 }
 
-module.exports = (req, res) => {
+module.exports = async (req, res) => {
   const q = req.query || {};
   const d = load();
-  if (q.type === 'sitemap') return send(res, 200, 'application/xml', sitemap(d), 86400);
+  if (q.type === 'sitemap') { const ts = await teacherSlugs(); return send(res, 200, 'application/xml', sitemap(d, ts), ts ? 3600 : 60); }
   const slug = typeof q.slug === 'string' ? q.slug : '';
   if (!slug) return send(res, 200, 'text/html', hubPage(d), 86400);
   const m = slug.match(/(?:^|-)(\d{1,6})$/);
