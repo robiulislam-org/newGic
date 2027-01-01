@@ -28,6 +28,7 @@
   }
 
   let ctx = null, payInfo = null;
+  const p0 = () => ctx.p;
 
   async function paymentInfo() {
     if (payInfo) return payInfo;
@@ -50,7 +51,7 @@
         ${p.designation ? `<div class="hero-des">${esc(p.designation)}</div>` : ''}
       </div></div>
       ${d ? `<div class="hero-meta"><span class="chip" style="--c:${status[1]}">${status[0]}</span>${d.not_accepting && !deleted ? '<span class="chip" style="--c:#123fb4">এখন নতুন শিক্ষার্থী নিচ্ছেন না</span>' : ''}<span>${esc(dateBn(d.joined_at).replace(/,/g, ''))} থেকে আমাদের সাথে, ${bn(days)} দিন</span></div>` : ''}
-      ${shown ? `<div class="hero-btns"><a class="btn" href="/teachers?id=${encodeURIComponent(r.slug || r.teacher_id)}" target="_blank" rel="noopener">আমার প্রোফাইল দেখুন</a><button class="btn line" type="button" onclick="TP.share('all')">শেয়ার করুন</button></div>` : ''}`;
+      ${shown ? `<div class="hero-btns"><a class="btn" href="/teachers?id=${encodeURIComponent(r.slug || r.teacher_id)}" target="_blank" rel="noopener">আমার প্রোফাইল দেখুন</a><button class="btn line" type="button" onclick="goTab('home','tp-user-card')">শেয়ার করুন</button></div>` : ''}`;
   }
 
   function render() {
@@ -114,14 +115,12 @@
 
       ${!deleted ? `<div class="card" id="tp-user-card">
         <h2>${shown ? 'আপনার প্রোফাইল শেয়ার করুন' : 'আপনার প্রোফাইল লিংক'}</h2>
-        ${shown ? '<p class="sub">পরিচিত অভিভাবকদের গ্রুপে বা নিজের Facebook-এ শেয়ার করুন। শেয়ার করলে আপনার ছবি আর নামসহ সুন্দর প্রিভিউ দেখা যায়। সম্পূর্ণ প্রোফাইল, বেশি শেয়ার আর অভিভাবকদের আগ্রহ থাকলে শিক্ষক তালিকায় আপনার প্রোফাইল উপরের দিকে আসে।</p>' : ''}
-        <div class="linkbox" dir="ltr">globalislamiccare.com/t/<span id="tp-un-cur">${esc(r.slug || '')}</span></div>
-        ${shown ? `<div class="pair">
-          <button class="btn" type="button" onclick="TP.share('all')">শেয়ার করুন</button>
-          <button class="btn ghost" type="button" onclick="TP.share('copy')">লিংক কপি করুন</button>
-        </div>
+        ${shown ? '<p class="sub">যত বেশি মানুষ আপনার প্রোফাইল দেখবেন, নতুন শিক্ষার্থী পাওয়ার সুযোগ তত বাড়বে। ছবি আর লেখা তৈরি আছে, শুধু শেয়ার করুন।</p><div id="ts-box"></div>' : ''}
+        <div class="linkbox" dir="ltr" style="margin-top:14px">globalislamiccare.com/t/<span id="tp-un-cur">${esc(r.slug || '')}</span></div>
+        ${shown ? `<button class="btn ghost" type="button" style="margin-top:12px" onclick="TP.share('copy')">লিংক কপি করুন</button>
         <div class="msg" id="tp-share-msg"></div>
-        <p class="note">আপনার লিংক থেকে এসেছেন: <b>${bn(d.share_visits || 0)} জন</b></p>` : ''}
+        <div class="ts-gain"><div><b>${bn(d.share_visits || 0)}</b><span>বার আপনার লিংক থেকে প্রোফাইল খোলা হয়েছে</span></div>
+        <p>আপনার লিংক থেকে যত মানুষ আসবেন, শিক্ষক তালিকায় আপনার প্রোফাইল উপরে ওঠার সুযোগ তত বাড়বে। গত ৬০ দিনের হিসাব ধরা হয়।</p></div>` : ''}
         <details class="fold"><summary>লিংকের নাম (ইউজারনেম) বদলান</summary>
           <p class="sub" style="margin:0">নিজের পছন্দের ইংরেজি ইউজারনেম দিন। এটাই আপনার প্রোফাইলের লিংক হবে, পুরনো লিংকও কাজ করবে।</p>
           <label for="tp-un">নতুন ইউজারনেম</label>
@@ -223,6 +222,8 @@
         <div class="msg" id="tp-del-msg"></div>
       </div>`;
 
+    if ($('ts-box') && window.GICTeacherShare) window.GICTeacherShare.mount($('ts-box'), { name: p.name, slug: r.slug || r.teacher_id, designation: p.designation, subjects: p.specializations, photo: p.photo_url, gender: ctx.gender });
+
     if ($('tp-paynums')) paymentInfo().then(i => {
       const el = $('tp-paynums'); if (!el) return;
       const nums = [i.bkash && `বিকাশ (Send Money): <b>${esc(i.bkash)}</b>`, i.nagad && `নগদ (Send Money): <b>${esc(i.nagad)}</b>`].filter(Boolean);
@@ -266,6 +267,7 @@
         const r = await rpc('teacher_set_username', { p_token: token, p_username: v });
         if (!r.success) return msg('tp-un-msg', r.message || 'আবার চেষ্টা করুন।');
         ctx.r.slug = r.slug; inp.value = r.slug; $('tp-un-cur').textContent = r.slug;
+        if ($('ts-box') && window.GICTeacherShare) window.GICTeacherShare.mount($('ts-box'), { name: p0().name, slug: r.slug, designation: p0().designation, subjects: p0().specializations, photo: p0().photo_url, gender: ctx.gender });
         msg('tp-un-msg', r.unchanged ? 'এটাই আপনার এখনকার ইউজারনেম।' : 'সেভ হয়েছে। নতুন লিংক: globalislamiccare.com/t/' + r.slug, true);
       } catch (e) { msg('tp-un-msg', netErr); } finally { btn.disabled = false; }
     },
@@ -318,8 +320,11 @@
     renderHero();
     const fail = () => { $('tpHome').innerHTML = '<div class="card"><h2>হিসাব আনা যায়নি</h2><p class="sub">ইন্টারনেট চেক করে আবার চেষ্টা করুন। প্রোফাইল বদলাতে পারবেন।</p><button class="btn ghost" type="button" style="margin-top:0" onclick="openProfile()">আবার চেষ্টা করুন</button></div>'; };
     try {
+      // কার্ডে "শিক্ষক" না "শিক্ষিকা" লেখা হবে; না এলে "শিক্ষক"
+      const genderP = Promise.resolve(db.from('teachers').select('gender').eq('id', r.teacher_id).maybeSingle()).then(x => (x.data || {}).gender, () => null);
       const d = await rpc('teacher_dashboard', { p_token: token });
       if (!d || !d.success) return fail();
+      ctx.gender = await genderP;
       ctx.d = d; render();
       if (location.hash === '#tools' && $('tools')) setTimeout(() => { history.replaceState(null, '', location.pathname + location.search); goTab('learn'); $('tools').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 200);
     } catch (e) { if (!e || e.message !== 'expired') fail(); }

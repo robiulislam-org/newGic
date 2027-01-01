@@ -62,9 +62,9 @@ function logEvent(type, page) {
   return fetch(`${SUPA_URL}/rest/v1/analytics_events`, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }, H), body: JSON.stringify({ event_type: type, page }) }).catch(() => {});
 }
 function redirect(res, to, code) { res.statusCode = code || 302; res.setHeader('Location', to); res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300'); res.end(); }
-function html(res, body) {
+function html(res, body, fresh) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=600');
+  res.setHeader('Cache-Control', fresh ? 'private, no-store' : 'public, max-age=0, s-maxage=600');
   res.end(body);
 }
 
@@ -82,14 +82,19 @@ module.exports = async (req, res) => {
         if (to) return redirect(res, base + encodeURIComponent(to) + (q.s === '1' ? '?s=1' : ''), 301);
         return redirect(res, q.type === 't' ? '/teachers' : '/?apply=teacher');
       }
-      const v = ver([t.name, t.designation, t.photo_url].join('|'));
+      const v = ver([t.name, t.designation, t.photo_url, 'photo2'].join('|'));
       if (q.type === 't') {
         const to = `${SITE}/teachers?id=${encodeURIComponent(t.slug)}`;
         // শিক্ষকের নিজের শেয়ার লিংক থেকে আসা মানুষ গোনা (ক্রলার বাদ)
-        if (!isBot(ua) && q.s === '1') await logEvent('teacher_share_visit', 'teacher-' + t.id);
+        // একই ফোন থেকে দিনে একবারই গোনা হয়; জমা (cache) রাখা হয় না, নইলে মাঝের ভিজিট বাদ পড়ে
+        const mine = q.s === '1', seen = new RegExp('(?:^|;\\s*)gts_' + t.id + '=1').test(req.headers.cookie || '');
+        if (!isBot(ua) && mine && !seen) {
+          await logEvent('teacher_share_visit', 'teacher-' + t.id);
+          res.setHeader('Set-Cookie', `gts_${t.id}=1; Max-Age=86400; Path=/t/; Secure; HttpOnly; SameSite=Lax`);
+        }
         const desc = short(t.bio, 150) || 'যাচাইকৃত ইসলামিক শিক্ষক। অনলাইনে বা বাসায় এসে কুরআন ও দ্বীনি শিক্ষা।';
         return html(res, page({ title: `${t.name} — ${t.designation || 'ইসলামিক শিক্ষক'} | Global Islamic Care`, desc,
-          img: `${SITE}/api/og?type=t&id=${encodeURIComponent(t.slug)}&v=${v}`, url: `${SITE}/t/${t.slug}`, to }));
+          img: `${SITE}/api/og?type=t&id=${encodeURIComponent(t.slug)}&v=${v}`, url: `${SITE}/t/${t.slug}`, to }), mine);
       }
       const to = `${SITE}/?apply=teacher&ref=${encodeURIComponent(t.slug)}`;
       if (!isBot(ua)) await logEvent('teacher_invite_visit', 'teacher-' + t.id);

@@ -31,7 +31,16 @@ function photoUrl(raw) {
   } catch (e) {}
   return null;
 }
+const mimeOf = b => b[0] === 0xff && b[1] === 0xd8 ? 'image/jpeg' : b[0] === 0x89 && b[1] === 0x50 ? 'image/png'
+  : b.slice(0, 4).toString() === 'RIFF' && b.slice(8, 12).toString() === 'WEBP' ? 'image/webp' : null;
 async function photoData(raw) {
+  // ছবি সরাসরি ডাটাবেসে রাখা থাকলে (data:image/...)
+  const inline = /^data:image\/(?:jpe?g|png|webp);base64,([A-Za-z0-9+/=\s]+)$/.exec(String(raw || '').trim());
+  if (inline) {
+    const b = Buffer.from(inline[1], 'base64');
+    const m = b.length >= 100 && b.length <= MAX_PHOTO ? mimeOf(b) : null;
+    return m ? `data:${m};base64,${b.toString('base64')}` : null;
+  }
   const url = photoUrl(raw);
   if (!url) return null;
   try {
@@ -39,8 +48,7 @@ async function photoData(raw) {
     if (!r.ok) return null;
     const b = Buffer.from(await r.arrayBuffer());
     if (b.length < 100 || b.length > MAX_PHOTO) return null;
-    const mime = b[0] === 0xff && b[1] === 0xd8 ? 'image/jpeg' : b[0] === 0x89 && b[1] === 0x50 ? 'image/png'
-      : b.slice(0, 4).toString() === 'RIFF' && b.slice(8, 12).toString() === 'WEBP' ? 'image/webp' : null;
+    const mime = mimeOf(b);
     return mime ? `data:${mime};base64,${b.toString('base64')}` : null;
   } catch (e) { return null; }
 }

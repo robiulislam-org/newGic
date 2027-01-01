@@ -2,6 +2,7 @@
 // ব্যবহার: GICShare.open({ url, title, text, heading })
 // Facebook, WhatsApp, Messenger, LinkedIn, X, Telegram, লিংক কপি, আর ফোনের নিজের শেয়ার তালিকা।
 // ব্যবহার: GICShare.open({ url, title, text, heading, image }) — image দিলে উপরে প্রিভিউ কার্ড দেখায়
+// caption দিলে: Facebook, LinkedIn আর Messenger নিজে থেকে লেখা নেয় না, তাই আগে লেখাটা কপি করে রাখা হয়
 // কোনো ব্যক্তিগত তথ্য (ইমেইল, ফোন) লিংকে যায় না; শুধু যা দেওয়া হয় তাই শেয়ার হয়।
 (function () {
   if (window.GICShare) return;
@@ -120,6 +121,7 @@
       var b = e.target.closest && e.target.closest('[data-a]');
       if (b) {
         var a = b.getAttribute('data-a');
+        if (o.caption && (a === 'fb' || a === 'li' || a === 'ms') && navigator.clipboard) navigator.clipboard.writeText(String(o.caption)).then(function () { toast('লেখা কপি হয়েছে, পোস্টে পেস্ট করুন'); }, function () {});
         if (a === 'fb') pop('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url));
         else if (a === 'wa') pop('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url));
         else if (a === 'ms') location.href = 'fb-messenger://share/?link=' + encodeURIComponent(url);

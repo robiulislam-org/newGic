@@ -139,6 +139,20 @@ body[data-view=loginView] #gic-pwa-banner,body[data-view=pinView] #gic-pwa-banne
 .linkbox{background:var(--blue-soft);color:var(--deep);border-radius:10px;padding:12px 14px;font-size:15px;font-weight:600;word-break:break-all;text-align:left}
 .pair{display:flex;gap:10px;margin-top:12px}
 .pair .btn{margin:0;flex:1;padding:10px 8px}
+/* ── শেয়ার কার্ড ও লেখা ── */
+.ts-grid{display:grid;gap:18px;margin-top:4px}
+.ts-grid>div{min-width:0}
+.ts-canvas{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;border-radius:14px;box-shadow:0 8px 24px rgba(10,31,92,.2)}
+.ts-seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px;justify-content:center}
+.ts-seg button{flex:1 1 auto;min-height:44px;border:1.5px solid #b9c6e2;border-radius:10px;background:#fff;color:var(--blue);font:inherit;font-size:14.5px;font-weight:600;padding:6px 12px;cursor:pointer}
+.ts-seg button[aria-pressed="true"]{background:var(--blue-soft);border-color:var(--blue);color:var(--deep);font-weight:700}
+.ts-grid textarea{min-height:210px;font-size:15.5px;line-height:1.65;margin-bottom:12px}
+.ts-grid .textlink{display:block;width:100%;margin-top:8px;text-align:center}
+.ts-gain{margin-top:14px;padding:14px;border-radius:10px;background:#fffaf0;border:1px solid #e3cd96}
+.ts-gain div{display:flex;align-items:baseline;gap:8px;color:var(--deep);font-weight:600}
+.ts-gain b{font-family:var(--serif);font-size:28px;line-height:1.1}
+.ts-gain p{margin:6px 0 0;font-size:14.5px;color:#74500c}
+@media (min-width:760px){.ts-grid{grid-template-columns:minmax(240px,320px) 1fr;gap:24px}}
 .fold{margin-top:14px;border-top:1px solid var(--line)}
 .fold summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding-top:10px;font-weight:700;color:var(--blue);font-size:15px}
 .fold summary::-webkit-details-marker{display:none}
