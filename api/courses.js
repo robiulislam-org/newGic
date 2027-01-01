@@ -43,6 +43,13 @@ function isoDuration(s) {
   return h || m ? 'PT' + (h ? h[1] + 'H' : '') + (m ? m[1] + 'M' : '') : '';
 }
 
+// ফ্রি কোর্সের প্রশ্নোত্তর: course-faq.json { "<id>": [[প্রশ্ন, উত্তর, সূত্র]] }
+let FAQ = null;
+function faqOf(id) {
+  if (!FAQ) { try { FAQ = JSON.parse(fs.readFileSync(path.join(ROOT, 'course-faq.json'), 'utf8')); } catch (e) { FAQ = {}; } }
+  return FAQ[id] || [];
+}
+
 // প্রথম পার্ট (সবার জন্য খোলা অংশ) থেকে শুরুর কয়েক লাইন
 function excerpt(c) {
   let h = (c.chapters[0] && c.chapters[0].content) || '';
@@ -154,6 +161,7 @@ function coursePage(d, c) {
   const facts = `${bn(n)}টি পার্ট${c.duration ? ', ' + c.duration : ''}, বাংলায়।`;
   const desc = clip(`${c.tagline || c.title} ${facts} ${p.free ? 'পুরো কোর্স ফ্রি।' : 'প্রথম পার্ট ফ্রি।'}`, 165);
   const start = '/?course=' + c.id;
+  const fq = faqOf(c.id);
   const ex = excerpt(c), dur = isoDuration(c.duration);
   const same = d.list.filter(x => x.category === c.category && x.id !== c.id);
   const at = d.list.filter(x => x.category === c.category).findIndex(x => x.id === c.id);
@@ -167,7 +175,8 @@ function coursePage(d, c) {
     offers: { '@type': 'Offer', category: p.free ? 'Free' : 'Paid', price: p.amount, priceCurrency: 'BDT', url: SITE + url },
     hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', ...(dur ? { courseWorkload: dur } : {}) },
     syllabusSections: c.chapters.map(ch => ({ '@type': 'Syllabus', name: partName(ch.title) }))
-  }, crumbs([['হোম', '/'], ['সব কোর্স', '/courses'], [c.title, url]])];
+  }, crumbs([['হোম', '/'], ['সব কোর্স', '/courses'], [c.title, url]]),
+  ...(fq.length ? [{ '@type': 'FAQPage', inLanguage: 'bn', mainEntity: fq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [])];
   const body = `
 <div class="bc"><a href="/">হোম</a> › <a href="/courses">সব কোর্স</a> › <a href="${esc(catUrl)}">${esc(cat)}</a></div>
 <div class="hd"><div><h1>${esc(c.title)}</h1><p class="l">${esc(c.tagline || '')}</p>
@@ -176,6 +185,9 @@ function coursePage(d, c) {
 <div><img src="/images/courses/${c.id}.webp" alt="${esc(c.title)} কোর্সের কভার" width="640" height="360" fetchpriority="high"></div></div>
 <section><h2>এই কোর্সে যা যা আছে</h2><ol class="pt">${c.chapters.map((ch, i) => { const t = teaser(i); return `<li><i>${bn(i + 1)}</i><div><h3>${esc(partName(ch.title))}</h3>${t ? `<p>${esc(t)}</p>` : ''}</div></li>`; }).join('')}</ol></section>
 ${ex.length ? `<section><h2>প্রথম পার্ট থেকে একটু</h2><blockquote>${ex.map(t => `<p>${esc(t)}</p>`).join('')}</blockquote><p style="margin:14px 0 0"><a class="bt" href="${start}">বাকিটা পড়ুন</a></p></section>` : ''}
+${fq.length ? `<section class="qa"><h2>যে প্রশ্নগুলো বেশি আসে</h2>
+${fq.map(([q, a, src]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p><p class="nt">সূত্র: এই কোর্সের ${esc(src)}</p>`).join('\n')}
+<p class="nt">উত্তরগুলো কোর্স থেকে সংক্ষেপে নেওয়া, মাসআলা মূলত হানাফি মত অনুযায়ী। নিজের বিশেষ অবস্থার জন্য কাছের নির্ভরযোগ্য আলেমকে জিজ্ঞেস করুন।</p></section>` : ''}
 <section class="qa"><h2>জেনে রাখুন</h2>
 <h3>কোর্সটা কি ফ্রি?</h3><p>${p.free ? 'হ্যাঁ, সব পার্ট ফ্রি। শুধু Google অ্যাকাউন্ট দিয়ে লগইন করতে হয়।' : `প্রথম পার্ট ফ্রি। পুরো কোর্সের দাম ${p.label}, একবারই দিতে হয়, বিকাশ বা নগদে।`}</p>
 <h3>কীভাবে পড়ব?</h3><p>মোবাইল বা কম্পিউটারে, নিজের সময়মতো। ছোট ছোট পার্টে লেখা, সাথে কুইজ, আর শেষ করলে সনদ।</p>

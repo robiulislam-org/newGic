@@ -210,7 +210,7 @@
       "includeFiles": "{api/_og/**,node_modules/harfbuzzjs/dist/**}"
     },
     "api/courses.js": {
-      "includeFiles": "{courses-public.js,course-seo.json,course-parts/*/1.json}"
+      "includeFiles": "{courses-public.js,course-seo.json,course-faq.json,course-parts/*/1.json}"
     },
     "api/share.js": {
       "includeFiles": "api/_og/courses.json"
