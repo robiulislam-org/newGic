@@ -49,6 +49,7 @@ function excerpt(c) {
   if (!h) { try { h = JSON.parse(fs.readFileSync(path.join(ROOT, 'course-parts', String(c.id), '1.json'), 'utf8')).content || ''; } catch (e) {} }
   // ছবি-নির্ভর বড় পার্টে লেখা ছবির সাথে জোড়া, আলাদা করে তুললে খাপছাড়া লাগে; সেখানে পার্টের তালিকাই যথেষ্ট
   if (/class="gv/.test(h)) return [];
+  const h0 = h;
   h = h.replace(/<(style|svg|script|details)[\s\S]*?<\/\1>/g, ' ').replace(/<span class="ls-(?:src|s)">[\s\S]*?<\/span>/g, ' ');
   const out = []; let words = 0;
   // শুধু শুরুর টানা অনুচ্ছেদ: মাঝের আয়াত বা তালিকা বাদ দিয়ে পরের লেখা তুললে কথার সূত্র কেটে যায়
@@ -62,6 +63,9 @@ function excerpt(c) {
     out.push(t); words += t.split(' ').length;
     if (words >= 60 || out.length >= 3) break;
   }
+  // প্রথম পার্টের কল্পিত উদাহরণটা নিজেই সম্পূর্ণ, তাই আলাদা করে তুললেও অর্থ কাটে না (tools/first_parts.js)
+  const story = h0.match(/<p class="fp-story">([\s\S]*?)<\/p>/);
+  if (story) out.push('একটা কল্পিত উদাহরণ: ' + decode(story[1]).trim());
   return out;
 }
 

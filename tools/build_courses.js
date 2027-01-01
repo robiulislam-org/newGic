@@ -40,6 +40,8 @@ for (const [V2, f] of V2_DIRS.flatMap(d => fs.readdirSync(d).filter(f => /^cours
 // কোর্সের পরিচয় লাইন আর খোলা পাতার ঠিকানা (/courses/<slug>-<id>): course-seo.json থেকে।
 // v2 ফাইলের meta.tagline দেওয়া থাকলে সেটাই থাকে।
 require('./course_seo.js').apply(ctx.courses);
+// ৫ পার্টের কোর্সের খোলা প্রথম পার্টে উদাহরণ, নিজেকে যাচাই আর সামনের পার্টের তালিকা: first-parts.json থেকে
+require('./first_parts.js').apply(ctx.courses);
 
 // ── নীতিমালা ────────────────────────────────────────────────
 // ফ্রি: নামাজ ও কুরআন শিক্ষার মৌলিক কোর্স
