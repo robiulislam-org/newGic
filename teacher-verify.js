@@ -18,32 +18,32 @@
     if (el('tv-css')) return;
     const s = document.createElement('style'); s.id = 'tv-css';
     s.textContent = `
-      #tvCard{border:1.5px solid #f3c969;background:#fffdf6}
-      .tv-why{background:#fff4d6;border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:15px;line-height:1.7;color:#7c4a03}
-      #tvCard.ask{border-color:#e5d3a6;background:#fff}
-      .tv-ask{font-size:15.5px;line-height:1.85;color:#334155;margin:8px 0 14px}
-      .tv-step{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #f1ece2}
-      .tv-dot{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:#f1ece2;color:#7c4a03}
-      .tv-dot.ok{background:#ecfdf5;color:#047857}
-      .tv-step b{display:block;font-size:15.5px;line-height:1.5}
-      .tv-step small{display:block;color:#6b7280;font-size:13.5px;line-height:1.6}
-      .tv-tabs{display:flex;gap:8px;margin:12px 0}
-      .tv-tabs button{flex:1;padding:10px;border:1.5px solid #e5e0d4;border-radius:12px;background:#fff;font:inherit;font-weight:700;font-size:15px;color:#0f2744;cursor:pointer}
-      .tv-tabs button.on{background:#0f2744;border-color:#0f2744;color:#fff}
-      .tv-slot{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px dashed #d9cfb8;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+      #tvCard{border:0;border-top:5px solid var(--gold);background:#fff}
+      .tv-why{background:var(--amber-bg);border-radius:10px;padding:12px 14px;margin:10px 0 14px;font-size:15px;line-height:1.7;color:var(--amber)}
+      .tv-ask{font-size:15.5px;line-height:1.85;color:#3c4763;margin:8px 0 14px}
+      .tv-step{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+      .tv-dot{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;background:var(--blue-soft);color:var(--blue)}
+      .tv-dot.ok{background:var(--green-bg);color:var(--green)}
+      .tv-step b{display:block;font-size:16px;line-height:1.5}
+      .tv-step small{display:block;color:var(--muted);font-size:14px;line-height:1.6}
+      .tv-tabs{display:flex;gap:4px;margin:12px 0;padding:4px;border-radius:12px;background:var(--blue-soft)}
+      .tv-tabs button{flex:1;min-height:44px;padding:8px;border:0;border-radius:9px;background:none;font:inherit;font-weight:700;font-size:15px;color:var(--muted);cursor:pointer}
+      .tv-tabs button.on{background:#fff;color:var(--blue)}
+      .tv-slot{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px dashed #b9c6e2;border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fff}
       .tv-slot.ok{border-style:solid;border-color:#a7e3c4;background:#f3fdf8}
       .tv-slot span{font-weight:700;font-size:15px;line-height:1.4}
-      .tv-slot em{display:block;font-style:normal;font-weight:600;font-size:13px;color:#6b7280}
-      .tv-slot.ok em{color:#047857}
+      .tv-slot em{display:block;font-style:normal;font-weight:600;font-size:13.5px;color:var(--muted)}
+      .tv-slot.ok em{color:var(--green)}
       .tv-slot .btn{margin-top:0;width:auto;flex:none;white-space:nowrap}
-      .tv-safe{font-size:13.5px;color:#475569;line-height:1.65;margin-top:4px}`;
+      .tv-safe{display:flex;gap:9px;font-size:14px;color:var(--muted);line-height:1.65;margin:4px 0 0}
+      .tv-safe svg{width:20px;height:20px;margin-top:2px;color:var(--green)}`;
     document.head.appendChild(s);
   }
 
   function mount() {
     let c = el('tvCard'); if (c) return c;
     css();
-    const view = el('profileView'); if (!view) return null;
+    const view = el('tvSlot'); if (!view) return null;
     c = document.createElement('div'); c.className = 'card'; c.id = 'tvCard'; c.style.display = 'none';
     // নিজের পাতার সবার উপরে, যাতে লগইন করেই চোখে পড়ে
     view.insertBefore(c, view.firstChild);
@@ -64,7 +64,7 @@
     const idBox = `
       <div class="tv-tabs"><button type="button" data-tv-mode="nid" class="${mode === 'nid' ? 'on' : ''}">NID কার্ড</button><button type="button" data-tv-mode="passport" class="${mode === 'passport' ? 'on' : ''}">পাসপোর্ট</button></div>
       ${mode === 'nid' ? slot('nid_front') + slot('nid_back') : slot('passport')}
-      <p class="tv-safe">🔒 এই ছবি শুধু অ্যাডমিন দেখবেন। শিক্ষার্থী বা অভিভাবক কখনো দেখবেন না। পুরো কার্ড যেন ছবিতে আসে আর লেখা পরিষ্কার পড়া যায়।</p>
+      <p class="tv-safe"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg><span>এই ছবি শুধু অ্যাডমিন দেখবেন। শিক্ষার্থী বা অভিভাবক কখনো দেখবেন না। পুরো কার্ড যেন ছবিতে আসে আর লেখা পরিষ্কার পড়া যায়।</span></p>
       <input type="file" id="tvFile" accept="image/jpeg,image/png,image/webp" style="display:none">
       <div class="msg" id="tvMsg"></div>`;
     const certBtn = `<button type="button" class="btn ghost small" style="margin-top:8px" id="tvCert">${st.certs > 0 ? 'আরও সনদ দিন' : 'সনদের ছবি দিন'}</button>`;
@@ -83,7 +83,7 @@
       const due = st.time_over && st.due_on ? dateBn(st.due_on) : '';
       const step = (n, ok, title, sub, body) => `<div class="tv-step"><div class="tv-dot ${ok ? 'ok' : ''}">${ok ? '✓' : n}</div><div style="flex:1;min-width:0"><b>${title}</b><small>${sub}</small>${body || ''}</div></div>`;
       const idStep = step('১', st.id_ok, 'পরিচয়পত্র দিন', st.id_ok ? 'জমা হয়েছে।' : 'NID-এর দুই পাশ, অথবা পাসপোর্ট।', idBox);
-      const certStep = step('২', st.certs > 0, 'সনদ দিন (থাকলে)', st.certs > 0 ? bn(st.certs) + 'টি সনদ জমা আছে।' : 'হিফজ, দাওরা বা অন্য সনদের ছবি। সনদ দিলে অভিভাবকদের ভরসা বাড়ে।', '<br>' + certBtn);
+      const certStep = step('২', st.certs > 0, 'সনদ দিন (থাকলে)', st.certs > 0 ? bn(st.certs) + 'টি সনদ জমা আছে।' : 'হিফজ, দাওরা বা অন্য সনদের ছবি। সনদ দিলে অভিভাবকদের ভরসা বাড়ে।', certBtn);
       if (due) {
         // সময় দেওয়া হয়েছিল, তারিখ পার হয়েছে: কারণ বলে দেওয়া, আর পরে দেওয়ার ও চালুর অনুরোধের সুযোগ
         const sent = st.id_ok && st.requested_at;
@@ -111,10 +111,8 @@
     if (note) { const m = el('tvMsg'); if (m) { m.textContent = note[0]; m.className = 'msg ' + (note[1] ? 'ok' : 'err'); } }
     c.querySelectorAll('[data-tv-mode]').forEach((b) => b.onclick = () => { mode = b.dataset.tvMode; note = null; render(); });
     c.querySelectorAll('[data-tv]').forEach((b) => b.onclick = () => { const f = el('tvFile'); f.onchange = () => pick(f, b.dataset.tv, b); f.click(); });
-    const cert = el('tvCert'); if (cert) cert.onclick = () => { const t = el('tcCard'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    const cert = el('tvCert'); if (cert) cert.onclick = () => { goTab('profile'); const t = el('tcCard'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     const rq = el('tvReq'); if (rq) rq.onclick = () => request(rq);
-    // লুকানো থাকলে পুরোনো পাতার "ওয়েবসাইটে আমার প্রোফাইল" লিংকও দেখানোর মানে নেই
-    const pv = el('pvLink'); if (pv) pv.style.display = st.verified ? '' : 'none';
   }
 
   function say(t, ok) { note = t ? [t, ok] : null; const m = el('tvMsg'); if (m) { m.textContent = t || ''; m.className = 'msg' + (t ? (ok ? ' ok' : ' err') : ''); } }
@@ -141,14 +139,14 @@
   }
 
   async function send(kind, image, btn) {
-    const label = btn.textContent; btn.disabled = true; btn.textContent = '⏳ জমা হচ্ছে...';
+    const label = btn.textContent; btn.disabled = true; btn.textContent = 'জমা হচ্ছে...';
     try {
       const r = await rpc('teacher_submit_id', { p_token: token, p_kind: kind, p_image: image });
       if (!r || !r.success) { btn.disabled = false; btn.textContent = label; return say((r && r.message) || 'জমা হয়নি। আবার চেষ্টা করুন।'); }
       st = r;
       note = [r.id_ok ? (r.time_over && !r.verified ? 'পরিচয়পত্র জমা হয়েছে। এবার নিচ থেকে প্রোফাইল চালুর অনুরোধ পাঠান।' : 'পরিচয়পত্র জমা হয়েছে, জাযাকাল্লাহু খাইরান।') : KINDS[kind] + ' জমা হয়েছে। এবার অন্য পাশটা দিন।', true];
       render();
-    } catch (e) { btn.disabled = false; btn.textContent = label; if (!e || e.message !== 'expired') say('⚠️ জমা হয়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।'); }
+    } catch (e) { btn.disabled = false; btn.textContent = label; if (!e || e.message !== 'expired') say('জমা হয়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।'); }
   }
 
   async function request(btn) {
@@ -158,7 +156,7 @@
       const r = await rpc('teacher_request_show', { p_token: token });
       if (!r || !r.success) return bad((r && r.message) || 'অনুরোধ যায়নি। আবার চেষ্টা করুন।');
       st = r; note = null; render();
-    } catch (e) { if (!e || e.message !== 'expired') bad('⚠️ অনুরোধ যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।'); }
+    } catch (e) { if (!e || e.message !== 'expired') bad('অনুরোধ যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।'); }
   }
 
   async function load() {

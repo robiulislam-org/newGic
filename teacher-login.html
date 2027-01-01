@@ -8,199 +8,201 @@
 <meta name="description" content="Global Islamic Care শিক্ষকদের লগইন — নিজের প্রোফাইল দেখুন ও আপডেট করুন।">
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/teacher-page.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<style>
-  :root{
-    --navy:#0f2744; --navy-mid:#1e3d6e; --gold:#c8972a; --gold-light:#e5b95c; --gold-soft:rgba(200,151,42,.12);
-    --bg:#f8f6f1; --card:#ffffff; --text:#1c2433; --muted:#5f6b7d; --border:#e4ddd0;
-    --green:#047857; --green-bg:#ecfdf5; --red:#b91c1c; --red-bg:#fef2f2; --amber:#92400e; --amber-bg:#fffbeb;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0}
-  body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:var(--navy-mid)}
-  .top{background:linear-gradient(135deg,var(--navy),var(--navy-mid));color:#fff;padding:14px 16px}
-  .top-in{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700}
-  .brand img{width:36px;height:36px;border-radius:50%;border:2px solid var(--gold)}
-  .brand small{display:block;font-weight:500;color:var(--gold-light);font-size:12px;line-height:1.2}
-  .top button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
-  main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 20px;box-shadow:0 6px 24px rgba(15,39,68,.06);margin-bottom:16px}
-  h1{font-size:24px;margin:0 0 4px;color:var(--navy)}
-  h2{font-size:19px;margin:0 0 14px;color:var(--navy)}
-  .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
-  label{display:block;font-weight:600;margin:14px 0 6px;font-size:15px}
-  .hint{font-weight:400;color:var(--muted);font-size:13px}
-  input,textarea,select{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--text)}
-  input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
-  textarea{min-height:120px;resize:vertical}
-  .pin{letter-spacing:.5em;text-align:center;font-size:22px;font-weight:700}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 18px;border:0;border-radius:12px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;margin-top:18px;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy)}
-  .btn:disabled{opacity:.6;cursor:wait}
-  .btn.ghost{background:#fff;border:1.5px solid var(--border);color:var(--navy);font-size:15px;padding:11px 14px}
-  .btn.small{width:auto;margin-top:10px;padding:8px 14px;font-size:14px}
-  .msg{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px}
-  .msg.err{display:block;background:var(--red-bg);color:var(--red);border:1px solid #fecaca}
-  .msg.ok{display:block;background:var(--green-bg);color:var(--green);border:1px solid #a7f3d0}
-  .banner{border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:15px}
-  .banner.pending{background:var(--amber-bg);border:1px solid #fde68a;color:var(--amber)}
-  .banner.approved{background:var(--green-bg);border:1px solid #a7f3d0;color:var(--green)}
-  .banner.rejected{background:var(--red-bg);border:1px solid #fecaca;color:var(--red)}
-  .banner strong{display:block;font-size:16px;margin-bottom:2px}
-  .photo-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-  .avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;background:var(--gold-soft);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:36px;color:var(--gold);flex-shrink:0}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-  @media (max-width:520px){.grid2{grid-template-columns:1fr}}
-  .count{text-align:right;font-size:12px;color:var(--muted);margin-top:4px}
-  .help{text-align:center;color:var(--muted);font-size:14px;margin-top:16px}
-  .help a{color:var(--green);font-weight:700;text-decoration:none}
-  .steps{margin:0;padding-left:20px;color:var(--muted);font-size:14px}
-  .hidden{display:none !important}
-  .changed{border-color:var(--gold) !important;background:#fffdf6}
-  .loading{text-align:center;padding:40px 0;color:var(--muted)}
-
-.gv-guide{margin:8px 0 10px;border:1px solid #e7e2d6;border-radius:12px;background:#fbf9f4;}
-.gv-guide summary{cursor:pointer;padding:10px 14px;font-size:13.5px;font-weight:700;color:#1e3d6e;list-style:none;}
-.gv-guide summary::-webkit-details-marker{display:none;}
-.gv-guide summary::after{content:"＋";float:right;color:#a87a18;}
-.gv-guide[open] summary::after{content:"－";}
-.gv-body{padding:0 14px 12px;font-size:13.5px;color:#334155;line-height:1.7;}
-.gv-h{margin:8px 0 4px;font-weight:800;color:#0f2744;font-size:13.5px;}
-.gv-body ul,.gv-body ol{margin:0 0 6px;padding-left:20px;}
-.gv-body li{margin-bottom:3px;}
-.gv-note{margin:8px 0 0;font-size:12.5px;color:#64748b;}
-</style>
 <!-- Global Islamic Care app (PWA) -->
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#1A5F9E">
+<meta name="theme-color" content="#0a2a86">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Global Islamic Care">
 <script src="/pwa.js" defer></script>
 </head>
-<body>
-<header class="top">
-  <div class="top-in">
-    <a class="brand" href="/"><img src="logo.jpg" alt=""><span>Global Islamic Care<small>শিক্ষক প্যানেল</small></span></a>
-    <button type="button" id="logoutBtn" class="hidden" onclick="logout()">লগআউট</button>
+<body data-view="loadingView">
+
+<!-- লগইনের আগের পাতা -->
+<div id="authShell" class="auth hidden">
+  <div class="auth-art">
+    <a class="brand" href="/"><img src="/icons/icon-192.png" alt="" width="38" height="38"><span>Global Islamic Care</span></a>
+    <div class="auth-hero">
+      <div>
+        <h1><small>আসসালামু আলাইকুম</small>সম্মানিত শিক্ষক</h1>
+        <p>এটা আপনার নিজের পাতা। প্রোফাইল, সনদ আর শিক্ষার্থীর খোঁজ, সব এখানে।</p>
+      </div>
+      <img src="/images/brand/gic-qaf.webp" alt="" width="404" height="584">
+    </div>
   </div>
-</header>
-
-<main>
-  <!-- লগইন -->
-  <section id="loginView" class="card hidden">
-    <h1>শিক্ষক লগইন</h1>
-    <p class="sub">আপনার মোবাইল নম্বর আর ৬ সংখ্যার পিন দিন।</p>
-    <form onsubmit="doLogin(event)" autocomplete="on">
-      <label for="lgPhone">মোবাইল নম্বর</label>
-      <input id="lgPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="username" required>
-      <label for="lgPin">পিন (৬ সংখ্যা)</label>
-      <input id="lgPin" class="pin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9০-৯]{6}" placeholder="••••••" autocomplete="current-password" required>
-      <button class="btn" id="lgBtn" type="submit">লগইন করুন</button>
-      <div class="msg" id="lgMsg"></div>
-    </form>
-    <p class="help">পিন পাননি বা ভুলে গেছেন?<br><a href="https://wa.me/8801733017521?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%B6%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%95%20%E0%A6%B2%E0%A6%97%E0%A6%87%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A6%BF%E0%A6%A8%20%E0%A6%A6%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A5%A4" target="_blank" rel="noopener">💬 WhatsApp-এ যোগাযোগ করুন</a></p>
-    <p class="help">শিক্ষার্থী? <a href="/free-courses">কোর্স পেজে Google দিয়ে লগইন করুন</a></p>
-  </section>
-
-  <!-- প্রথমবার পিন বদলানো -->
-  <section id="pinView" class="card hidden">
-    <h1>নিজের পিন ঠিক করুন</h1>
-    <p class="sub">নিরাপত্তার জন্য প্রথমবার লগইনের পর অ্যাডমিনের দেওয়া পিন বদলে নিজের একটা পিন দিন। এটা কাউকে বলবেন না।</p>
-    <form onsubmit="doChangePin(event, true)">
-      <label for="npPin">নতুন পিন (৬ সংখ্যা)</label>
-      <input id="npPin" class="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="new-password" required>
-      <label for="npPin2">আবার নতুন পিন</label>
-      <input id="npPin2" class="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="new-password" required>
-      <button class="btn" id="npBtn" type="submit">পিন সেভ করুন</button>
-      <div class="msg" id="npMsg"></div>
-    </form>
-  </section>
-
-  <div id="loadingView" class="loading">লোড হচ্ছে...</div>
-
-  <!-- প্রোফাইল -->
-  <section id="profileView" class="hidden">
-    <div class="card" style="padding-bottom:16px">
-      <h1 id="pvTitle">আসসালামু আলাইকুম</h1>
-      <p class="sub" style="margin-bottom:6px">এখানে আপনার প্রোফাইলের তথ্য বদলাতে পারবেন। আপনি যা বদলাবেন, অ্যাডমিন অনুমোদন দেওয়ার পরই সেটা ওয়েবসাইটে দেখা যাবে।</p>
-      <a id="pvLink" href="/teachers" target="_blank" rel="noopener" style="font-weight:600;font-size:15px">ওয়েবসাইটে আমার প্রোফাইল দেখুন ↗</a>
-      <a href="/policy#teacher-code" target="_blank" rel="noopener" style="display:block;margin-top:8px;font-weight:600;font-size:15px">শিক্ষকের আচরণবিধি পড়ুন ↗</a>
-    </div>
-
-    <div id="pvBanner"></div>
-    <div id="pvCourses"></div>
-    <div id="pvStudents"></div>
-
-    <form class="card" onsubmit="submitEdit(event)" id="editForm">
-      <h2>আমার প্রোফাইল</h2>
-
-      <label>প্রোফাইল ছবি</label>
-      <div class="photo-row">
-        <div id="avatarBox" class="avatar">👤</div>
-        <div>
-          <input type="file" id="photoFile" accept="image/*" class="hidden" onchange="pickPhoto(this)">
-          <button type="button" class="btn ghost small" onclick="document.getElementById('photoFile').click()">📷 নতুন ছবি দিন</button>
-          <div class="hint" style="margin-top:6px">মুখ পরিষ্কার দেখা যায় এমন ছবি দিন।</div>
-        </div>
-      </div>
-
-      <label for="fName">পূর্ণ নাম</label>
-      <input id="fName" maxlength="80" required>
-
-      <label for="fDesignation">পদবি <span class="hint">(যেমন: হাফেজ ও কোরআন শিক্ষক)</span></label>
-      <input id="fDesignation" maxlength="80">
-
-      <label for="fBio">নিজের সম্পর্কে</label>
-      <textarea id="fBio" maxlength="3000" oninput="countBio()"></textarea>
-      <div class="count" id="bioCount">0 / 3000</div>
-
-      <label for="fQual">যোগ্যতা <span class="hint">(প্রতি লাইনে একটি)</span></label>
-      <textarea id="fQual" style="min-height:90px" placeholder="হাফেজে কোরআন&#10;দাওরায়ে হাদিস"></textarea>
-
-      <label for="fSpec">যা পড়ান <span class="hint">(প্রতি লাইনে একটি)</span></label>
-      <textarea id="fSpec" style="min-height:90px" placeholder="নূরানী কায়দা&#10;তাজউইদ&#10;হিফজ"></textarea>
-
-      <label for="fLang">যে ভাষায় পড়ান <span class="hint">(প্রতি লাইনে একটি)</span></label>
-      <textarea id="fLang" style="min-height:70px" placeholder="বাংলা&#10;English"></textarea>
-
-      <div class="grid2">
-        <div>
-          <label for="fFee">মাসিক ফি</label>
-          <input id="fFee" maxlength="60" placeholder="যেমন: ১৫০০ টাকা">
-        </div>
-        <div>
-          <label for="fHour">ঘণ্টা প্রতি ফি <span class="hint">(ঐচ্ছিক)</span></label>
-          <input id="fHour" maxlength="60" placeholder="যেমন: $5">
-        </div>
-      </div>
-
-      <label for="fExp">পড়ানোর অভিজ্ঞতা (বছর)</label>
-      <input id="fExp" type="number" inputmode="numeric" min="0" max="99">
-
-      <label for="fVideo">পরিচিতি ভিডিওর লিংক <span class="hint">(ঐচ্ছিক, YouTube)</span></label>
-      <div class="gv-tip" style="margin:6px 0 10px;padding:12px 14px;border-radius:12px;background:#eef5ff;border:1px solid #cfe0f7;font-size:14px;line-height:1.75;color:#1e293b;text-align:left;"><b style="color:#0f2744;">পরিচিতি ভিডিও (১ থেকে ২ মিনিট):</b> ক্যামেরার সামনে নিজের নাম, পড়াশোনা, কোন বিষয় পড়ান আর কীভাবে পড়ান, সংক্ষেপে বলুন।<div style="margin-top:8px;padding:8px 12px;border-radius:8px;background:#ffffff;border-left:3px solid #c8972a;color:#334155;">যেমন: "আসসালামু আলাইকুম, আমি অমুক, দাওরায়ে হাদিস পাশ, ৫ বছর ধরে কুরআন পড়াই।"</div><div style="margin-top:8px;">🎥 ভালো আলোতে, শান্ত জায়গায়, মোবাইল সোজা না, আড়াআড়ি ধরে রেকর্ড করুন।</div></div><details class="gv-guide"><summary>YouTube লিংক কীভাবে দেবেন? (৩ ধাপ)</summary><div class="gv-body"><p class="gv-h">লিংক দেওয়ার ৩ ধাপ</p><ol><li>YouTube-এ ভিডিও আপলোড করুন, <b>Visibility</b>-তে <b>Unlisted</b> বেছে নিন (শুধু লিংক যার কাছে থাকবে, সে-ই দেখবে)।</li><li>আপলোড হলে <b>Share</b> চেপে লিংক কপি করুন।</li><li>লিংকটা এই ঘরে পেস্ট করুন।</li></ol><p class="gv-note">ভিডিওতে কোনো শিক্ষার্থীর মুখ বা তথ্য রাখবেন না। যাচাইয়ের পর ভিডিওটি আপনার প্রোফাইলের উপরের দিকে দেখাবে। অভিভাবকরা ভিডিও দেখে সবচেয়ে বেশি ভরসা পান।</p></div></details>
-      <input id="fVideo" type="url" maxlength="300" placeholder="https://youtu.be/...">
-
-      <button class="btn" id="saveBtn" type="submit">✅ অনুমোদনের জন্য জমা দিন</button>
-      <div class="msg" id="saveMsg"></div>
-    </form>
-
-    <div class="card">
-      <h2>পিন পরিবর্তন</h2>
-      <form onsubmit="doChangePin(event, false)">
-        <label for="cpOld">বর্তমান পিন</label>
-        <input id="cpOld" class="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="current-password" required>
-        <label for="cpNew">নতুন পিন</label>
-        <input id="cpNew" class="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="new-password" required>
-        <button class="btn ghost" id="cpBtn" type="submit">পিন বদলান</button>
-        <div class="msg" id="cpMsg"></div>
+  <div class="auth-main">
+    <!-- লগইন -->
+    <section id="loginView" class="hidden">
+      <h2>শিক্ষক লগইন</h2>
+      <p class="sub">আপনার মোবাইল নম্বর আর ৬ সংখ্যার পিন দিন।</p>
+      <form onsubmit="doLogin(event)" autocomplete="on">
+        <label for="lgPhone">মোবাইল নম্বর</label>
+        <input id="lgPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="username" required>
+        <label for="lgPin">পিন (৬ সংখ্যা)</label>
+        <input id="lgPin" class="pin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9০-৯]{6}" placeholder="••••••" autocomplete="current-password" required>
+        <button class="btn" id="lgBtn" type="submit">লগইন করুন</button>
+        <div class="msg" id="lgMsg" role="status"></div>
       </form>
+      <a class="auth-help" href="https://wa.me/8801733017521?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%B6%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%95%20%E0%A6%B2%E0%A6%97%E0%A6%87%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A6%BF%E0%A6%A8%20%E0%A6%A6%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A5%A4" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 18.900L4 20z"/></svg><span><b>পিন পাননি বা ভুলে গেছেন?</b>WhatsApp-এ যোগাযোগ করুন</span></a>
+      <p class="auth-alt">শিক্ষার্থী? <a href="/free-courses">কোর্স পেজে Google দিয়ে লগইন করুন</a></p>
+      <div class="auth-in">
+        <h3>লগইন করলে যা পাবেন</h3>
+        <ul class="nuq">
+          <li>নিজের প্রোফাইল, ছবি আর সনদ নিজেই গুছিয়ে রাখা</li>
+          <li>কতজন প্রোফাইল দেখেছেন আর যোগাযোগে চেপেছেন, তার হিসাব</li>
+          <li>শিক্ষক হিসেবে GIC-এর সব কোর্স ফ্রিতে পড়া</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- প্রথমবার পিন বদলানো -->
+    <section id="pinView" class="hidden">
+      <h2>নিজের পিন ঠিক করুন</h2>
+      <p class="sub">নিরাপত্তার জন্য প্রথমবার লগইনের পর অ্যাডমিনের দেওয়া পিন বদলে নিজের একটা পিন দিন। এটা কাউকে বলবেন না।</p>
+      <form onsubmit="doChangePin(event, true)">
+        <label for="npPin">নতুন পিন (৬ সংখ্যা)</label>
+        <input id="npPin" class="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="new-password" required>
+        <label for="npPin2">আবার নতুন পিন</label>
+        <input id="npPin2" class="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="new-password" required>
+        <button class="btn" id="npBtn" type="submit">পিন সেভ করুন</button>
+        <div class="msg" id="npMsg" role="status"></div>
+      </form>
+      <p class="auth-alt"><a href="#" onclick="logout();return false">লগআউট</a></p>
+    </section>
+    <div class="auth-foot"><a href="/policy#teacher-code">শিক্ষকের আচরণবিধি</a><a href="/policy">নীতিমালা</a><a href="/contact">যোগাযোগ</a></div>
+  </div>
+</div>
+
+<div id="loadingView" class="loading"><img src="/images/brand/gic-qaf.webp" alt="" width="404" height="584"><span>লোড হচ্ছে...</span></div>
+
+<!-- শিক্ষকের নিজের পাতা -->
+<div id="profileView" class="hidden">
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="/"><img src="/icons/icon-192.png" alt="" width="38" height="38"><span>Global Islamic Care</span></a>
+      <button type="button" id="logoutBtn" onclick="logout()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>লগআউট</button>
     </div>
-  </section>
-</main>
+    <div class="hero" id="tpHero"></div>
+  </header>
+
+  <div class="wrap">
+    <nav class="tabs" role="tablist" aria-label="আমার পাতা">
+      <button type="button" role="tab" data-tab="home" aria-selected="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>আমার হিসাব</span></button>
+      <button type="button" role="tab" data-tab="profile" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.2-4 4.300-6 8-6s6.800 2 8 6"/></svg><span>প্রোফাইল</span></button>
+      <button type="button" role="tab" data-tab="learn" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.800v13.700c3.500-.3 6.500.2 8.500 1.700 2-1.500 5-2 8.500-1.700V4.800C17 4.500 14 5 12 6.500zM12 6.500v13.700"/></svg><span>কোর্স ও টুল</span></button>
+      <button type="button" role="tab" data-tab="settings" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg><span>ফি ও সেটিং</span></button>
+    </nav>
+
+    <main>
+      <div id="tvSlot"></div>
+      <div id="pvBanner"></div>
+
+      <section data-panel="home">
+        <div id="pvStudents"></div>
+        <div id="tpHome"></div>
+      </section>
+
+      <section data-panel="profile" class="hidden">
+        <form class="card" onsubmit="submitEdit(event)" id="editForm">
+          <h2>আমার প্রোফাইল</h2>
+          <p class="sub">আপনি যা বদলাবেন, অ্যাডমিন অনুমোদন দেওয়ার পরই সেটা ওয়েবসাইটে দেখা যাবে।</p>
+
+          <fieldset class="part">
+            <legend>ছবি ও পরিচয়</legend>
+            <div class="photo-row">
+              <div id="avatarBox" class="avatar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.2-4 4.300-6 8-6s6.800 2 8 6"/></svg></div>
+              <div>
+                <input type="file" id="photoFile" accept="image/*" class="hidden" onchange="pickPhoto(this)">
+                <button type="button" class="btn ghost small" id="photoBtn" onclick="document.getElementById('photoFile').click()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.400"/></svg>নতুন ছবি দিন</button>
+                <div class="hint" style="margin-top:6px">মুখ পরিষ্কার দেখা যায় এমন ছবি দিন।</div>
+              </div>
+            </div>
+
+            <label for="fName">পূর্ণ নাম</label>
+            <input id="fName" maxlength="80" required>
+
+            <label for="fDesignation">পদবি <span class="hint">(যেমন: হাফেজ ও কোরআন শিক্ষক)</span></label>
+            <input id="fDesignation" maxlength="80">
+
+            <label for="fBio">নিজের সম্পর্কে</label>
+            <textarea id="fBio" maxlength="3000" oninput="countBio()"></textarea>
+            <div class="count" id="bioCount">0 / 3000</div>
+          </fieldset>
+
+          <fieldset class="part">
+            <legend>যোগ্যতা ও বিষয়</legend>
+            <label for="fQual">যোগ্যতা <span class="hint">(প্রতি লাইনে একটি)</span></label>
+            <textarea id="fQual" style="min-height:90px" placeholder="হাফেজে কোরআন&#10;দাওরায়ে হাদিস"></textarea>
+
+            <label for="fSpec">যা পড়ান <span class="hint">(প্রতি লাইনে একটি)</span></label>
+            <textarea id="fSpec" style="min-height:90px" placeholder="নূরানী কায়দা&#10;তাজউইদ&#10;হিফজ"></textarea>
+
+            <label for="fLang">যে ভাষায় পড়ান <span class="hint">(প্রতি লাইনে একটি)</span></label>
+            <textarea id="fLang" style="min-height:70px" placeholder="বাংলা&#10;English"></textarea>
+
+            <label for="fExp">পড়ানোর অভিজ্ঞতা (বছর)</label>
+            <input id="fExp" type="number" inputmode="numeric" min="0" max="99">
+          </fieldset>
+
+          <fieldset class="part">
+            <legend>পড়ানোর ফি</legend>
+            <div class="grid2">
+              <div>
+                <label for="fFee">মাসিক ফি</label>
+                <input id="fFee" maxlength="60" placeholder="যেমন: ১৫০০ টাকা">
+              </div>
+              <div>
+                <label for="fHour">ঘণ্টা প্রতি ফি <span class="hint">(ঐচ্ছিক)</span></label>
+                <input id="fHour" maxlength="60" placeholder="যেমন: $5">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="part">
+            <legend>পরিচিতি ভিডিও</legend>
+            <div class="tipbox" style="margin-top:12px"><b>পরিচিতি ভিডিও (১ থেকে ২ মিনিট):</b> ক্যামেরার সামনে নিজের নাম, পড়াশোনা, কোন বিষয় পড়ান আর কীভাবে পড়ান, সংক্ষেপে বলুন।<q>যেমন: "আসসালামু আলাইকুম, আমি অমুক, দাওরায়ে হাদিস পাশ, ৫ বছর ধরে কুরআন পড়াই।"</q>ভালো আলোতে, শান্ত জায়গায়, মোবাইল সোজা না, আড়াআড়ি ধরে রেকর্ড করুন।</div>
+            <details class="fold"><summary>YouTube লিংক কীভাবে দেবেন? (৩ ধাপ)</summary><div class="gv-body"><ol><li>YouTube-এ ভিডিও আপলোড করুন, <b>Visibility</b>-তে <b>Unlisted</b> বেছে নিন (শুধু লিংক যার কাছে থাকবে, সে-ই দেখবে)।</li><li>আপলোড হলে <b>Share</b> চেপে লিংক কপি করুন।</li><li>লিংকটা এই ঘরে পেস্ট করুন।</li></ol><p class="note">ভিডিওতে কোনো শিক্ষার্থীর মুখ বা তথ্য রাখবেন না। যাচাইয়ের পর ভিডিওটি আপনার প্রোফাইলের উপরের দিকে দেখাবে। অভিভাবকরা ভিডিও দেখে সবচেয়ে বেশি ভরসা পান।</p></div></details>
+            <label for="fVideo">পরিচিতি ভিডিওর লিংক <span class="hint">(ঐচ্ছিক, YouTube)</span></label>
+            <input id="fVideo" type="url" maxlength="300" placeholder="https://youtu.be/...">
+          </fieldset>
+
+          <button class="btn" id="saveBtn" type="submit">অনুমোদনের জন্য জমা দিন</button>
+          <div class="msg" id="saveMsg" role="status"></div>
+        </form>
+      </section>
+
+      <section data-panel="learn" class="hidden">
+        <div id="pvCourses"></div>
+        <div id="tpLearn"></div>
+      </section>
+
+      <section data-panel="settings" class="hidden">
+        <div id="tpFee"></div>
+        <div id="tpSet"></div>
+        <div class="card">
+          <h2>পিন পরিবর্তন</h2>
+          <form onsubmit="doChangePin(event, false)">
+            <label for="cpOld">বর্তমান পিন</label>
+            <input id="cpOld" class="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="current-password" required>
+            <label for="cpNew">নতুন পিন</label>
+            <input id="cpNew" class="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="new-password" required>
+            <button class="btn ghost" id="cpBtn" type="submit">পিন বদলান</button>
+            <div class="msg" id="cpMsg" role="status"></div>
+          </form>
+        </div>
+        <div class="card golist">
+          <a href="/policy#teacher-code" target="_blank" rel="noopener">শিক্ষকের আচরণবিধি পড়ুন</a>
+          <a href="/policy" target="_blank" rel="noopener">নীতিমালা</a>
+        </div>
+        <div id="tpWipe"></div>
+      </section>
+    </main>
+  </div>
+</div>
 
 <script>
 const SUPA_URL = 'https://abpweawndpnaftkcsdcp.supabase.co';
@@ -218,17 +220,48 @@ function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; }
 const $ = id => document.getElementById(id);
 const bnToEn = s => String(s || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
 function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function show(id){ ['loginView','pinView','loadingView','profileView'].forEach(v => $(v).classList.toggle('hidden', v !== id)); $('logoutBtn').classList.toggle('hidden', id === 'loginView' || id === 'loadingView'); window.scrollTo(0,0); }
+function show(id){ ['loginView','pinView','loadingView','profileView'].forEach(v => $(v).classList.toggle('hidden', v !== id)); $('authShell').classList.toggle('hidden', id !== 'loginView' && id !== 'pinView'); document.body.dataset.view = id; window.scrollTo(0,0); }
+
+// ── নিচের (কম্পিউটারে বাঁ পাশের) মেনু ──
+function goTab(name, target){
+  document.querySelectorAll('[data-panel]').forEach(p => p.classList.toggle('hidden', p.dataset.panel !== name));
+  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+  // পরিচয়পত্রের কার্ড প্রথম পাতায়; জমা দেওয়া পরিবর্তনের খবর প্রথম পাতায় আর প্রোফাইলে
+  $('tvSlot').classList.toggle('hidden', name !== 'home');
+  $('pvBanner').classList.toggle('hidden', name !== 'home' && name !== 'profile');
+  const el = target && $(target);
+  if (el){ el.scrollIntoView({ behavior:'smooth', block: 'center' }); if (/^(INPUT|TEXTAREA)$/.test(el.tagName)) el.focus({ preventScroll:true }); }
+  else window.scrollTo(0, 0);
+}
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => goTab(b.dataset.tab));
+
+// ── নিশ্চিত করার জানালা: হ্যাঁ হলে {reason}, না হলে null ──
+function askBox(o){
+  const d = document.createElement('dialog');
+  if (!d.showModal) return Promise.resolve(confirm(o.title + '\n\n' + (o.text || '')) ? { reason: o.reason ? (prompt('কারণ লিখুন (ঐচ্ছিক):', '') || '') : '' } : null);
+  return new Promise(res => {
+    d.className = 'askdlg';
+    d.innerHTML = '<h2>' + esc(o.title) + '</h2><p>' + esc(o.text || '') + '</p>' +
+      (o.reason ? '<label for="askWhy">কারণ <span class="hint">(ঐচ্ছিক)</span></label><textarea id="askWhy" maxlength="500" style="min-height:76px"></textarea>' : '') +
+      (o.danger ? '<button type="button" class="btn" data-no autofocus>' + esc(o.no || 'না, থাকুক') + '</button><button type="button" class="btn danger" data-yes>' + esc(o.yes) + '</button>'
+                : '<button type="button" class="btn" data-yes>' + esc(o.yes) + '</button><button type="button" class="btn ghost" data-no>' + esc(o.no || 'না, থাকুক') + '</button>');
+    let out = null;
+    d.querySelector('[data-yes]').onclick = () => { const w = d.querySelector('#askWhy'); out = { reason: w ? w.value.trim() : '' }; d.close(); };
+    d.querySelector('[data-no]').onclick = () => d.close();
+    d.onclose = () => { d.remove(); res(out); };
+    document.body.appendChild(d); d.showModal();
+  });
+}
 function msg(id, text, ok){ const el = $(id); el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); }
 function clearMsg(id){ $(id).className = 'msg'; $(id).textContent = ''; $(id).style.display = ''; $(id).style.padding = ''; }
-function busy(id, on, label){ const b = $(id); if (on){ b.dataset.label = b.textContent; b.textContent = '⏳ অপেক্ষা করুন...'; b.disabled = true; } else { b.textContent = label || b.dataset.label; b.disabled = false; } }
+function busy(id, on, label){ const b = $(id); if (on){ b.dataset.label = b.textContent; b.textContent = 'অপেক্ষা করুন...'; b.disabled = true; } else { b.textContent = label || b.dataset.label; b.disabled = false; } }
 async function rpc(fn, args){
   const { data, error } = await db.rpc(fn, args);
   if (error) throw error;
   if (data && data.expired){ store(TOKEN_KEY, null); token = null; show('loginView'); throw new Error('expired'); }
   return data;
 }
-const netErr = '⚠️ সংযোগে সমস্যা হয়েছে। ইন্টারনেট চেক করে আবার চেষ্টা করুন।';
+const netErr = 'সংযোগে সমস্যা হয়েছে। ইন্টারনেট চেক করে আবার চেষ্টা করুন।';
 
 async function doLogin(e){
   e.preventDefault(); clearMsg('lgMsg');
@@ -251,18 +284,17 @@ async function explainAccount(phone){
     const st = r && r.status;
     if (!st || st === 'teacher') return false;
     const box = $('lgMsg');
-    const card = (title, body, btns) => '<div style="text-align:left;background:#fffdf8;border:1px solid var(--border);border-radius:14px;padding:16px 16px 6px;margin-top:6px;color:var(--navy)">' +
-      '<b style="display:block;font-size:16px;margin-bottom:6px">' + title + '</b><div style="font-size:14.5px;line-height:1.7;color:#4b5565">' + body + '</div>' + (btns || '') + '</div>';
-    const b1 = '<a class="btn" style="text-decoration:none;font-size:15px;padding:12px;margin-top:14px" href="/?apply=teacher">শিক্ষক হিসেবে আবেদন করুন</a>';
-    const b2 = '<a class="btn ghost" style="text-decoration:none;margin:10px 0 10px" href="/free-courses?login=1">আমি শিক্ষার্থী</a>';
+    const card = (title, body, btns) => '<div class="acct"><b>' + title + '</b><p>' + body + '</p>' + (btns || '') + '</div>';
+    const b1 = '<a class="btn" href="/?apply=teacher">শিক্ষক হিসেবে আবেদন করুন</a>';
+    const b2 = '<a class="btn ghost" style="margin-top:10px" href="/free-courses?login=1">আমি শিক্ষার্থী</a>';
     let h = '';
     if (st === 'none') h = card('এই নম্বরে কোনো শিক্ষক অ্যাকাউন্ট নেই', 'শিক্ষক হিসেবে যুক্ত হতে আগে আবেদন করুন। যাচাইয়ের পর আপনার প্রোফাইল ওয়েবসাইটে আসবে আর লগইনের পিন পাবেন।', b1 + b2);
     else if (st === 'pending'){
       let d = ''; try{ d = new Date(r.applied_at).toLocaleDateString('bn-BD', { day:'numeric', month:'long', year:'numeric' }); }catch(e){}
-      h = card('আপনার আবেদন যাচাই চলছে', (d ? 'আবেদনের তারিখ: ' + esc(d) + '।<br>' : '') + 'যাচাই শেষ হলে প্রোফাইল লাইভ হবে আর লগইনের পিন আপনার WhatsApp-এ পাঠানো হবে, ইনশাআল্লাহ। সাধারণত কয়েক দিন লাগে।', '<div style="height:10px"></div>');
+      h = card('আপনার আবেদন যাচাই চলছে', (d ? 'আবেদনের তারিখ: ' + esc(d) + '।<br>' : '') + 'যাচাই শেষ হলে প্রোফাইল লাইভ হবে আর লগইনের পিন আপনার WhatsApp-এ পাঠানো হবে, ইনশাআল্লাহ। সাধারণত কয়েক দিন লাগে।');
     }
-    else if (st === 'rejected') h = card('আবেদনটি এবার অনুমোদন পায়নি', 'তথ্য বা কাগজপত্র সম্পূর্ণ না থাকলে এমন হতে পারে। চাইলে সঠিক তথ্য দিয়ে আবার আবেদন করতে পারেন।', b1.replace('শিক্ষক হিসেবে আবেদন করুন', 'আবার আবেদন করুন') + '<div style="height:10px"></div>');
-    else if (st === 'no_pin') h = card('আপনার লগইন এখনো চালু হয়নি', 'আপনার আবেদন অনুমোদিত হয়েছে। লগইনের পিন শিগগির আপনার WhatsApp-এ পাঠানো হবে। দেরি হলে নিচের WhatsApp লিংকে জানান।', '<div style="height:10px"></div>');
+    else if (st === 'rejected') h = card('আবেদনটি এবার অনুমোদন পায়নি', 'তথ্য বা কাগজপত্র সম্পূর্ণ না থাকলে এমন হতে পারে। চাইলে সঠিক তথ্য দিয়ে আবার আবেদন করতে পারেন।', b1.replace('শিক্ষক হিসেবে আবেদন করুন', 'আবার আবেদন করুন'));
+    else if (st === 'no_pin') h = card('আপনার লগইন এখনো চালু হয়নি', 'আপনার আবেদন অনুমোদিত হয়েছে। লগইনের পিন শিগগির আপনার WhatsApp-এ পাঠানো হবে। দেরি হলে নিচের WhatsApp লিংকে জানান।');
     else return false;
     box.className = 'msg'; box.style.display = 'block'; box.style.padding = '0'; box.innerHTML = h;
     return true;
@@ -283,7 +315,7 @@ async function doChangePin(e, first){
     if (!r.success){ msg(m, r.message); return; }
     lastPin = '';
     if (first){ $('npPin').value = $('npPin2').value = ''; await openProfile(); }
-    else { $('cpOld').value = $('cpNew').value = ''; msg(m, '✅ ' + r.message, true); }
+    else { $('cpOld').value = $('cpNew').value = ''; msg(m, r.message, true); }
   }catch(err){ if (err.message !== 'expired') msg(m, netErr); }
   finally{ busy(b, false); }
 }
@@ -298,7 +330,7 @@ const lines = v => String(v || '').split('\n').map(s => s.trim()).filter(Boolean
 function setAvatar(src){
   const box = $('avatarBox');
   if (src){ box.outerHTML = `<img id="avatarBox" class="avatar" alt="" src="${esc(src)}">`; }
-  else { box.outerHTML = '<div id="avatarBox" class="avatar">👤</div>'; }
+  else { box.outerHTML = '<div id="avatarBox" class="avatar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.2-4 4.300-6 8-6s6.800 2 8 6"/></svg></div>'; }
 }
 
 function fillForm(p){
@@ -321,18 +353,18 @@ function renderBanner(r){
   let h = '';
   if (r.pending){
     const fields = Object.keys(r.pending.changes || {}).map(k => FIELD_LABELS[k] || k).join(', ');
-    h = `<div class="banner pending"><strong>⏳ অনুমোদনের অপেক্ষায়</strong>আপনার পরিবর্তন (${esc(fields)}) ${esc(fmtDate(r.pending.created_at))} জমা হয়েছে। অ্যাডমিন অনুমোদন দিলেই ওয়েবসাইটে দেখা যাবে। নিচের ফর্মে আপনার জমা দেওয়া তথ্যই দেখানো হচ্ছে।
+    h = `<div class="banner pending"><strong>অনুমোদনের অপেক্ষায়</strong>আপনার পরিবর্তন (${esc(fields)}) ${esc(fmtDate(r.pending.created_at))} জমা হয়েছে। অ্যাডমিন অনুমোদন দিলেই ওয়েবসাইটে দেখা যাবে। প্রোফাইলের ফর্মে আপনার জমা দেওয়া তথ্যই দেখানো হচ্ছে।
       <div><button type="button" class="btn ghost small" onclick="cancelEdit()">জমা দেওয়া পরিবর্তন বাতিল করুন</button></div></div>`;
   } else if (r.last_review){
     const lr = r.last_review;
     h = lr.status === 'approved'
-      ? `<div class="banner approved"><strong>✅ আপনার সর্বশেষ পরিবর্তন অনুমোদিত হয়েছে</strong>${lr.admin_note ? esc(lr.admin_note) : 'এখন ওয়েবসাইটে দেখা যাচ্ছে।'}</div>`
-      : `<div class="banner rejected"><strong>❌ আপনার সর্বশেষ পরিবর্তন অনুমোদিত হয়নি</strong>${lr.admin_note ? 'কারণ: ' + esc(lr.admin_note) : 'প্রয়োজনে ঠিক করে আবার জমা দিন।'}</div>`;
+      ? `<div class="banner approved"><strong>আপনার সর্বশেষ পরিবর্তন অনুমোদিত হয়েছে</strong>${lr.admin_note ? esc(lr.admin_note) : 'এখন ওয়েবসাইটে দেখা যাচ্ছে।'}</div>`
+      : `<div class="banner rejected"><strong>আপনার সর্বশেষ পরিবর্তন অনুমোদিত হয়নি</strong>${lr.admin_note ? 'কারণ: ' + esc(lr.admin_note) : 'প্রয়োজনে ঠিক করে আবার জমা দিন।'}</div>`;
   }
   $('pvBanner').innerHTML = h;
 }
 
-async function openProfile(){
+async function openProfile(tab){
   show('loadingView');
   try{
     const r = await rpc('teacher_get_profile', { p_token: token });
@@ -340,12 +372,10 @@ async function openProfile(){
     if (r.must_change_pin && lastPin){ show('pinView'); return; }
     profile = r.profile;
     try { if (profile && profile.name) store('gic_teacher_name', profile.name); } catch(e) {}
-    $('pvTitle').textContent = 'আসসালামু আলাইকুম, ' + (profile.name || '');
-    $('pvLink').href = '/teachers?id=' + encodeURIComponent(r.slug || r.teacher_id);
     // অপেক্ষমাণ পরিবর্তন থাকলে ফর্মে সেটাই দেখাই, যাতে শিক্ষক বুঝতে পারেন কী জমা আছে
     fillForm(Object.assign({}, profile, (r.pending && r.pending.changes) || {}));
     renderBanner(r);
-    show('profileView');
+    show('profileView'); goTab(tab || 'home');
     loadStudentRequests();
     loadCourseAccess();
     if (window.gicTeacherPanel) window.gicTeacherPanel(r, profile);
@@ -361,18 +391,18 @@ async function loadCourseAccess(){
     const open = !!(data && data.open);
     store('gic_teacher_courses', open ? '1' : null);
     if (!open) return;
-    box.innerHTML = '<div class="card"><h2 style="margin-bottom:6px">আপনার জন্য সব কোর্স খোলা</h2>' +
-      '<p class="sub" style="margin-bottom:10px">শিক্ষক হিসেবে প্রিমিয়াম কোর্সসহ GIC-এর সব কোর্স আপনি ফ্রিতে পড়তে পারবেন। প্রতিদিন একটু করে পড়ুন।</p>' +
-      '<a class="btn" href="/free-courses" style="text-decoration:none;margin-top:4px">কোর্স পড়া শুরু করুন</a>' +
-      '<div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border,#e2e8f0)">' +
-      '<h3 style="margin:0 0 6px;font-size:17px">আপনার মতামত আমাদের কাছে দামি</h3>' +
-      '<p class="sub" style="margin-bottom:12px">পড়তে গিয়ে কখনো মনে হলে যে কোনো কথা আরও ভালো হতে পারে, বা কোথাও কিছু ঠিক নেই, তাহলে নিচে আপনার পরামর্শটা লিখে পাঠাবেন। লেখার ধরন নিয়ে ভাববেন না, নিজের মতো করে লিখলেই হবে। জাযাকাল্লাহু খাইরান।</p>' +
-      '<label for="fbCourse" style="font-weight:700;font-size:14px">কোন কোর্স নিয়ে</label>' +
-      '<select id="fbCourse" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border:1.5px solid var(--border,#e2e8f0);border-radius:12px;font:inherit;font-size:15px;background:#fff"><option value="0">সাধারণ মতামত (নির্দিষ্ট কোর্স নয়)</option></select>' +
-      '<label for="fbNote" style="font-weight:700;font-size:14px">আপনার পরামর্শ</label>' +
-      '<textarea id="fbNote" rows="4" maxlength="1500" placeholder="যেমন: অমুক পার্টে এই কথাটা আরেকটু পরিষ্কার হলে ভালো হয়" style="display:block;width:100%;margin-top:6px;padding:12px;border:1.5px solid var(--border,#e2e8f0);border-radius:12px;font:inherit;font-size:15px;resize:vertical"></textarea>' +
-      '<button class="btn ghost" type="button" id="fbBtn" onclick="sendCourseFeedback()" style="margin-top:12px">মতামত পাঠান</button>' +
-      '<div class="msg" id="fbMsg"></div></div></div>';
+    box.innerHTML = '<div class="card"><h2>আপনার জন্য সব কোর্স খোলা</h2>' +
+      '<p class="sub">শিক্ষক হিসেবে প্রিমিয়াম কোর্সসহ GIC-এর সব কোর্স আপনি ফ্রিতে পড়তে পারবেন। প্রতিদিন একটু করে পড়ুন।</p>' +
+      '<a class="btn" href="/free-courses" style="margin-top:0">কোর্স পড়া শুরু করুন</a>' +
+      '<details class="fold"><summary>কোর্স নিয়ে মতামত দিন</summary>' +
+      '<h3 style="margin-top:6px">আপনার মতামত আমাদের কাছে দামি</h3>' +
+      '<p class="sub" style="margin-bottom:0">পড়তে গিয়ে কখনো মনে হলে যে কোনো কথা আরও ভালো হতে পারে, বা কোথাও কিছু ঠিক নেই, তাহলে নিচে আপনার পরামর্শটা লিখে পাঠাবেন। লেখার ধরন নিয়ে ভাববেন না, নিজের মতো করে লিখলেই হবে। জাযাকাল্লাহু খাইরান।</p>' +
+      '<label for="fbCourse">কোন কোর্স নিয়ে</label>' +
+      '<select id="fbCourse"><option value="0">সাধারণ মতামত (নির্দিষ্ট কোর্স নয়)</option></select>' +
+      '<label for="fbNote">আপনার পরামর্শ</label>' +
+      '<textarea id="fbNote" rows="4" maxlength="1500" placeholder="যেমন: অমুক পার্টে এই কথাটা আরেকটু পরিষ্কার হলে ভালো হয়"></textarea>' +
+      '<button class="btn ghost" type="button" id="fbBtn" onclick="sendCourseFeedback()">মতামত পাঠান</button>' +
+      '<div class="msg" id="fbMsg"></div></details></div>';
     fetch('/course-list.json').then(r => r.ok ? r.json() : []).then(list => {
       const sel = $('fbCourse'); if (!sel || !Array.isArray(list)) return;
       list.sort((a, b) => String(a[1]).localeCompare(String(b[1]), 'bn')).forEach(([id, t]) => { const o = document.createElement('option'); o.value = id; o.textContent = t; sel.appendChild(o); });
@@ -396,14 +426,12 @@ async function loadStudentRequests(){
     const r = await rpc('teacher_student_requests', { p_token: token });
     const items = (r && r.items) || [];
     if (!items.length){ box.innerHTML = ''; return; }
-    const st = s => s === 'teacher_ok' ? '<span style="color:#047857;font-weight:700">আপনি নিশ্চিত করেছেন</span>' : s === 'teacher_no' ? '<span style="color:#b42318;font-weight:700">আপনি "না" বলেছেন</span>' : '<span style="color:#b45309;font-weight:700">আপনার উত্তরের অপেক্ষায়</span>';
-    box.innerHTML = '<div class="card"><h2 style="margin-bottom:4px">আমার শিক্ষার্থী কিনা নিশ্চিত করুন</h2>' +
-      '<p class="sub" style="margin-bottom:12px">এঁরা বলেছেন আপনার কাছে পড়েন। "হ্যাঁ" চাপলে অ্যাডমিন অনুমোদন দিয়ে তাঁদের জন্য সব প্রিমিয়াম কোর্স ফ্রি খুলে দেবেন।</p>' +
-      items.map(it => '<div style="border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:10px">' +
-        '<b style="font-size:16px">' + esc(it.student_name) + '</b><div style="color:#5b6472;font-size:14px;margin:2px 0 6px">WhatsApp: ' + esc(it.whatsapp) + '</div>' +
-        '<div style="font-size:13.5px;margin-bottom:8px">' + st(it.status) + '</div>' +
-        '<div style="display:flex;gap:8px"><button type="button" class="btn" style="flex:1;padding:10px;margin-top:0;font-size:15px" onclick="confirmStudent(' + it.id + ',true)">হ্যাঁ, আমার শিক্ষার্থী</button>' +
-        '<button type="button" class="btn ghost" style="flex:1;padding:10px;margin-top:0" onclick="confirmStudent(' + it.id + ',false)">না</button></div></div>').join('') + '</div>';
+    const st = s => s === 'teacher_ok' ? '<span class="pill ok">আপনি নিশ্চিত করেছেন</span>' : s === 'teacher_no' ? '<span class="pill due">আপনি "না" বলেছেন</span>' : '<span class="pill wait">আপনার উত্তরের অপেক্ষায়</span>';
+    box.innerHTML = '<div class="card"><h2>আমার শিক্ষার্থী কিনা নিশ্চিত করুন</h2>' +
+      '<p class="sub">এঁরা বলেছেন আপনার কাছে পড়েন। "হ্যাঁ" চাপলে অ্যাডমিন অনুমোদন দিয়ে তাঁদের জন্য সব প্রিমিয়াম কোর্স ফ্রি খুলে দেবেন।</p>' +
+      items.map(it => '<div class="ask"><b>' + esc(it.student_name) + '</b> ' + st(it.status) + '<div class="hint">WhatsApp: ' + esc(it.whatsapp) + '</div>' +
+        '<div class="pair"><button type="button" class="btn small" onclick="confirmStudent(' + it.id + ',true)">হ্যাঁ, আমার শিক্ষার্থী</button>' +
+        '<button type="button" class="btn ghost small" onclick="confirmStudent(' + it.id + ',false)">না</button></div></div>').join('') + '</div>';
   }catch(e){ box.innerHTML = ''; }
 }
 async function confirmStudent(id, yes){
@@ -412,8 +440,8 @@ async function confirmStudent(id, yes){
 }
 
 async function cancelEdit(){
-  if (!confirm('জমা দেওয়া পরিবর্তন বাতিল করবেন?')) return;
-  try{ await rpc('teacher_cancel_edit', { p_token: token }); await openProfile(); }catch(e){}
+  if (!(await askBox({ title:'জমা দেওয়া পরিবর্তন বাতিল করবেন?', text:'বাতিল করলে এই পরিবর্তন আর অনুমোদনের জন্য যাবে না।', yes:'হ্যাঁ, বাতিল করুন' }))) return;
+  try{ await rpc('teacher_cancel_edit', { p_token: token }); await openProfile('profile'); }catch(e){}
 }
 
 function countBio(){ $('bioCount').textContent = $('fBio').value.length + ' / 3000'; }
@@ -461,11 +489,11 @@ async function submitEdit(e){
   try{
     const r = await rpc('teacher_submit_edit', { p_token: token, p_changes: changes });
     if (!r.success){ msg('saveMsg', r.message); return; }
-    await openProfile();
-    msg('saveMsg', '✅ ' + r.message, true);
+    await openProfile('profile');
+    msg('saveMsg', r.message, true);
     $('saveMsg').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }catch(err){ if (err.message !== 'expired') msg('saveMsg', netErr); }
-  finally{ busy('saveBtn', false, '✅ অনুমোদনের জন্য জমা দিন'); }
+  finally{ busy('saveBtn', false, 'অনুমোদনের জন্য জমা দিন'); }
 }
 
 // পেজ খোলার সময়

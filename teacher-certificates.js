@@ -16,15 +16,15 @@
     if (el('tc-css')) return;
     const st = document.createElement('style'); st.id = 'tc-css';
     st.textContent = `
-      .tc-grid{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0}
-      .tc-it{width:150px;text-align:center}
-      .tc-it img{width:150px;height:190px;object-fit:cover;border-radius:10px;border:1.5px solid #e5e0d4;display:block;background:#f4f1ea;cursor:zoom-in}
-      .tc-pill{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:20px}
-      .tc-wait{background:#fff7e6;color:#92400e}.tc-ok{background:#ecfdf5;color:#047857}.tc-no{background:#fef2f2;color:#b91c1c}.tc-off{background:#f1f5f9;color:#475569}
-      .tc-note{font-size:12px;color:#6b7280;margin-top:4px;line-height:1.5}
-      .tc-consent{display:flex;gap:10px;align-items:flex-start;background:#faf8f3;border:1px solid #e5e0d4;border-radius:14px;padding:12px 14px;margin:10px 0;cursor:pointer;font-weight:600;line-height:1.55}
-      .tc-consent input{width:22px;height:22px;margin-top:2px;flex:none}
-      #tcPreview{max-width:220px;max-height:260px;border-radius:10px;border:1px solid #e5e0d4;margin-top:10px;display:none}
+      .tc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:16px;margin:14px 0}
+      .tc-it{min-width:0}
+      .tc-it img{width:100%;height:180px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;background:var(--blue-soft);cursor:zoom-in}
+      .tc-pill{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;line-height:1.4;padding:4px 10px;border-radius:8px}
+      .tc-wait{background:var(--amber-bg);color:var(--amber)}.tc-ok{background:var(--green-bg);color:var(--green)}.tc-no{background:var(--red-bg);color:var(--red)}.tc-off{background:#eef1f7;color:var(--muted)}
+      .tc-note{font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.55}
+      .tc-consent{display:flex;gap:12px;align-items:flex-start;background:var(--blue-soft);border-radius:12px;padding:14px;margin:12px 0;cursor:pointer;font-weight:600;line-height:1.55}
+      .tc-consent input{width:24px;height:24px;margin-top:1px;flex:none;accent-color:var(--blue)}
+      #tcPreview{max-width:220px;max-height:260px;border-radius:10px;border:1px solid var(--line);margin-top:10px;display:none}
       #tcView{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:14px}
       #tcView img{max-width:96vw;max-height:88vh;object-fit:contain;border-radius:8px;background:#fff}
       #tcView button{position:fixed;top:12px;right:12px;min-width:48px;min-height:48px;border-radius:12px;border:0;background:#fff;font-size:22px;cursor:pointer}
@@ -45,15 +45,15 @@
       <label class="tc-consent" for="tcConsent"><input type="checkbox" id="tcConsent"><span>আমি রাজি, আমার অনুমোদিত সনদ প্রোফাইলে অভিভাবকরা দেখতে পারবেন<span class="tc-note" style="display:block;font-weight:400">টিক না দিলে সনদ শুধু যাচাইয়ের জন্য থাকবে, প্রোফাইলে দেখাবে না। পরে যেকোনো সময় বদলাতে পারবেন।</span></span></label>
       <div class="msg" id="tcConsentMsg"></div>
       <div id="tcList"></div>
-      <div style="border-top:1px solid #e5e0d4;margin-top:14px;padding-top:14px">
-        <b>নতুন সনদ যোগ করুন</b>
+      <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:18px">
+        <h3>নতুন সনদ যোগ করুন</h3>
         <label for="tcTitle" style="margin-top:10px">সনদের নাম <span class="hint">(ঐচ্ছিক, যেমন: দাওরায়ে হাদিস, হিফজ সনদ)</span></label>
         <input id="tcTitle" maxlength="80" placeholder="সনদের নাম">
         <input type="file" id="tcFile" accept="image/jpeg,image/png,image/webp" class="hidden" style="display:none">
-        <button type="button" class="btn ghost small" id="tcPick" style="margin-top:10px">📷 সনদের ছবি বেছে নিন</button>
+        <button type="button" class="btn ghost small" id="tcPick" style="margin-top:10px">সনদের ছবি বেছে নিন</button>
         <div class="tc-note">পুরো সনদ যেন ছবিতে আসে আর লেখা পরিষ্কার পড়া যায়। JPG, PNG বা WEBP ছবি।</div>
         <img id="tcPreview" alt="">
-        <button type="button" class="btn" id="tcSend" style="margin-top:12px" disabled>✅ অনুমোদনের জন্য জমা দিন</button>
+        <button type="button" class="btn" id="tcSend" style="margin-top:12px" disabled>অনুমোদনের জন্য জমা দিন</button>
         <div class="msg" id="tcMsg"></div>
       </div>
       <div id="tcView" role="dialog" aria-modal="true"><img alt=""><button type="button" aria-label="বন্ধ করুন">✕</button></div>`;
@@ -68,11 +68,11 @@
   }
 
   function statusPill(c) {
-    if (c.status === 'pending') return '<span class="tc-pill tc-wait">⏳ অনুমোদনের অপেক্ষায়</span>';
+    if (c.status === 'pending') return '<span class="tc-pill tc-wait">অনুমোদনের অপেক্ষায়</span>';
     if (c.status === 'rejected') return '<span class="tc-pill tc-no">বাতিল</span>' + (c.admin_note ? `<div class="tc-note">কারণ: ${h(c.admin_note)}</div>` : '');
-    if (!c.visible) return '<span class="tc-pill tc-off">অনুমোদিত · প্রোফাইলে দেখানো হচ্ছে না</span>';
-    if (state.consent === false) return '<span class="tc-pill tc-off">অনুমোদিত · আপনি রাজি না থাকায় দেখাচ্ছে না</span>';
-    return '<span class="tc-pill tc-ok">অনুমোদিত · প্রোফাইলে দেখাচ্ছে</span>';
+    if (!c.visible) return '<span class="tc-pill tc-off">অনুমোদিত, প্রোফাইলে দেখানো হচ্ছে না</span>';
+    if (state.consent === false) return '<span class="tc-pill tc-off">অনুমোদিত, আপনি রাজি না থাকায় দেখাচ্ছে না</span>';
+    return '<span class="tc-pill tc-ok">অনুমোদিত, প্রোফাইলে দেখাচ্ছে</span>';
   }
 
   function render() {
@@ -107,7 +107,7 @@
       if (!r || !r.success) throw new Error();
       state.consent = !!r.show_certificates; render();
       say('tcConsentMsg', on ? 'জাযাকাল্লাহু খাইরান। অনুমোদিত সনদ এখন প্রোফাইলে দেখাবে।' : 'ঠিক আছে, আপনার সনদ প্রোফাইলে দেখাবে না।', true);
-    } catch (e) { cb.checked = !on; say('tcConsentMsg', '⚠️ সংরক্ষণ হয়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।'); }
+    } catch (e) { cb.checked = !on; say('tcConsentMsg', 'সংরক্ষণ হয়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।'); }
     finally { cb.disabled = false; }
   }
 
@@ -138,21 +138,21 @@
 
   async function send() {
     if (!pickData) return;
-    const b = el('tcSend'); b.disabled = true; const label = b.textContent; b.textContent = '⏳ জমা হচ্ছে...';
+    const b = el('tcSend'); b.disabled = true; const label = b.textContent; b.textContent = 'জমা হচ্ছে...';
     try {
       const r = await rpc('teacher_add_certificate', { p_token: token, p_title: el('tcTitle').value, p_image: pickData });
       if (!r || !r.success) { say('tcMsg', (r && r.message) || 'জমা হয়নি। আবার চেষ্টা করুন।'); b.disabled = false; return; }
       pickData = null; el('tcTitle').value = ''; el('tcPreview').style.display = 'none';
       say('tcMsg', 'জমা হয়েছে। অ্যাডমিন দেখে অনুমোদন দিলে জানতে পারবেন।', true);
       await load(); if (window.TVERIFY) window.TVERIFY.refresh();
-    } catch (e) { say('tcMsg', '⚠️ জমা হয়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।'); b.disabled = false; }
+    } catch (e) { say('tcMsg', 'জমা হয়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।'); b.disabled = false; }
     finally { b.textContent = label; }
   }
 
   async function remove(id) {
-    if (!confirm('এই সনদটা সরিয়ে দেবেন?')) return;
+    if (!(await askBox({ title: 'এই সনদটা সরিয়ে দেবেন?', text: 'সরালে ছবিটা আপনার পাতা থেকে চলে যাবে।', yes: 'হ্যাঁ, সরান' }))) return;
     try { const r = await rpc('teacher_remove_certificate', { p_token: token, p_id: id }); if (!r || !r.success) return alert((r && r.message) || 'সরানো যায়নি।'); await load(); if (window.TVERIFY) window.TVERIFY.refresh(); }
-    catch (e) { alert('⚠️ সরানো যায়নি। আবার চেষ্টা করুন।'); }
+    catch (e) { alert('সরানো যায়নি। আবার চেষ্টা করুন।'); }
   }
 
   const prev = window.gicTeacherPanel;
