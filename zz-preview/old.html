@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শিক্ষক লগইন – Global Islamic Care</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Global Islamic Care শিক্ষকদের লগইন — নিজের প্রোফাইল দেখুন ও আপডেট করুন।">
+<link rel="icon" type="image/jpeg" href="/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="/zz-preview/mock.js"></script>
+<style>
+  :root{
+    --navy:#0f2744; --navy-mid:#1e3d6e; --gold:#c8972a; --gold-light:#e5b95c; --gold-soft:rgba(200,151,42,.12);
+    --bg:#f8f6f1; --card:#ffffff; --text:#1c2433; --muted:#5f6b7d; --border:#e4ddd0;
+    --green:#047857; --green-bg:#ecfdf5; --red:#b91c1c; --red-bg:#fef2f2; --amber:#92400e; --amber-bg:#fffbeb;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--navy-mid)}
+  .top{background:linear-gradient(135deg,var(--navy),var(--navy-mid));color:#fff;padding:14px 16px}
+  .top-in{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700}
+  .brand img{width:36px;height:36px;border-radius:50%;border:2px solid var(--gold)}
+  .brand small{display:block;font-weight:500;color:var(--gold-light);font-size:12px;line-height:1.2}
+  .top button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+  main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 20px;box-shadow:0 6px 24px rgba(15,39,68,.06);margin-bottom:16px}
+  h1{font-size:24px;margin:0 0 4px;color:var(--navy)}
+  h2{font-size:19px;margin:0 0 14px;color:var(--navy)}
+  .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+  label{display:block;font-weight:600;margin:14px 0 6px;font-size:15px}
+  .hint{font-weight:400;color:var(--muted);font-size:13px}
+  input,textarea,select{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--text)}
+  input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+  textarea{min-height:120px;resize:vertical}
+  .pin{letter-spacing:.5em;text-align:center;font-size:22px;font-weight:700}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 18px;border:0;border-radius:12px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;margin-top:18px;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn.ghost{background:#fff;border:1.5px solid var(--border);color:var(--navy);font-size:15px;padding:11px 14px}
+  .btn.small{width:auto;margin-top:10px;padding:8px 14px;font-size:14px}
+  .msg{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px}
+  .msg.err{display:block;background:var(--red-bg);color:var(--red);border:1px solid #fecaca}
+  .msg.ok{display:block;background:var(--green-bg);color:var(--green);border:1px solid #a7f3d0}
+  .banner{border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:15px}
+  .banner.pending{background:var(--amber-bg);border:1px solid #fde68a;color:var(--amber)}
+  .banner.approved{background:var(--green-bg);border:1px solid #a7f3d0;color:var(--green)}
+  .banner.rejected{background:var(--red-bg);border:1px solid #fecaca;color:var(--red)}
+  .banner strong{display:block;font-size:16px;margin-bottom:2px}
+  .photo-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;background:var(--gold-soft);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:36px;color:var(--gold);flex-shrink:0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media (max-width:520px){.grid2{grid-template-columns:1fr}}
+  .count{text-align:right;font-size:12px;color:var(--muted);margin-top:4px}
+  .help{text-align:center;color:var(--muted);font-size:14px;margin-top:16px}
+  .help a{color:var(--green);font-weight:700;text-decoration:none}
+  .steps{margin:0;padding-left:20px;color:var(--muted);font-size:14px}
+  .hidden{display:none !important}
+  .changed{border-color:var(--gold) !important;background:#fffdf6}
+  .loading{text-align:center;padding:40px 0;color:var(--muted)}
+
+.gv-guide{margin:8px 0 10px;border:1px solid #e7e2d6;border-radius:12px;background:#fbf9f4;}
+.gv-guide summary{cursor:pointer;padding:10px 14px;font-size:13.5px;font-weight:700;color:#1e3d6e;list-style:none;}
+.gv-guide summary::-webkit-details-marker{display:none;}
+.gv-guide summary::after{content:"＋";float:right;color:#a87a18;}
+.gv-guide[open] summary::after{content:"－";}
+.gv-body{padding:0 14px 12px;font-size:13.5px;color:#334155;line-height:1.7;}
+.gv-h{margin:8px 0 4px;font-weight:800;color:#0f2744;font-size:13.5px;}
+.gv-body ul,.gv-body ol{margin:0 0 6px;padding-left:20px;}
+.gv-body li{margin-bottom:3px;}
+.gv-note{margin:8px 0 0;font-size:12.5px;color:#64748b;}
+</style>
+<!-- Global Islamic Care app (PWA) -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1A5F9E">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Global Islamic Care">
+<script src="/pwa.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><img src="/logo.jpg" alt=""><span>Global Islamic Care<small>শিক্ষক প্যানেল</small></span></a>
+    <button type="button" id="logoutBtn" class="hidden" onclick="logout()">লগআউট</button>
+  </div>
+</header>
+
+<main>
+  <!-- লগইন -->
+  <section id="loginView" class="card hidden">
+    <h1>শিক্ষক লগইন</h1>
+    <p class="sub">আপনার মোবাইল নম্বর আর ৬ সংখ্যার পিন দিন।</p>
+    <form onsubmit="doLogin(event)" autocomplete="on">
+      <label for="lgPhone">মোবাইল নম্বর</label>
+      <input id="lgPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="username" required>
+      <label for="lgPin">পিন (৬ সংখ্যা)</label>
+      <input id="lgPin" class="pin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9০-৯]{6}" placeholder="••••••" autocomplete="current-password" required>
+      <button class="btn" id="lgBtn" type="submit">লগইন করুন</button>
+      <div class="msg" id="lgMsg"></div>
+    </form>
+    <p class="help">পিন পাননি বা ভুলে গেছেন?<br><a href="https://wa.me/8801733017521?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%B6%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%95%20%E0%A6%B2%E0%A6%97%E0%A6%87%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%AA%E0%A6%BF%E0%A6%A8%20%E0%A6%A6%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A5%A4" target="_blank" rel="noopener">💬 WhatsApp-এ যোগাযোগ করুন</a></p>
+    <p class="help">শিক্ষার্থী? <a href="/free-courses">কোর্স পেজে Google দিয়ে লগইন করুন</a></p>
+  </section>
+
+  <!-- প্রথমবার পিন বদলানো -->
+  <section id="pinView" class="card hidden">
+    <h1>নিজের পিন ঠিক করুন</h1>
+    <p class="sub">নিরাপত্তার জন্য প্রথমবার লগইনের পর অ্যাডমিনের দেওয়া পিন বদলে নিজের একটা পিন দিন। এটা কাউকে বলবেন না।</p>
+    <form onsubmit="doChangePin(event, true)">
+      <label for="npPin">নতুন পিন (৬ সংখ্যা)</label>
+      <input id="npPin" class="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="new-password" required>
+      <label for="npPin2">আবার নতুন পিন</label>
+      <input id="npPin2" class="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="new-password" required>
+      <button class="btn" id="npBtn" type="submit">পিন সেভ করুন</button>
+      <div class="msg" id="npMsg"></div>
+    </form>
+  </section>
+
+  <div id="loadingView" class="loading">লোড হচ্ছে...</div>
+
+  <!-- প্রোফাইল -->
+  <section id="profileView" class="hidden">
+    <div class="card" style="padding-bottom:16px">
+      <h1 id="pvTitle">আসসালামু আলাইকুম</h1>
+      <p class="sub" style="margin-bottom:6px">এখানে আপনার প্রোফাইলের তথ্য বদলাতে পারবেন। আপনি যা বদলাবেন, অ্যাডমিন অনুমোদন দেওয়ার পরই সেটা ওয়েবসাইটে দেখা যাবে।</p>
+      <a id="pvLink" href="/teachers" target="_blank" rel="noopener" style="font-weight:600;font-size:15px">ওয়েবসাইটে আমার প্রোফাইল দেখুন ↗</a>
+      <a href="/policy#teacher-code" target="_blank" rel="noopener" style="display:block;margin-top:8px;font-weight:600;font-size:15px">শিক্ষকের আচরণবিধি পড়ুন ↗</a>
+    </div>
+
+    <div id="pvBanner"></div>
+    <div id="pvCourses"></div>
+    <div id="pvStudents"></div>
+
+    <form class="card" onsubmit="submitEdit(event)" id="editForm">
+      <h2>আমার প্রোফাইল</h2>
+
+      <label>প্রোফাইল ছবি</label>
+      <div class="photo-row">
+        <div id="avatarBox" class="avatar">👤</div>
+        <div>
+          <input type="file" id="photoFile" accept="image/*" class="hidden" onchange="pickPhoto(this)">
+          <button type="button" class="btn ghost small" onclick="document.getElementById('photoFile').click()">📷 নতুন ছবি দিন</button>
+          <div class="hint" style="margin-top:6px">মুখ পরিষ্কার দেখা যায় এমন ছবি দিন।</div>
+        </div>
+      </div>
+
+      <label for="fName">পূর্ণ নাম</label>
+      <input id="fName" maxlength="80" required>
+
+      <label for="fDesignation">পদবি <span class="hint">(যেমন: হাফেজ ও কোরআন শিক্ষক)</span></label>
+      <input id="fDesignation" maxlength="80">
+
+      <label for="fBio">নিজের সম্পর্কে</label>
+      <textarea id="fBio" maxlength="3000" oninput="countBio()"></textarea>
+      <div class="count" id="bioCount">0 / 3000</div>
+
+      <label for="fQual">যোগ্যতা <span class="hint">(প্রতি লাইনে একটি)</span></label>
+      <textarea id="fQual" style="min-height:90px" placeholder="হাফেজে কোরআন&#10;দাওরায়ে হাদিস"></textarea>
+
+      <label for="fSpec">যা পড়ান <span class="hint">(প্রতি লাইনে একটি)</span></label>
+      <textarea id="fSpec" style="min-height:90px" placeholder="নূরানী কায়দা&#10;তাজউইদ&#10;হিফজ"></textarea>
+
+      <label for="fLang">যে ভাষায় পড়ান <span class="hint">(প্রতি লাইনে একটি)</span></label>
+      <textarea id="fLang" style="min-height:70px" placeholder="বাংলা&#10;English"></textarea>
+
+      <div class="grid2">
+        <div>
+          <label for="fFee">মাসিক ফি</label>
+          <input id="fFee" maxlength="60" placeholder="যেমন: ১৫০০ টাকা">
+        </div>
+        <div>
+          <label for="fHour">ঘণ্টা প্রতি ফি <span class="hint">(ঐচ্ছিক)</span></label>
+          <input id="fHour" maxlength="60" placeholder="যেমন: $5">
+        </div>
+      </div>
+
+      <label for="fExp">পড়ানোর অভিজ্ঞতা (বছর)</label>
+      <input id="fExp" type="number" inputmode="numeric" min="0" max="99">
+
+      <label for="fVideo">পরিচিতি ভিডিওর লিংক <span class="hint">(ঐচ্ছিক, YouTube)</span></label>
+      <div class="gv-tip" style="margin:6px 0 10px;padding:12px 14px;border-radius:12px;background:#eef5ff;border:1px solid #cfe0f7;font-size:14px;line-height:1.75;color:#1e293b;text-align:left;"><b style="color:#0f2744;">পরিচিতি ভিডিও (১ থেকে ২ মিনিট):</b> ক্যামেরার সামনে নিজের নাম, পড়াশোনা, কোন বিষয় পড়ান আর কীভাবে পড়ান, সংক্ষেপে বলুন।<div style="margin-top:8px;padding:8px 12px;border-radius:8px;background:#ffffff;border-left:3px solid #c8972a;color:#334155;">যেমন: "আসসালামু আলাইকুম, আমি অমুক, দাওরায়ে হাদিস পাশ, ৫ বছর ধরে কুরআন পড়াই।"</div><div style="margin-top:8px;">🎥 ভালো আলোতে, শান্ত জায়গায়, মোবাইল সোজা না, আড়াআড়ি ধরে রেকর্ড করুন।</div></div><details class="gv-guide"><summary>YouTube লিংক কীভাবে দেবেন? (৩ ধাপ)</summary><div class="gv-body"><p class="gv-h">লিংক দেওয়ার ৩ ধাপ</p><ol><li>YouTube-এ ভিডিও আপলোড করুন, <b>Visibility</b>-তে <b>Unlisted</b> বেছে নিন (শুধু লিংক যার কাছে থাকবে, সে-ই দেখবে)।</li><li>আপলোড হলে <b>Share</b> চেপে লিংক কপি করুন।</li><li>লিংকটা এই ঘরে পেস্ট করুন।</li></ol><p class="gv-note">ভিডিওতে কোনো শিক্ষার্থীর মুখ বা তথ্য রাখবেন না। যাচাইয়ের পর ভিডিওটি আপনার প্রোফাইলের উপরের দিকে দেখাবে। অভিভাবকরা ভিডিও দেখে সবচেয়ে বেশি ভরসা পান।</p></div></details>
+      <input id="fVideo" type="url" maxlength="300" placeholder="https://youtu.be/...">
+
+      <button class="btn" id="saveBtn" type="submit">✅ অনুমোদনের জন্য জমা দিন</button>
+      <div class="msg" id="saveMsg"></div>
+    </form>
+
+    <div class="card">
+      <h2>পিন পরিবর্তন</h2>
+      <form onsubmit="doChangePin(event, false)">
+        <label for="cpOld">বর্তমান পিন</label>
+        <input id="cpOld" class="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="current-password" required>
+        <label for="cpNew">নতুন পিন</label>
+        <input id="cpNew" class="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="new-password" required>
+        <button class="btn ghost" id="cpBtn" type="submit">পিন বদলান</button>
+        <div class="msg" id="cpMsg"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script>
+const SUPA_URL = 'https://abpweawndpnaftkcsdcp.supabase.co';
+const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFicHdlYXduZHBuYWZ0a2NzZGNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk1Njc1ODMsImV4cCI6MjA5NTE0MzU4M30.B3rV8pp0HL9xYBhGDcJGJD3b1unjtNk1ChB_4_OgW9Y';
+const db = supabase.createClient(SUPA_URL, SUPA_KEY);
+const TOKEN_KEY = 'gic_teacher_token';
+const FIELD_LABELS = {name:'নাম', designation:'পদবি', photo_url:'ছবি', bio:'নিজের সম্পর্কে', qualifications:'যোগ্যতা',
+  specializations:'যা পড়ান', languages:'ভাষা', monthly_fee:'মাসিক ফি', hourly_rate:'ঘণ্টা প্রতি ফি',
+  experience_years:'অভিজ্ঞতা', demo_video_url:'ভিডিও লিংক'};
+
+let token = null, lastPin = '', profile = null, photoData = null;
+
+function store(k, v){ try{ v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); }catch(e){} }
+function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+const $ = id => document.getElementById(id);
+const bnToEn = s => String(s || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function show(id){ ['loginView','pinView','loadingView','profileView'].forEach(v => $(v).classList.toggle('hidden', v !== id)); $('logoutBtn').classList.toggle('hidden', id === 'loginView' || id === 'loadingView'); window.scrollTo(0,0); }
+function msg(id, text, ok){ const el = $(id); el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); }
+function clearMsg(id){ $(id).className = 'msg'; $(id).textContent = ''; $(id).style.display = ''; $(id).style.padding = ''; }
+function busy(id, on, label){ const b = $(id); if (on){ b.dataset.label = b.textContent; b.textContent = '⏳ অপেক্ষা করুন...'; b.disabled = true; } else { b.textContent = label || b.dataset.label; b.disabled = false; } }
+async function rpc(fn, args){
+  const { data, error } = await db.rpc(fn, args);
+  if (error) throw error;
+  if (data && data.expired){ store(TOKEN_KEY, null); token = null; show('loginView'); throw new Error('expired'); }
+  return data;
+}
+const netErr = '⚠️ সংযোগে সমস্যা হয়েছে। ইন্টারনেট চেক করে আবার চেষ্টা করুন।';
+
+async function doLogin(e){
+  e.preventDefault(); clearMsg('lgMsg');
+  const phone = $('lgPhone').value.trim(), pin = bnToEn($('lgPin').value.trim());
+  if (!/^\d{6}$/.test(pin)) return msg('lgMsg', 'পিন অবশ্যই ৬ সংখ্যার হতে হবে।');
+  busy('lgBtn', true);
+  try{
+    const r = await rpc('teacher_login', { p_phone: bnToEn(phone), p_pin: pin });
+    if (!r.success){ if (!(await explainAccount(phone))) msg('lgMsg', r.message); return; }
+    token = r.token; lastPin = pin; store(TOKEN_KEY, token); $('lgPin').value = '';
+    if (r.must_change_pin) show('pinView'); else await openProfile();
+  }catch(err){ if (err.message !== 'expired') msg('lgMsg', netErr); }
+  finally{ busy('lgBtn', false); }
+}
+
+// নম্বরটি শিক্ষক না হলে / আবেদন যাচাই চলছে হলে সুন্দর করে বুঝিয়ে বলা
+async function explainAccount(phone){
+  try{
+    const r = await rpc('gic_teacher_account_status', { p_phone: bnToEn(phone) });
+    const st = r && r.status;
+    if (!st || st === 'teacher') return false;
+    const box = $('lgMsg');
+    const card = (title, body, btns) => '<div style="text-align:left;background:#fffdf8;border:1px solid var(--border);border-radius:14px;padding:16px 16px 6px;margin-top:6px;color:var(--navy)">' +
+      '<b style="display:block;font-size:16px;margin-bottom:6px">' + title + '</b><div style="font-size:14.5px;line-height:1.7;color:#4b5565">' + body + '</div>' + (btns || '') + '</div>';
+    const b1 = '<a class="btn" style="text-decoration:none;font-size:15px;padding:12px;margin-top:14px" href="/?apply=teacher">শিক্ষক হিসেবে আবেদন করুন</a>';
+    const b2 = '<a class="btn ghost" style="text-decoration:none;margin:10px 0 10px" href="/free-courses?login=1">আমি শিক্ষার্থী</a>';
+    let h = '';
+    if (st === 'none') h = card('এই নম্বরে কোনো শিক্ষক অ্যাকাউন্ট নেই', 'শিক্ষক হিসেবে যুক্ত হতে আগে আবেদন করুন। যাচাইয়ের পর আপনার প্রোফাইল ওয়েবসাইটে আসবে আর লগইনের পিন পাবেন।', b1 + b2);
+    else if (st === 'pending'){
+      let d = ''; try{ d = new Date(r.applied_at).toLocaleDateString('bn-BD', { day:'numeric', month:'long', year:'numeric' }); }catch(e){}
+      h = card('আপনার আবেদন যাচাই চলছে', (d ? 'আবেদনের তারিখ: ' + esc(d) + '।<br>' : '') + 'যাচাই শেষ হলে প্রোফাইল লাইভ হবে আর লগইনের পিন আপনার WhatsApp-এ পাঠানো হবে, ইনশাআল্লাহ। সাধারণত কয়েক দিন লাগে।', '<div style="height:10px"></div>');
+    }
+    else if (st === 'rejected') h = card('আবেদনটি এবার অনুমোদন পায়নি', 'তথ্য বা কাগজপত্র সম্পূর্ণ না থাকলে এমন হতে পারে। চাইলে সঠিক তথ্য দিয়ে আবার আবেদন করতে পারেন।', b1.replace('শিক্ষক হিসেবে আবেদন করুন', 'আবার আবেদন করুন') + '<div style="height:10px"></div>');
+    else if (st === 'no_pin') h = card('আপনার লগইন এখনো চালু হয়নি', 'আপনার আবেদন অনুমোদিত হয়েছে। লগইনের পিন শিগগির আপনার WhatsApp-এ পাঠানো হবে। দেরি হলে নিচের WhatsApp লিংকে জানান।', '<div style="height:10px"></div>');
+    else return false;
+    box.className = 'msg'; box.style.display = 'block'; box.style.padding = '0'; box.innerHTML = h;
+    return true;
+  }catch(e){ return false; }
+}
+
+async function doChangePin(e, first){
+  e.preventDefault();
+  const m = first ? 'npMsg' : 'cpMsg', b = first ? 'npBtn' : 'cpBtn';
+  clearMsg(m);
+  const oldPin = first ? lastPin : bnToEn($('cpOld').value.trim());
+  const newPin = bnToEn((first ? $('npPin') : $('cpNew')).value.trim());
+  if (!/^\d{6}$/.test(newPin)) return msg(m, 'নতুন পিন অবশ্যই ৬ সংখ্যার হতে হবে।');
+  if (first && newPin !== bnToEn($('npPin2').value.trim())) return msg(m, 'দুইবার একই পিন লিখুন।');
+  busy(b, true);
+  try{
+    const r = await rpc('teacher_change_pin', { p_token: token, p_old_pin: oldPin, p_new_pin: newPin });
+    if (!r.success){ msg(m, r.message); return; }
+    lastPin = '';
+    if (first){ $('npPin').value = $('npPin2').value = ''; await openProfile(); }
+    else { $('cpOld').value = $('cpNew').value = ''; msg(m, '✅ ' + r.message, true); }
+  }catch(err){ if (err.message !== 'expired') msg(m, netErr); }
+  finally{ busy(b, false); }
+}
+
+async function logout(){
+  try{ if (token) await db.rpc('teacher_logout', { p_token: token }); }catch(e){}
+  store(TOKEN_KEY, null); store('gic_teacher_name', null); store('gic_teacher_courses', null); token = null; profile = null; show('loginView');
+}
+
+const lines = v => String(v || '').split('\n').map(s => s.trim()).filter(Boolean);
+
+function setAvatar(src){
+  const box = $('avatarBox');
+  if (src){ box.outerHTML = `<img id="avatarBox" class="avatar" alt="" src="${esc(src)}">`; }
+  else { box.outerHTML = '<div id="avatarBox" class="avatar">👤</div>'; }
+}
+
+function fillForm(p){
+  $('fName').value = p.name || '';
+  $('fDesignation').value = p.designation || '';
+  $('fBio').value = p.bio || ''; countBio();
+  $('fQual').value = (p.qualifications || []).join('\n');
+  $('fSpec').value = (p.specializations || []).join('\n');
+  $('fLang').value = (p.languages || []).join('\n');
+  $('fFee').value = p.monthly_fee || '';
+  $('fHour').value = p.hourly_rate || '';
+  $('fExp').value = p.experience_years ?? 0;
+  $('fVideo').value = p.demo_video_url || '';
+  photoData = null; setAvatar(p.photo_url);
+}
+
+function fmtDate(s){ try{ const d = new Date(s); return d.toLocaleDateString('bn-BD', { day:'numeric', month:'long' }) + ', ' + d.toLocaleTimeString('bn-BD', { hour:'numeric', minute:'2-digit' }); }catch(e){ return ''; } }
+
+function renderBanner(r){
+  let h = '';
+  if (r.pending){
+    const fields = Object.keys(r.pending.changes || {}).map(k => FIELD_LABELS[k] || k).join(', ');
+    h = `<div class="banner pending"><strong>⏳ অনুমোদনের অপেক্ষায়</strong>আপনার পরিবর্তন (${esc(fields)}) ${esc(fmtDate(r.pending.created_at))} জমা হয়েছে। অ্যাডমিন অনুমোদন দিলেই ওয়েবসাইটে দেখা যাবে। নিচের ফর্মে আপনার জমা দেওয়া তথ্যই দেখানো হচ্ছে।
+      <div><button type="button" class="btn ghost small" onclick="cancelEdit()">জমা দেওয়া পরিবর্তন বাতিল করুন</button></div></div>`;
+  } else if (r.last_review){
+    const lr = r.last_review;
+    h = lr.status === 'approved'
+      ? `<div class="banner approved"><strong>✅ আপনার সর্বশেষ পরিবর্তন অনুমোদিত হয়েছে</strong>${lr.admin_note ? esc(lr.admin_note) : 'এখন ওয়েবসাইটে দেখা যাচ্ছে।'}</div>`
+      : `<div class="banner rejected"><strong>❌ আপনার সর্বশেষ পরিবর্তন অনুমোদিত হয়নি</strong>${lr.admin_note ? 'কারণ: ' + esc(lr.admin_note) : 'প্রয়োজনে ঠিক করে আবার জমা দিন।'}</div>`;
+  }
+  $('pvBanner').innerHTML = h;
+}
+
+async function openProfile(){
+  show('loadingView');
+  try{
+    const r = await rpc('teacher_get_profile', { p_token: token });
+    if (!r.success){ show('loginView'); return; }
+    if (r.must_change_pin && lastPin){ show('pinView'); return; }
+    profile = r.profile;
+    try { if (profile && profile.name) store('gic_teacher_name', profile.name); } catch(e) {}
+    $('pvTitle').textContent = 'আসসালামু আলাইকুম, ' + (profile.name || '');
+    $('pvLink').href = '/teachers?id=' + encodeURIComponent(r.slug || r.teacher_id);
+    // অপেক্ষমাণ পরিবর্তন থাকলে ফর্মে সেটাই দেখাই, যাতে শিক্ষক বুঝতে পারেন কী জমা আছে
+    fillForm(Object.assign({}, profile, (r.pending && r.pending.changes) || {}));
+    renderBanner(r);
+    show('profileView');
+    loadStudentRequests();
+    loadCourseAccess();
+    if (window.gicTeacherPanel) window.gicTeacherPanel(r, profile);
+  }catch(err){ if (err.message !== 'expired'){ show('loginView'); msg('lgMsg', netErr); } }
+}
+
+// ── অনুমোদিত শিক্ষকের জন্য সব প্রিমিয়াম কোর্স খোলা ──
+async function loadCourseAccess(){
+  const box = $('pvCourses'); if (!box) return;
+  box.innerHTML = '';
+  try{
+    const { data } = await db.rpc('gic_teacher_course_access', { p_token: token });
+    const open = !!(data && data.open);
+    store('gic_teacher_courses', open ? '1' : null);
+    if (!open) return;
+    box.innerHTML = '<div class="card"><h2 style="margin-bottom:6px">আপনার জন্য সব কোর্স খোলা</h2>' +
+      '<p class="sub" style="margin-bottom:10px">শিক্ষক হিসেবে প্রিমিয়াম কোর্সসহ GIC-এর সব কোর্স আপনি ফ্রিতে পড়তে পারবেন। প্রতিদিন একটু করে পড়ুন।</p>' +
+      '<a class="btn" href="/free-courses" style="text-decoration:none;margin-top:4px">কোর্স পড়া শুরু করুন</a>' +
+      '<div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border,#e2e8f0)">' +
+      '<h3 style="margin:0 0 6px;font-size:17px">আপনার মতামত আমাদের কাছে দামি</h3>' +
+      '<p class="sub" style="margin-bottom:12px">পড়তে গিয়ে কখনো মনে হলে যে কোনো কথা আরও ভালো হতে পারে, বা কোথাও কিছু ঠিক নেই, তাহলে নিচে আপনার পরামর্শটা লিখে পাঠাবেন। লেখার ধরন নিয়ে ভাববেন না, নিজের মতো করে লিখলেই হবে। জাযাকাল্লাহু খাইরান।</p>' +
+      '<label for="fbCourse" style="font-weight:700;font-size:14px">কোন কোর্স নিয়ে</label>' +
+      '<select id="fbCourse" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border:1.5px solid var(--border,#e2e8f0);border-radius:12px;font:inherit;font-size:15px;background:#fff"><option value="0">সাধারণ মতামত (নির্দিষ্ট কোর্স নয়)</option></select>' +
+      '<label for="fbNote" style="font-weight:700;font-size:14px">আপনার পরামর্শ</label>' +
+      '<textarea id="fbNote" rows="4" maxlength="1500" placeholder="যেমন: অমুক পার্টে এই কথাটা আরেকটু পরিষ্কার হলে ভালো হয়" style="display:block;width:100%;margin-top:6px;padding:12px;border:1.5px solid var(--border,#e2e8f0);border-radius:12px;font:inherit;font-size:15px;resize:vertical"></textarea>' +
+      '<button class="btn ghost" type="button" id="fbBtn" onclick="sendCourseFeedback()" style="margin-top:12px">মতামত পাঠান</button>' +
+      '<div class="msg" id="fbMsg"></div></div></div>';
+    fetch('/course-list.json').then(r => r.ok ? r.json() : []).then(list => {
+      const sel = $('fbCourse'); if (!sel || !Array.isArray(list)) return;
+      list.sort((a, b) => String(a[1]).localeCompare(String(b[1]), 'bn')).forEach(([id, t]) => { const o = document.createElement('option'); o.value = id; o.textContent = t; sel.appendChild(o); });
+    }).catch(() => {});
+  }catch(e){}
+}
+
+async function sendCourseFeedback(){
+  const btn = $('fbBtn'); btn.disabled = true;
+  try{
+    const { data } = await db.rpc('teacher_course_feedback', { p_token: token, p_course_id: parseInt($('fbCourse').value, 10) || 0, p_note: $('fbNote').value });
+    msg('fbMsg', (data && data.message) || netErr, !!(data && data.success));
+    if (data && data.success) $('fbNote').value = '';
+  }catch(e){ msg('fbMsg', netErr); } finally { btn.disabled = false; }
+}
+
+// ── আমার শিক্ষার্থীর ফ্রি কোর্সের অনুরোধ (শিক্ষক নিশ্চিত করবেন) ──
+async function loadStudentRequests(){
+  const box = $('pvStudents'); if (!box) return;
+  try{
+    const r = await rpc('teacher_student_requests', { p_token: token });
+    const items = (r && r.items) || [];
+    if (!items.length){ box.innerHTML = ''; return; }
+    const st = s => s === 'teacher_ok' ? '<span style="color:#047857;font-weight:700">আপনি নিশ্চিত করেছেন</span>' : s === 'teacher_no' ? '<span style="color:#b42318;font-weight:700">আপনি "না" বলেছেন</span>' : '<span style="color:#b45309;font-weight:700">আপনার উত্তরের অপেক্ষায়</span>';
+    box.innerHTML = '<div class="card"><h2 style="margin-bottom:4px">আমার শিক্ষার্থী কিনা নিশ্চিত করুন</h2>' +
+      '<p class="sub" style="margin-bottom:12px">এঁরা বলেছেন আপনার কাছে পড়েন। "হ্যাঁ" চাপলে অ্যাডমিন অনুমোদন দিয়ে তাঁদের জন্য সব প্রিমিয়াম কোর্স ফ্রি খুলে দেবেন।</p>' +
+      items.map(it => '<div style="border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:10px">' +
+        '<b style="font-size:16px">' + esc(it.student_name) + '</b><div style="color:#5b6472;font-size:14px;margin:2px 0 6px">WhatsApp: ' + esc(it.whatsapp) + '</div>' +
+        '<div style="font-size:13.5px;margin-bottom:8px">' + st(it.status) + '</div>' +
+        '<div style="display:flex;gap:8px"><button type="button" class="btn" style="flex:1;padding:10px;margin-top:0;font-size:15px" onclick="confirmStudent(' + it.id + ',true)">হ্যাঁ, আমার শিক্ষার্থী</button>' +
+        '<button type="button" class="btn ghost" style="flex:1;padding:10px;margin-top:0" onclick="confirmStudent(' + it.id + ',false)">না</button></div></div>').join('') + '</div>';
+  }catch(e){ box.innerHTML = ''; }
+}
+async function confirmStudent(id, yes){
+  try{ await rpc('teacher_confirm_student', { p_token: token, p_id: id, p_yes: yes }); }catch(e){}
+  loadStudentRequests();
+}
+
+async function cancelEdit(){
+  if (!confirm('জমা দেওয়া পরিবর্তন বাতিল করবেন?')) return;
+  try{ await rpc('teacher_cancel_edit', { p_token: token }); await openProfile(); }catch(e){}
+}
+
+function countBio(){ $('bioCount').textContent = $('fBio').value.length + ' / 3000'; }
+
+function pickPhoto(input){
+  const f = input.files && input.files[0]; input.value = '';
+  if (!f) return;
+  if (!/^image\//.test(f.type)) return alert('শুধু ছবি (JPG/PNG) দিন।');
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 600; let w = img.width, h = img.height;
+      if (w > h && w > max){ h = Math.round(h * max / w); w = max; } else if (h >= w && h > max){ w = Math.round(w * max / h); h = max; }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      let q = 0.82, out = c.toDataURL('image/jpeg', q);
+      while (out.length > 300000 && q > 0.3){ q -= 0.12; out = c.toDataURL('image/jpeg', q); }
+      photoData = out; setAvatar(out);
+    };
+    img.onerror = () => alert('ছবিটি পড়া যায়নি। অন্য একটি ছবি দিন।');
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(f);
+}
+
+async function submitEdit(e){
+  e.preventDefault(); clearMsg('saveMsg');
+  const exp = bnToEn($('fExp').value.trim() || '0');
+  if (!/^\d{1,2}$/.test(exp)) return msg('saveMsg', 'অভিজ্ঞতার বছর সঠিকভাবে লিখুন।');
+  const changes = {
+    name: $('fName').value.trim(),
+    designation: $('fDesignation').value.trim(),
+    bio: $('fBio').value.trim(),
+    qualifications: lines($('fQual').value),
+    specializations: lines($('fSpec').value),
+    languages: lines($('fLang').value),
+    monthly_fee: $('fFee').value.trim(),
+    hourly_rate: $('fHour').value.trim(),
+    experience_years: parseInt(exp, 10),
+    demo_video_url: $('fVideo').value.trim()
+  };
+  if (photoData) changes.photo_url = photoData;
+  busy('saveBtn', true);
+  try{
+    const r = await rpc('teacher_submit_edit', { p_token: token, p_changes: changes });
+    if (!r.success){ msg('saveMsg', r.message); return; }
+    await openProfile();
+    msg('saveMsg', '✅ ' + r.message, true);
+    $('saveMsg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }catch(err){ if (err.message !== 'expired') msg('saveMsg', netErr); }
+  finally{ busy('saveBtn', false, '✅ অনুমোদনের জন্য জমা দিন'); }
+}
+
+// পেজ খোলার সময়
+(async () => {
+  const params = new URLSearchParams(location.search);
+  if (params.get('phone')) $('lgPhone').value = params.get('phone');
+  token = load(TOKEN_KEY);
+  if (token) await openProfile(); else show('loginView');
+})();
+</script>
+<script src="/gic-share.js" defer></script>
+<script src="/zz-preview/old-teacher-panel.js"></script>
+<script src="/zz-preview/old-teacher-certificates.js"></script>
+<script src="/zz-preview/old-teacher-verify.js"></script>
+</body>
+</html>
