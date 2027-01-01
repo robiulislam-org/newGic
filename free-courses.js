@@ -134,6 +134,11 @@ function openStudentAuth(forCourse) {
     : forCourse
       ? 'কোর্সটি পড়তে Google দিয়ে লগইন করুন। লগইন হলেই কোর্সটি খুলে যাবে, আর আপনি যতদূর পড়েছেন সেটা সেভ থাকবে।'
       : 'লগইন করুন, আপনি যতদূর পড়েছেন সেটা সেভ থাকবে।';
+  // শিক্ষক ভুল করে এখানে এলে নিজের লগইনের পথ (শিক্ষকের লগইনে সব কোর্স খোলা)
+  if (!document.getElementById('auth-teacher-link')) {
+    const body = modal.querySelector('.auth-modal-body');
+    if (body) body.insertAdjacentHTML('beforeend', '<p id="auth-teacher-link" style="margin:18px 0 0;font-size:15px;color:#475569;line-height:1.7">আপনি GIC-এর শিক্ষক? <a href="/teacher-login" style="color:#1a5f9e;font-weight:700">শিক্ষক লগইন</a> দিয়ে ঢুকলে সব কোর্স ফ্রি।</p>');
+  }
   modal.classList.add('active');
   const statusEl = document.getElementById('auth-status');
   if (statusEl) statusEl.innerText = '';

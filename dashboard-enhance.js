@@ -283,31 +283,20 @@ function renderPeakTimeHeatmap(events) {
   if (events && events.length > 0) {
     // today_events items have a `time` field (HH:MM:SS string) from the SQL
     events.forEach(ev => {
-      const timeStr = ev.time || ev.created_at || '';
-      if (timeStr) {
-        let h = -1;
-        if (timeStr.includes('T') || timeStr.includes('-')) {
-          // ISO datetime string
-          h = new Date(timeStr).getHours();
-        } else if (timeStr.match(/^\d{2}:\d{2}/)) {
-          // HH:MM:SS string
-          h = parseInt(timeStr.substring(0, 2), 10);
-        }
+      // বাংলাদেশ সময়ের ঘণ্টা
+      if (ev.created_at) {
+        const h = parseInt(new Date(ev.created_at).toLocaleString('en-GB', { timeZone: 'Asia/Dhaka', hour: '2-digit', hour12: false }), 10) % 24;
         if (h >= 0 && h < 24) { hourlyCounts[h]++; isRealData = true; }
       }
     });
   }
 
-  if (!isRealData) {
-    // Show placeholder pattern when no real data is available
-    const mockPattern = [2,1,0,0,0,2,5,10,18,25,32,38,35,28,22,20,26,42,65,78,55,38,20,8];
-    mockPattern.forEach((val, i) => hourlyCounts[i] = val);
-  }
+  if (!isRealData) { container.innerHTML = '<div class="card" style="margin-top:20px"><div class="card-title">কোন সময়ে ভিজিটর বেশি</div><p class="gd-none">আজ এখনো কোনো হিসাব নেই।</p></div>'; return; }
 
   const maxVal = Math.max(...hourlyCounts) || 1;
   const peakHour = hourlyCounts.indexOf(maxVal);
   const dataLabel = isRealData
-    ? `🔥 সেরা কন্টেন্ট পোস্ট করার সময়: ${peakHour}:০০ - ${peakHour + 1}:০০ টা`
+    ? `আজ সবচেয়ে বেশি: ${new Date(2000, 0, 1, peakHour).toLocaleTimeString('bn-BD', { hour: 'numeric' })}`
     : `📋 আজকের ডেটা নেই — নমুনা প্যাটার্ন দেখানো হচ্ছে`;
   const labelColor = isRealData ? 'var(--gold-light)' : '#94a3b8';
   const labelBg = isRealData ? 'rgba(200,151,42,0.15)' : 'rgba(100,116,139,0.15)';

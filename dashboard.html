@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
   <!-- Google tag (gtag.js) -->
@@ -33,6 +33,7 @@
 <script src="teacher-cert-review-admin.js" defer></script>
 <script src="teacher-verify-admin.js" defer></script>
   <script src="app-installs-admin.js" defer></script>
+  <script src="dashboard-nav.js" defer></script>
   <style>
     :root {
       --bg: #060b13;
@@ -86,7 +87,7 @@
     .btn-logout:hover{background:var(--red);color:#fff;}
 
     /* ── MAIN CONTENT ── */
-    #main-content{display:none;flex:1;margin-left:var(--sidebar-w);padding:28px 28px 60px;overflow-x:hidden;animation:fadeIn .5s ease;}
+    #main-content{display:none;flex:1;margin-left:var(--sidebar-w);padding:28px 28px 60px;overflow-x:clip;min-width:0;}
     @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
     /* ── PAGE HEADER ── */
@@ -718,6 +719,104 @@
       box-shadow: 0 2px 8px rgba(15,39,68,0.16);
     }
 
+
+/* ══ সাজানো ড্যাশবোর্ড (dashboard-nav.js) ══ */
+.gd-old,.gd-hide,#main-content .tab-page .page-hdr{display:none!important}
+#gd-nav{display:flex;flex-direction:column;gap:4px;padding:0 12px;overflow-y:auto}
+.gd-nv{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:10px 12px;border:0;border-radius:12px;background:none;color:#cbd5e1;font:inherit;font-size:15.5px;font-weight:600;text-align:left;cursor:pointer}
+.gd-nv svg{flex:none;color:#8ea3bd}.gd-nv span{flex:1;line-height:1.3}
+.gd-nv b,.gd-chip b{min-width:24px;padding:1px 7px;border-radius:99px;background:#f5b53d;color:#1b1300;font-size:13px;font-weight:800;text-align:center;line-height:1.6}
+.gd-nv:hover{background:rgba(255,255,255,.05);color:#fff}
+.gd-nv.on{background:rgba(58,134,200,.2);color:#fff}.gd-nv.on svg{color:#7cc0f5}
+.gd-nv:focus-visible,.gd-chip:focus-visible,.gd-btn:focus-visible,.gd-app:focus-visible,.gd-t:focus-visible,.gd-link:focus-visible,summary:focus-visible{outline:3px solid #7cc0f5;outline-offset:2px}
+#gd-head{margin-bottom:18px}
+.gd-chips{position:relative;display:flex;gap:8px;overflow-x:auto;padding:3px 3px 12px;margin:0 -3px;scrollbar-width:none}.gd-chips::-webkit-scrollbar{display:none}
+.gd-chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#cbd5e1;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.gd-chip.on{background:#2f7cc0;border-color:#2f7cc0;color:#fff}
+.gd-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.gd-h h1{font-size:25px;font-weight:800;line-height:1.35}.gd-h p{color:#a9b8cb;font-size:15px;line-height:1.6;max-width:620px}
+.gd-acts{display:flex;gap:8px;flex-wrap:wrap}.gd-re svg{width:18px;height:18px;margin-right:7px}.gd-re.spin svg{animation:gdspin 1s linear infinite}@keyframes gdspin{to{transform:rotate(360deg)}}
+#tc-view-list .inp{flex:1 1 130px;width:auto!important;min-width:0!important}#tc-view-list #tc-search-inp{flex:3 1 260px!important;min-width:min(100%,220px)!important}
+.tc-c details:not([open]){margin-bottom:-8px}
+.gd-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 15px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#e2e8f0;font:inherit;font-size:14.5px;font-weight:600;line-height:1.35;text-decoration:none;text-align:center;cursor:pointer}
+.gd-btn:hover{background:rgba(255,255,255,.1)}.gd-btn:disabled{opacity:.6}
+.gd-btn.pri{background:#2f7cc0;border-color:#2f7cc0;color:#fff;font-weight:700}.gd-btn.pri:hover{background:#3a8bd2}
+.gd-btn.red{color:#fda4af;border-color:rgba(244,63,94,.4);background:none}.gd-btn.red:hover{background:rgba(244,63,94,.14)}
+/* আজকের কাজ */
+.gd-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.gd-nums div{background:#0f1b2d;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 16px}
+.gd-nums b{display:block;font-size:27px;font-weight:800;line-height:1.2;color:#fff}.gd-nums span{font-size:14.5px;color:#a9b8cb}
+.gd-box{background:#0f1b2d;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px;margin-bottom:22px}
+.gd-sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.gd-sec h2{font-size:18px;font-weight:800;color:#fff}.gd-sec h2 b{display:inline-block;min-width:28px;padding:0 8px;border-radius:99px;background:#f5b53d;color:#1b1300;font-size:15px;text-align:center;line-height:1.75;margin-left:4px}
+.gd-link{background:none;border:0;color:#8fc8f5;font:inherit;font-size:14.5px;font-weight:600;padding:8px 2px;min-height:40px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.gd-app{display:flex;align-items:center;gap:13px;width:100%;min-height:62px;padding:10px 12px;margin-bottom:8px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.03);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.gd-app:hover{border-color:#3a8bd2;background:rgba(58,134,200,.1)}
+.gd-app i{flex:none;width:42px;height:42px;border-radius:50%;background:#23456b;color:#fff;font-style:normal;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.gd-app span{flex:1;min-width:0}.gd-app strong{display:block;font-size:16px;color:#fff;line-height:1.4}.gd-app small{display:block;font-size:14px;color:#a9b8cb;line-height:1.5}
+.gd-app em{flex:none;font-style:normal;font-size:13.5px;color:#f5c66a}
+.gd-none{color:#a9b8cb;font-size:15px;line-height:1.7;padding:4px 0}
+.gd-todo{margin-bottom:22px}.gd-t{border-radius:16px;background:#0f1b2d}.gd-t span{font-size:16px;font-weight:700}.gd-t small{font-size:14px;font-weight:400;color:#a9b8cb}
+.gd-clear{margin:0 0 22px;font-size:16px;font-weight:600}
+.gd-at{color:#8fa1b6;font-size:13.5px;text-align:center;line-height:1.7}
+#gd-found{margin-top:10px}#gd-found:empty{margin:0}
+.gd-err{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:rgba(245,181,61,.12);border:1px solid rgba(245,181,61,.45);color:#fde3ac;border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:15px}
+.gd-fail{grid-column:1/-1;text-align:center;padding:38px 18px;background:#0f1b2d;border:1px dashed rgba(255,255,255,.2);border-radius:16px}
+.gd-fail strong{display:block;font-size:17px;color:#fff;margin-bottom:6px}.gd-fail p{color:#a9b8cb;font-size:15px;margin-bottom:14px}.gd-fail .btn{min-height:44px;padding:10px 20px;font-size:15px}
+.gd-sk{height:62px;border-radius:14px;margin-bottom:8px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.1),rgba(255,255,255,.04));background-size:200% 100%;animation:gdsk 1.3s linear infinite}
+@keyframes gdsk{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.gd-sk{animation:none}}
+/* শিক্ষক ও আবেদনের কার্ড */
+#admin-teachers-grid,#tc-apps-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))!important;gap:14px!important;align-items:start}
+.tc-c{background:#0f1b2d;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:16px;min-width:0}
+.tc-c.new{border-color:rgba(245,181,61,.55)}
+.tc-top{display:flex;align-items:center;gap:12px}
+.tc-av{position:relative;flex:none;width:54px;height:54px;border-radius:50%;overflow:hidden;background:#23456b;display:flex;align-items:center;justify-content:center}
+.tc-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tc-av i{font-style:normal;font-weight:800;font-size:21px;color:#fff}
+.tc-who{flex:1;min-width:0}.tc-who h3{font-size:16.5px;font-weight:700;color:#fff;line-height:1.4;overflow-wrap:anywhere}.tc-who p{font-size:14px;color:#a9b8cb;line-height:1.5}
+.gd-st{flex:none;align-self:flex-start;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.6}
+.gd-st.ok{background:rgba(16,185,129,.16);color:#4ade80}.gd-st.wait{background:rgba(245,181,61,.17);color:#f9cf7e}.gd-st.hid{background:rgba(244,63,94,.15);color:#fda4af}
+.tc-why{display:block;width:100%;min-height:42px;margin-top:12px;padding:9px 12px;border:1px solid rgba(245,181,61,.4);border-radius:11px;background:rgba(245,181,61,.1);color:#fde3ac;font:inherit;font-size:14px;line-height:1.5;text-align:left;cursor:pointer}
+.tc-warn{margin-top:10px;color:#fda4af;font-size:14px}
+.tc-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.tc-act>*{flex:1 1 auto}
+.ap-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.gd-chipx{padding:3px 10px;border-radius:8px;font-size:13.5px;line-height:1.55}.gd-chipx.ok{background:rgba(16,185,129,.13);color:#6ee7a8}.gd-chipx.no{background:rgba(255,255,255,.06);color:#b6c3d3}
+.ap-meta{margin-top:10px;font-size:14.5px;color:#a9b8cb}.ap-meta a{color:#8fc8f5}
+.tc-c details{margin-top:10px;border-top:1px solid rgba(255,255,255,.08)}
+.tc-c summary{padding:11px 0 4px;min-height:40px;color:#8fc8f5;font-size:14.5px;font-weight:600;cursor:pointer}
+.tc-l{display:flex;gap:10px;padding:5px 0;font-size:14px;line-height:1.6}.tc-l>span{flex:none;width:74px;color:#8fa1b6}.tc-l>div{min-width:0;overflow-wrap:anywhere}
+.tc-bio{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.gd-more summary{padding:11px 0;min-height:42px;color:#8fc8f5;font-size:15px;font-weight:600;cursor:pointer}
+.tc-set{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.tc-set label{flex:1 1 130px;font-size:13.5px;color:#a9b8cb}
+.tc-set select,.tc-pos input,.tc-pos button{min-height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:#0b1424;color:#fff;font:inherit;font-size:15px}
+.tc-set select{display:block;width:100%;margin-top:4px;padding:0 8px}.tc-pos{display:flex;gap:5px;margin-top:4px}.tc-pos input{width:58px;flex:1;text-align:center}.tc-pos button{width:42px;cursor:pointer}
+/* ছোট লেখা আর ছোট বোতাম পড়ার মতো বড় করা (পুরোনো অংশে) */
+#main-content :is([style*="font-size:10px"],[style*="font-size:10.5px"],[style*="font-size: 10px"],[style*="font-size:11px"],[style*="font-size:11.5px"],[style*="font-size:12px"]){font-size:13.5px!important;line-height:1.6}
+#main-content :is([style*="font-size:12.5px"],[style*="font-size:13px"]){font-size:14.5px!important;line-height:1.65}
+#main-content .btn-sm,#main-content td .btn{min-height:38px;padding:7px 13px!important;font-size:14px!important}
+#main-content .btn{min-height:42px;font-size:14.5px}
+#main-content td{font-size:14.5px;line-height:1.6}#main-content th{font-size:13.5px}
+#main-content td select{min-height:40px;font-size:14px!important}
+#main-content .card h3{font-size:17px!important;line-height:1.5}
+#main-content .stat-label,#main-content .stat-sub{font-size:13.5px}
+.sidebar-bottom{flex:none}
+@media(max-width:900px){
+  #sidebar{padding-top:18px}
+  .gd-nv{min-height:50px;font-size:16.5px}
+  .gd-h{align-items:flex-start;flex-wrap:nowrap}.gd-h h1{font-size:23px}.gd-acts{flex:none;max-width:52%;justify-content:flex-end}.gd-re{width:46px;padding:0}.gd-re svg{margin:0}.gd-re span{display:none}
+  .gd-nums{gap:8px}.gd-nums div{padding:12px}.gd-nums b{font-size:23px}.gd-nums span{font-size:13.5px}
+  .gd-box{padding:15px}.card{padding:16px!important}
+  .gd-chips{margin:0 -14px;padding-left:14px;padding-right:14px}
+  .tc-modal-overlay{padding:8px!important}.tc-modal-box{padding:18px 14px!important}
+  #tc-view-list #tc-search-inp{flex:1 1 100%!important}
+  #tm-card-editor-wrap{grid-template-columns:1fr!important}
+  #tab-analytics .stat-row{grid-template-columns:1fr 1fr!important;gap:10px}#tab-analytics .stat-card{padding:14px}
+  #tc-app-detail-content{max-height:none!important;padding-right:0!important}
+  #tc-app-approve-form>div[style*="grid-template-columns"]{grid-template-columns:1fr 1fr!important}#tc-app-approve-form>div[style*="grid-template-columns"]>div:first-child{grid-column:1/-1}
+  /* লিডের তালিকা ফোনে একটার নিচে একটা */
+  #tc-view-bookings thead{display:none}#tc-view-bookings table,#tc-view-bookings tbody,#tc-view-bookings tr,#tc-view-bookings td{display:block;width:100%;min-width:0}
+  #tc-view-bookings tr{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px 12px;margin-bottom:12px}#tc-view-bookings td{border:0;padding:5px 0}#tc-view-bookings td:first-child{display:none}
+}
 </style>
 <!-- Global Islamic Care app (PWA) -->
 <link rel="manifest" href="/manifest.webmanifest">
@@ -743,7 +842,7 @@
         <input type="checkbox" id="remember-me" style="width:16px;height:16px;accent-color:#3a86c8;cursor:pointer;">
         <span>মনে রাখো (লগআউট না করা পর্যন্ত লগইন থাকবে)</span>
       </label>
-      <button type="submit" class="btn-primary">🔐 প্রবেশ করুন</button>
+      <button type="submit" class="btn-primary">প্রবেশ করুন</button>
     </form>
     <div id="login-err">❌ ভুল পাসওয়ার্ড বা সংযোগ ত্রুটি</div>
   </div>
@@ -761,32 +860,7 @@
     </div>
   </div>
 
-  <div class="nav-section">প্রধান মেনু</div>
-  <div class="nav-item active" onclick="switchTab('today')" id="nav-today">
-    <span class="nav-icon">✅</span> আজকের কাজ <span id="today-badge" style="display:none;background:var(--gold);color:#000;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:auto;font-weight:800;"></span>
-  </div>
-  <div class="nav-item" onclick="switchTab('analytics')" id="nav-analytics">
-    <span class="nav-icon">📊</span> ভিজিটর ও প্ল্যাটফর্ম ট্রাফিক
-  </div>
-  <div class="nav-item" onclick="switchTab('teachers'); switchTeacherSubTab('list');" id="nav-teachers">
-    <span class="nav-icon">👨‍🏫</span> শিক্ষক ব্যবস্থাপনা <span id="teacher-badge" style="display:none;background:var(--teal);color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px;"></span>
-  </div>
-  <div class="nav-item" onclick="openTeacherApplicationsTab()" id="nav-applications">
-    <span class="nav-icon">📋</span> শিক্ষক আবেদনসমূহ <span id="app-badge-sidebar" style="display:none;background:#f59e0b;color:#000;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px;font-weight:700;"></span>
-  </div>
-  <div class="nav-item" onclick="openTeacherBookingsTab()" id="nav-bookings">
-    <span class="nav-icon">📅</span> অভিভাবক লিডস ও বুকিং <span id="booking-badge-sidebar" style="display:none;background:var(--gold);color:#000;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px;font-weight:700;"></span>
-  </div>
-  <div class="nav-item" onclick="switchTab('courseorders')" id="nav-courseorders">
-    <span class="nav-icon">🛒</span> কোর্স অর্ডার <span id="co-badge" style="display:none;background:#f59e0b;color:#000;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px;font-weight:700;"></span>
-  </div>
-  <div class="nav-item" onclick="switchTab('teacherlogins')" id="nav-teacherlogins">
-    <span class="nav-icon">🔑</span> শিক্ষক লগইন ও এডিট <span id="tl-badge" style="display:none;background:#f59e0b;color:#000;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px;font-weight:700;"></span>
-  </div>
-  <div class="nav-item" onclick="switchTab('reviews')" id="nav-reviews">
-    <span class="nav-icon">⭐</span> রিভিউ ম্যানেজার <span id="review-badge" style="display:none;background:var(--gold);color:#000;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px;"></span>
-  </div>
-
+  <!-- মেনু: dashboard-nav.js -->
   <div class="sidebar-bottom">
     <div class="live-pill"><div class="dot"></div> লাইভ: <span id="sb-live">0</span> জন সক্রিয়</div>
     <button class="btn-logout" onclick="doLogout()">🚪 লগআউট</button>
@@ -798,14 +872,18 @@
   <div id="gd-mbar"><button type="button" onclick="gdMenu(true)" aria-label="মেনু খুলুন">☰ মেনু</button><b id="gd-mtitle">আজকের কাজ</b><span style="font-size:12.5px;color:#22c55e">● <span id="gd-mlive">০</span></span></div>
   <div id="gd-overlay" onclick="gdMenu(false)"></div>
 
-  <!-- ═══ আজকের কাজ ═══ -->
+  <!-- ═══ আজকের কাজ (dashboard-nav.js) ═══ -->
   <div class="tab-page active" id="tab-today">
-    <div class="page-hdr"><div><h1 class="page-title">আজকের কাজ</h1><p class="page-sub" id="gd-date"></p></div></div>
-    <div class="gd-live"><i></i>এখন সাইটে আছেন <b id="gd-live">০</b> জন · আজ এসেছেন <b id="gd-today">—</b> জন</div>
+    <div class="gd-err" id="gd-err" style="display:none"><span></span><button type="button" class="gd-btn" data-retry>আবার আনুন</button></div>
+    <div class="gd-nums"><div><b id="gd-live">০</b><span>এখন সাইটে</span></div><div><b id="gd-today">…</b><span>আজ এসেছেন</span></div><div><b id="gd-teach">…</b><span>মোট শিক্ষক</span></div></div>
+    <section class="gd-box" id="gd-apps"><div class="gd-sk"></div></section>
+    <div class="gd-sec" id="gd-todo-h" style="display:none"><h2>বাকি কাজ</h2></div>
     <div class="gd-todo" id="gd-todo"></div>
     <div class="gd-clear" id="gd-clear">আলহামদুলিল্লাহ, এখন কোনো কাজ বাকি নেই।</div>
+    <section class="gd-box"><label class="gd-sec" for="gd-find"><h2>কাউকে খুঁজছেন?</h2></label>
+      <input type="search" id="gd-find" class="inp" placeholder="শিক্ষক বা আবেদনকারীর নাম বা মোবাইল নম্বর" autocomplete="off" style="margin:0"><div id="gd-found"></div></section>
+    <p class="gd-at" id="gd-at"></p>
   </div>
-
 
   <!-- ═══ TAB 1: VISITOR & PLATFORM TRAFFIC ═══ -->
   <div class="tab-page" id="tab-analytics">
@@ -819,9 +897,6 @@
         <button class="btn btn-green" onclick="exportVisitorCSV()">📥 ভিজিটর CSV</button>
       </div>
     </div>
-
-    <!-- Pending Teacher Applications Alert Banner (Overview) -->
-    <div id="today-teacher-app-banner" style="display:none;margin-bottom:20px;"></div>
 
     <!-- Stat Cards Row 1 -->
     <div class="stat-row">
@@ -1004,74 +1079,32 @@
       </div>
     </div>
 
-    <!-- Stat Row -->
-    <div class="stat-row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:24px;">
-      <div class="stat-card t">
-        <div class="stat-label">👨‍🏫 মোট শিক্ষক</div>
-        <div class="stat-val" id="tc-stat-total">0</div>
-        <div class="stat-sub">নিবন্ধিত প্রোফাইল</div>
-      </div>
-      <div class="stat-card g">
-        <div class="stat-label">✅ সক্রিয় শিক্ষক</div>
-        <div class="stat-val live" id="tc-stat-active">0</div>
-        <div class="stat-sub">ওয়েবসাইটে দৃশ্যমান</div>
-      </div>
-      <div class="stat-card" style="background:rgba(245,158,11,0.08);border:1.5px solid rgba(245,158,11,0.35);cursor:pointer;transition:transform 0.2s;" onclick="switchTeacherSubTab('applications')" title="আবেদন দেখতে ক্লিক করুন">
-        <div class="stat-label" style="color:#f59e0b;font-weight:700;">📋 শিক্ষক আবেদন</div>
-        <div class="stat-val" id="tc-stat-pending-apps" style="color:#f59e0b;">0</div>
-        <div class="stat-sub" style="color:#fde68a;">অনুমোদনের জন্য অপেক্ষমাণ ➔</div>
-      </div>
-      <div class="stat-card gd">
-        <div class="stat-label">📅 ক্লাস বুকিং</div>
-        <div class="stat-val" id="tc-stat-bookings">0</div>
-        <div class="stat-sub">মোট স্লট বুকিং অনুরোধ</div>
-      </div>
-      <div class="stat-card p">
-        <div class="stat-label">⭐ শিক্ষক রিভিউ</div>
-        <div class="stat-val" id="tc-stat-reviews">0</div>
-        <div class="stat-sub" id="tc-stat-pending-reviews-txt">অপেক্ষমাণ: 0</div>
-      </div>
-    </div>
-
-    <!-- Sub-navigation Tabs -->
-    <div style="display:flex;gap:10px;margin-bottom:20px;border-bottom:1px solid var(--card-border);padding-bottom:12px;flex-wrap:wrap;">
-      <button class="tc-tab-btn active" id="tc-subtab-btn-list" onclick="switchTeacherSubTab('list')">👨‍🏫 শিক্ষক তালিকা</button>
-      <button class="tc-tab-btn" id="tc-subtab-btn-applications" onclick="switchTeacherSubTab('applications')">📋 শিক্ষক আবেদন <span id="tc-badge-applications" style="display:none;background:#f59e0b;color:#000;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px;font-weight:700;">0</span></button>
-      <button class="tc-tab-btn" id="tc-subtab-btn-bookings" onclick="switchTeacherSubTab('bookings')">📅 অভিভাবক-শিক্ষক যোগাযোগ (লিডস) <span id="tc-badge-bookings" style="display:none;background:var(--gold);color:#000;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px;">0</span></button>
-      <button class="tc-tab-btn" id="tc-subtab-btn-reviews" onclick="switchTeacherSubTab('reviews')">⭐ শিক্ষক রিভিউ ও অনুমোদন <span id="tc-badge-pending-reviews" style="display:none;background:var(--red);color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px;">0</span></button>
-    </div>
-
     <!-- ── VIEW 1: TEACHER LIST ── -->
     <div id="tc-view-list">
-      <!-- Prominent Pending Applications Alert Banner -->
-      <div id="tc-pending-apps-banner" style="display:none;margin-bottom:20px;"></div>
       <div class="card" style="margin-bottom:20px;padding:16px 20px;">
         <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;">
           <div style="display:flex;gap:10px;flex:1;min-width:280px;flex-wrap:wrap;">
-            <input type="text" id="tc-search-inp" class="inp" placeholder="🔍 শিক্ষক খুঁজুন (নাম, যোগ্যতা, পদবী, স্লাগ)..." oninput="filterAdminTeachers()" style="margin-bottom:0;flex:1;min-width:180px;">
+            <input type="text" id="tc-search-inp" class="inp" placeholder="নাম, যোগ্যতা বা মোবাইল নম্বর" oninput="filterAdminTeachers()" style="margin-bottom:0;flex:1;min-width:180px;">
             <select id="tc-filter-type" class="inp" onchange="filterAdminTeachers()" style="margin-bottom:0;width:160px;cursor:pointer;">
-              <option value="all">সকল শিক্ষক স্তর</option>
-              <option value="senior">⭐ সিনিয়র শিক্ষক (Senior)</option>
-              <option value="fresher">🌱 ফ্রেশার শিক্ষক (Fresher)</option>
+              <option value="all">সব স্তর</option>
+              <option value="senior">সিনিয়র</option>
+              <option value="fresher">ফ্রেশার</option>
             </select>
             <select id="tc-filter-status" class="inp" onchange="filterAdminTeachers()" style="margin-bottom:0;width:150px;cursor:pointer;">
-              <option value="all">সকল স্ট্যাটাস</option>
-              <option value="active">✅ সক্রিয় (Active)</option>
-              <option value="inactive">🔒 লুকানো (Hidden)</option>
+              <option value="all">সব অবস্থা</option>
+              <option value="active">দেখা যাচ্ছে</option>
+              <option value="unverified">যাচাই বাকি</option>
+              <option value="inactive">আমি লুকিয়েছি</option>
             </select>
             <select id="tc-sort-by" class="inp" onchange="filterAdminTeachers()" style="margin-bottom:0;width:170px;cursor:pointer;">
-              <option value="serial">🔢 ক্রম অনুযায়ী (১,২,৩...)</option>
-              <option value="name">🔤 নাম অনুযায়ী (A-Z)</option>
-              <option value="exp">🏆 সর্বোচ্চ অভিজ্ঞতা</option>
+              <option value="serial">আমার সাজানো ক্রমে</option>
+              <option value="name">নাম ধরে</option>
+              <option value="exp">বেশি অভিজ্ঞ আগে</option>
             </select>
           </div>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm" onclick="openAddTeacherModal()" style="background:linear-gradient(135deg,var(--teal),#0d9488);color:#fff;font-weight:700;padding:8px 14px;border-radius:8px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">➕ নতুন শিক্ষক যুক্ত করুন</button>
-            <button type="button" class="btn btn-sm" onclick="deleteAllDemoTeachers()" style="background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid rgba(239,68,68,0.35);padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:4px;" title="সকল ডেমো শিক্ষক প্রোফাইল এক ক্লিকে মুছে ফেলুন">🗑️ সকল ডেমো মুছুন</button>
-            <button type="button" class="btn btn-sm" onclick="restoreDemoTeachers()" style="background:rgba(200,151,42,0.15);color:var(--gold-light);border:1px solid rgba(200,151,42,0.35);padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:4px;" title="ডেমো শিক্ষক প্রোফাইল পুনরায় ফিরিয়ে আনুন">🔄 ডেমো রিসেট</button>
-            <div style="font-size:13px;color:var(--text-muted);font-weight:600;margin-left:6px;" id="tc-count-lbl">মোট ০ জন শিক্ষক</div>
-          </div>
+          <button type="button" class="gd-btn red" id="tc-demo-del" onclick="deleteAllDemoTeachers()" style="display:none">ডেমো প্রোফাইল মুছুন</button>
         </div>
+        <p class="gd-at" id="tc-count-lbl" style="margin:10px 0 0;text-align:left"></p>
       </div>
 
       <!-- Loading / Empty / Grid -->
@@ -1082,7 +1115,6 @@
         <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">ওয়েবসাইট থেকে শিক্ষকরা আবেদন করলে "📋 শিক্ষক আবেদন" ট্যাব থেকে তাঁদের যাচাই ও অনুমোদন করে লাইভ করতে পারবেন।</p>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
           <button class="btn btn-primary" onclick="switchTeacherSubTab('applications')" style="background:linear-gradient(135deg,var(--teal),#0d9488);">📋 শিক্ষক আবেদনসমূহ দেখুন</button>
-          <button class="btn" onclick="resetDemoTeachersAndReload()" style="background:rgba(200,151,42,0.18);color:var(--gold-light);border:1px solid rgba(200,151,42,0.4);border-radius:10px;padding:8px 16px;font-size:13px;cursor:pointer;">🔄 ডেমো প্রোফাইল পুনরায় লোড করুন</button>
         </div>
       </div>
       <div id="admin-teachers-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;"></div>
@@ -1093,24 +1125,23 @@
       <div class="card" style="margin-bottom:20px;padding:16px 20px;">
         <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;">
           <div style="display:flex;gap:10px;flex:1;min-width:280px;flex-wrap:wrap;">
-            <input type="text" id="tc-app-search-inp" class="inp" placeholder="🔍 নাম, পদবী, ফোন, ইমেইল, এলাকা দিয়ে খুঁজুন..." oninput="filterTeacherApplications()" style="margin-bottom:0;flex:1;min-width:200px;">
-            <select id="tc-app-filter-status" class="inp" onchange="filterTeacherApplications()" style="margin-bottom:0;width:180px;cursor:pointer;">
-              <option value="all" selected>📋 সকল আবেদন</option>
+            <input type="text" id="tc-app-search-inp" class="inp" placeholder="নাম, মোবাইল নম্বর বা এলাকা" oninput="filterTeacherApplications()" style="margin-bottom:0;flex:1;min-width:200px;">
+            <select id="tc-app-filter-status" class="inp" onchange="filterTeacherApplications()" style="display:none">
+              <option value="all">সকল আবেদন</option>
               <option value="pending">⏳ অপেক্ষমাণ আবেদন</option>
               <option value="approved">✅ অনুমোদিত</option>
               <option value="rejected">❌ প্রত্যাখ্যাত</option>
             </select>
-            <button class="btn btn-sm" onclick="loadTeacherApplications()" style="background:rgba(255,255,255,0.06);color:var(--text);border:1px solid rgba(255,255,255,0.12);padding:8px 14px;">🔄 রিফ্রেশ</button>
           </div>
           <div style="font-size:13px;color:var(--text-muted);" id="tc-app-count-lbl">লোড হচ্ছে...</div>
         </div>
 
         <!-- Quick Filter Pill Tabs -->
         <div id="tc-app-pill-filters" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.06);">
-          <button type="button" class="btn btn-sm" id="tc-app-pill-all" onclick="setTeacherAppFilter('all')" style="background:rgba(58,134,200,0.2);color:var(--blue-light);border:1px solid rgba(58,134,200,0.4);border-radius:20px;padding:5px 14px;font-weight:700;cursor:pointer;">📋 সকল আবেদন (<span id="tc-pill-count-all">0</span>)</button>
-          <button type="button" class="btn btn-sm" id="tc-app-pill-pending" onclick="setTeacherAppFilter('pending')" style="background:rgba(245,158,11,0.12);color:#f59e0b;border:1px solid rgba(245,158,11,0.3);border-radius:20px;padding:5px 14px;font-weight:700;cursor:pointer;">⏳ অপেক্ষমাণ (<span id="tc-pill-count-pending">0</span>)</button>
-          <button type="button" class="btn btn-sm" id="tc-app-pill-approved" onclick="setTeacherAppFilter('approved')" style="background:rgba(16,185,129,0.12);color:var(--green);border:1px solid rgba(16,185,129,0.3);border-radius:20px;padding:5px 14px;font-weight:700;cursor:pointer;">✅ অনুমোদিত (<span id="tc-pill-count-approved">0</span>)</button>
-          <button type="button" class="btn btn-sm" id="tc-app-pill-rejected" onclick="setTeacherAppFilter('rejected')" style="background:rgba(244,63,94,0.12);color:var(--red);border:1px solid rgba(244,63,94,0.3);border-radius:20px;padding:5px 14px;font-weight:700;cursor:pointer;">❌ প্রত্যাখ্যাত (<span id="tc-pill-count-rejected">0</span>)</button>
+          <button type="button" class="btn btn-sm" id="tc-app-pill-all" onclick="document.getElementById('tc-app-filter-status').dataset.picked=1;setTeacherAppFilter('all')" style="background:rgba(58,134,200,0.2);color:var(--blue-light);border:1px solid rgba(58,134,200,0.4);border-radius:20px;padding:5px 14px;font-weight:700;cursor:pointer;">সব <span id="tc-pill-count-all">…</span></button>
+          <button type="button" class="btn btn-sm" id="tc-app-pill-pending" onclick="document.getElementById('tc-app-filter-status').dataset.picked=1;setTeacherAppFilter('pending')" style="background:rgba(245,158,11,0.12);color:#f59e0b;border:1px solid rgba(245,158,11,0.3);border-radius:20px;padding:5px 14px;font-weight:700;cursor:pointer;">নতুন <span id="tc-pill-count-pending">…</span></button>
+          <button type="button" class="btn btn-sm" id="tc-app-pill-approved" onclick="document.getElementById('tc-app-filter-status').dataset.picked=1;setTeacherAppFilter('approved')" style="background:rgba(16,185,129,0.12);color:var(--green);border:1px solid rgba(16,185,129,0.3);border-radius:20px;padding:5px 14px;font-weight:700;cursor:pointer;">অনুমোদিত <span id="tc-pill-count-approved">…</span></button>
+          <button type="button" class="btn btn-sm" id="tc-app-pill-rejected" onclick="document.getElementById('tc-app-filter-status').dataset.picked=1;setTeacherAppFilter('rejected')" style="background:rgba(244,63,94,0.12);color:var(--red);border:1px solid rgba(244,63,94,0.3);border-radius:20px;padding:5px 14px;font-weight:700;cursor:pointer;">বাতিল <span id="tc-pill-count-rejected">…</span></button>
         </div>
       </div>
 
@@ -1122,7 +1153,7 @@
       <div class="tc-modal-box" style="max-width:620px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:14px;">
           <h2 style="font-size:18px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px;">
-            📋 শিক্ষক আবেদনের বিস্তারিত
+            শিক্ষক আবেদন
           </h2>
           <button type="button" onclick="closeAppDetailModal()" style="background:none;border:none;color:#94a3b8;font-size:22px;cursor:pointer;">✕</button>
         </div>
@@ -1162,12 +1193,11 @@
       <div class="card">
         <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div>
-            <span style="font-size:16px;font-weight:800;color:#fff;">📅 অভিভাবক-শিক্ষক যোগাযোগ ও লিড তালিকা</span>
-            <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">কোন অভিভাবক কোন শিক্ষকের প্রোফাইল থেকে যোগাযোগ করেছেন তা যাচাই ও ফলোআপ করুন</p>
+            <span class="gd-at">অবস্থা ধরে বাছুন</span>
           </div>
           <div style="display:flex;gap:10px;align-items:center;">
             <select id="tc-bk-filter-status" class="inp" onchange="renderBookingsTable()" style="margin-bottom:0;width:180px;padding:8px 12px;font-size:13px;">
-              <option value="all">সকল যোগাযোগ (All)</option>
+              <option value="all">সব লিড</option>
               <option value="pending">⏳ নতুন লিড (Pending)</option>
               <option value="whatsapp_opened">💬 WhatsApp শুরু করেছে</option>
               <option value="contacted">📞 কথা হয়েছে</option>
@@ -1175,7 +1205,6 @@
               <option value="not_hired">❌ হায়ার করেনি</option>
               <option value="cancelled">🚫 বাতিল</option>
             </select>
-            <button class="btn btn-sm" onclick="loadTeachersAdmin().then(()=>switchTeacherSubTab('bookings'))" style="background:rgba(255,255,255,0.06);color:var(--text);border:1px solid rgba(255,255,255,0.12);padding:8px 12px;">🔄</button>
           </div>
         </div>
         <div class="tbl-wrap">
@@ -1963,16 +1992,14 @@ if (window.gicWrapAdminDb) db = window.gicWrapAdminDb(db);
 
 // ── Session persistence: check both localStorage (remember me) and sessionStorage ──
 const savedPwd = localStorage.getItem("gic_admin_pwd_persist") || sessionStorage.getItem("gic_admin_pwd");
-if (savedPwd) { authPwd = savedPwd; attemptLogin(savedPwd); }
+if (savedPwd) {
+  const again = () => attemptLogin(savedPwd).then(ok => { if (!ok && localStorage.getItem('gic_admin_pwd_persist') || !ok && sessionStorage.getItem('gic_admin_pwd')) window.addEventListener('online', again, { once: true }); });
+  again();
+}
 
-document.getElementById("login-form").addEventListener("submit", async e => {
+document.getElementById("login-form").addEventListener("submit", e => {
   e.preventDefault();
-  const ok = await attemptLogin(document.getElementById("pw-inp").value);
-  if (!ok) {
-    const err = document.getElementById("login-err");
-    err.style.display = "block";
-    setTimeout(() => err.style.display = "none", 3000);
-  }
+  attemptLogin(document.getElementById("pw-inp").value);
 });
 
 function togglePwVisibility() {
@@ -1986,77 +2013,49 @@ async function attemptLogin(pwd) {
   const btn        = document.querySelector('#login-form button[type=submit]');
   const errEl      = document.getElementById('login-err');
   const rememberMe = document.getElementById('remember-me')?.checked || false;
+  const resetBtn = () => { if (btn) { btn.textContent = 'প্রবেশ করুন'; btn.disabled = false; } };
+  const showErr  = (m) => { if (errEl) { errEl.textContent = m; errEl.style.display = 'block'; } };
+  if (errEl) errEl.style.display = 'none';
+  if (btn) { btn.textContent = 'যাচাই করছি...'; btn.disabled = true; }
 
-  const resetBtn = () => { if (btn) { btn.textContent = '🔐 প্রবেশ করুন'; btn.disabled = false; } };
-  const showErr  = (m) => { if (errEl) { errEl.textContent = m; errEl.style.display = 'block'; setTimeout(() => errEl.style.display = 'none', 6000); } };
+  let res;
+  try { res = await db.rpc('get_admin_auth', { pass_code: pwd }); }
+  catch (e) { res = { error: e }; }
+  resetBtn();
 
-  const savePwd  = (p) => {
-    sessionStorage.setItem('gic_admin_pwd', p);
-    if (rememberMe) localStorage.setItem('gic_admin_pwd_persist', p);
-  };
-  const clearPwd = () => {
+  // সংযোগের সমস্যা: পাসওয়ার্ড ঠিক না ভুল জানা যায়নি, তাই মনে রাখা পাসওয়ার্ড মোছা হয় না
+  if (res.error) {
+    authPwd = null;
+    showErr('সংযোগ পাওয়া যাচ্ছে না। ইন্টারনেট দেখে আবার চেষ্টা করুন।');
+    return false;
+  }
+  if (!res.data) {
+    authPwd = null;
     sessionStorage.removeItem('gic_admin_pwd');
     localStorage.removeItem('gic_admin_pwd_persist');
-  };
-
-  if (btn) { btn.textContent = '⏳ যাচাই করছি...'; btn.disabled = true; }
-
-  try {
-    // ── Step 1: Fast password-only check (get_admin_auth) ─────────────────
-    const { data: ok, error: authErr } = await db.rpc('get_admin_auth', { pass_code: pwd });
-
-    if (authErr) {
-      // Fallback: get_admin_auth not yet deployed — use analytics RPC directly
-      console.warn('get_admin_auth fallback triggered:', authErr.message);
-      const { data: fbData, error: fbErr } = await db.rpc('get_analytics_summary', { pass_code: pwd });
-      if (fbErr) {
-        const isWrong = fbErr.message?.includes('Unauthorized') || fbErr.code === 'P0001';
-        showErr(isWrong ? '❌ ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।' : '⚠️ সংযোগ সমস্যা। ইন্টারনেট চেক করুন।');
-        resetBtn(); clearPwd(); return false;
-      }
-      authPwd = pwd; savePwd(pwd);
-      showDashboard(fbData || {});
-      if (fbData) { processData(fbData); }
-      resetBtn(); return true;
-    }
-
-    if (!ok) {
-      try {
-        const { data: lockSec } = await db.rpc('gic_admin_lock_seconds');
-        if (lockSec > 0) { showErr('অনেকবার ভুল পাসওয়ার্ড দেওয়ায় লগইন ' + Math.ceil(lockSec / 60) + ' মিনিটের জন্য বন্ধ আছে। একটু পরে চেষ্টা করুন।'); resetBtn(); clearPwd(); return false; }
-      } catch (e) {}
-      showErr('❌ ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।');
-      resetBtn(); clearPwd(); return false;
-    }
-
-    // ── Step 2: Password correct — show dashboard, load data in background ──
-    authPwd = pwd; savePwd(pwd);
-    showDashboard({});
-
-    const { data: aData, error: aErr } = await db.rpc('get_analytics_summary', { pass_code: pwd });
-    if (!aErr && aData) { processData(aData); }
-    else { console.warn('Analytics load issue (non-fatal):', aErr); }
-
-    resetBtn(); return true;
-
-  } catch(e) {
-    console.error('Login error:', e);
-    const isWrong = e.message?.includes('Unauthorized');
-    showErr(isWrong ? '❌ ভুল পাসওয়ার্ড!' : '⚠️ সংযোগ সমস্যা। ইন্টারনেট চেক করুন।');
-    resetBtn(); clearPwd();
+    let msg = 'পাসওয়ার্ড মেলেনি। আবার চেষ্টা করুন।';
+    try {
+      const { data: lockSec } = await db.rpc('gic_admin_lock_seconds');
+      if (lockSec > 0) msg = 'অনেকবার ভুল পাসওয়ার্ড দেওয়ায় লগইন ' + Math.ceil(lockSec / 60) + ' মিনিটের জন্য বন্ধ আছে। একটু পরে চেষ্টা করুন।';
+    } catch (e) {}
+    showErr(msg);
+    return false;
   }
-  return false;
+  authPwd = pwd;
+  sessionStorage.setItem('gic_admin_pwd', pwd);
+  if (rememberMe) localStorage.setItem('gic_admin_pwd_persist', pwd);
+  showDashboard();
+  return true;
 }
 
-function showDashboard(data) {
+function showDashboard() {
   document.getElementById("login-wrap").style.display = "none";
   document.getElementById("sidebar").style.display = "flex";
   document.getElementById("main-content").style.display = "block";
-  processData(data);
-  loadStudents();
   startLiveTracking();
-  startAutoRefresh();
-  loadTeachersAdmin();
+  // মেনু আর তথ্য আনা: dashboard-nav.js (প্রতিটা পাতার তথ্য সেই পাতা খুললেই আসে)
+  window.__gdStart = true;
+  if (window.GD) GD.start();
 }
 
 function doLogout() {
@@ -2070,7 +2069,16 @@ function doLogout() {
 // ══════════════════════════════════════════════════════
 // DATA PROCESSING
 // ══════════════════════════════════════════════════════
-function processData(stats) {
+// ভিজিটরের ব্রাউজার থেকে আসা লেখা: কোডের চিহ্ন বাদ দিয়ে তবেই দেখানো হয়
+function gdClean(v) {
+  if (typeof v === 'string') return v.replace(/[<>"'`\\]/g, '');
+  if (Array.isArray(v)) return v.map(gdClean);
+  if (v && typeof v === 'object') { const o = {}; Object.keys(v).forEach(k => { o[k] = gdClean(v[k]); }); return o; }
+  return v;
+}
+
+function processData(raw) {
+  const stats = gdClean(raw || {});
   allDailyTraffic = stats.daily_traffic || [];
   allSources = stats.traffic_sources || [];
   allPageTimes = stats.page_time_stats || [];
@@ -2898,7 +2906,7 @@ function startLiveTracking() {
   liveChannel.on("presence", { event:"sync" }, () => {
     const state = liveChannel.presenceState();
     const list = [];
-    Object.values(state).forEach(presences => presences.forEach(p => list.push(p)));
+    Object.values(state).forEach(presences => presences.forEach(p => list.push(gdClean(p))));
     const count = list.length;
     setText("m-live", count);
     setText("sb-live", count);
@@ -2932,25 +2940,9 @@ function startLiveTracking() {
   }).subscribe();
 }
 
-function startAutoRefresh() {
-  setInterval(async () => {
-    if (!db || !authPwd) return;
-    try {
-      const { data } = await db.rpc("get_analytics_summary", { pass_code: authPwd });
-      if (data) processData(data);
-    } catch(e) {}
-  }, 20000);
-}
 
-async function refreshAll() {
-  toast("🔄 রিফ্রেশ হচ্ছে...", "ok");
-  try {
-    const { data } = await db.rpc("get_analytics_summary", { pass_code: authPwd });
-    if (data) processData(data);
-    await loadStudents();
-    toast("✅ ডেটা আপডেট হয়েছে!", "ok");
-  } catch(e) { toast("❌ রিফ্রেশ ব্যর্থ হয়েছে", "err"); }
-}
+
+async function refreshAll() { await loadVisitorLog(); }
 
 async function loadStudents() {
   try {
@@ -2980,23 +2972,7 @@ async function loadStudents() {
 // NAVIGATION
 // ══════════════════════════════════════════════════════
 function switchTab(id) {
-  let targetTab = document.getElementById("tab-" + id);
-  if (!targetTab) {
-    console.warn(`Tab "tab-${id}" not found, falling back to "tab-analytics"`);
-    id = 'analytics';
-    targetTab = document.getElementById("tab-analytics");
-  }
-  document.querySelectorAll(".tab-page").forEach(p => p.classList.remove("active"));
-  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-  if (targetTab) targetTab.classList.add("active");
-  const navItem = document.getElementById('nav-' + id) || document.querySelector(`.nav-item[onclick*="switchTab('${id}')"]`);
-  if (navItem) navItem.classList.add("active");
-
-  if (id === 'analytics') loadVisitorLog();
-  if (id === 'teachers')  loadTeachersAdmin();
-  if (id === 'reviews')   loadAdminReviews();
-  if (id === 'teacherlogins' && window.TL) TL.load();
-  if (id === 'courseorders' && window.CO) CO.load();
+  if (window.GD) GD.byTab(id);
 }
 
 // ══════════════════════════════════════════════════════
@@ -3324,12 +3300,12 @@ function findTeacherIdentity(email, ip) {
   if (normEmail && Array.isArray(allAdminTeachers)) {
     const t = allAdminTeachers.find(item => (item.email || '').toLowerCase().trim() === normEmail);
     if (t) {
-      return {
+      return gdClean({
         name: t.name,
         role: 'নিবন্ধিত শিক্ষক',
         email: t.email || email,
         isTeacher: true
-      };
+      });
     }
   }
 
@@ -3337,12 +3313,12 @@ function findTeacherIdentity(email, ip) {
   if (normEmail && Array.isArray(allAdminApplications)) {
     const a = allAdminApplications.find(item => (item.email || '').toLowerCase().trim() === normEmail);
     if (a) {
-      return {
+      return gdClean({
         name: a.name,
         role: a.status === 'approved' ? 'অনুমোদিত শিক্ষক' : 'আবেদনকারী শিক্ষক',
         email: a.email || email,
         isTeacher: true
-      };
+      });
     }
   }
 
@@ -3353,12 +3329,12 @@ function findTeacherIdentity(email, ip) {
       return (meta.ip || '').trim() === normIp;
     });
     if (a) {
-      return {
+      return gdClean({
         name: a.name,
         role: 'শিক্ষক (আইপি ট্রেস)',
         email: a.email || '',
         isTeacher: true
-      };
+      });
     }
   }
 
@@ -3366,41 +3342,11 @@ function findTeacherIdentity(email, ip) {
 }
 
 async function preloadTeacherDirectory() {
-  if (!db) return;
-  try {
-    if (!allAdminTeachers || allAdminTeachers.length === 0) {
-      let tData = null;
-      if (authPwd) {
-        try {
-          const { data, error } = await db.rpc('get_teachers_admin', { pass_code: authPwd });
-          const parsed = typeof data === 'string' ? JSON.parse(data) : data;
-          if (!error && Array.isArray(parsed) && parsed.length > 0) tData = parsed;
-        } catch(e) {}
-      }
-      if (!tData) {
-        const { data } = await db.from('teachers').select('id,name,slug,photo_url,designation,qualifications,bio,experience_years,students_taught,specializations,weekly_schedule,is_active,sort_order,created_at,gender,monthly_fee,hourly_rate,demo_video_url,available_days,is_verified,rating,total_reviews,languages,country,native_language,teacher_type,is_demo,track,teaching_track,teaching_mode,offline_areas,photo_position,photo_zoom,fee_free_until,not_accepting,deleted_at,free_trial_agreed');
-        if (Array.isArray(data) && data.length > 0) tData = data;
-      }
-      if (tData) allAdminTeachers = tData;
-    }
-  } catch(e) {}
-  try {
-    if (!allAdminApplications || allAdminApplications.length === 0) {
-      let aData = null;
-      if (authPwd) {
-        try {
-          const { data, error } = await db.rpc('get_teacher_applications', { pass_code: authPwd, p_status: 'all' });
-          const parsed = typeof data === 'string' ? JSON.parse(data) : data;
-          if (!error && Array.isArray(parsed) && parsed.length > 0) aData = parsed;
-        } catch(e) {}
-      }
-      if (!aData) {
-        const { data } = await db.from('teacher_applications').select('*').order('created_at', { ascending: false });
-        if (Array.isArray(data) && data.length > 0) aData = data;
-      }
-      if (aData) allAdminApplications = aData;
-    }
-  } catch(e) {}
+  if (!db || !authPwd) return;
+  const jobs = [];
+  if (!allAdminTeachers || !allAdminTeachers.length) jobs.push(fetchTeachersLight().then(l => { allAdminTeachers = l; }));
+  if (!allAdminApplications || !allAdminApplications.length) jobs.push(fetchApplicationsLight().then(l => { allAdminApplications = l; }));
+  await Promise.all(jobs);
 }
 
 async function loadVisitorLog() {
@@ -3408,9 +3354,11 @@ async function loadVisitorLog() {
   document.getElementById('vl-tbl').innerHTML = '<tr class="empty-row"><td colspan="8">⏳ লোড হচ্ছে...</td></tr>';
   document.getElementById('vl-events-tbl').innerHTML = '<tr class="empty-row"><td colspan="6">⏳ লোড হচ্ছে...</td></tr>';
   try {
-    await preloadTeacherDirectory();
-    const { data, error } = await db.rpc('get_analytics_summary', { pass_code: authPwd });
+    try { await preloadTeacherDirectory(); } catch (e) {}
+    const { data: raw, error } = await db.rpc('get_analytics_summary', { pass_code: authPwd });
     if (error) throw error;
+    processData(raw);
+    const data = gdClean(raw);
     allVisitors = data.recent_visitors  || [];
     allVlEvents = data.today_events     || [];
     renderVisitorLog(allVisitors);
@@ -3614,12 +3562,13 @@ async function openTeacherHistoryModal(email, teacherName) {
   if (devContainer) devContainer.innerHTML = '<div style="color:var(--text-muted);font-size:12px;padding:8px;">⏳ ডিভাইস হিস্টোরি খোঁজা হচ্ছে...</div>';
   if (tbody) tbody.innerHTML = '<tr class="empty-row"><td colspan="6">⏳ সম্পূর্ণ লগইন হিস্টোরি লোড হচ্ছে...</td></tr>';
 
+  try { await preloadTeacherDirectory(); } catch (e) {}
   // Match teacher details from applications or teachers list
   let appData = null;
   if (Array.isArray(allAdminApplications)) {
     appData = allAdminApplications.find(a => (email && a.email && a.email.toLowerCase() === email.toLowerCase()) || (teacherName && a.name === teacherName));
   }
-  let appMeta = appData && typeof getTeacherAppMeta === 'function' ? getTeacherAppMeta(appData) : null;
+  let appMeta = appData && typeof getTeacherAppMeta === 'function' ? gdClean(getTeacherAppMeta(appData)) : null;
 
   let events = [];
 
@@ -3665,6 +3614,7 @@ async function openTeacherHistoryModal(email, teacherName) {
     } catch(e) {}
   }
 
+  events = gdClean(events);
   // Aggregate stats
   const totalVisits = events.length;
   const locationsMap = {};
@@ -3859,380 +3809,110 @@ function extractGicMeta(t) {
   return t;
 }
 
+// ── ছবি ছাড়া হালকা তালিকা; ছবি আসে পর্দায় যেগুলো দেখা যাচ্ছে শুধু সেগুলোর ──
+const gdPhotos = { teacher: new Map(), app: new Map() };
+async function adminRead(fnName, args) {
+  const { data, error } = await db.rpc(fnName, Object.assign({ pass_code: authPwd }, args || {}));
+  if (error) throw new Error(error.message || 'তথ্য আনা যায়নি');
+  return typeof data === 'string' ? JSON.parse(data) : data;
+}
+async function fetchTeachersLight() {
+  const list = (await adminRead('admin_teachers_list')) || [];
+  return list.map(extractGicMeta);
+}
+async function fetchApplicationsLight() {
+  return (await adminRead('admin_applications_list')) || [];
+}
+function gdAvatar(kind, row) {
+  const ini = _tcEsc(String(row.name || '?').trim().slice(0, 1));
+  const src = row.photo_url || gdPhotos[kind].get(String(row.id));
+  if (src) return `<img src="${_tcEsc(src)}" alt="" loading="lazy" onerror="this.remove()"><i>${ini}</i>`;
+  return `<i>${ini}</i>${row.has_photo ? `<span hidden data-ph="${kind}" data-id="${_tcEsc(row.id)}"></span>` : ''}`;
+}
+const gdPhotoQ = { teacher: new Set(), app: new Set() };
+let gdPhotoT = 0;
+const gdPhotoSeen = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  gdPhotoSeen.unobserve(e.target);
+  const m = e.target.querySelector('[data-ph]'); if (!m) return;
+  gdPhotoQ[m.dataset.ph].add(m.dataset.id); clearTimeout(gdPhotoT); gdPhotoT = setTimeout(gdLoadPhotos, 80);
+}), { rootMargin: '300px' }) : null;
+function gdWatchPhotos(root) {
+  root.querySelectorAll('[data-ph]').forEach(m => {
+    if (gdPhotoSeen) gdPhotoSeen.observe(m.parentElement);
+    else { gdPhotoQ[m.dataset.ph].add(m.dataset.id); clearTimeout(gdPhotoT); gdPhotoT = setTimeout(gdLoadPhotos, 80); }
+  });
+}
+async function gdLoadPhotos() {
+  for (const kind of ['teacher', 'app']) {
+    const ids = [...gdPhotoQ[kind]]; gdPhotoQ[kind].clear();
+    for (let i = 0; i < ids.length; i += 6) {
+      const part = ids.slice(i, i + 6);
+      try {
+        const got = (await adminRead(kind === 'teacher' ? 'admin_teacher_photos' : 'admin_application_photos', { p_ids: part.map(Number) })) || {};
+        part.forEach(id => {
+          if (!got[id]) return;
+          gdPhotos[kind].set(String(id), got[id]);
+          document.querySelectorAll(`[data-ph="${kind}"][data-id="${id}"]`).forEach(m => { const img = new Image(); img.alt = ''; img.onerror = () => img.remove(); img.src = got[id]; m.parentElement.prepend(img); m.remove(); });
+        });
+      } catch (e) { console.warn('photos', e); }
+    }
+  }
+}
+function gdFail(grid, what, retry, err) {
+  if (!grid) return;
+  grid.innerHTML = `<div class="gd-fail"><strong>${what} আনা গেল না</strong><p>ইন্টারনেট দেখে আবার চেষ্টা করুন।</p><button type="button" class="btn btn-blue" onclick="${retry}">আবার আনুন</button></div>`;
+  console.warn(what, err);
+}
+
 async function loadTeachersAdmin() {
   const loading = document.getElementById('tc-loading');
   const empty   = document.getElementById('tc-empty');
   const grid    = document.getElementById('admin-teachers-grid');
-  
-  if (loading) loading.style.display = 'block';
+  const first   = !allAdminTeachers.length;
+  if (loading) loading.style.display = first ? 'block' : 'none';
   if (empty)   empty.style.display   = 'none';
-  if (grid)    grid.innerHTML        = '';
-
   try {
-    // 1. Fetch Teachers (Admin RPC first so hidden/inactive teachers load even with strict RLS)
-    let teachersData = [];
-    if (authPwd) {
-      try {
-        const { data, error } = await db.rpc('get_teachers_admin', { pass_code: authPwd });
-        const parsed = typeof data === 'string' ? JSON.parse(data) : data;
-        if (!error && Array.isArray(parsed)) teachersData = parsed;
-      } catch(e) {
-        console.warn('RPC teachers fetch error:', e);
-      }
-    }
-
-    if (teachersData.length === 0) {
-      try {
-        const { data, error } = await db.from('teachers').select('id,name,slug,photo_url,designation,qualifications,bio,experience_years,students_taught,specializations,weekly_schedule,is_active,sort_order,created_at,gender,monthly_fee,hourly_rate,demo_video_url,available_days,is_verified,rating,total_reviews,languages,country,native_language,teacher_type,is_demo,track,teaching_track,teaching_mode,offline_areas,photo_position,photo_zoom,fee_free_until,not_accepting,deleted_at,free_trial_agreed').order('sort_order', { ascending: true }).order('created_at', { ascending: true });
-        if (!error && Array.isArray(data)) teachersData = data;
-      } catch(e) {
-        console.warn('Direct teachers fetch error:', e);
-      }
-    }
-    
-    // Auto-seed initial profiles into DB if table is empty or missing profiles and user hasn't cleared them
-    const hasBeenCleared = localStorage.getItem('gic_teachers_cleared') === 'true';
-    const initialDemos = [
-      {
-        name: "মাওলানা মোঃ মুজাহিদুল ইসলাম",
-        slug: "md-mujahidul-islam",
-        designation: "সিনিয়র শিক্ষক ও কারী",
-        gender: "male",
-        monthly_fee: "আলোচনা সাপেক্ষে",
-        hourly_rate: "$5/hr",
-        photo_url: "images/teachers/md-mujahidul-islam.jpg",
-        qualifications: ["দাওরায়ে হাদিস", "সনদে তাজবীদ", "ক্বারীয়ানা কোর্স"],
-        bio: "দীর্ঘ ৬ বছর ধরে নিষ্ঠা ও আন্তরিকতার সাথে দেশ-বিদেশের শিশু ও বয়স্ক শিক্ষার্থীদের সহীহ কোরআন ও তাজবীদ শিক্ষা দিচ্ছেন।",
-        experience_years: 6,
-        students_taught: 180,
-        specializations: ["সহীহ তেলাওয়াত", "তাজউইদ ও মাখরাজ", "নূরানী কায়দা", "হোম টিউশন"],
-        weekly_schedule: { sat: [10, 11, 14], sun: [10, 14], mon: [10, 11], tue: [10, 14], wed: [10, 11, 14] },
-        whatsapp: "8801733017521",
-        country: "বাংলাদেশ",
-        native_language: "বাংলা",
-        languages: ["বাংলা", "English", "العربية"],
-        sort_order: 1,
-        is_active: true,
-        is_verified: true,
-        rating: 5.0,
-        teacher_type: 'senior',
-        track: 'quran',
-        teaching_mode: 'both',
-        offline_areas: 'মিরপুর, উত্তরা, ঢাকা'
-      },
-      {
-        name: "হাফেজ রবিউল ইসলাম",
-        slug: "hafez-robiul-islam",
-        designation: "হাফেজুল কুরআন ও দ্বীনি শিক্ষক",
-        gender: "male",
-        monthly_fee: "আলোচনা সাপেক্ষে",
-        hourly_rate: "$6/hr",
-        photo_url: "images/teachers/hafez-robiul-islam.jpg",
-        qualifications: ["হিফজুল কুরআন ৩০ পারা", "দাওরায়ে হাদিস"],
-        bio: "কোরআন হিফজ ও নাজেরা শিক্ষাদানে বিশেষ পারদর্শী। আধুনিক পুনরাবৃত্তি পদ্ধতিতে শিক্ষার্থীদের সহজে হিফজ সম্পন্ন করতে সাহায্য করেন।",
-        experience_years: 5,
-        students_taught: 150,
-        specializations: ["হিফজুল কোরআন", "নাজেরা পড়া", "তাজউইদ ও সুর"],
-        weekly_schedule: { sat: [11, 13, 15], sun: [11, 15], mon: [11, 13], tue: [11, 15], wed: [11, 13, 15] },
-        whatsapp: "8801733017521",
-        country: "বাংলাদেশ",
-        native_language: "বাংলা",
-        languages: ["বাংলা", "English"],
-        sort_order: 2,
-        is_active: true,
-        is_verified: true,
-        rating: 5.0,
-        teacher_type: 'senior',
-        track: 'quran',
-        teaching_mode: 'both',
-        offline_areas: 'বনশ্রী, রামপুরা, বাড্ডা, ঢাকা'
-      },
-      {
-        name: "মাওলানা মোঃ আল আমিন",
-        slug: "md-al-amin",
-        designation: "ইসলামিক স্টাডিজ ও কোরআন শিক্ষক",
-        gender: "male",
-        monthly_fee: "আলোচনা সাপেক্ষে",
-        hourly_rate: "$5/hr",
-        photo_url: "images/teachers/md-al-amin.jpg",
-        qualifications: ["দাওরায়ে হাদিস", "কামিল (হাদিস)", "বিএ (অনার্স)"],
-        bio: "সহীহ তাজবীদ, ইসলামিক মূল্যবোধ ও আদব-আখলাক শিক্ষাদানে নিবেদিতপ্রাণ শিক্ষক। অনলাইনে ও সরাসরি হোম টিউশনে পাঠদান করেন।",
-        experience_years: 4,
-        students_taught: 120,
-        specializations: ["সহীহ তেলাওয়াত", "মাসলা-মাসায়েল", "শিশু শিক্ষা", "আরবি ভাষা"],
-        weekly_schedule: { sat: [9, 10, 12], sun: [9, 12], mon: [9, 10], tue: [9, 12], wed: [9, 10, 12] },
-        whatsapp: "8801733017521",
-        country: "বাংলাদেশ",
-        native_language: "বাংলা",
-        languages: ["বাংলা", "English"],
-        sort_order: 3,
-        is_active: true,
-        is_verified: true,
-        rating: 5.0,
-        teacher_type: 'senior',
-        track: 'quran',
-        teaching_mode: 'both',
-        offline_areas: 'ধানমন্ডি, মোহাম্মদপুর, ঢাকা'
-      },
-      {
-        name: "ইঞ্জিনিয়ার মো: তানজিল হাসান",
-        slug: "engr-tanzil-hasan",
-        designation: "গণিত ও উচ্চতর গণিত বিশেষজ্ঞ (বিএসসি, BUET)",
-        gender: "male",
-        monthly_fee: "৳২,৫০০/মাস",
-        hourly_rate: "$8/hr",
-        photo_url: "",
-        qualifications: ["বিএসসি ইন ইঞ্জিনিয়ারিং (BUET)", "গণিত অলিম্পিয়াড মেন্টর", "৬ বছরের শিক্ষকতা"],
-        bio: "বুয়েট গ্র্যাজুয়েট ও নিষ্ঠাবান মুসলিম শিক্ষক। বাস্তবধর্মী লজিক্যাল পদ্ধতিতে গণিতের ভয় দূর করে এবং শিক্ষার্থীদের নৈতিক ও দ্বীনি মূল্যবোধ চর্চায় উৎসাহিত করেন।",
-        experience_years: 6,
-        students_taught: 320,
-        specializations: ["গণিত (৬ষ্ঠ-১০ম)", "উচ্চতর গণিত (SSC/HSC)", "জ্যামিতি ও বীজগণিত", "বাংলা ও ইংলিশ ভার্সন"],
-        weekly_schedule: { sat: [16, 18, 20], sun: [18, 20], mon: [16, 18, 20], tue: [18, 20], wed: [16, 18, 20] },
-        whatsapp: "8801733017521",
-        country: "বাংলাদেশ",
-        native_language: "বাংলা",
-        languages: ["বাংলা", "English"],
-        sort_order: 4,
-        is_active: true,
-        is_verified: true,
-        rating: 5.0,
-        teacher_type: 'senior',
-        track: 'general',
-        teaching_mode: 'both',
-        offline_areas: 'মিরপুর ১০/১১/১২, পল্লবী ও ধানমন্ডি, ঢাকা'
-      },
-      {
-        name: "মরিয়ম আক্তার",
-        slug: "maryam-akhter",
-        designation: "ইংরেজি গ্রামার, স্পোকেন ও বাংলা শিক্ষিকা (ঢাবি)",
-        gender: "female",
-        monthly_fee: "৳২,০০০/মাস",
-        hourly_rate: "$7/hr",
-        photo_url: "",
-        qualifications: ["বিএ ও এমএ (ইংরেজি সাহিত্য, ঢাবি)", "আইইএলটিএস ব্যান্ড ৭.৫", "৪ বছরের শিক্ষকতা"],
-        bio: "ঢাকা বিশ্ববিদ্যালয়ের মেধাবী শিক্ষার্থী ও পর্দানশীন শিক্ষিকা। শিশু ও ছাত্রীদের অত্যন্ত যত্ন ও স্নেহের সাথে ইংরেজি ও অন্যান্য বিষয় ও শুদ্ধ বাংলা ভাষা শিক্ষা দেন।",
-        experience_years: 4,
-        students_taught: 210,
-        specializations: ["ইংরেজি ১ম ও ২য় পত্র (১ম-১০ম)", "বেসিক গ্রামার ও স্পোকেন", "বাংলা সাহিত্য ও ব্যাকরণ", "শিশু শিক্ষা"],
-        weekly_schedule: { sat: [10, 15, 17], sun: [15, 17], mon: [10, 15, 17], tue: [15, 17], wed: [10, 15, 17] },
-        whatsapp: "8801733017521",
-        country: "বাংলাদেশ",
-        native_language: "বাংলা",
-        languages: ["বাংলা", "English"],
-        sort_order: 5,
-        is_active: true,
-        is_verified: true,
-        rating: 5.0,
-        teacher_type: 'senior',
-        track: 'general',
-        teaching_mode: 'both',
-        offline_areas: 'আজিমপুর, লালবাগ ও ধানমন্ডি, ঢাকা (মা-বোন ও শিশু)'
-      },
-      {
-        name: "মো: সাজিদুর রহমান",
-        slug: "sajidur-rahman",
-        designation: "পদার্থবিজ্ঞান ও সাধারণ বিজ্ঞান শিক্ষক (ঢাবি)",
-        gender: "male",
-        monthly_fee: "৳১,৮০০/মাস",
-        hourly_rate: "$6/hr",
-        photo_url: "",
-        qualifications: ["বিএসসি ও এমএসসি (পদার্থবিজ্ঞান, ঢাবি)", "অভিজ্ঞ অনলাইন সায়েন্স টিউটর"],
-        bio: "ঢাকা বিশ্ববিদ্যালয়ের পদার্থবিজ্ঞান বিভাগের নিষ্ঠাবান মুসলিম শিক্ষক। বাস্তব জীবনের উদাহরণ ও হাতে-কলমে সহজ পদ্ধতিতে বিজ্ঞান ও গণিতকে আনন্দদায়ক করে তোলেন।",
-        experience_years: 4,
-        students_taught: 175,
-        specializations: ["সাধারণ বিজ্ঞান (১ম-৮ম)", "পদার্থবিজ্ঞান (SSC)", "গণিত ও বিজ্ঞান", "প্রাথমিক সকল বিষয়"],
-        weekly_schedule: { sat: [17, 19, 21], sun: [19, 21], mon: [17, 19], tue: [19, 21], wed: [17, 19, 21] },
-        whatsapp: "8801733017521",
-        country: "বাংলাদেশ",
-        native_language: "বাংলা",
-        languages: ["বাংলা", "English"],
-        sort_order: 6,
-        is_active: true,
-        is_verified: true,
-        rating: 5.0,
-        teacher_type: 'senior',
-        track: 'general',
-        teaching_mode: 'both',
-        offline_areas: 'উত্তরা ১-১৪ নম্বর সেক্টর ও বিমানবন্দর, ঢাকা'
-      },
-      {
-        name: "মোছাঃ ফাতেমা খাতুন",
-        slug: "fatema-khatun",
-        designation: "গণিত ও বিজ্ঞান শিক্ষিকা (বিএসসি অনার্স)",
-        gender: "female",
-        monthly_fee: "আলোচনা সাপেক্ষে",
-        hourly_rate: "$5/hr",
-        photo_url: "",
-        qualifications: ["বিএসসি অনার্স (গণিত)", "বিএড"],
-        bio: "সততা ও দ্বীনি মূল্যবোধসম্পন্ন শিক্ষিকা। ১ম থেকে ৮ম শ্রেণি পর্যন্ত সকল বিষয় এবং ৯ম-১০ম শ্রেণির গণিত ও বিজ্ঞান অত্যন্ত যত্নসহকারে পড়ান।",
-        experience_years: 5,
-        students_taught: 140,
-        specializations: ["গণিত / অংক", "সাধারণ বিজ্ঞান", "১ম-৫ম অল সাবজেক্ট", "মহিলা ও শিশু শিক্ষা"],
-        weekly_schedule: { sat: [9, 10, 14], sun: [9, 14], mon: [9, 10], tue: [9, 14], wed: [9, 10, 14] },
-        whatsapp: "8801733017521",
-        country: "বাংলাদেশ",
-        native_language: "বাংলা",
-        languages: ["বাংলা", "English"],
-        sort_order: 7,
-        is_active: true,
-        is_verified: true,
-        rating: 5.0,
-        teacher_type: 'senior',
-        track: 'general',
-        teaching_mode: 'both',
-        offline_areas: 'উত্তরা, খিলক্ষেত, ঢাকা'
-      }
-    ];
-
-    if (teachersData.length === 0 && !hasBeenCleared) {
-      try {
-        const { data: inserted, error: insErr } = await db.from('teachers').insert(initialDemos).select('*');
-        if (!insErr && Array.isArray(inserted) && inserted.length > 0) {
-          teachersData = inserted;
-        } else {
-          teachersData = initialDemos.map((d, idx) => ({ ...d, id: idx + 1 }));
-        }
-      } catch(seedErr) {
-        teachersData = initialDemos.map((d, idx) => ({ ...d, id: idx + 1 }));
-      }
-    } else if (teachersData.length > 0 && !hasBeenCleared) {
-      // Ensure any missing standard profiles from initialDemos are also represented
-      initialDemos.forEach((demo, idx) => {
-        if (!teachersData.some(t => t.slug === demo.slug)) {
-          teachersData.push({ ...demo, id: demo.slug });
-        }
-      });
-    }
-
-    teachersData = (teachersData || []).map(extractGicMeta);
-    allAdminTeachers = teachersData;
-
-    // 2. Fetch Bookings
-    let bookingsData = [];
-    try {
-      const { data, error } = await db.rpc('get_teacher_bookings', { pass_code: authPwd });
-      if (!error && Array.isArray(data)) bookingsData = data;
-    } catch(e) {}
-    if (bookingsData.length === 0) {
-      try {
-        const { data, error } = await db.from('teacher_bookings').select('*, teachers(name)').order('created_at', { ascending: false });
-        if (!error && Array.isArray(data)) {
-          bookingsData = data.map(b => ({
-            ...b,
-            teacher_name: b.teacher_name || (b.teachers ? b.teachers.name : '—')
-          }));
-        }
-      } catch(e) {}
-    }
-    allAdminBookings = bookingsData;
-
-    // 3. Fetch Reviews
-    let reviewsData = [];
-    try {
-      const { data, error } = await db.rpc('get_teacher_reviews_admin', { pass_code: authPwd });
-      if (!error && Array.isArray(data)) reviewsData = data;
-    } catch(e) {}
-    if (reviewsData.length === 0) {
-      try {
-        const { data, error } = await db.from('teacher_reviews').select('*, teachers(name)').order('created_at', { ascending: false });
-        if (!error && Array.isArray(data)) {
-          reviewsData = data.map(r => ({
-            ...r,
-            teacher_name: r.teachers ? r.teachers.name : '—'
-          }));
-        }
-      } catch(e) {}
-    }
-    allAdminTeacherReviews = reviewsData;
-
+    allAdminTeachers = await fetchTeachersLight();
+  } catch (err) {
     if (loading) loading.style.display = 'none';
+    if (first) gdFail(grid, 'শিক্ষকের তালিকা', 'loadTeachersAdmin()', err);
+    else toast('নতুন তালিকা আনা যায়নি, আগেরটা দেখাচ্ছি', 'err');
+    return;
+  }
+  if (loading) loading.style.display = 'none';
+  const demo = document.getElementById('tc-demo-del');
+  if (demo) demo.style.display = allAdminTeachers.some(t => t.is_demo) ? '' : 'none';
+  filterAdminTeachers();
+}
 
-    // Update Stats
-    const totalTeachers = allAdminTeachers.length;
-    const activeTeachers = allAdminTeachers.filter(t => t.is_active !== false && tcVerifiedNow(t)).length;
-    const totalBookings = allAdminBookings.length;
-    const pendingBookings = allAdminBookings.filter(b => b.status === 'pending').length;
-    const totalReviews = allAdminTeacherReviews.length;
-    const pendingReviews = allAdminTeacherReviews.filter(r => !r.is_approved).length;
-
-    setText('tc-stat-total', totalTeachers);
-    setText('tc-stat-active', activeTeachers);
-    setText('tc-stat-bookings', totalBookings);
-    setText('tc-stat-reviews', totalReviews);
-    setText('tc-stat-pending-reviews-txt', `অপেক্ষমাণ: ${pendingReviews}`);
-
-    // Update Badges
-    const badgeBk = document.getElementById('tc-badge-bookings');
-    if (badgeBk) {
-      badgeBk.textContent = pendingBookings;
-      badgeBk.style.display = pendingBookings > 0 ? 'inline' : 'none';
+async function loadTeacherBookings() {
+  const tbody = document.getElementById('tc-bookings-tbody');
+  try {
+    let list = null;
+    try { list = await adminRead('get_teacher_bookings'); } catch (e) {}
+    if (!Array.isArray(list)) {
+      const { data, error } = await db.from('teacher_bookings').select('*, teachers(name)').order('created_at', { ascending: false });
+      if (error) throw error;
+      list = (data || []).map(b => ({ ...b, teacher_name: b.teacher_name || (b.teachers ? b.teachers.name : '—') }));
     }
-    const badgeRv = document.getElementById('tc-badge-pending-reviews');
-    if (badgeRv) {
-      badgeRv.textContent = pendingReviews;
-      badgeRv.style.display = pendingReviews > 0 ? 'inline' : 'none';
-    }
-    const sbBadge = document.getElementById('teacher-badge');
-    if (sbBadge) {
-      const pendingAppsCount = (allAdminApplications || []).filter(a => a.status === 'pending').length;
-      if (pendingAppsCount > 0) {
-        sbBadge.textContent = `${pendingAppsCount}টি নতুন আবেদন!`;
-        sbBadge.style.background = '#f59e0b';
-        sbBadge.style.color = '#000';
-        sbBadge.style.fontWeight = '800';
-        sbBadge.style.display = 'inline';
-      } else {
-        sbBadge.textContent = totalTeachers;
-        sbBadge.style.background = 'var(--teal)';
-        sbBadge.style.color = '#fff';
-        sbBadge.style.fontWeight = 'normal';
-        sbBadge.style.display = totalTeachers > 0 ? 'inline' : 'none';
-      }
-    }
-
-    filterAdminTeachers();
+    allAdminBookings = list;
     renderBookingsTable();
-    renderTeacherReviewsTable();
-    await loadTeacherApplications();
-  } catch(err) {
-    if (loading) loading.style.display = 'none';
-    console.error('Error loading teachers:', err);
-    toast('❌ শিক্ষক ডেটা লোড ব্যর্থ হয়েছে', 'err');
+  } catch (err) {
+    if (tbody && !allAdminBookings.length) tbody.innerHTML = '<tr class="empty-row"><td colspan="8">লিডের তালিকা আনা গেল না। <button type="button" class="btn btn-sm btn-blue" onclick="loadTeacherBookings()">আবার আনুন</button></td></tr>';
   }
 }
 
 function openTeacherApplicationsTab() {
-  switchTab('teachers');
-  switchTeacherSubTab('applications');
+  if (window.GD) GD.go('apps');
 }
 
 function openTeacherBookingsTab() {
-  switchTab('teachers');
-  switchTeacherSubTab('bookings');
+  if (window.GD) GD.go('leads');
 }
 
 function switchTeacherSubTab(subTab) {
-  ['list', 'applications', 'bookings', 'reviews'].forEach(t => {
-    document.getElementById(`tc-subtab-btn-${t}`)?.classList.toggle('active', t === subTab);
-    const view = document.getElementById(`tc-view-${t}`);
-    if (view) view.style.display = (t === subTab) ? 'block' : 'none';
-  });
-
-  // Keep sidebar nav in sync
-  const navItems = ['nav-teachers', 'nav-applications', 'nav-bookings'];
-  navItems.forEach(id => document.getElementById(id)?.classList.remove('active'));
-  if (subTab === 'applications') {
-    document.getElementById('nav-applications')?.classList.add('active');
-    loadTeacherApplications();
-  } else if (subTab === 'bookings') {
-    document.getElementById('nav-bookings')?.classList.add('active');
-    renderBookingsTable();
-  } else if (subTab === 'reviews') {
-    document.getElementById('nav-teachers')?.classList.add('active');
-    renderTeacherReviewsTable();
-  } else {
-    document.getElementById('nav-teachers')?.classList.add('active');
-  }
+  if (window.GD) GD.go({ applications: 'apps', bookings: 'leads', reviews: 'rv-teacher' }[subTab] || 'teachers');
 }
 
 function filterAdminTeachers() {
@@ -4255,13 +3935,15 @@ function filterAdminTeachers() {
     const specsStr = safeJoin(t.specializations);
     const nameMatch = (t.name || '').toLowerCase().includes(q) ||
                       (t.slug || '').toLowerCase().includes(q) ||
+                      String(t.whatsapp || '').includes(q) ||
                       (t.designation || '').toLowerCase().includes(q) ||
                       (t.bio || '').toLowerCase().includes(q) ||
                       qualsStr.toLowerCase().includes(q) ||
                       specsStr.toLowerCase().includes(q);
     let statusOk = true;
-    if (f === 'active')   statusOk = (t.is_active !== false);
+    if (f === 'active')   statusOk = (t.is_active !== false) && tcVerifiedNow(t);
     if (f === 'inactive') statusOk = (t.is_active === false);
+    if (f === 'unverified') statusOk = !tcVerifiedNow(t);
 
     let typeOk = true;
     const isFresher = t.teacher_type === 'fresher';
@@ -4274,10 +3956,9 @@ function filterAdminTeachers() {
   // Sorting
   if (sortBy === 'serial') {
     list.sort((a, b) => {
-      const ordA = (a.sort_order !== undefined && a.sort_order !== null) ? a.sort_order : 9999;
-      const ordB = (b.sort_order !== undefined && b.sort_order !== null) ? b.sort_order : 9999;
+      const ordA = a.sort_order || 9999, ordB = b.sort_order || 9999;
       if (ordA !== ordB) return ordA - ordB;
-      return (Number(a.id) || 0) - (Number(b.id) || 0);
+      return String(a.created_at || '').localeCompare(String(b.created_at || '')) || (Number(a.id) || 0) - (Number(b.id) || 0);
     });
   } else if (sortBy === 'name') {
     list.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
@@ -4293,7 +3974,7 @@ function filterAdminTeachers() {
 
   const countLbl = document.getElementById('tc-count-lbl');
   if (countLbl) {
-    countLbl.innerHTML = `মোট <strong>${list.length}</strong> জন <span style="font-size:11px;opacity:0.85;">(⭐ সিনিয়র: ${seniorCount} | 🌱 ফ্রেশার: ${fresherCount} | 🔒 লুকানো: ${hiddenCount} | যাচাই বাকি: ${unverifiedCount})</span>`;
+    countLbl.textContent = `${gdBn(list.length)} জন দেখাচ্ছে। মোট ${gdBn(totalCount)}, সিনিয়র ${gdBn(seniorCount)}, ফ্রেশার ${gdBn(fresherCount)}, লুকানো ${gdBn(hiddenCount)}, যাচাই বাকি ${gdBn(unverifiedCount)}`;
   }
 
   if (!list || list.length === 0) {
@@ -4309,293 +3990,69 @@ function filterAdminTeachers() {
 function renderAdminTeachersGrid(list) {
   const grid = document.getElementById('admin-teachers-grid');
   if (!grid) return;
-
-  grid.innerHTML = list.map((t, idx) => {
-    const isActive = t.is_active !== false;
-    const isSenior = t.teacher_type !== 'fresher';
-    const schedule = t.weekly_schedule || {};
-    let totalSlots = 0;
-    Object.keys(schedule).forEach(k => {
-      if (Array.isArray(schedule[k])) totalSlots += schedule[k].length;
-    });
-
-    const parseField = (v) => {
-      if (!v) return [];
-      if (Array.isArray(v)) return v;
-      if (typeof v === 'string') {
-        v = v.trim();
-        if (v.startsWith('[') && v.endsWith(']')) {
-          try { return JSON.parse(v); } catch(e) {}
-        }
-        return v.split(',').map(s => s.trim()).filter(Boolean);
-      }
-      return [];
-    };
-
-    const quals = parseField(t.qualifications);
-    const specs = parseField(t.specializations);
-    const expYears = parseInt(t.experience_years, 10);
-    const expText = (expYears && expYears > 0) ? `${expYears} বছর+ শিক্ষকতা` : 'অভিজ্ঞ শিক্ষক';
-
-    const qualBadgesHtml = quals.length > 0
-      ? quals.map(q => `<span style="background:rgba(200,151,42,0.18);color:#fde68a;border:1px solid rgba(200,151,42,0.35);padding:1.5px 7px;border-radius:6px;font-size:11px;font-weight:700;">📜 ${q}</span>`).join('')
-      : `<span style="background:rgba(200,151,42,0.18);color:#fde68a;border:1px solid rgba(200,151,42,0.35);padding:1.5px 7px;border-radius:6px;font-size:11px;font-weight:700;">📜 ${t.designation || 'সনদপ্রাপ্ত শিক্ষক'}</span>`;
-
-    const specBadgesHtml = specs.length > 0
-      ? specs.map(s => `<span style="background:rgba(56,189,248,0.12);color:#7dd3fc;border:1px solid rgba(56,189,248,0.3);padding:1.5px 7px;border-radius:6px;font-size:11px;font-weight:700;">📖 ${s}</span>`).join('')
-      : `<span style="background:rgba(56,189,248,0.12);color:#7dd3fc;border:1px solid rgba(56,189,248,0.3);padding:1.5px 7px;border-radius:6px;font-size:11px;font-weight:700;">📖 সহীহ কোরআন ও তাজউইদ</span>`;
-
-    const avatarHtml = t.photo_url
-      ? `<img src="${t.photo_url}" alt="${t.name}" onerror="this.onerror=null;this.parentElement.innerHTML='👨‍🏫'">`
-      : '👨‍🏫';
-
-    const trackBadge = (t.track === 'general')
-      ? `<span style="background:rgba(14,165,233,0.18);color:#38bdf8;border:1px solid rgba(14,165,233,0.35);padding:2.5px 9px;border-radius:12px;font-size:11px;font-weight:700;">🎓 জেনারেল শিক্ষা</span>`
-      : (t.track === 'both')
-      ? `<span style="background:linear-gradient(135deg,rgba(200,151,42,0.22),rgba(14,165,233,0.22));color:#fde047;border:1px solid rgba(200,151,42,0.45);padding:2.5px 9px;border-radius:12px;font-size:11px;font-weight:700;">🌟🎓 উভয় বিভাগ</span>`
-      : `<span style="background:rgba(200,151,42,0.18);color:#fde047;border:1px solid rgba(200,151,42,0.4);padding:2.5px 9px;border-radius:12px;font-size:11px;font-weight:700;">🌟 কোরআন ও ইসলামিক</span>`;
-
-    const modeBadge = (t.teaching_mode === 'offline')
-      ? `<span style="background:rgba(234,88,12,0.18);color:#fb923c;border:1px solid rgba(234,88,12,0.35);padding:2.5px 9px;border-radius:12px;font-size:11px;font-weight:700;">🏠 শুধুমাত্র হোম টিউশন</span>`
-      : (t.teaching_mode === 'online')
-      ? `<span style="background:rgba(30,96,145,0.18);color:#60a5fa;border:1px solid rgba(30,96,145,0.35);padding:2.5px 9px;border-radius:12px;font-size:11px;font-weight:700;">💻 শুধুমাত্র অনলাইন</span>`
-      : `<span style="background:rgba(16,185,129,0.18);color:#4ade80;border:1px solid rgba(16,185,129,0.35);padding:2.5px 9px;border-radius:12px;font-size:11px;font-weight:700;">🌐 অনলাইন ও হোম টিউশন</span>`;
-
-    const offlineAreaHtml = t.offline_areas ? `
-      <div style="background:rgba(234,88,12,0.08);border:1px dashed rgba(234,88,12,0.35);border-radius:8px;padding:4px 9px;margin-top:6px;font-size:11px;color:#fdba74;text-align:left;display:flex;align-items:center;gap:5px;">
-        <span>📍</span><strong>হোম টিউশন এলাকা:</strong> <span>${t.offline_areas}</span>
+  const order = tcOrdered().map(t => String(t.id));
+  const opened = new Set([...grid.querySelectorAll('details[open]')].map(d => d.dataset.id));
+  grid.innerHTML = list.map(t => {
+    const id = _tcEsc(t.id), active = t.is_active !== false, ok = tcVerifiedNow(t), senior = t.teacher_type !== 'fresher';
+    const pos = order.indexOf(String(t.id)) + 1;
+    const why = !window.TVA || TVA.idOk(t.id) === null ? 'যাচাই বাকি' : TVA.idOk(t.id) ? 'আইডি জমা আছে, আপনার টিক বাকি' : 'আইডি কার্ড জমা নেই';
+    const mode = t.teaching_mode === 'offline' ? 'হোম টিউশন' : t.teaching_mode === 'online' ? 'অনলাইন' : 'অনলাইন ও হোম টিউশন';
+    const track = t.track === 'general' ? 'জেনারেল শিক্ষা' : t.track === 'both' ? 'উভয় বিভাগ' : 'কোরআন ও ইসলামিক';
+    let slots = 0; Object.values(t.weekly_schedule || {}).forEach(x => { if (Array.isArray(x)) slots += x.length; });
+    const line = (k, v) => v ? `<div class="tc-l"><span>${k}</span><div>${v}</div></div>` : '';
+    const join = v => _tcArr(v).map(_tcEsc).join(', ');
+    return `<article class="tc-c${active && ok ? '' : ' off'}" id="tc-card-${id}">
+      <div class="tc-top"><div class="tc-av">${gdAvatar('teacher', t)}</div>
+        <div class="tc-who"><h3>${_tcEsc(t.name)}</h3><p>${_tcEsc(t.designation || 'শিক্ষক')}</p></div>
+        <span class="gd-st ${!active ? 'hid' : ok ? 'ok' : 'wait'}">${!active ? 'লুকানো' : ok ? 'দেখা যাচ্ছে' : 'দেখা যাচ্ছে না'}</span></div>
+      ${t.deleted_at ? '<p class="tc-warn">মুছে ফেলার অনুরোধ আছে</p>' : ''}
+      ${ok ? '' : `<button type="button" class="tc-why" onclick="if(window.TVA)TVA.open('${id}')">${why}। কাগজ দেখুন</button>`}
+      <div class="tc-act">
+        <button type="button" class="gd-btn pri" onclick="openEditTeacherModal('${id}')">এডিট</button>
+        <a class="gd-btn" href="/teachers?id=${encodeURIComponent(t.slug || t.id)}" target="_blank" rel="noopener">প্রোফাইল</a>
+        <button type="button" class="gd-btn" onclick="toggleTeacherActiveStatus('${id}', ${active})">${active ? 'লুকান' : 'দেখান'}</button>
       </div>
-    ` : '';
-
-    const safeIdStr = String(t.id || t.slug || '');
-
-    return `
-    <div class="teacher-card ${isActive ? '' : 'inactive'}" id="tc-card-${safeIdStr}" style="position:relative;border:1px solid ${isActive ? 'rgba(255,255,255,0.08)' : 'rgba(244,63,94,0.3)'};">
-      
-      <!-- Top Serial & Tier Ribbon -->
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.06);flex-wrap:wrap;">
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <!-- Serial Badge -->
-          <div style="background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;font-weight:800;font-size:12px;padding:3px 9px;border-radius:8px;display:flex;align-items:center;gap:4px;box-shadow:0 2px 8px rgba(2,132,199,0.3);" title="সিরিয়াল পজিশন #${idx + 1}">
-            <span>#${idx + 1}</span>
-            <span style="font-size:10px;opacity:0.85;border-left:1px solid rgba(255,255,255,0.3);padding-left:4px;">ক্রম ${t.sort_order ?? 0}</span>
-          </div>
-
-          ${(t.is_demo || t.slug === 'hafez-tanvir-ahmed' || t.slug === 'mufti-salman-faris' || t.slug === 'hafeza-umme-kulsum') ? `
-            <span style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.35);font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:12px;display:inline-flex;align-items:center;gap:3px;" title="এটি একটি ডেমো প্রোফাইল">🧪 ডেমো</span>
-          ` : ''}
-
-          <!-- Quick Move Up / Down Buttons -->
-          <div style="display:flex;gap:3px;align-items:center;">
-            <button type="button" class="btn btn-sm" onclick="moveTeacherUp('${safeIdStr}')" style="padding:2px 7px;font-size:11px;background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.15);border-radius:6px;cursor:pointer;" title="সিরিয়ালে উপরে নিন">⬆️</button>
-            <button type="button" class="btn btn-sm" onclick="moveTeacherDown('${safeIdStr}')" style="padding:2px 7px;font-size:11px;background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.15);border-radius:6px;cursor:pointer;" title="সিরিয়ালে নিচে নিন">⬇️</button>
-          </div>
-
-          <!-- Direct Serial Input -->
-          <input type="number" value="${t.sort_order ?? 0}" min="0" onchange="quickUpdateTeacherSerial('${safeIdStr}', this.value)" style="width:48px;padding:2px 4px;font-size:11px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.15);color:#fff;border-radius:6px;text-align:center;" title="সরাসরি ক্রম নম্বর লিখে এন্টার চাপুন">
-        </div>
-
-        <div style="display:flex;align-items:center;gap:6px;">
-          <!-- Tier (Senior vs Fresher) Quick Select -->
-          <select onchange="quickUpdateTeacherType('${safeIdStr}', this.value)" style="background:${isSenior ? 'rgba(200,151,42,0.18)' : 'rgba(200,184,166,0.15)'};color:${isSenior ? 'var(--gold-light)' : 'var(--teal)'};border:1px solid ${isSenior ? 'rgba(200,151,42,0.4)' : 'rgba(200,184,166,0.3)'};border-radius:20px;font-size:11px;font-weight:700;padding:2px 8px;cursor:pointer;" title="শিক্ষকের স্তর পরিবর্তন করুন">
-            <option value="senior" ${isSenior ? 'selected' : ''}>⭐ সিনিয়র শিক্ষক</option>
-            <option value="fresher" ${!isSenior ? 'selected' : ''}>🌱 ফ্রেশার শিক্ষক</option>
-          </select>
-
-          <!-- Status Badge -->
-          <span style="display:inline-block;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:700;background:${isActive ? 'rgba(16,185,129,0.15);color:var(--green);border:1px solid rgba(16,185,129,0.3)' : 'rgba(244,63,94,0.15);color:var(--red);border:1px solid rgba(244,63,94,0.3)'};">
-            ${isActive ? '● সক্রিয়' : '🔒 লুকানো'}
-          </span>
-        </div>
-      </div>
-
-      <!-- Main Info Row -->
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
-        <div style="display:flex;align-items:center;gap:14px;">
-          <div class="tc-avatar">${avatarHtml}</div>
-          <div>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <h3 style="font-size:16px;font-weight:700;color:#fff;margin-bottom:2px;">${t.name}</h3>
-              ${tcVerifiedNow(t) ? '<span style="font-size:12px;" title="ভেরিফাইড শিক্ষক">✅</span>' : ''}
-            </div>
-            <div style="font-size:12px;color:var(--text-muted);">${t.designation || 'কোরআন শিক্ষক'}</div>
-            <div style="font-size:11px;color:var(--teal);margin-top:2px;font-family:monospace;">/${t.slug}</div>
-          </div>
-        </div>
-        <div>
-          <!-- Quick Edit Icon Button at top -->
-          <button type="button" class="btn btn-sm" onclick="openEditTeacherModal('${safeIdStr}')" style="padding:4px 10px;font-size:11.5px;background:rgba(20,184,166,0.15);color:var(--teal);border:1px solid rgba(20,184,166,0.35);border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;" title="প্রোফাইলের সকল কনটেন্ট এডিট করুন">
-            ✏️ এডিট
-          </button>
-        </div>
-      </div>
-
-      ${tcVerifiedNow(t) ? '' : `<button type="button" onclick="if(window.TVA)TVA.open('${safeIdStr}')" style="display:block;width:100%;text-align:left;margin-top:10px;background:rgba(244,63,94,0.12);color:#fda4af;border:1px solid rgba(244,63,94,0.35);border-radius:10px;padding:9px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.6;">শিক্ষার্থীরা এই প্রোফাইল দেখছে না: ${!window.TVA || TVA.idOk(t.id) === null ? 'যাচাই বাকি' : TVA.idOk(t.id) ? 'আইডি জমা আছে, আপনার ভেরিফাইড টিক বাকি' : 'আইডি কার্ড জমা নেই'}। কাগজ দেখুন ➔</button>`}
-
-      <!-- Track & Mode Badge Row -->
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 6px 0;">
-        ${trackBadge}
-        ${modeBadge}
-      </div>
-      ${offlineAreaHtml}
-
-      <!-- Structured Info Box: 1. যোগ্যতা, 2. অভিজ্ঞতা, 3. পারদর্শী -->
-      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:8px 12px;margin:10px 0;display:flex;flex-direction:column;gap:6px;font-size:11.5px;text-align:left;">
-        <div style="display:flex;align-items:flex-start;gap:6px;">
-          <span style="font-weight:800;color:var(--gold-light);white-space:nowrap;font-size:11px;">🎓 যোগ্যতা:</span>
-          <div style="display:flex;flex-wrap:wrap;gap:4px;">${qualBadgesHtml}</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span style="font-weight:800;color:var(--green);white-space:nowrap;font-size:11px;">⏱️ অভিজ্ঞতা:</span>
-          <span style="background:rgba(34,197,94,0.15);color:#86efac;border:1px solid rgba(34,197,94,0.3);padding:1.5px 7px;border-radius:6px;font-weight:800;font-size:11px;">${expText}</span>
-        </div>
-        <div style="display:flex;align-items:flex-start;gap:6px;">
-          <span style="font-weight:800;color:var(--blue-light);white-space:nowrap;font-size:11px;">🎯 পারদর্শী:</span>
-          <div style="display:flex;flex-wrap:wrap;gap:4px;">${specBadgesHtml}</div>
-        </div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:10px 12px;text-align:center;margin-top:10px;">
-        <div>
-          <div style="font-size:14px;font-weight:800;color:var(--gold-light);">${t.experience_years || 0} বছর+</div>
-          <div style="font-size:10px;color:var(--text-muted);">অভিজ্ঞতা</div>
-        </div>
-        <div>
-          <div style="font-size:14px;font-weight:800;color:var(--blue-light);">${t.students_taught || 0}+</div>
-          <div style="font-size:10px;color:var(--text-muted);">শিক্ষার্থী</div>
-        </div>
-        <div>
-          <div style="font-size:14px;font-weight:800;color:var(--green);">${totalSlots}টি</div>
-          <div style="font-size:10px;color:var(--text-muted);">ফাঁকা স্লট</div>
-        </div>
-      </div>
-
-      ${t.bio ? `<div style="font-size:12px;color:var(--text-muted);line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-top:10px;">${t.bio}</div>` : ''}
-
-      <!-- Bottom Action Bar -->
-      <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.06);padding-top:14px;margin-top:12px;flex-wrap:wrap;">
-        <a href="teachers.html?id=${t.slug}" target="_blank" class="btn btn-sm" style="background:rgba(58,134,200,0.15);color:var(--blue-light);border:1px solid rgba(58,134,200,0.3);text-decoration:none;font-size:12px;padding:6px 12px;">
-          🔗 প্রোফাইল
-        </a>
-        <button type="button" class="btn btn-sm" onclick="openTeacherHistoryModal('${t.email || ''}', '${(t.name || '').replace(/'/g, "\\'")}')" style="padding:6px 11px;font-size:12px;background:rgba(200,151,42,0.14);color:var(--gold-light);border:1px solid rgba(200,151,42,0.3);border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:700;" title="শিক্ষকের লগইন ও ভিজিট হিস্টোরি দেখুন">
-          🌐 লগইন ট্রেস
-        </button>
-        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <!-- 1-Click Hide/Unhide Toggle Button -->
-          <button type="button" class="btn btn-sm" onclick="toggleTeacherActiveStatus('${safeIdStr}', ${isActive})" title="${isActive ? 'ওয়েবসাইটে প্রোফাইল লুকান (হাইড করুন)' : 'ওয়েবসাইটে প্রোফাইল দৃশ্যমান করুন (আনহাইড)'}" style="padding:6px 12px;font-size:12px;background:${isActive ? 'rgba(244,63,94,0.12);color:var(--red);border:1px solid rgba(244,63,94,0.25)' : 'rgba(16,185,129,0.15);color:var(--green);border:1px solid rgba(16,185,129,0.3)'};cursor:pointer;">
-            ${isActive ? '👁️ হাইড' : '👁️ আনহাইড'}
-          </button>
-          <!-- Prominent Full Edit Button -->
-          <button type="button" class="btn btn-sm" onclick="openEditTeacherModal('${safeIdStr}')" style="padding:6px 14px;font-size:12px;font-weight:700;background:linear-gradient(135deg,rgba(20,184,166,0.2),rgba(13,148,136,0.3));color:#2dd4bf;border:1px solid rgba(45,212,191,0.4);border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;" title="প্রোফাইলের সকল কনটেন্ট পরিবর্তন করুন">
-            ✏️ সকল তথ্য এডিট
-          </button>
-          <button type="button" class="btn btn-sm btn-red" onclick="openDeleteTeacherModal('${safeIdStr}')" style="padding:6px 10px;font-size:12px;cursor:pointer;" title="প্রোফাইল মুছে ফেলুন">
-            🗑️
-          </button>
-        </div>
-      </div>
-    </div>`;
+      <details data-id="${id}" ${opened.has(String(t.id)) ? 'open' : ''}><summary>আরও</summary>
+        ${line('যোগ্যতা', join(t.qualifications))}${line('পড়ান', join(t.specializations))}${line('অভিজ্ঞতা', `${gdBn(t.experience_years || 0)} বছর, ${gdBn(t.students_taught || 0)} শিক্ষার্থী`)}
+        ${line('ধরন', `${track}, ${mode}${t.offline_areas ? ' (' + _tcEsc(t.offline_areas) + ')' : ''}`)}${line('সময়', slots ? gdBn(slots) + 'টি ফাঁকা স্লট' : '')}${line('লিংক', '/' + _tcEsc(t.slug))}${line('WhatsApp', _tcEsc(t.whatsapp || ''))}${line('পরিচিতি', t.bio ? `<span class="tc-bio">${_tcEsc(t.bio)}</span>` : '')}
+        <div class="tc-set"><label>স্তর<select onchange="quickUpdateTeacherType('${id}', this.value)"><option value="senior" ${senior ? 'selected' : ''}>সিনিয়র</option><option value="fresher" ${senior ? '' : 'selected'}>ফ্রেশার</option></select></label>
+          <label>তালিকায় স্থান<span class="tc-pos"><button type="button" aria-label="উপরে নিন" onclick="moveTeacherUp('${id}')">↑</button><input type="number" min="1" max="${order.length}" value="${pos}" onchange="quickUpdateTeacherSerial('${id}', this.value)"><button type="button" aria-label="নিচে নিন" onclick="moveTeacherDown('${id}')">↓</button></span></label></div>
+        <div class="tc-act"><button type="button" class="gd-btn" onclick="openTeacherHistoryById('${id}')">লগইন ও ভিজিট</button><button type="button" class="gd-btn red" onclick="openDeleteTeacherModal('${id}')">মুছে ফেলুন</button></div>
+      </details></article>`;
   }).join('');
+  gdWatchPhotos(grid);
 }
 
-async function quickUpdateTeacherSerial(id, newSerial) {
-  const serial = parseInt(newSerial) || 0;
-  const numId = parseInt(id);
+function openTeacherHistoryById(id) {
+  const t = allAdminTeachers.find(x => String(x.id) === String(id));
+  if (t) openTeacherHistoryModal(t.email || '', t.name || '');
+}
+
+// যে ক্রমে ওয়েবসাইটে দেখায়
+function tcOrdered() {
+  return [...allAdminTeachers].sort((a, b) => ((a.sort_order || 9999) - (b.sort_order || 9999)) || String(a.created_at || '').localeCompare(String(b.created_at || '')) || (Number(a.id) || 0) - (Number(b.id) || 0));
+}
+async function tcPlace(id, pos) {
+  const list = tcOrdered();
+  const from = list.findIndex(t => String(t.id) === String(id));
+  if (from < 0) return;
+  const to = Math.max(0, Math.min(list.length - 1, pos));
+  if (to === from) { toast(to === 0 ? 'ইনি আগে থেকেই সবার উপরে' : 'ইনি আগে থেকেই এই স্থানে', 'ok'); filterAdminTeachers(); return; }
+  const [t] = list.splice(from, 1); list.splice(to, 0, t);
   try {
-    if (!isNaN(numId)) {
-      await db.from('teachers').update({ sort_order: serial }).eq('id', numId);
-    }
-    const t = allAdminTeachers.find(item => item.id == id || String(item.id) === String(id) || item.slug === id);
-    if (t) {
-      if (isNaN(numId) && t.slug) {
-        await db.from('teachers').update({ sort_order: serial }).eq('slug', t.slug);
-      }
-      t.sort_order = serial;
-    }
-    allAdminTeachers.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
-    filterAdminTeachers();
-    toast(`✅ ক্রম নম্বর পরিবর্তন করে ${serial} করা হয়েছে!`, 'ok');
-  } catch(err) {
-    console.error('Update serial error:', err);
-    toast('❌ ক্রম নম্বর আপডেট করতে সমস্যা হয়েছে', 'err');
-  }
+    const r = await adminRead('admin_set_teacher_order', { p_ids: list.map(x => Number(x.id)) });
+    if (!r || !r.success) throw new Error('সংরক্ষণ হয়নি');
+    list.forEach((x, i) => { x.sort_order = i + 1; });
+    toast(`${t.name} এখন ${gdBn(to + 1)} নম্বরে`, 'ok');
+  } catch (e) { toast('স্থান বদলানো যায়নি, আবার চেষ্টা করুন', 'err'); }
+  filterAdminTeachers();
 }
-
-async function moveTeacherUp(id) {
-  allAdminTeachers.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
-  const idx = allAdminTeachers.findIndex(t => t.id == id || String(t.id) === String(id) || t.slug === id);
-  if (idx <= 0) {
-    toast('ℹ️ শিক্ষকটি ইতিমধ্যেই সবার উপরে রয়েছে', 'info');
-    return;
-  }
-  const currentT = allAdminTeachers[idx];
-  const prevT = allAdminTeachers[idx - 1];
-
-  let newCurrentSort = (prevT.sort_order !== undefined ? prevT.sort_order : idx - 1);
-  let newPrevSort = (currentT.sort_order !== undefined ? currentT.sort_order : idx);
-
-  if (newCurrentSort === newPrevSort || newCurrentSort >= newPrevSort) {
-    newCurrentSort = Math.max(0, newPrevSort - 1);
-  }
-
-  currentT.sort_order = newCurrentSort;
-  prevT.sort_order = newPrevSort;
-
-  try {
-    const curNum = parseInt(currentT.id);
-    const prevNum = parseInt(prevT.id);
-    if (!isNaN(curNum)) await db.from('teachers').update({ sort_order: newCurrentSort }).eq('id', curNum);
-    else if (currentT.slug) await db.from('teachers').update({ sort_order: newCurrentSort }).eq('slug', currentT.slug);
-
-    if (!isNaN(prevNum)) await db.from('teachers').update({ sort_order: newPrevSort }).eq('id', prevNum);
-    else if (prevT.slug) await db.from('teachers').update({ sort_order: newPrevSort }).eq('slug', prevT.slug);
-
-    allAdminTeachers.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
-    filterAdminTeachers();
-    toast(`⬆️ "${currentT.name}" কে সিরিয়ালে উপরে নেওয়া হয়েছে!`, 'ok');
-  } catch(e) {
-    console.error('Move up error:', e);
-    filterAdminTeachers();
-  }
-}
-
-async function moveTeacherDown(id) {
-  allAdminTeachers.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
-  const idx = allAdminTeachers.findIndex(t => t.id == id || String(t.id) === String(id) || t.slug === id);
-  if (idx < 0 || idx >= allAdminTeachers.length - 1) {
-    toast('ℹ️ শিক্ষকটি ইতিমধ্যেই সবার নিচে রয়েছে', 'info');
-    return;
-  }
-  const currentT = allAdminTeachers[idx];
-  const nextT = allAdminTeachers[idx + 1];
-
-  let newCurrentSort = (nextT.sort_order !== undefined ? nextT.sort_order : idx + 1);
-  let newNextSort = (currentT.sort_order !== undefined ? currentT.sort_order : idx);
-
-  if (newCurrentSort === newNextSort || newCurrentSort <= newNextSort) {
-    newCurrentSort = newNextSort + 1;
-  }
-
-  currentT.sort_order = newCurrentSort;
-  nextT.sort_order = newNextSort;
-
-  try {
-    const curNum = parseInt(currentT.id);
-    const nextNum = parseInt(nextT.id);
-    if (!isNaN(curNum)) await db.from('teachers').update({ sort_order: newCurrentSort }).eq('id', curNum);
-    else if (currentT.slug) await db.from('teachers').update({ sort_order: newCurrentSort }).eq('slug', currentT.slug);
-
-    if (!isNaN(nextNum)) await db.from('teachers').update({ sort_order: newNextSort }).eq('id', nextNum);
-    else if (nextT.slug) await db.from('teachers').update({ sort_order: newNextSort }).eq('slug', nextT.slug);
-
-    allAdminTeachers.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
-    filterAdminTeachers();
-    toast(`⬇️ "${currentT.name}" কে সিরিয়ালে নিচে নেওয়া হয়েছে!`, 'ok');
-  } catch(e) {
-    console.error('Move down error:', e);
-    filterAdminTeachers();
-  }
-}
+const tcPosOf = id => tcOrdered().findIndex(t => String(t.id) === String(id));
+function quickUpdateTeacherSerial(id, n) { return tcPlace(id, (parseInt(n, 10) || 1) - 1); }
+function moveTeacherUp(id) { return tcPlace(id, tcPosOf(id) - 1); }
+function moveTeacherDown(id) { return tcPlace(id, tcPosOf(id) + 1); }
+// নতুন শিক্ষক তালিকার শেষে বসেন
+function tcNextSort() { const m = Math.max(0, ...allAdminTeachers.map(t => Number(t.sort_order) || 0)); return m ? m + 1 : 0; }
 
 // এডিট বাক্সের ভেরিফাইড টিক: আইডি কার্ড জমা না থাকলে বন্ধ (ডাটাবেসও আটকায়)
 // প্রোফাইল এখন শিক্ষার্থীরা দেখছে? ভেরিফাইড, আর আইডির শেষ তারিখ (থাকলে) পার হয়নি
@@ -4615,7 +4072,8 @@ async function quickUpdateTeacherType(id, newType) {
   const numId = parseInt(id);
   try {
     if (!isNaN(numId)) {
-      await db.from('teachers').update({ teacher_type: newType }).eq('id', numId);
+      const { error } = await db.from('teachers').update({ teacher_type: newType }).eq('id', numId);
+      if (error) throw error;
     }
     const t = allAdminTeachers.find(item => item.id == id || String(item.id) === String(id) || item.slug === id);
     if (t) {
@@ -4654,7 +4112,7 @@ function updatePhotoPreview() {
 
   if (preview) {
     if (url) {
-      preview.innerHTML = `<img src="${url}" alt="Preview" style="width:100%;height:100%;object-fit:cover;" onerror="this.onerror=null;this.parentElement.innerHTML='👨‍🏫'">`;
+      preview.innerHTML = `<img src="${_tcEsc(url)}" alt="Preview" style="width:100%;height:100%;object-fit:cover;" onerror="this.onerror=null;this.parentElement.innerHTML='👨‍🏫'">`;
     } else {
       preview.innerHTML = '👨‍🏫';
     }
@@ -4898,7 +4356,7 @@ function openAddTeacherModal() {
   document.getElementById('tm-photo-url').value = '';
   document.getElementById('tm-experience').value = '5';
   document.getElementById('tm-students').value = '200';
-  document.getElementById('tm-sort').value = allAdminTeachers.length > 0 ? (Math.max(...allAdminTeachers.map(t => (t.sort_order || 0))) + 1) : 1;
+  document.getElementById('tm-sort').value = tcNextSort();
   document.getElementById('tm-qualifications').value = 'হাফেজ, মাওলানা';
   document.getElementById('tm-specializations').value = 'সহীহ তেলাওয়াত, তাজউইদ, হেফজ';
   document.getElementById('tm-bio').value = '';
@@ -4934,12 +4392,23 @@ function openAddTeacherModal() {
   document.getElementById('teacher-modal').style.display = 'flex';
 }
 
-function openEditTeacherModal(id) {
+async function openEditTeacherModal(id) {
   const teacher = allAdminTeachers.find(t => t.id == id || String(t.id) === String(id) || t.slug === id);
   if (!teacher) {
     toast('⚠️ শিক্ষকের তথ্য পাওয়া যায়নি', 'err');
     return;
   }
+  // তালিকায় ছবি থাকে না। এডিট খোলার আগে আসল ছবি না এলে খোলা হয় না, নইলে সেভ করলে ছবি মুছে যেত
+  if (teacher.has_photo && !teacher.photo_url) {
+    let src = gdPhotos.teacher.get(String(teacher.id));
+    if (!src) {
+      toast('খুলছি...', 'ok');
+      try { src = ((await adminRead('admin_teacher_photos', { p_ids: [Number(teacher.id)] })) || {})[teacher.id]; } catch (e) {}
+    }
+    if (!src) { toast('ছবি আনা যায়নি, তাই এডিট খোলা হলো না। আবার চেষ্টা করুন।', 'err'); return; }
+    teacher.photo_url = src;
+  }
+  if (window.TVA && TVA.canVerify(teacher.id) === null) { try { await TVA.load(); } catch (e) {} }
 
   function safeArr(val) {
     if (!val) return [];
@@ -5214,8 +4683,8 @@ async function saveTeacherSubmit(event) {
         } catch(e) {}
       }
 
-      // 5. Fallback: If not in DB yet (e.g. synthetic local profile), insert it
-      if (!updateOk) {
+      // 5. ডাটাবেসে নেই এমন প্রোফাইল হলে তবেই নতুন করে যোগ (সেভ আটকালে ভুলে দ্বিতীয় কপি যেন না হয়)
+      if (!updateOk && isNaN(Number(id))) {
         try {
           const insRes = await db.from('teachers').insert([fullPayload]).select('*');
           if (!insRes.error) updateOk = true;
@@ -5358,8 +4827,8 @@ function openDeleteTeacherModal(id) {
   if (!teacher) return;
   teacherToDelete = teacher;
   document.getElementById('tc-delete-preview').innerHTML = `
-    <strong>${teacher.name}</strong><br>
-    <span style="color:var(--text-muted);font-size:12px;">পদবী: ${teacher.designation || '—'} | স্লাগ: /${teacher.slug}</span>
+    <strong>${_tcEsc(teacher.name)}</strong><br>
+    <span style="color:var(--text-muted);font-size:12px;">পদবী: ${_tcEsc(teacher.designation || '—')} | স্লাগ: /${_tcEsc(teacher.slug)}</span>
   `;
   document.getElementById('tc-delete-modal').style.display = 'flex';
 }
@@ -5371,87 +4840,38 @@ function closeTeacherDeleteModal() {
 
 async function confirmDeleteTeacherSubmit() {
   if (!teacherToDelete) return;
-  const id = teacherToDelete.id;
-  const slug = teacherToDelete.slug;
+  const id = teacherToDelete.id, slug = teacherToDelete.slug, name = teacherToDelete.name;
+  let ok = false;
   try {
-    try {
-      await db.rpc('delete_teacher', { pass_code: authPwd, p_id: Number(id) || id });
-    } catch(e) {}
-
-    try {
-      if (!isNaN(Number(id))) {
-        await db.from('teachers').delete().eq('id', Number(id));
-      }
-      if (slug) {
-        await db.from('teachers').delete().eq('slug', slug);
-      }
-    } catch(e) {}
-
-    allAdminTeachers = allAdminTeachers.filter(t => t.id != id && String(t.id) !== String(id) && (!slug || t.slug !== slug));
-    if (allAdminTeachers.length === 0) {
-      localStorage.setItem('gic_teachers_cleared', 'true');
-    }
-    closeTeacherDeleteModal();
-    // Track deleted slug in localStorage so public page fallback can filter it
-    try {
-      const _ds = JSON.parse(localStorage.getItem('gic_deleted_teacher_slugs') || '[]');
-      if (slug && !_ds.includes(slug)) { _ds.push(slug); localStorage.setItem('gic_deleted_teacher_slugs', JSON.stringify(_ds)); }
-    } catch(e) {}
-    toast('✅ শিক্ষক সফলভাবে মুছে ফেলা হয়েছে!', 'ok');
-    filterAdminTeachers();
-  } catch(err) {
-    console.error('Delete teacher error:', err);
-    allAdminTeachers = allAdminTeachers.filter(t => t.id != id && String(t.id) !== String(id) && (!slug || t.slug !== slug));
-    closeTeacherDeleteModal();
-    filterAdminTeachers();
-    toast('⚠️ Supabase থেকে মুছতে সমস্যা হয়েছে, তবে ড্যাশবোর্ড তালিকা থেকে সরানো হয়েছে। পেজ রিলোড করলে পুনরায় দেখা যেতে পারে।', 'err');
-  }
+    const { data, error } = await db.rpc('delete_teacher', { pass_code: authPwd, p_id: Number(id) });
+    ok = !error && data !== false && !(data && data.success === false);
+    if (!ok) { const r = await db.from('teachers').delete().eq('id', Number(id)); ok = !r.error; }
+  } catch (e) { ok = false; }
+  closeTeacherDeleteModal();
+  if (!ok) { toast('মুছে ফেলা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।', 'err'); return; }
+  allAdminTeachers = allAdminTeachers.filter(t => String(t.id) !== String(id));
+  try {
+    const gone = JSON.parse(localStorage.getItem('gic_deleted_teacher_slugs') || '[]');
+    if (slug && !gone.includes(slug)) { gone.push(slug); localStorage.setItem('gic_deleted_teacher_slugs', JSON.stringify(gone)); }
+  } catch (e) {}
+  toast(`${name} মুছে ফেলা হয়েছে`, 'ok');
+  filterAdminTeachers();
 }
 
-// Delete all demo profiles from Supabase and local list
+// শুধু যেগুলো ডেমো বলে চিহ্নিত (is_demo), সেগুলোই মোছে
 async function deleteAllDemoTeachers() {
-  if (!confirm('⚠️ আপনি কি নিশ্চিত যে সকল ডেমো শিক্ষক প্রোফাইল মুছে ফেলতে চান?\\n\\nএটি শুধুমাত্র নমুনা ডেমো প্রোফাইলগুলো মুছে ফেলবে। বাস্তব আবেদনকারী বা আপনার যুক্ত করা শিক্ষকদের কোনো ক্ষতি হবে না।')) return;
-  
-  const demoSlugs = ['md-mujahidul-islam', 'hafez-robiul-islam', 'md-al-amin', 'fatema-khatun', 'hafez-tanvir-ahmed', 'mufti-salman-faris', 'hafeza-umme-kulsum'];
-  
-  toast('⏳ ডেমো প্রোফাইল মুছে ফেলা হচ্ছে...', 'ok');
-  
-  try {
-    // Delete from Supabase where is_demo = true
-    try { await db.from('teachers').delete().eq('is_demo', true); } catch(e) {}
-    
-    // Also delete by slug for safety
-    for (const s of demoSlugs) {
-      try { await db.from('teachers').delete().eq('slug', s); } catch(e) {}
-    }
-
-    allAdminTeachers = allAdminTeachers.filter(t => !t.is_demo && !demoSlugs.includes(t.slug));
-    localStorage.setItem('gic_teachers_cleared', 'true');
-    filterAdminTeachers();
-    toast('✅ সকল ডেমো শিক্ষক প্রোফাইল সফলভাবে মুছে ফেলা হয়েছে!', 'ok');
-  } catch(err) {
-    console.error('Delete demo error:', err);
-    allAdminTeachers = allAdminTeachers.filter(t => !t.is_demo && !demoSlugs.includes(t.slug));
-    localStorage.setItem('gic_teachers_cleared', 'true');
-    filterAdminTeachers();
-    toast('✅ ডেমো প্রোফাইল তালিকা থেকে মুছে ফেলা হয়েছে', 'ok');
-  }
+  const n = allAdminTeachers.filter(t => t.is_demo).length;
+  if (!n) { toast('কোনো ডেমো প্রোফাইল নেই', 'ok'); return; }
+  if (!confirm(`${gdBn(n)}টি ডেমো প্রোফাইল মুছে ফেলবেন? আসল শিক্ষকদের কিছু হবে না।`)) return;
+  const { error } = await db.from('teachers').delete().eq('is_demo', true);
+  if (error) { toast('মুছে ফেলা যায়নি, আবার চেষ্টা করুন', 'err'); return; }
+  toast('ডেমো প্রোফাইল মুছে ফেলা হয়েছে', 'ok');
+  loadTeachersAdmin();
 }
 
-// Reset/restore demo teachers
-function restoreDemoTeachers() {
-  if (!confirm('🔄 আপনি কি ডেমো প্রোফাইলগুলো পুনরায় দেখতে চান?')) return;
-  localStorage.removeItem('gic_teachers_cleared');
-  toast('🔄 ডেমো প্রোফাইল পুনরায় লোড হচ্ছে...', 'ok');
-  setTimeout(() => loadTeachersAdmin(), 300);
-}
 
-// Reset demo teachers flag and reload so demo profiles show again
-function resetDemoTeachersAndReload() {
-  localStorage.removeItem('gic_teachers_cleared');
-  toast('🔄 ডেমো প্রোফাইল রিসেট হচ্ছে...', 'ok');
-  setTimeout(() => loadTeachersAdmin(), 300);
-}
+
+
 
 function renderBookingsTable() {
   const tbody = document.getElementById('tc-bookings-tbody');
@@ -5477,17 +4897,18 @@ function renderBookingsTable() {
   };
 
   tbody.innerHTML = list.map((b, i) => {
-    const tName = b.teacher_name || (b.teachers ? b.teachers.name : 'কোরআন শিক্ষক');
-    const sName = b.student_name || 'এক অভিভাবক';
-    const sPhone = b.student_phone || '';
-    const cleanPhone = sPhone.replace(/[^0-9]/g, '');
+    const rawT = b.teacher_name || (b.teachers ? b.teachers.name : 'কোরআন শিক্ষক'), rawS = b.student_name || 'এক অভিভাবক', rawP = b.student_phone || '';
+    const tName = _tcEsc(rawT);
+    const sName = _tcEsc(rawS);
+    const sPhone = _tcEsc(rawP);
+    let cleanPhone = gdEn(rawP).replace(/[^0-9]/g, ''); if (/^01\d{9}$/.test(cleanPhone)) cleanPhone = '88' + cleanPhone;
     const date = b.created_at ? new Date(b.created_at).toLocaleString('bn-BD', { year:'numeric', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' }) : '—';
     const st = statusConfig[b.status] || statusConfig.pending;
     
-    const parentWaMsg = `সালামুআলাইকুম ${sName}! Global Islamic Care থেকে যোগাযোগ করছি। আপনি আমাদের প্ল্যাটফর্মে শিক্ষক ${tName}-এর সাথে যোগাযোগের জন্য রিকোয়েস্ট দিয়েছিলেন। আপনি কি ওস্তাদের সাথে কথা বলে উনাকে আপনার সন্তানের জন্য হায়ার করেছেন বা কোনো বিষয়ে আমাদের সহায়তা প্রয়োজন?`;
+    const parentWaMsg = `সালামুআলাইকুম ${rawS}! Global Islamic Care থেকে যোগাযোগ করছি। আপনি আমাদের প্ল্যাটফর্মে শিক্ষক ${rawT}-এর সাথে যোগাযোগের জন্য রিকোয়েস্ট দিয়েছিলেন। আপনি কি ওস্তাদের সাথে কথা বলে উনাকে আপনার সন্তানের জন্য হায়ার করেছেন বা কোনো বিষয়ে আমাদের সহায়তা প্রয়োজন?`;
     const parentWaUrl = cleanPhone ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(parentWaMsg)}` : '#';
 
-    const teacherWaMsg = `সালামুআলাইকুম ওস্তাদ ${tName}! অভিভাবক ${sName} (ফোন: ${sPhone}) আপনার প্রোফাইল থেকে যোগাযোগ করেছিলেন। উনার সাথে কি আপনার কথা হয়েছে এবং ক্লাস কি শুরু করেছেন?`;
+    const teacherWaMsg = `সালামুআলাইকুম ওস্তাদ ${rawT}! অভিভাবক ${rawS} (ফোন: ${rawP}) আপনার প্রোফাইল থেকে যোগাযোগ করেছিলেন। উনার সাথে কি আপনার কথা হয়েছে এবং ক্লাস কি শুরু করেছেন?`;
     const teacherWaUrl = `https://wa.me/8801733017521?text=${encodeURIComponent(teacherWaMsg)}`;
 
     return `
@@ -5495,7 +4916,7 @@ function renderBookingsTable() {
         <td>${i+1}</td>
         <td>
           <div style="font-weight:800;color:var(--gold-light);font-size:13.5px;">👨‍🏫 ${tName}</div>
-          <div style="font-size:11px;color:var(--text-muted);">${b.slot_day ? `📅 ${b.slot_day} (${b.slot_time})` : (b.contact_type === 'whatsapp_chat' ? '💬 WhatsApp চ্যাট' : (b.slot_time || 'সরাসরি যোগাযোগ'))}</div>
+          <div style="font-size:11px;color:var(--text-muted);">${b.slot_day ? `📅 ${_tcEsc(b.slot_day)} (${_tcEsc(b.slot_time)})` : (b.contact_type === 'whatsapp_chat' ? '💬 WhatsApp চ্যাট' : _tcEsc(b.slot_time || 'সরাসরি যোগাযোগ'))}</div>
         </td>
         <td>
           <div style="font-weight:700;color:#fff;font-size:13px;">👤 ${sName}</div>
@@ -5506,11 +4927,11 @@ function renderBookingsTable() {
             <a href="${parentWaUrl}" target="_blank" class="phone-chip" style="text-decoration:none;background:rgba(37,211,102,0.15);color:#25d366;border:1px solid rgba(37,211,102,0.3);font-size:12px;padding:3px 8px;border-radius:6px;font-weight:700;">
               💬 ${sPhone}
             </a>
-            ${cleanPhone ? `<a href="tel:${cleanPhone}" style="color:var(--text-muted);font-size:11px;text-decoration:none;" title="কল করুন">📞 কল</a>` : ''}
+            ${cleanPhone ? `<a href="tel:+${cleanPhone}" style="color:var(--text-muted);font-size:11px;text-decoration:none;" title="কল করুন">📞 কল</a>` : ''}
           </div>
         </td>
         <td>
-          <div style="font-size:12px;color:#cbd5e1;max-width:220px;line-height:1.4;">${b.student_msg || b.message || '—'}</div>
+          <div style="font-size:12px;color:#cbd5e1;max-width:220px;line-height:1.4;">${_tcEsc(b.student_msg || b.message || '—')}</div>
         </td>
         <td>
           <span style="font-size:11px;font-weight:700;background:${st.bg};color:${st.color};padding:4px 8px;border-radius:12px;display:inline-block;">${st.label}</span>
@@ -5549,7 +4970,8 @@ async function updateBookingStatusSubmit(id, newStatus) {
     } catch(e) {}
     if (!ok) {
       const targetId = !isNaN(Number(id)) ? Number(id) : id;
-      await db.from('teacher_bookings').update({ status: newStatus }).eq('id', targetId);
+      const r = await db.from('teacher_bookings').update({ status: newStatus }).eq('id', targetId);
+      if (r.error) throw r.error;
     }
     const b = allAdminBookings.find(item => item.id == id || String(item.id) === String(id));
     if (b) b.status = newStatus;
@@ -5596,10 +5018,10 @@ function renderTeacherReviewsTable() {
     return `
       <tr>
         <td>${i+1}</td>
-        <td><strong>${r.teacher_name || '—'}</strong></td>
-        <td>${r.reviewer_name || 'এক অভিভাবক'}</td>
+        <td><strong>${_tcEsc(r.teacher_name || '—')}</strong></td>
+        <td>${_tcEsc(r.reviewer_name || 'এক অভিভাবক')}</td>
         <td>${stars}</td>
-        <td style="font-size:12px;max-width:240px;color:#e2e8f0;">${r.message}</td>
+        <td style="font-size:12px;max-width:240px;color:#e2e8f0;">${_tcEsc(r.message)}</td>
         <td style="font-size:12px;color:var(--text-muted);">${date}</td>
         <td>
           <span style="font-size:11px;font-weight:700;color:${isAppr ? 'var(--green)' : 'var(--red)'};">
@@ -5788,7 +5210,7 @@ function filterTeacherApplications() {
 
   let list = allAdminApplications;
   if (filterVal !== 'all') {
-    list = list.filter(a => a.status === filterVal);
+    list = list.filter(a => (a.status || 'pending') === filterVal);
   }
 
   if (q) {
@@ -5805,317 +5227,61 @@ function filterTeacherApplications() {
     });
   }
 
-  const pendingCount = allAdminApplications.filter(a => a.status === 'pending').length;
-  if (countLbl) countLbl.textContent = `মোট ${list.length}টি আবেদন (${pendingCount}টি অপেক্ষমাণ)`;
+  if (countLbl) countLbl.textContent = `${gdBn(list.length)}টি আবেদন দেখাচ্ছে`;
 
   renderApplicationsGrid(list, filterVal);
 }
 
 async function loadTeacherApplications() {
   const grid = document.getElementById('tc-apps-grid');
-  const countLbl = document.getElementById('tc-app-count-lbl');
-  if (grid && (!allAdminApplications || allAdminApplications.length === 0)) {
-    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted);">⏳ আবেদনসমূহ লোড হচ্ছে...</div>';
+  const first = !allAdminApplications.length;
+  if (grid && first) grid.innerHTML = '<div class="gd-sk"></div><div class="gd-sk"></div><div class="gd-sk"></div>';
+  let list;
+  try { list = await fetchApplicationsLight(); }
+  catch (err) {
+    if (first) gdFail(grid, 'আবেদনের তালিকা', 'loadTeacherApplications()', err);
+    else toast('নতুন তালিকা আনা যায়নি, আগেরটা দেখাচ্ছি', 'err');
+    return;
   }
-
-  try {
-    let allApps = [];
-    let rpcOk = false;
-    let rpcErr = null;
-    let directErr = null;
-
-    // 1. Authoritative Admin RPC first (SECURITY DEFINER bypasses RLS so pending applications are NEVER hidden)
-    if (authPwd) {
-      try {
-        const { data, error } = await db.rpc('get_teacher_applications', {
-          pass_code: authPwd,
-          p_status: 'all'
-        });
-        const parsed = typeof data === 'string' ? JSON.parse(data) : data;
-        if (!error && Array.isArray(parsed)) {
-          allApps = parsed;
-          rpcOk = true;
-        } else if (error) {
-          rpcErr = error;
-          console.warn('RPC get_teacher_applications error:', error);
-        }
-      } catch(e) {
-        rpcErr = e;
-        console.warn('RPC get_teacher_applications exception:', e);
-      }
-    }
-
-    // 2. Fallback / supplement via direct table read if RPC failed or authPwd missing
-    if (!rpcOk) {
-      try {
-        const { data, error } = await db.from('teacher_applications').select('*').order('created_at', { ascending: false });
-        if (!error && Array.isArray(data)) {
-          allApps = data;
-        } else if (error) {
-          directErr = error;
-          console.warn('Direct applications fetch error:', error);
-        }
-      } catch(e) {
-        directErr = e;
-        console.warn('Direct applications fetch exception:', e);
-      }
-    }
-
-    // If both RPC and direct failed, show explicit error instead of pretending 0 applications
-    if (!rpcOk && directErr && allApps.length === 0) {
-      if (grid) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;background:var(--card-bg);border:1px solid rgba(244,63,94,0.35);border-radius:16px;color:var(--red);">
-          <div style="font-size:32px;margin-bottom:8px;">⚠️</div>
-          <div style="font-weight:700;margin-bottom:6px;">আবেদনসমূহ লোড করা যায়নি</div>
-          <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">${_tcEsc(rpcErr?.message || directErr?.message || 'ডেটাবেজ সংযোগ ত্রুটি')}</div>
-          <button onclick="loadTeacherApplications()" class="btn btn-sm btn-blue">🔄 পুনরায় চেষ্টা করুন</button>
-        </div>`;
-      }
-      return;
-    }
-
-    // Ensure newest applications always appear first
-    allApps = [...allApps].sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
-    allAdminApplications = allApps;
-
-    // Calculate counts
-    const totalCount = allApps.length;
-    const pendingApps = allApps.filter(a => a.status === 'pending');
-    const pendingCount = pendingApps.length;
-    const approvedCount = allApps.filter(a => a.status === 'approved').length;
-    const rejectedCount = allApps.filter(a => a.status === 'rejected').length;
-    const latestApp = pendingApps[0] || allApps[0];
-
-    // Update status pill count badges
-    const pillAll = document.getElementById('tc-pill-count-all');
-    if (pillAll) pillAll.textContent = totalCount;
-    const pillPending = document.getElementById('tc-pill-count-pending');
-    if (pillPending) pillPending.textContent = pendingCount;
-    const pillApproved = document.getElementById('tc-pill-count-approved');
-    if (pillApproved) pillApproved.textContent = approvedCount;
-    const pillRejected = document.getElementById('tc-pill-count-rejected');
-    if (pillRejected) pillRejected.textContent = rejectedCount;
-
-    // Update pending badge on teacher applications sub-tab
-    const badge = document.getElementById('tc-badge-applications');
-    if (badge) {
-      badge.textContent = pendingCount;
-      badge.style.display = pendingCount > 0 ? 'inline' : 'none';
-    }
-
-    // Update stat card tc-stat-pending-apps
-    const statPending = document.getElementById('tc-stat-pending-apps');
-    if (statPending) statPending.textContent = pendingCount;
-
-    // Update sidebar teacher-badge
-    const sbBadge = document.getElementById('teacher-badge');
-    if (sbBadge) {
-      if (pendingCount > 0) {
-        sbBadge.textContent = `${pendingCount}টি নতুন আবেদন!`;
-        sbBadge.style.background = '#f59e0b';
-        sbBadge.style.color = '#000';
-        sbBadge.style.fontWeight = '800';
-        sbBadge.style.display = 'inline';
-      } else {
-        const totalT = (allAdminTeachers && allAdminTeachers.length) || 0;
-        sbBadge.textContent = totalT;
-        sbBadge.style.background = 'var(--teal)';
-        sbBadge.style.color = '#fff';
-        sbBadge.style.fontWeight = 'normal';
-        sbBadge.style.display = totalT > 0 ? 'inline' : 'none';
-      }
-    }
-
-    // Update direct sidebar applications badge
-    const appSbBadge = document.getElementById('app-badge-sidebar');
-    if (appSbBadge) {
-      appSbBadge.textContent = pendingCount > 0 ? `${pendingCount}টি নতুন` : (totalCount > 0 ? `${totalCount}` : '');
-      appSbBadge.style.display = (pendingCount > 0 || totalCount > 0) ? 'inline' : 'none';
-      if (pendingCount > 0) {
-        appSbBadge.style.background = '#f59e0b';
-        appSbBadge.style.color = '#000';
-      } else {
-        appSbBadge.style.background = 'rgba(255,255,255,0.12)';
-        appSbBadge.style.color = '#cbd5e1';
-      }
-    }
-
-    // Update Overview Homepage Banner (today-teacher-app-banner)
-    const todayBanner = document.getElementById('today-teacher-app-banner');
-    if (todayBanner) {
-      if (pendingCount > 0 && latestApp) {
-        todayBanner.style.display = 'block';
-        todayBanner.innerHTML = `
-          <div style="background:linear-gradient(135deg,rgba(245,158,11,0.18),rgba(217,119,6,0.12));border:1.5px solid #f59e0b;border-radius:14px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;box-shadow:0 4px 16px rgba(245,158,11,0.15);">
-            <div style="display:flex;align-items:center;gap:12px;">
-              <span style="font-size:26px;">🔔</span>
-              <div>
-                <div style="font-size:15px;font-weight:800;color:#fef3c7;">${pendingCount}টি নতুন শিক্ষক আবেদন অপেক্ষমাণ রয়েছে!</div>
-                <div style="font-size:12.5px;color:#fde68a;">সর্বশেষ আবেদন: <b>${_tcEsc(latestApp.name || 'শিক্ষক')}</b> (${_tcEsc(latestApp.designation || 'শিক্ষক')}) — ফোন: <b>${_tcEsc(latestApp.phone || latestApp.whatsapp_number || '—')}</b></div>
-              </div>
-            </div>
-            <div style="display:flex;gap:8px;">
-              <button onclick="switchTab('teachers'); switchTeacherSubTab('applications');" class="btn" style="background:#f59e0b;color:#000;font-weight:800;padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">
-                📋 আবেদনটি দেখুন ও অনুমোদন করুন ➔
-              </button>
-            </div>
-          </div>`;
-      } else {
-        todayBanner.style.display = 'none';
-      }
-    }
-
-    // Update Teachers List Page Banner (tc-pending-apps-banner)
-    const listBanner = document.getElementById('tc-pending-apps-banner');
-    if (listBanner) {
-      if (pendingCount > 0 && latestApp) {
-        listBanner.style.display = 'block';
-        const rawSugSlug = (latestApp.name || '').toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').substring(0, 30);
-        const cleanSugSlug = (rawSugSlug && rawSugSlug.replace(/-/g,'').length >= 3) ? rawSugSlug : ('teacher-' + latestApp.id);
-        listBanner.innerHTML = `
-          <div style="background:linear-gradient(135deg,rgba(245,158,11,0.2),rgba(217,119,6,0.14));border:1.5px solid #f59e0b;border-radius:14px;padding:16px 20px;box-shadow:0 4px 20px rgba(245,158,11,0.15);">
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
-              <div style="display:flex;align-items:center;gap:14px;">
-                <span style="font-size:32px;">🔔</span>
-                <div>
-                  <div style="font-size:16px;font-weight:800;color:#fef3c7;display:flex;align-items:center;gap:8px;">
-                    <span>${pendingCount}টি নতুন শিক্ষক আবেদন অপেক্ষমাণ রয়েছে!</span>
-                    <span style="background:#f59e0b;color:#000;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:800;">অনুমোদন প্রয়োজন</span>
-                  </div>
-                  <div style="font-size:13px;color:#fde68a;margin-top:4px;">
-                    আবেদনকারী: <b>${_tcEsc(latestApp.name || 'শিক্ষক')}</b> (${_tcEsc(latestApp.designation || 'শিক্ষক')}) | ফোন: <b>${_tcEsc(latestApp.phone || latestApp.whatsapp_number || '—')}</b> | ট্র্যাক: <b>${(latestApp.track || latestApp.teaching_track) === 'general' ? 'সাধারণ বিষয়' : 'ইসলামিক/কোরআন'}</b>
-                  </div>
-                </div>
-              </div>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <button onclick="switchTeacherSubTab('applications')" class="btn" style="background:#f59e0b;color:#000;font-weight:800;padding:9px 18px;border-radius:8px;border:none;cursor:pointer;font-size:13px;">
-                  📋 আবেদনসমূহ দেখুন ➔
-                </button>
-                <button onclick="openAppDetailModal('${_tcEsc(latestApp.id)}')" class="btn" style="background:rgba(58,134,200,0.2);color:var(--blue-light);border:1px solid rgba(58,134,200,0.4);font-weight:700;padding:9px 14px;font-size:13px;">
-                  👁️ বিস্তারিত যাচাই
-                </button>
-                <button onclick="quickApproveApp('${_tcEsc(latestApp.id)}', '${_tcEsc(cleanSugSlug)}')" class="btn btn-green" style="font-weight:700;padding:9px 14px;font-size:13px;">
-                  ✅ দ্রুত অনুমোদন
-                </button>
-              </div>
-            </div>
-          </div>`;
-      } else {
-        listBanner.style.display = 'none';
-      }
-    }
-
-    if (!grid) return;
-
-    filterTeacherApplications();
-  } catch(err) {
-    console.error('Load applications error:', err);
-    if (grid) grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--red);">❌ আবেদন লোড করতে সমস্যা হয়েছে</div>';
-  }
+  // সবচেয়ে নতুন আবেদন সবার আগে
+  allAdminApplications = list.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+  const n = st => allAdminApplications.filter(a => (a.status || 'pending') === st).length;
+  setText('tc-pill-count-all', gdBn(list.length)); setText('tc-pill-count-pending', gdBn(n('pending')));
+  setText('tc-pill-count-approved', gdBn(n('approved'))); setText('tc-pill-count-rejected', gdBn(n('rejected')));
+  // নতুন আবেদন থাকলে শুরুতে শুধু সেগুলো, না থাকলে সব
+  const sel = document.getElementById('tc-app-filter-status');
+  if (sel && !sel.dataset.picked) setTeacherAppFilter(n('pending') ? 'pending' : 'all');
+  else filterTeacherApplications();
 }
 
 function renderApplicationsGrid(apps, filterVal) {
   const grid = document.getElementById('tc-apps-grid');
   if (!grid) return;
-  const activeFilter = filterVal || document.getElementById('tc-app-filter-status')?.value || 'all';
-
-  if (!apps || apps.length === 0) {
-    grid.innerHTML = `
-      <div style="grid-column:1/-1;text-align:center;padding:50px;background:var(--card-bg);border:1px dashed var(--card-border);border-radius:16px;">
-        <div style="font-size:44px;margin-bottom:12px;">📋</div>
-        <h3 style="font-size:16px;color:#fff;margin-bottom:6px;">কোনো আবেদন নেই</h3>
-        <p style="font-size:13px;color:var(--text-muted);">
-          ${activeFilter === 'pending' ? 'এই মুহূর্তে কোনো অপেক্ষমাণ আবেদন নেই।' : 'কোনো আবেদন পাওয়া যায়নি।'}
-        </p>
-        ${activeFilter !== 'all' && allAdminApplications.length > 0 ? `
-          <button onclick="setTeacherAppFilter('all')" class="btn btn-sm" style="margin-top:10px;background:rgba(255,255,255,0.08);color:#fff;">
-            সকল আবেদন দেখুন (${allAdminApplications.length}টি)
-          </button>
-        ` : ''}
-      </div>`;
+  if (!apps || !apps.length) {
+    grid.innerHTML = `<div class="gd-fail"><strong>${filterVal === 'pending' ? 'এখন কোনো নতুন আবেদন নেই' : 'কোনো আবেদন পাওয়া যায়নি'}</strong>${filterVal !== 'all' && allAdminApplications.length ? `<button type="button" class="gd-btn" onclick="setTeacherAppFilter('all')">সব আবেদন দেখুন</button>` : ''}</div>`;
     return;
   }
-
-  const statusColors = {
-    pending:  { bg: 'rgba(245,158,11,0.15)', color: '#f59e0b', label: '⏳ অপেক্ষমাণ' },
-    approved: { bg: 'rgba(16,185,129,0.15)', color: 'var(--green)', label: '✅ অনুমোদিত' },
-    rejected: { bg: 'rgba(244,63,94,0.15)',  color: 'var(--red)', label: '❌ প্রত্যাখ্যাত' }
-  };
-
-  grid.innerHTML = apps.map((app) => {
-    const meta = typeof getTeacherAppMeta === 'function' ? getTeacherAppMeta(app) : { ip: app.ip_address || '', loc: app.location || '', dev: app.device || '' };
-    const st = statusColors[app.status] || statusColors.pending;
-    const catLabel = app.designation || TC_CATEGORY_LABELS[app.category] || app.category || 'কোরআন শিক্ষক';
-    const date = app.created_at ? new Date(app.created_at).toLocaleDateString('bn-BD', { year:'numeric', month:'long', day:'numeric' }) : '—';
-    const quals = _tcArr(app.qualifications).slice(0, 3).map(q => `<span style="background:rgba(200,151,42,0.15);color:#c8972a;font-size:10px;padding:2px 8px;border-radius:10px;">${_tcEsc(q)}</span>`).join(' ');
-    const langs = _tcArr(app.languages).map(l => `<span style="background:rgba(58,134,200,0.15);color:var(--blue-light);font-size:10px;padding:2px 6px;border-radius:6px;">${_tcEsc(l)}</span>`).join(' ');
-
-    const avatarHtml = app.photo_url
-      ? `<img src="${_tcEsc(app.photo_url)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" onerror="this.onerror=null;this.parentElement.innerHTML='👨‍🏫'">`
-      : '👨‍🏫';
-    let suggestedSlug = (app.name || '').toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').substring(0, 30).replace(/^-|-$/g, '');
-    if (!suggestedSlug || suggestedSlug.replace(/-/g, '').length < 3) suggestedSlug = 'teacher-' + app.id;
-
-    return `
-    <div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:20px;transition:transform 0.2s;position:relative;">
-      <!-- Status Badge -->
-      <div style="position:absolute;top:16px;right:16px;">
-        <span style="font-size:11px;font-weight:700;background:${st.bg};color:${st.color};padding:4px 10px;border-radius:20px;">${st.label}</span>
-      </div>
-
-      <!-- Avatar + Name -->
-      <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:14px;">
-        <div style="width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,0.06);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;overflow:hidden;">
-          ${avatarHtml}
-        </div>
-        <div style="flex:1;min-width:0;padding-right:85px;">
-          <h3 style="font-size:16px;font-weight:700;color:#fff;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${_tcEsc(app.name)}</h3>
-          <div style="font-size:12px;color:var(--gold-light);font-weight:600;">${_tcEsc(catLabel)}</div>
-        </div>
-      </div>
-
-      <!-- Info Grid -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:10px;">
-        <div style="text-align:center;">
-          <div style="font-size:15px;font-weight:800;color:var(--gold-light);">${app.experience_years || 0} বছর+</div>
-          <div style="font-size:10px;color:var(--text-muted);">অভিজ্ঞতা</div>
-        </div>
-        <div style="text-align:center;">
-          <div style="font-size:15px;font-weight:800;color:var(--blue-light);">${app.students_taught || 0}+</div>
-          <div style="font-size:10px;color:var(--text-muted);">ছাত্র পড়িয়েছেন</div>
-        </div>
-      </div>
-
-      ${quals ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;">${quals}</div>` : ''}
-      ${langs ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px;align-items:center;"><span style="font-size:10px;color:var(--text-muted);">🌐 ভাষা:</span> ${langs}</div>` : ''}
-
-      <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px;">📅 আবেদন: ${date}${app.phone ? ` · 📞 ${_tcEsc(app.phone)}` : ''}</div>
-
-      <!-- IP, Location, Device Identification -->
-      <div style="background:rgba(200,151,42,0.06);border:1px solid rgba(200,151,42,0.2);border-radius:8px;padding:8px 10px;margin-bottom:12px;font-size:11.5px;display:flex;flex-direction:column;gap:4px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
-          <span style="color:var(--gold-light);font-weight:700;">📡 IP: ${_tcEsc(meta.ip || '—')}</span>
-          <span style="color:var(--text-muted);font-size:10.5px;">📍 ${_tcEsc(meta.loc || '—')}</span>
-        </div>
-        ${meta.dev ? `<div style="color:var(--text-muted);font-size:10.5px;">💻 ${_tcEsc(meta.dev)}</div>` : ''}
-      </div>
-
-      <!-- Actions -->
-      <div style="display:flex;gap:6px;border-top:1px solid rgba(255,255,255,0.06);padding-top:12px;flex-wrap:wrap;">
-        <button onclick="openAppDetailModal('${_tcEsc(app.id)}')" class="btn btn-sm" style="flex:1;padding:7px 10px;font-size:11.5px;background:rgba(58,134,200,0.15);color:var(--blue-light);border:1px solid rgba(58,134,200,0.3);border-radius:8px;">
-          👁️ বিস্তারিত
-        </button>
-        <button onclick="openTeacherHistoryByApp('${_tcEsc(app.id)}')" class="btn btn-sm" style="padding:7px 10px;font-size:11.5px;background:rgba(200,151,42,0.15);color:var(--gold-light);border:1px solid rgba(200,151,42,0.3);border-radius:8px;display:inline-flex;align-items:center;gap:4px;font-weight:700;" title="এই শিক্ষকের সব লগইন ও ভিজিট হিস্টোরি দেখুন">
-          🌐 লগইন ট্রেস
-        </button>
-        ${app.status === 'pending' ? `
-          <button onclick="quickApproveApp('${_tcEsc(app.id)}', '${_tcEsc(suggestedSlug)}')" class="btn btn-sm btn-green" style="padding:7px 10px;font-size:11.5px;">✅ অনুমোদন</button>
-          <button onclick="quickRejectApp('${_tcEsc(app.id)}')" class="btn btn-sm btn-red" style="padding:7px 10px;font-size:11.5px;">❌</button>
-        ` : ''}
-      </div>
-    </div>`;
+  const ST = { pending: ['wait', 'নতুন'], approved: ['ok', 'অনুমোদিত'], rejected: ['hid', 'বাতিল'] };
+  grid.innerHTML = apps.map(a => {
+    const id = _tcEsc(a.id), st = ST[a.status] || ST.pending, pending = st === ST.pending;
+    let wa = gdEn(a.whatsapp_number || a.phone || '').replace(/\D/g, ''); if (/^01\d{9}$/.test(wa)) wa = '88' + wa;
+    const idOk = (a.has_nid_front && a.has_nid_back) || a.has_passport;
+    const idTxt = a.has_passport && !(a.has_nid_front && a.has_nid_back) ? 'পাসপোর্ট আছে' : idOk ? 'NID আছে' : a.has_nid_front || a.has_nid_back ? 'NID-এর এক পাশ নেই' : 'আইডি নেই';
+    const chip = (ok, t) => `<span class="gd-chipx ${ok ? 'ok' : 'no'}">${t}</span>`;
+    return `<article class="tc-c ap${pending ? ' new' : ''}">
+      <div class="tc-top"><div class="tc-av">${gdAvatar('app', a)}</div>
+        <div class="tc-who"><h3>${_tcEsc(a.name)}</h3><p>${_tcEsc(a.designation || TC_CATEGORY_LABELS[a.category] || a.category || 'শিক্ষক')}${Number(a.experience_years) ? ' · ' + gdBn(a.experience_years) + ' বছর পড়ান' : ''}</p></div>
+        <span class="gd-st ${st[0]}">${st[1]}</span></div>
+      <div class="ap-chips">${chip(idOk, idTxt)}${chip(a.has_certs, a.has_certs ? 'সনদ আছে' : 'সনদ নেই')}${chip(a.has_photo, a.has_photo ? 'ছবি আছে' : 'ছবি নেই')}</div>
+      <p class="ap-meta">${window.GD ? GD.ago(a.created_at) : ''}${a.phone ? ` · <a href="tel:${_tcEsc(gdEn(a.phone).replace(/[^\d+]/g, ''))}">${_tcEsc(a.phone)}</a>` : ''}</p>
+      <div class="tc-act"><button type="button" class="gd-btn ${pending ? 'pri' : ''}" onclick="openAppDetailModal('${id}')">${pending ? 'দেখুন ও অনুমোদন দিন' : 'বিস্তারিত'}</button>
+        ${wa.length >= 10 ? `<a class="gd-btn" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+        ${pending ? `<button type="button" class="gd-btn red" onclick="quickRejectApp('${id}')">বাতিল</button>` : ''}</div>
+    </article>`;
   }).join('');
+  gdWatchPhotos(grid);
 }
+const gdEn = v => String(v ?? '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
 
 function openTeacherHistoryByApp(appId) {
   const app = allAdminApplications.find(a => a.id == appId || String(a.id) === String(appId));
@@ -6123,9 +5289,31 @@ function openTeacherHistoryByApp(appId) {
   openTeacherHistoryModal(app.email || '', app.name || '');
 }
 
-function openAppDetailModal(appId) {
-  const app = allAdminApplications.find(a => a.id == appId || String(a.id) === String(appId));
-  if (!app) return;
+// তালিকায় ছবি আর কাগজ থাকে না; খুললে তখন ওই একটা আবেদনের সবকিছু আসে
+const gdFullApps = new Map();
+async function openAppDetailModal(appId) {
+  const key = String(appId), modal = document.getElementById('tc-app-detail-modal');
+  const content = document.getElementById('tc-app-detail-content'), form = document.getElementById('tc-app-approve-form');
+  const light = allAdminApplications.find(a => String(a.id) === key);
+  modal.style.display = 'flex'; modal.dataset.id = key; form.style.display = 'none';
+  content.innerHTML = `<p class="gd-none">${light ? _tcEsc(light.name) + '-এর ' : ''}আবেদন আর কাগজ আনা হচ্ছে...</p>`;
+  let app = gdFullApps.get(key);
+  if (!app) {
+    try { app = await adminRead('admin_application_full', { p_id: Number(appId) }); } catch (e) {}
+    if (!app) {
+      if (modal.dataset.id === key) content.innerHTML = `<div class="gd-fail"><strong>আবেদনটা আনা গেল না</strong><p>ইন্টারনেট দেখে আবার চেষ্টা করুন।</p><button type="button" class="btn btn-blue" onclick="openAppDetailModal('${_tcEsc(key)}')">আবার আনুন</button></div>`;
+      return;
+    }
+    if (gdFullApps.size >= 5) gdFullApps.delete(gdFullApps.keys().next().value);
+    gdFullApps.set(key, app);
+  }
+  if (modal.style.display === 'none' || modal.dataset.id !== key) return;
+  if (light) { app.status = light.status; app.approved_teacher_id = light.approved_teacher_id; }
+  form.style.display = '';
+  renderAppDetail(app);
+}
+
+function renderAppDetail(app) {
   currentAppDetail = app;
   const meta = typeof getTeacherAppMeta === 'function' ? getTeacherAppMeta(app) : { ip: app.ip_address || '', loc: app.location || '', dev: app.device || '' };
 
@@ -6144,36 +5332,6 @@ function openAppDetailModal(appId) {
 
   const content = document.getElementById('tc-app-detail-content');
   if (content) content.innerHTML = `
-    <!-- Teacher Identity & Online Trace Box -->
-    <div style="background:rgba(200,151,42,0.08);border:1.5px solid rgba(200,151,42,0.35);border-radius:12px;padding:16px;margin-bottom:16px;">
-      <div style="font-size:12.5px;font-weight:800;color:var(--gold-light);margin-bottom:10px;display:flex;align-items:center;gap:6px;">
-        🛡️ আবেদনকারী শিক্ষকের মূল পরিচিতি ও অনলাইন ট্রেস
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <div>
-          <div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">👨‍🏫 শিক্ষকের নাম</div>
-          <div style="font-size:13.5px;color:#fff;font-weight:800;">${_tcEsc(app.name)}</div>
-        </div>
-        <div>
-          <div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">📡 আবেদনকালীন আইপি (IP)</div>
-          <div style="font-size:13px;color:var(--blue-light);font-family:monospace;font-weight:700;">${_tcEsc(meta.ip || 'স্বয়ংক্রিয় সনাক্তকরণ হয়নি')}</div>
-        </div>
-        <div>
-          <div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">📍 অনলাইন অবস্থান / লোকেশন</div>
-          <div style="font-size:13px;color:var(--green);font-weight:700;">${_tcEsc(meta.loc || '—')}</div>
-        </div>
-        <div>
-          <div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">💻 ব্যবহৃত ডিভাইস ও ব্রাউজার</div>
-          <div style="font-size:12px;color:#fff;">${_tcEsc(meta.dev || '—')}</div>
-        </div>
-      </div>
-      <div style="margin-top:12px;">
-        <button onclick="openTeacherHistoryByApp('${_tcEsc(app.id)}')" class="btn btn-sm" style="background:linear-gradient(135deg,var(--gold),#b8860b);color:#000;font-weight:800;border:none;border-radius:8px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
-          🌐 এই শিক্ষকের সব লগইন ও ভিজিট হিস্টোরি দেখুন ➔
-        </button>
-      </div>
-    </div>
-
     <!-- Header -->
     <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding:16px;background:rgba(255,255,255,0.03);border-radius:12px;">
       <div style="width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,0.08);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;overflow:hidden;">
@@ -6184,37 +5342,6 @@ function openAppDetailModal(appId) {
         <div style="font-size:13px;color:var(--gold-light);font-weight:600;margin-bottom:2px;">${_tcEsc(catLabel)}</div>
         <div style="font-size:11.5px;color:var(--text-muted);">ক্যাটাগরি ট্যাগ: ${_tcEsc(app.category || '—')}</div>
       </div>
-    </div>
-
-    <!-- Public Info -->
-    <div style="background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.15);border-radius:12px;padding:16px;margin-bottom:16px;">
-      <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.05em;">🌐 পাবলিক তথ্য (ওয়েবসাইটে দেখাবে)</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <div><div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">📍 দেশ</div><div style="font-size:13px;color:#fff;font-weight:700;">${_tcEsc(app.country || 'বাংলাদেশ')}</div></div>
-        <div><div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">🗣️ মাতৃভাষা</div><div style="font-size:13px;color:#fff;font-weight:700;">${_tcEsc(app.native_language || 'বাংলা')}</div></div>
-        <div><div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">👤 জেন্ডার</div><div style="font-size:13px;color:#fff;font-weight:700;">${app.gender === 'female' ? '🧕 মহিলা শিক্ষিকা' : '👨‍🏫 পুরুষ শিক্ষক'}</div></div>
-        <div><div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">💰 প্রত্যাশিত ফি</div><div style="font-size:13px;color:var(--green);font-weight:700;">${_tcEsc(app.monthly_fee || 'আলোচনা সাপেক্ষে')}</div></div>
-        <div><div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">অভিজ্ঞতা</div><div style="font-size:13px;color:#fff;">${app.experience_years || 0} বছর</div></div>
-        <div><div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">ছাত্র পড়িয়েছেন</div><div style="font-size:13px;color:#fff;">${app.students_taught || 0}+</div></div>
-      </div>
-      ${app.demo_video_url ? `
-        <div style="margin-top:10px;"><div style="font-size:10px;color:var(--text-muted);margin-bottom:4px;">🎥 ডেমো তেলাওয়াত / ভিডিও লিংক</div>
-        <a href="${_tcEsc(app.demo_video_url)}" target="_blank" style="font-size:12px;color:var(--gold-light);text-decoration:underline;">▶️ ডেমো ভিডিও শুনুন / দেখুন</a></div>
-      ` : ''}
-      ${langsArr.length > 0 ? `
-        <div style="margin-top:10px;"><div style="font-size:10px;color:var(--text-muted);margin-bottom:6px;">🌐 ক্লাসের ভাষা</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">${langsArr.map(l=>`<span style="background:rgba(58,134,200,0.15);color:var(--blue-light);font-size:11px;padding:3px 10px;border-radius:20px;">${_tcEsc(l)}</span>`).join('')}</div></div>
-      ` : ''}
-      ${qualsArr.length > 0 ? `
-        <div style="margin-top:10px;"><div style="font-size:10px;color:var(--text-muted);margin-bottom:6px;">শিক্ষাগত যোগ্যতা</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">${qualsArr.map(q=>`<span style="background:rgba(200,151,42,0.15);color:#c8972a;font-size:11px;padding:3px 10px;border-radius:20px;">${_tcEsc(q)}</span>`).join('')}</div></div>
-      ` : ''}
-      ${specsArr.length > 0 ? `
-        <div style="margin-top:10px;"><div style="font-size:10px;color:var(--text-muted);margin-bottom:6px;">বিশেষজ্ঞতা</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">${specsArr.map(s=>`<span style="background:rgba(58,134,200,0.15);color:var(--blue-light);font-size:11px;padding:3px 10px;border-radius:20px;">${_tcEsc(s)}</span>`).join('')}</div></div>
-      ` : ''}
-      ${app.bio ? `<div style="margin-top:10px;"><div style="font-size:10px;color:var(--text-muted);margin-bottom:4px;">পরিচিতি</div><div style="font-size:12px;color:#e2e8f0;line-height:1.6;">${_tcEsc(app.bio)}</div></div>` : ''}
-      ${schedSummary ? `<div style="margin-top:10px;"><div style="font-size:10px;color:var(--text-muted);margin-bottom:6px;">সাপ্তাহিক সময়সূচি</div><div style="display:flex;gap:4px;flex-wrap:wrap;">${schedSummary}</div></div>` : ''}
     </div>
 
     <!-- Private Info & Documents -->
@@ -6280,7 +5407,7 @@ function openAppDetailModal(appId) {
         <div style="grid-column:1/-1;margin-top:10px;background:rgba(0,0,0,0.25);border-radius:10px;padding:12px;">
           <div style="font-size:11px;font-weight:700;color:var(--gold-light);margin-bottom:6px;">পড়াশোনা ও সনদ</div>
           ${app.education_details ? `<div style="font-size:12.5px;color:#e2e8f0;line-height:1.7;white-space:pre-wrap;margin-bottom:8px;">${_tcEsc(app.education_details)}</div>` : ''}
-          ${(Array.isArray(app.certificate_urls) && app.certificate_urls.length) ? `<div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">যেগুলো পরিষ্কার ও সুন্দর, সেগুলোয় টিক দিন। অনুমোদনের সময় শুধু টিক দেওয়াগুলো প্রোফাইলে দেখাবে (পরে "শিক্ষক ব্যবস্থাপনা" থেকে বদলানো যাবে)।</div>
+          ${(Array.isArray(app.certificate_urls) && app.certificate_urls.length) ? `<div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">যেগুলো পরিষ্কার ও সুন্দর, সেগুলোয় টিক দিন। অনুমোদনের সময় শুধু টিক দেওয়াগুলো প্রোফাইলে দেখাবে (পরে "শিক্ষক", "যাচাই ও সনদ" থেকে বদলানো যাবে)।</div>
           <div style="display:flex;gap:12px;flex-wrap:wrap;">${app.certificate_urls.map((c, i) => { const img = (c && c.image) || c; return `<label style="text-align:center;cursor:pointer;"><a href="${_tcEsc(img)}" target="_blank"><img src="${_tcEsc(img)}" style="width:110px;height:140px;object-fit:cover;border-radius:6px;border:1.5px solid rgba(255,255,255,0.2);display:block;" alt="সনদ ${i + 1}"></a><span style="display:flex;align-items:center;gap:6px;justify-content:center;font-size:11.5px;margin-top:4px;color:#e2e8f0;"><input type="checkbox" class="tc-cert-show" value="${i}"> প্রোফাইলে দেখান</span></label>`; }).join('')}</div>` : ''}
         </div>` : ''}
 
@@ -6299,6 +5426,70 @@ function openAppDetailModal(appId) {
       </div>
     </div>
 
+    <!-- Public Info -->
+    <div style="background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.15);border-radius:12px;padding:16px;margin-bottom:16px;">
+      <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.05em;">🌐 পাবলিক তথ্য (ওয়েবসাইটে দেখাবে)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div><div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">📍 দেশ</div><div style="font-size:13px;color:#fff;font-weight:700;">${_tcEsc(app.country || 'বাংলাদেশ')}</div></div>
+        <div><div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">🗣️ মাতৃভাষা</div><div style="font-size:13px;color:#fff;font-weight:700;">${_tcEsc(app.native_language || 'বাংলা')}</div></div>
+        <div><div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">👤 জেন্ডার</div><div style="font-size:13px;color:#fff;font-weight:700;">${app.gender === 'female' ? '🧕 মহিলা শিক্ষিকা' : '👨‍🏫 পুরুষ শিক্ষক'}</div></div>
+        <div><div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">💰 প্রত্যাশিত ফি</div><div style="font-size:13px;color:var(--green);font-weight:700;">${_tcEsc(app.monthly_fee || 'আলোচনা সাপেক্ষে')}</div></div>
+        <div><div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">অভিজ্ঞতা</div><div style="font-size:13px;color:#fff;">${app.experience_years || 0} বছর</div></div>
+        <div><div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">ছাত্র পড়িয়েছেন</div><div style="font-size:13px;color:#fff;">${app.students_taught || 0}+</div></div>
+      </div>
+      ${app.demo_video_url ? `
+        <div style="margin-top:10px;"><div style="font-size:10px;color:var(--text-muted);margin-bottom:4px;">🎥 ডেমো তেলাওয়াত / ভিডিও লিংক</div>
+        <a href="${_tcEsc(app.demo_video_url)}" target="_blank" style="font-size:12px;color:var(--gold-light);text-decoration:underline;">▶️ ডেমো ভিডিও শুনুন / দেখুন</a></div>
+      ` : ''}
+      ${langsArr.length > 0 ? `
+        <div style="margin-top:10px;"><div style="font-size:10px;color:var(--text-muted);margin-bottom:6px;">🌐 ক্লাসের ভাষা</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">${langsArr.map(l=>`<span style="background:rgba(58,134,200,0.15);color:var(--blue-light);font-size:11px;padding:3px 10px;border-radius:20px;">${_tcEsc(l)}</span>`).join('')}</div></div>
+      ` : ''}
+      ${qualsArr.length > 0 ? `
+        <div style="margin-top:10px;"><div style="font-size:10px;color:var(--text-muted);margin-bottom:6px;">শিক্ষাগত যোগ্যতা</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">${qualsArr.map(q=>`<span style="background:rgba(200,151,42,0.15);color:#c8972a;font-size:11px;padding:3px 10px;border-radius:20px;">${_tcEsc(q)}</span>`).join('')}</div></div>
+      ` : ''}
+      ${specsArr.length > 0 ? `
+        <div style="margin-top:10px;"><div style="font-size:10px;color:var(--text-muted);margin-bottom:6px;">বিশেষজ্ঞতা</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">${specsArr.map(s=>`<span style="background:rgba(58,134,200,0.15);color:var(--blue-light);font-size:11px;padding:3px 10px;border-radius:20px;">${_tcEsc(s)}</span>`).join('')}</div></div>
+      ` : ''}
+      ${app.bio ? `<div style="margin-top:10px;"><div style="font-size:10px;color:var(--text-muted);margin-bottom:4px;">পরিচিতি</div><div style="font-size:12px;color:#e2e8f0;line-height:1.6;">${_tcEsc(app.bio)}</div></div>` : ''}
+      ${schedSummary ? `<div style="margin-top:10px;"><div style="font-size:10px;color:var(--text-muted);margin-bottom:6px;">সাপ্তাহিক সময়সূচি</div><div style="display:flex;gap:4px;flex-wrap:wrap;">${schedSummary}</div></div>` : ''}
+    </div>
+
+    <details class="gd-more"><summary>অনলাইন তথ্য ও লগইন হিস্টোরি</summary>
+    <!-- Teacher Identity & Online Trace Box -->
+    <div style="background:rgba(200,151,42,0.08);border:1.5px solid rgba(200,151,42,0.35);border-radius:12px;padding:16px;margin-bottom:16px;">
+      <div style="font-size:12.5px;font-weight:800;color:var(--gold-light);margin-bottom:10px;display:flex;align-items:center;gap:6px;">
+        🛡️ আবেদনকারী শিক্ষকের মূল পরিচিতি ও অনলাইন ট্রেস
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div>
+          <div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">👨‍🏫 শিক্ষকের নাম</div>
+          <div style="font-size:13.5px;color:#fff;font-weight:800;">${_tcEsc(app.name)}</div>
+        </div>
+        <div>
+          <div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">📡 আবেদনকালীন আইপি (IP)</div>
+          <div style="font-size:13px;color:var(--blue-light);font-family:monospace;font-weight:700;">${_tcEsc(meta.ip || 'স্বয়ংক্রিয় সনাক্তকরণ হয়নি')}</div>
+        </div>
+        <div>
+          <div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">📍 অনলাইন অবস্থান / লোকেশন</div>
+          <div style="font-size:13px;color:var(--green);font-weight:700;">${_tcEsc(meta.loc || '—')}</div>
+        </div>
+        <div>
+          <div style="font-size:10px;color:var(--text-muted);margin-bottom:2px;">💻 ব্যবহৃত ডিভাইস ও ব্রাউজার</div>
+          <div style="font-size:12px;color:#fff;">${_tcEsc(meta.dev || '—')}</div>
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <button onclick="openTeacherHistoryByApp('${_tcEsc(app.id)}')" class="btn btn-sm" style="background:linear-gradient(135deg,var(--gold),#b8860b);color:#000;font-weight:800;border:none;border-radius:8px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+          🌐 এই শিক্ষকের সব লগইন ও ভিজিট হিস্টোরি দেখুন ➔
+        </button>
+      </div>
+    </div>
+
+    </details>
+
     <div style="font-size:11px;color:var(--text-muted);">📅 আবেদনের তারিখ: ${date}</div>
   `;
 
@@ -6310,7 +5501,7 @@ function openAppDetailModal(appId) {
     slugInp.value = suggested;
   }
   const sortInp = document.getElementById('tc-app-sort-inp');
-  if (sortInp) sortInp.value = '0';
+  if (sortInp) sortInp.value = String(tcNextSort());
 
   // ভেরিফাইড টিক: শুধু অপেক্ষমাণ আবেদনে, আর পুরো আইডি জমা থাকলে
   {
@@ -6430,91 +5621,7 @@ async function _approveTeacherAppCore(appId, slug, sortOrder, teacherType) {
   } catch(e) {
     rpcUnavailable = true;
     rpcErrMsg = e.message || '';
-    console.warn('RPC approve_teacher_application failed, trying direct fallback:', e);
-  }
-
-  // 2. Fallback: direct table operations ONLY if RPC was unavailable/missing
-  if (rpcUnavailable && app) {
-    const trackVal = app.track || app.teaching_track || (app.category?.includes('general') ? 'general' : 'quran');
-    const modeVal = app.teaching_mode || 'both';
-    const offlineVal = app.offline_areas || '';
-
-    const fullTeacherRow = {
-      name: app.name,
-      slug: slug,
-      photo_url: app.photo_url || '',
-      designation: app.designation || 'শিক্ষক',
-      qualifications: _tcArr(app.qualifications),
-      specializations: _tcArr(app.specializations),
-      languages: _tcArr(app.languages).length ? _tcArr(app.languages) : ['বাংলা'],
-      country: app.country || 'বাংলাদেশ',
-      native_language: app.native_language || 'বাংলা',
-      bio: app.bio || '',
-      experience_years: app.experience_years || 0,
-      students_taught: app.students_taught || 0,
-      weekly_schedule: app.weekly_schedule || { sat: [], sun: [], mon: [], tue: [], wed: [] },
-      whatsapp: wa,
-      is_active: true,
-      sort_order: sortOrder || 0,
-      gender: app.gender || 'male',
-      monthly_fee: app.monthly_fee || 'আলোচনা সাপেক্ষে',
-      demo_video_url: app.demo_video_url || '',
-      is_verified: false,
-      teacher_type: teacherType || app.teacher_type || 'fresher',
-      track: trackVal,
-      teaching_track: trackVal,
-      teaching_mode: modeVal,
-      offline_areas: offlineVal
-    };
-
-    let ins = await db.from('teachers').insert([fullTeacherRow]).select('*');
-
-    // Retry with core columns if schema cache lacks newer columns
-    if (ins.error && (ins.error.message?.includes('column') || ins.error.message?.includes('schema'))) {
-      const metaTag = `<!--gic_meta:${JSON.stringify({ track: trackVal, teaching_mode: modeVal, offline_areas: offlineVal })}-->`;
-      const coreTeacherRow = {
-        name: app.name,
-        slug: slug,
-        photo_url: app.photo_url || '',
-        designation: app.designation || 'শিক্ষক',
-        qualifications: _tcArr(app.qualifications),
-        specializations: _tcArr(app.specializations),
-        languages: _tcArr(app.languages).length ? _tcArr(app.languages) : ['বাংলা'],
-        country: app.country || 'বাংলাদেশ',
-        native_language: app.native_language || 'বাংলা',
-        bio: `${app.bio || ''}
-${metaTag}`.trim(),
-        experience_years: app.experience_years || 0,
-        students_taught: app.students_taught || 0,
-        weekly_schedule: app.weekly_schedule || { sat: [], sun: [], mon: [], tue: [], wed: [] },
-        whatsapp: wa,
-        is_active: true,
-        sort_order: sortOrder || 0
-      };
-      ins = await db.from('teachers').insert([coreTeacherRow]).select('*');
-    }
-
-    if (ins.error) {
-      const msg = ins.error.code === '23505'
-        ? 'এই URL স্লাগটি ইতোমধ্যে ব্যবহৃত হয়েছে। অনুগ্রহ করে ভিন্ন একটি স্লাগ দিন।'
-        : (ins.error.message || rpcErrMsg || 'শিক্ষক প্রোফাইল তৈরি করা যায়নি');
-      return { success: false, message: msg };
-    }
-
-    const insertedTeacher = (ins.data && ins.data[0]) || ins.data;
-    const newTeacherId = insertedTeacher?.id || null;
-
-    const upd = await db.from('teacher_applications').update({
-      status: 'approved',
-      reviewed_at: new Date().toISOString(),
-      approved_teacher_id: newTeacherId
-    }).eq('id', numAppId);
-
-    if (upd.error) {
-      return { success: false, message: 'শিক্ষক প্রোফাইল যুক্ত হয়েছে তবে আবেদনের স্ট্যাটাস আপডেট হয়নি: ' + upd.error.message };
-    }
-
-    return { success: true, teacher_id: newTeacherId };
+    console.warn('approve_teacher_application:', e);
   }
 
   return { success: false, message: rpcErrMsg || 'অনুমোদন ব্যর্থ হয়েছে' };
@@ -6534,8 +5641,8 @@ function gicNotifyApproved(appId, slug, teacherId, live) {
       try {
         const { data: r, error } = await db.rpc('admin_set_teacher_pin', { pass_code: authPwd, p_teacher_id: teacherId, p_phone: phone });
         if (!error && r && r.success) msg = TL.welcomeText({ name: app.name, slug, id: teacherId, isNew: true, is_verified: !!live }, { phone: r.phone, pin: r.pin });
-        else alert('পিন তৈরি হয়নি: ' + ((r && r.message) || (error && error.message) || '') + '\n"শিক্ষক লগইন ও এডিট" থেকে পরে পিন দিতে পারবেন।');
-      } catch (e) { alert('পিন তৈরি হয়নি। "শিক্ষক লগইন ও এডিট" থেকে পরে দিতে পারবেন।'); }
+        else alert('পিন তৈরি হয়নি: ' + ((r && r.message) || (error && error.message) || '') + '\n"শিক্ষক", "লগইন পিন" থেকে পরে পিন দিতে পারবেন।');
+      } catch (e) { alert('পিন তৈরি হয়নি। "শিক্ষক", "লগইন পিন" থেকে পরে দিতে পারবেন।'); }
     }
     if (wa.length >= 10 && confirm(`${app.name}-কে WhatsApp-এ বার্তা পাঠাবেন? (WhatsApp খুলবে, আপনি "পাঠান" চাপবেন)`)) {
       const u = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg); if (!window.open(u, '_blank')) location.href = u;
@@ -6552,7 +5659,7 @@ function gicNotifyApproved(appId, slug, teacherId, live) {
 async function _applyVerifiedTick(teacherId, on) {
   if (!teacherId || !window.TVA) return false;
   try { await TVA.afterApprove(teacherId, on); return !!on; }
-  catch (e) { if (on) alert('অনুমোদন হয়েছে, কিন্তু ভেরিফাইড টিক বসেনি: ' + e.message + '\n"শিক্ষক তালিকা"র উপরে "যাচাই" অংশ থেকে আবার টিক দিন।'); return false; }
+  catch (e) { if (on) alert('অনুমোদন হয়েছে, কিন্তু ভেরিফাইড টিক বসেনি: ' + e.message + '\n"শিক্ষক", "যাচাই ও সনদ" থেকে আবার টিক দিন।'); return false; }
 }
 
 async function submitApproveApp(appId) {
@@ -6579,8 +5686,9 @@ async function submitApproveApp(appId) {
       toast(live ? `✅ অনুমোদিত ও ভেরিফাইড। শিক্ষার্থীরা প্রোফাইল দেখছে।` : `✅ অনুমোদিত। শিক্ষক লগইন করতে পারবেন, ভেরিফাইড টিক দিলে প্রোফাইল দেখাবে।`, 'ok');
       try { gicNotifyApproved(appId, slug, result.teacher_id, live); } catch (e) {}
       closeAppDetailModal();
+      gdFullApps.delete(String(appId));
       await loadTeacherApplications();
-      await loadTeachersAdmin();
+      allAdminTeachers = []; preloadTeacherDirectory().catch(() => {});
     } else {
       const msg = result?.message || 'অনুমোদন ব্যর্থ হয়েছে';
       if (errEl) {
@@ -6629,15 +5737,16 @@ async function quickApproveApp(appId, suggestedSlug) {
   }
 
   try {
-    const result = await _approveTeacherAppCore(appId, cleanSlug, 0, app?.teacher_type || 'fresher');
+    const result = await _approveTeacherAppCore(appId, cleanSlug, tcNextSort(), app?.teacher_type || 'fresher');
     if (result && result.success && result.teacher_id) { try { await db.rpc('admin_attach_application_certificates', { pass_code: authPwd, p_application_id: parseInt(appId, 10), p_teacher_id: result.teacher_id, p_show: [] }); } catch (e) {} }
 
     if (result && result.success) {
       await _applyVerifiedTick(result.teacher_id, false);
       toast(`✅ অনুমোদিত। শিক্ষক লগইন করতে পারবেন, ভেরিফাইড টিক দিলে প্রোফাইল দেখাবে।`, 'ok');
       try { gicNotifyApproved(appId, cleanSlug, result.teacher_id, false); } catch (e) {}
+      gdFullApps.delete(String(appId));
       await loadTeacherApplications();
-      await loadTeachersAdmin();
+      allAdminTeachers = []; preloadTeacherDirectory().catch(() => {});
     } else {
       toast('❌ ' + (result?.message || 'অনুমোদন ব্যর্থ হয়েছে'), 'err');
     }
@@ -6763,47 +5872,7 @@ function loadSettingsInfo() {}
 
 // ══ ফোনের মেনু ও "আজকের কাজ" ══
 function gdMenu(open) { document.body.classList.toggle('gd-menu-open', !!open); }
-document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#sidebar .nav-item') && window.innerWidth <= 900) gdMenu(false); });
-const GD_TODO = [
-  ['app-badge-sidebar', 'নতুন শিক্ষক আবেদন', 'যাচাই করে অনুমোদন দিন', "openTeacherApplicationsTab()"],
-  ['tv-badge', 'শিক্ষকের আইডি জমা, যাচাই বাকি', 'কাগজ দেখে ভেরিফাইড টিক দিন', "switchTab('teachers'); switchTeacherSubTab('list');"],
-  ['co-badge', 'কোর্স অর্ডার', 'পেমেন্ট মিলিয়ে কোড দিন', "switchTab('courseorders')"],
-  ['sr-badge', 'GIC শিক্ষার্থীর ফ্রি কোর্সের আবেদন', 'শিক্ষক নিশ্চিত করলে অনুমোদন দিন', "switchTab('courseorders')"],
-  ['tl-badge', 'শিক্ষকের প্রোফাইল এডিট', 'দেখে অনুমোদন দিন', "switchTab('teacherlogins')"],
-  ['tr-req-badge', 'শিক্ষকের অনুরোধ', 'লুকানো / চালু / মুছে ফেলা', "switchTab('teacherlogins')"],
-  ['tr-fee-badge', 'মেইনটেইন ফি যাচাই', 'TrxID মিলিয়ে নিন', "switchTab('teacherlogins')"],
-  ['tr-mon-badge', 'মাসিক শিক্ষার্থী সংখ্যা', 'শিক্ষকের জানানো সংখ্যা নিশ্চিত করুন', "switchTab('teacherlogins')"],
-  ['tr-crev-badge', 'কোর্সের রিভিউ', 'অনুমোদন দিলে সাইটে দেখাবে', "switchTab('reviews')"],
-  ['review-badge', 'প্রতিষ্ঠানের রিভিউ', 'অনুমোদনের অপেক্ষায়', "switchTab('reviews')"],
-  ['tr-trev-badge', 'শিক্ষকের রিভিউ', 'অভিভাবকের মতামত, অনুমোদন দিন', "switchTab('reviews')"],
-  ['booking-badge-sidebar', 'অভিভাবকের লিড', 'যোগাযোগ করুন', "openTeacherBookingsTab()"]
-];
-function gdNum(id) { const e = document.getElementById(id); if (!e || e.style.display === 'none') return 0; return parseInt(String(e.textContent).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\D/g, ''), 10) || 0; }
 function gdBn(n) { return String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]); }
-function gdRenderToday() {
-  const box = document.getElementById('gd-todo'); if (!box) return;
-  let total = 0;
-  const items = GD_TODO.map(([id, t, sub, go]) => { const n = gdNum(id); total += n; return { n, t, sub, go }; }).sort((a, b) => b.n - a.n);
-  box.innerHTML = items.filter(x => x.n > 0).map(x => `<button type="button" class="gd-t on" onclick="${x.go}"><div class="n">${gdBn(x.n)}</div><span>${x.t}<small>${x.sub}</small></span></button>`).join('');
-  document.getElementById('gd-clear').style.display = total ? 'none' : 'block';
-  const b = document.getElementById('today-badge'); if (b) { b.textContent = gdBn(total); b.style.display = total ? 'inline-block' : 'none'; }
-  const live = (document.getElementById('sb-live') || {}).textContent || '0';
-  ['gd-live', 'gd-mlive'].forEach(i => { const e = document.getElementById(i); if (e) e.textContent = gdBn(live.trim() || '0'); });
-  const td = document.getElementById('ta-today-n'); const g = document.getElementById('gd-today'); if (td && g) g.textContent = td.textContent;
-  const d = document.getElementById('gd-date'); if (d && !d.textContent) d.textContent = new Date().toLocaleDateString('bn-BD', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-}
-setInterval(function () { try { if (!window.__gdBoot && typeof authPwd !== 'undefined' && authPwd) { window.__gdBoot = 1; if (window.CO) CO.load(); if (window.TL) TL.load(); if (typeof loadTeacherApplications === 'function') loadTeacherApplications(); if (typeof loadAdminReviews === 'function') loadAdminReviews(); } } catch (e) {} gdRenderToday(); }, 2500);
-(function () { const o = switchTab; switchTab = function (id) { o(id); const t = document.querySelector('#nav-' + id); const m = document.getElementById('gd-mtitle'); if (m && t) m.textContent = t.textContent.replace(/[\d০-৯]+\s*$/, '').trim(); if (id === 'today') gdRenderToday(); window.scrollTo(0, 0); }; })();
-// Enhance showDashboard to load all 3 tabs properly
-const originalShowDashboard = showDashboard;
-showDashboard = function(data) {
-  originalShowDashboard(data);
-  loadVisitorLog();
-  loadAdminReviews();
-  switchTab('today');
-  // অন্য ট্যাবের সংখ্যা আনতে কাজগুলো পেছনে একবার লোড করো
-  try { if (window.CO) CO.load(); if (window.TL) TL.load(); if (window.TR) TR.load(); } catch (e) {}
-};
 </script>
 </body>
 </html>

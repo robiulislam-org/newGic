@@ -148,6 +148,5 @@
   }
 
   window.TA = { load: () => { mount(); loadToday(); load(); } };
-  let tries = 0;
-  const t = setInterval(() => { tries++; if (pwd() && client() && $('tab-analytics')) { clearInterval(t); window.TA.load(); } else if (tries > 120) clearInterval(t); }, 1500);
+  // তথ্য আসে পাতা খুললে (dashboard-nav.js থেকে)
 })();

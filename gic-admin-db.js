@@ -72,8 +72,50 @@
     catch(reject) { return this._run().catch(reject); }
   }
 
+  // ── শুধু পড়ার কাজে: সংযোগ কেটে গেলে বা সার্ভার ব্যস্ত থাকলে নিজে থেকে আবার চেষ্টা, আর একই জিনিস একসাথে দুইবার না আনা ──
+  const READS = new Set(['get_admin_auth', 'get_analytics_summary', 'get_teacher_applications', 'get_teachers_admin', 'get_teacher_bookings',
+    'get_teacher_reviews_admin', 'get_students_list', 'get_student_activity', 'gic_admin_lock_seconds', 'gic_course_public_info', 'admin_overview',
+    'admin_applications_list', 'admin_application_full', 'admin_application_photos', 'admin_teachers_list', 'admin_teacher_photos', 'admin_email_events',
+    'admin_app_installs', 'admin_course_comments', 'admin_course_feedback', 'admin_course_orders', 'admin_course_reviews', 'admin_course_stats',
+    'admin_email_access_list', 'admin_gift_requests', 'admin_list_teacher_edits', 'admin_pay_auto_list', 'admin_pay_sms_list', 'admin_pending_teacher_certificates',
+    'admin_sales_summary', 'admin_student_requests', 'admin_students_v2', 'admin_teacher_certificates', 'admin_teacher_contact_clicks', 'admin_teacher_contacts',
+    'admin_teacher_fees', 'admin_teacher_interest', 'admin_teacher_logins', 'admin_teacher_papers', 'admin_teacher_requests', 'admin_teacher_reviews',
+    'admin_teacher_verifications', 'admin_traffic']);
+  const isRead = (fn, a) => READS.has(fn) || (fn === 'gic_admin_db' && a && a.p_op === 'select');
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  // বারবার চেষ্টা করলে ঠিক হতে পারে এমন সমস্যা (ভুল পাসওয়ার্ড বা ফাংশন না থাকা নয়)
+  const temporary = (res) => {
+    const e = res && res.error; if (!e) return false;
+    if (e.code === '57014' || res.status === 0 || res.status >= 500 && e.code !== 'P0001') return true;
+    return /statement timeout|failed to fetch|networkerror|load failed|timeout|fetch/i.test(e.message || '');
+  };
+  const inFlight = new Map();
+
   window.gicWrapAdminDb = function (client) {
     if (!client || client.__gicWrapped) return client;
+    const origRpc = client.rpc.bind(client);
+    client.rpc = function (fn, args, opts) {
+      if (!isRead(fn, args)) {
+        const p = Promise.resolve(origRpc(fn, args, opts));
+        // কিছু বদলালে "আজকের কাজ"-এর সংখ্যা নতুন করে আনা
+        p.then((r) => { if (r && !r.error && window.GD && window.GD.soon) window.GD.soon(); }, () => {});
+        return p;
+      }
+      const key = fn + '|' + JSON.stringify(args || {});
+      if (inFlight.has(key)) return inFlight.get(key);
+      const run = (async () => {
+        let res;
+        for (let i = 0; i < 3; i++) {
+          if (i) await wait(i === 1 ? 700 : 2000);
+          try { res = await origRpc(fn, args, opts); } catch (e) { res = { data: null, error: { message: (e && e.message) || 'fetch' }, status: 0 }; }
+          if (!temporary(res)) break;
+        }
+        return res;
+      })();
+      inFlight.set(key, run);
+      const done = () => inFlight.delete(key); run.then(done, done);
+      return run;
+    };
     const origFrom = client.from.bind(client);
     client.from = function (table) {
       return ADMIN_TABLES.has(table) ? new AdminQuery(client, origFrom, table) : origFrom(table);

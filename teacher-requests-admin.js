@@ -166,10 +166,9 @@
   let certTeachers = [];
   async function mountCerts() {
     const tab = $('tab-teachers'); if (!tab || $('tr-cert')) return;
-    const anchor = $('tr-int') ? $('tr-int').closest('.card') : tab.querySelector('.page-hdr');
     const w = document.createElement('div');
     w.innerHTML = card('tr-cert', 'শিক্ষকের সনদ', 'কোন সনদ শিক্ষকের প্রোফাইলে অভিভাবকরা দেখবেন, তা এখান থেকে ঠিক করুন। অপরিষ্কার হলে "দেখাবেন না" রাখুন। সনদ মুছে যায় না, শুধু লুকানো থাকে। শিক্ষক নিজে "দেখাতে রাজি নই" বেছে নিলে কোনো সনদই প্রোফাইলে দেখাবে না।');
-    anchor.parentNode.insertBefore(w, anchor.nextSibling);
+    tab.appendChild(w);
     try { certTeachers = ((await call('admin_teacher_fees')) || {}).teachers || []; } catch (e) {}
     $('tr-cert').innerHTML = `<select id="tr-cert-t" class="filter-sel" style="min-width:240px" onchange="TR.loadCerts()"><option value="">শিক্ষক বেছে নিন</option>${certTeachers.filter((t) => !t.deleted_at).map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select><div id="tr-cert-list" style="margin-top:12px"></div>`;
   }
@@ -182,7 +181,7 @@
       if (!list.length) { box.innerHTML = '<p style="color:var(--text-muted);font-size:13px">এই শিক্ষকের কোনো সনদের ছবি নেই।</p>'; return; }
       box.innerHTML = '<div style="display:flex;gap:14px;flex-wrap:wrap">' + list.map((c) => `<div style="width:150px;text-align:center">
           <a href="${esc(c.image)}" target="_blank"><img src="${esc(c.image)}" alt="" style="width:150px;height:190px;object-fit:cover;border-radius:8px;border:1.5px solid ${c.visible ? '#10b981' : 'var(--card-border)'}"></a>
-          ${c.status === 'pending' ? `<div style="font-size:12px;margin:6px 0;color:#f59e0b">⏳ অনুমোদনের অপেক্ষায় ("শিক্ষক লগইন ও এডিট" ট্যাবে)</div>`
+          ${c.status === 'pending' ? `<div style="font-size:12px;margin:6px 0;color:#f59e0b">⏳ অনুমোদনের অপেক্ষায় ("অনুমোদনের অপেক্ষায়" পাতায়)</div>`
             : c.status === 'rejected' ? `<div style="font-size:12px;margin:6px 0;color:var(--red)">বাতিল করা</div>`
             : `<div style="font-size:12px;margin:6px 0;color:${c.visible ? '#10b981' : 'var(--text-muted)'}">${c.visible ? 'প্রোফাইলে দেখান চালু' : 'দেখানো হচ্ছে না'}</div>
           <button class="btn btn-sm ${c.visible ? 'btn-red' : 'btn-green'}" onclick="TR.setCert(${c.id}, ${!c.visible})">${c.visible ? 'দেখাবেন না' : 'প্রোফাইলে দেখান'}</button>`}
@@ -256,7 +255,8 @@
   function badge(id, n) { const b = $(id + '-badge'); if (!b) return; b.textContent = n; b.style.display = n > 0 ? 'inline-block' : 'none'; }
 
   window.TR = {
-    load() { mount(); loadReq(); loadFees(); loadInterest(); loadCourseReviews(); loadTeacherReviews(); setTimeout(mountCerts, 800); setTimeout(mountBulk, 900); },
+    load() { mount(); loadReq(); loadFees(); },
+    loadReq() { mount(); return loadReq(); }, loadFees() { mount(); return loadFees(); }, loadInterest, loadCourseReviews, loadTeacherReviews, mountCerts, mountBulk,
 
     bmAll(on) { bmList.forEach((t) => { t.__off = !on; }); bmRender(); },
     bmToggle(id, on) { const t = bmList.find((x) => x.id === id); if (t) t.__off = !on; bmRender(); },
@@ -310,15 +310,5 @@
     }
   };
 
-  // ট্যাবে ঢুকলে বা "রিফ্রেশ" চাপলে
-  const origTL = () => window.TL && window.TL.load;
-  let tries = 0;
-  const t = setInterval(() => {
-    tries++;
-    if (window.TL && window.TL.load && !window.TL.__trWrapped) {
-      const o = window.TL.load; window.TL.load = async function () { const r = await o.apply(this, arguments); window.TR.load(); return r; }; window.TL.__trWrapped = true;
-    }
-    if (pwd() && client()) { clearInterval(t); window.TR.load(); }
-    else if (tries > 120) clearInterval(t);
-  }, 2000);
+  // তথ্য আসে পাতা খুললে (dashboard-nav.js থেকে)
 })();

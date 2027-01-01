@@ -63,10 +63,5 @@
   }
 
   window.GIC_APP_INSTALLS = { load };
-  let tries = 0;
-  const t = setInterval(() => {
-    tries++;
-    if (pwd() && client() && $('tab-analytics') && ($('ta-card') || tries > 6)) { clearInterval(t); load(); }
-    else if (tries > 120) clearInterval(t);
-  }, 1500);
+  // তথ্য আসে পাতা খুললে (dashboard-nav.js থেকে)
 })();

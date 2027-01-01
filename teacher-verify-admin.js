@@ -98,15 +98,6 @@
       <details id="tva-done" style="margin-top:12px" ${wasOpen ? 'open' : ''}><summary style="cursor:pointer;font-weight:700;font-size:13.5px;color:#cbd5e1;padding:8px 0">ভেরিফাইড শিক্ষক: ${bn(done.length)} জন (কার কী কাগজ নেই দেখুন)</summary>${done.filter((t) => !due.includes(t) && !fresh.includes(t)).map(row).join('')}</details>`;
     $('tva-card').querySelectorAll('[data-tva-open]').forEach((b) => b.onclick = () => open(b.dataset.tvaOpen));
     $('tva-card').querySelectorAll('[data-tva-set]').forEach((b) => b.onchange = () => set(b.dataset.tvaSet, b.checked, b));
-    badge();
-  }
-
-  // সাইডবার ও "আজকের কাজ": আইডি জমা পড়েছে কিন্তু টিক বাকি
-  function badge() {
-    const nav = $('nav-teachers') || document.querySelector('#sidebar .nav-item[onclick*="teachers"]'); let b = $('tv-badge');
-    if (!b && nav) { b = document.createElement('span'); b.id = 'tv-badge'; b.style.cssText = 'display:none;background:#f59e0b;color:#000;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px;font-weight:700;'; b.title = 'আইডি জমা, যাচাই বাকি'; nav.appendChild(b); }
-    if (!b) return;
-    const n = hiddenList().filter((t) => t.id_ok).length; b.textContent = n; b.style.display = n ? 'inline-block' : 'none';
   }
 
   async function load() {
@@ -168,15 +159,6 @@
     load(); return true;
   }
 
-  function hook() {
-    if (window.__tvaHook || typeof window.loadTeachersAdmin !== 'function') return !!window.__tvaHook;
-    window.__tvaHook = true;
-    const o = window.loadTeachersAdmin;
-    window.loadTeachersAdmin = async function () { const r = await o.apply(this, arguments); load(); return r; };
-    return true;
-  }
-  hook();
-  // লগইনের পর একবার, যাতে "আজকের কাজ"-এ সংখ্যাটা আসে
-  let n = 0; const t = setInterval(() => { hook(); if (pwd() && client()) { clearInterval(t); if (!loaded) load(); } else if (++n > 400) clearInterval(t); }, 2500);
+  // তথ্য আসে পাতা খুললে (dashboard-nav.js থেকে)
   window.TVA = { load, open, set, afterApprove, idOk: (id) => { const t = find(id); return t ? !!t.id_ok : null; }, canVerify: (id) => { const t = find(id); return t ? !!can(t) : null; } };
 })();

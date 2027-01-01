@@ -378,8 +378,7 @@
       `<button class="btn btn-sm btn-blue" style="margin-top:10px" onclick="CO.toggleStats()">${cstatsAll ? 'শুধু চালু কোর্স' : 'সব কোর্স দেখুন'}</button>`;
   }
 
-  window.CO = { load: () => { loadOrders(); loadSettings().then(loadEmailAccess); loadGifts(); loadComments(); loadFeedback(); loadStudentReq(); loadStudents().then(loadCourseStats); }, loadStudents, toggleStats() { cstatsAll = !cstatsAll; renderCourseStats(); }, renderStudents, blockStudent, clearProfile, loadStudentReq, reviewStudentReq, giftEmail, loadEmailAccess, revokeEmailAccess, loadOrders, review, grant, saveSettings, refreshBadge, loadGifts, reviewGift, loadComments, reviewComment, loadFeedback, reviewFeedback, uploadContent };
+  window.CO = { loadSettings, loadCourseStats, load: () => { loadOrders(); loadSettings().then(loadEmailAccess); loadGifts(); loadComments(); loadFeedback(); loadStudentReq(); loadStudents().then(loadCourseStats); }, loadStudents, toggleStats() { cstatsAll = !cstatsAll; renderCourseStats(); }, renderStudents, blockStudent, clearProfile, loadStudentReq, reviewStudentReq, giftEmail, loadEmailAccess, revokeEmailAccess, loadOrders, review, grant, saveSettings, refreshBadge, loadGifts, reviewGift, loadComments, reviewComment, loadFeedback, reviewFeedback, uploadContent };
 
-  let tries = 0;
-  const t = setInterval(() => { tries++; if (pwd() && client()) { clearInterval(t); refreshBadge(); loadStudentReq(); } else if (tries > 120) clearInterval(t); }, 2000);
+  // তথ্য আসে পাতা খুললে (dashboard-nav.js থেকে)
 })();

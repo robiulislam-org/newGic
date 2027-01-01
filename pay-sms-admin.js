@@ -135,6 +135,5 @@
   }
 
   window.PS = { load, newToken, copy, loadDay, tick, loadSales };
-  let tries = 0;
-  const t = setInterval(() => { tries++; if (pwd() && client() && $('co-set-msg')) { clearInterval(t); load(); loadSales(); } else if (tries > 120) clearInterval(t); }, 2000);
+  // তথ্য আসে পাতা খুললে (dashboard-nav.js থেকে)
 })();

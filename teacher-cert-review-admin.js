@@ -77,23 +77,6 @@
     b.textContent = n; b.style.display = n > 0 ? 'inline-block' : 'none';
   }
 
-  function hook() {
-    const TL = window.TL; if (!TL || TL.__tcr) return !!TL;
-    TL.__tcr = true;
-    const origLoad = TL.load;
-    TL.load = async function () { const r = origLoad && await origLoad.apply(this, arguments); const b = $('tl-badge'); if (b) b.dataset.edits = b.style.display === 'none' ? '0' : (b.textContent || '0'); load(); return r; };
-    const origBadge = TL.refreshBadge;
-    TL.refreshBadge = async function () {
-      if (origBadge) await origBadge.apply(this, arguments);
-      const b = $('tl-badge'); if (b) b.dataset.edits = b.textContent || '0';
-      try { pendingCount = ((await call('admin_pending_teacher_certificates')) || []).length; } catch (e) { pendingCount = 0; }
-      badge();
-    };
-    // সাইডবারের সংখ্যায় অপেক্ষমাণ সনদও যোগ হোক
-    let tries = 0; const t = setInterval(() => { tries++; if (pwd() && client()) { clearInterval(t); TL.refreshBadge(); } else if (tries > 120) clearInterval(t); }, 2500);
-    return true;
-  }
-
-  if (!hook()) { let n = 0; const t = setInterval(() => { if (hook() || ++n > 40) clearInterval(t); }, 250); }
+  // তথ্য আসে পাতা খুললে (dashboard-nav.js থেকে)
   window.TCR = { load };
 })();

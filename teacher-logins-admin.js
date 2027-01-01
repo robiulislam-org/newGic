@@ -328,11 +328,5 @@ Global Islamic Care`;
 
   window.TL = { welcomeText: waText, load, loadEdits, loadLogins, setPin, removeLogin, copyMsg, review, refreshBadge, changeAdminPwd };
 
-  // অ্যাডমিন লগইনের পর অপেক্ষমাণ এডিটের সংখ্যা সাইডবারে দেখাই
-  let tries = 0;
-  const timer = setInterval(() => {
-    tries++;
-    if (pwd() && client()) { clearInterval(timer); refreshBadge(); }
-    else if (tries > 120) clearInterval(timer);
-  }, 2000);
+  // তথ্য আসে পাতা খুললে (dashboard-nav.js থেকে)
 })();

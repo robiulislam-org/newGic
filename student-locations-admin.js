@@ -79,9 +79,9 @@
     const c = client(), p = pwd();
     if (!c || !p) throw new Error('অ্যাডমিন লগইন পাওয়া যায়নি');
     const [ev, st, apps] = await Promise.all([
-      c.from('analytics_events').select('*').ilike('student_email', '%@%').order('created_at', { ascending: false }).limit(5000),
+      c.rpc('admin_email_events', { pass_code: p }),
       c.rpc('admin_students_v2', { pass_code: p }),
-      c.from('teacher_applications').select('*').order('created_at', { ascending: false }).limit(2000)
+      c.rpc('admin_applications_list', { pass_code: p })
     ]);
     if (ev.error) throw ev.error;
     return { events: ev.data || [], students: (st && !st.error && st.data) || [], apps: (apps && !apps.error && apps.data) || [] };

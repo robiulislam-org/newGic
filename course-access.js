@@ -100,7 +100,7 @@
       }
       paintTeacherNote();
       return teacherOpen();
-    } catch (e) { return teacherOpen(); }
+    } catch (e) { return teacherOpen() || null; }
   };
   function paintTeacherNote() {
     const old = document.getElementById('gic-teacher-open-note');
@@ -431,6 +431,7 @@
         b.id = 'gic-bundle-banner';
         b.style.cssText = 'margin:0 0 22px;border-radius:20px;padding:18px 20px;background:linear-gradient(135deg,#0a2a5e,#1a5f9e);color:#fff;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;box-shadow:0 12px 32px rgba(10,42,94,.25);';
         const paint = () => {
+          b.style.display = teacherOpen() ? 'none' : 'flex';
           b.innerHTML = `<div style="min-width:220px;flex:1;">
               <div style="font-size:12px;letter-spacing:1px;opacity:.8;font-weight:700;">সেরা মূল্য</div>
               <div style="font-size:19px;font-weight:800;margin:2px 0;">সব ${bn(premiumCount())}টি প্রিমিয়াম কোর্স একসাথে</div>
@@ -450,12 +451,26 @@
     if (typeof showChapter !== 'function') return;
     const original = showChapter;
     const loading = new Set();
+    let waitNo = 0;
     window.showChapter = async function (index) {
       const course = miniCoursesData.find(c => c.id === currentCourseId);
       const ch = course && course.chapters[index];
       if (!ch || !ch.locked) return original(index);
 
-      const code = codeFor(course.id);
+      let code = codeFor(course.id);
+      // শিক্ষক লগইন করা, কিন্তু অনুমতির উত্তর এখনো আসেনি: দাম না দেখিয়ে আগে উত্তরটা আনা হয়
+      if (!code && teacherToken()) {
+        const at = ++waitNo, box = document.getElementById('cv-chapter-content');
+        if (box) box.innerHTML = '<div style="text-align:center;padding:50px 0;color:#64748b;">⏳ পার্টটি লোড হচ্ছে...</div>';
+        const ok = await window.gicSyncTeacherAccess();
+        if (at !== waitNo || currentCourseId !== course.id) return;
+        code = codeFor(course.id);
+        if (!code && ok === null) {
+          currentChapterIndex = index;
+          if (box) box.innerHTML = '<div style="text-align:center;padding:50px 0;color:#b91c1c;">⚠️ পার্টটি লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</div>';
+          return;
+        }
+      }
       const contentEl = document.getElementById('cv-chapter-content');
       const titleEl = document.getElementById('cv-chapter-title');
       document.querySelectorAll('.cv-chapter-btn').forEach((b, i) => b.classList.toggle('active', i === index));
@@ -473,7 +488,13 @@
       loading.add(key);
       if (contentEl) contentEl.innerHTML = '<div style="text-align:center;padding:50px 0;color:#64748b;">⏳ পার্টটি লোড হচ্ছে...</div>';
       try {
-        const data = await rpc('gic_course_chapter', { p_course_id: course.id, p_index: index, p_code: code });
+        let data = await rpc('gic_course_chapter', { p_course_id: course.id, p_index: index, p_code: code });
+        // এই ফোনে পুরোনো বা বাতিল কোড থাকলেও শিক্ষক নিজের লগইন দিয়ে পড়তে পারেন
+        const tk = teacherToken();
+        if (!data && tk && code !== tk) {
+          data = await rpc('gic_course_chapter', { p_course_id: course.id, p_index: index, p_code: tk });
+          if (data) { try { const c = loadCodes(); [course.id, 0].forEach(k => { if (c[k] === code) delete c[k]; }); localStorage.setItem(CODES_KEY, JSON.stringify(c)); } catch (e) {} setTeacherOpen(true); paintTeacherNote(); code = tk; }
+        }
         if (!data) {
           // কোড বাতিল বা ভুল হলে আবার পেওয়াল
           if (code === teacherToken()) { setTeacherOpen(false); paintTeacherNote(); window.gicSyncTeacherAccess(); }
